@@ -1,0 +1,54 @@
+import { fetchRecentExpenses } from "@/actions/expenses"
+import { auth } from "@/auth"
+import { ActivityTable } from "@/components/pages/expenses/activity-table"
+import { AddExpenseForm } from "@/components/pages/expenses/add-expenses-form"
+import { RecentExpensesTable } from "@/components/pages/expenses/recent-expenses-table"
+import { TopCategoriesSummary } from "@/components/pages/expenses/top-categories-summary"
+import MaxWidthWrapper from "@/components/shared/max-widthwrapper"
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "General Expenses | Penny Plan",
+  description: "View platform-wide expense activities and summaries.",
+}
+
+
+export default  async function GeneralExpensesPage() {
+
+  const session = await auth();
+  const userId = session?.user?.id;
+  // console.log('USER ID:', userId)
+
+  if(!userId) {
+    return (
+      <div className="justify-center mx-auto flex items-center">
+        <p className="font-normal text-center text-xl">Error: User not found.</p>
+      </div>
+    );
+  }
+  const recentExpenses = await fetchRecentExpenses(userId);
+ 
+  return (
+    <div className="container mx-auto py-10">
+        <MaxWidthWrapper>
+      <h1 className="font-bold text-primary text-xl md:text-2xl mb-8">General Expenses Overview</h1>
+      <div className="grid w-full  gap-8">
+        <div className=" md:flex gap-8">
+          <div className="w-1/2">
+        <AddExpenseForm userId={userId} />
+        </div>
+        <div className="w-1/2">
+            <RecentExpensesTable expenses={recentExpenses} />
+            </div>
+
+          </div>
+        <div className="grid md:grid-cols-2 gap-8">
+          <TopCategoriesSummary userId={userId} />
+        <ActivityTable />
+        </div>
+      </div>
+      </MaxWidthWrapper>
+    </div>
+  )
+}
+

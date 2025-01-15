@@ -1,0 +1,63 @@
+"use client"
+
+import { getTopExpenseCategories } from "@/actions/expenses"
+import FormError from "@/components/shared/form-erorr"
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
+import { useEffect, useState } from "react"
+import { BeatLoader } from "react-spinners"
+import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts'
+
+
+const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042']
+
+export function TopCategoriesSummary({ userId }: { userId: string }) {
+  const [data, setData] = useState<{ name: string; value: number }[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function fetchTopcategories() {
+      try{
+        setLoading(true);
+        const result = await getTopExpenseCategories(userId)
+        setData(result);
+      }catch(error) {
+      setError((error as Error).message);
+    } finally {
+    setLoading(false)
+    }
+  }
+  fetchTopcategories();
+}, [])
+if(loading) return <div className="flex items-center w-full justify-center"><BeatLoader color="#ffffff"/></div>
+if(error) return <FormError message={error}/>
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Top Expense Categories</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <ResponsiveContainer width="100%" height={300}>
+          <PieChart>
+            <Pie
+              data={data}
+              cx="50%"
+              cy="50%"
+              labelLine={false}
+              outerRadius={80}
+              fill="#8884d8"
+              dataKey="value"
+            >
+              {data.map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+              ))}
+            </Pie>
+            <Tooltip />
+            <Legend />
+          </PieChart>
+        </ResponsiveContainer>
+      </CardContent>
+    </Card>
+  )
+}
+

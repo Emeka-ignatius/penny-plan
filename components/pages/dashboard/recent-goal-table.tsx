@@ -1,0 +1,82 @@
+'use client'
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+  } from "@/components/ui/table"
+  import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+  import { Badge } from "@/components/ui/badge"
+  import { Progress } from "@/components/ui/progress"
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+  
+type Goal = {
+  id: string
+  title: string
+  category: string
+  targetAmount: number
+  currentAmount: number
+  deadline: string
+}
+ 
+
+export function RecentGoalsTable({goals, className }: { goals: Goal[]; className?: string }) {
+  const pathname = usePathname();
+
+  return (
+      <Card className={cn("w-full", className)}>
+        <CardHeader>
+          <CardTitle>Recent Goals</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Goal</TableHead>
+                <TableHead>Category</TableHead>
+                <TableHead>Progress</TableHead>
+                <TableHead className="text-right">Target</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {goals.map((goal) => (
+                <TableRow key={goal.id}>
+                  <TableCell className="font-medium">{goal.title}</TableCell>
+                  <TableCell>
+                    <Badge variant="secondary">{goal.category}</Badge>
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-2">
+                      <Progress 
+                        value={(goal.currentAmount / goal.targetAmount) * 100} 
+                        className="w-[60px]"
+                      />
+                      <span className="text-sm text-muted-foreground">
+                      {Math.min(100, Math.round((goal.currentAmount / goal.targetAmount)* 100))}%
+                      </span>
+                    </div>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    ${goal.targetAmount.toLocaleString()}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+          {pathname === '/dashboard' && (
+
+        <CardFooter>
+        <Button type="button" asChild className="w-full">
+          <Link href='/goals'>Create a budget</Link>
+        </Button>
+        </CardFooter>
+          )}
+    </Card>
+  )
+}

@@ -1,0 +1,46 @@
+'use server'
+import getUserByEmail from '@/data/user';
+import { db } from '@/lib/db';
+import { sendVerificationMail } from '@/lib/mail';
+import { generateverificationToken } from '@/lib/token';
+import { SignInSchema } from '@/schemas';
+import bcrypt from 'bcryptjs';
+import { z } from 'zod';
+
+
+export const  OnBoarding = async (values: z.infer<typeof SignInSchema>) => {
+    const validatedFields = SignInSchema.safeParse(values);
+
+    if(!validatedFields.success){
+        return {error: 'Invalid fields!'};
+    }
+
+    const {email, password} = validatedFields.data;
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const existingUser = await getUserByEmail(email);
+
+    if(existingUser) {
+        return {error: 'Email already in use!'};
+    }
+
+    const verificationToken = await generateverificationToken(email);
+
+    await db.user.create({
+        data: {
+            email,
+            password: hashedPassword,
+            role: 'USER',
+            verificationToken: verificationToken.token,
+            isVerified: false,
+
+        },
+    });
+
+    await sendVerificationMail(
+        verificationToken.email,
+        verificationToken.token
+    );
+
+    return {success: 'Confirmation email sent!'}
+}
