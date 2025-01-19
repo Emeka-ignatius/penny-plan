@@ -7,7 +7,7 @@ import { GoalsOverview } from "@/components/pages/goals/goals-overview"
 import { GoalsTable } from "@/components/pages/goals/goals-table"
 import { TopPerformingGoals } from "@/components/pages/goals/top-performing-goal"
 import MaxWidthWrapper from "@/components/shared/max-widthwrapper"
-import { $Enums } from "@prisma/client"
+import { $Enums, Status } from "@prisma/client"
 import { Metadata } from "next"
 export const metadata: Metadata = {
 	title: "Goals Overview | Penny Plan",
@@ -29,7 +29,7 @@ export default async function GoalsPage() {
   const recentBudgets = await fetchRecentBudgets(userId)
   const recentGoalsTable = (await fetchGoalsTableData(userId)).map((goal) => ({
     ...goal,
-    status: goal.status as $Enums.Status
+    status: goal.status as Status
    }));
 
 	// console.log('user information:', user)

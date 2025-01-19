@@ -1,6 +1,6 @@
 'use client'
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { getAllBudgetStats } from "@/data/stats"
+import { getAllBudgetStats } from "@/actions/stats"
 import { CheckCircle, Clock, Target } from 'lucide-react'
 import { useEffect, useState } from "react"
 

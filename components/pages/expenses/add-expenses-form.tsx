@@ -1,6 +1,7 @@
 "use client"
 
 import { addExpense } from "@/actions/expenses"
+import { fetchUserCategories } from "@/actions/stats"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
@@ -20,11 +21,11 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
-import { toast } from "sonner"
 import { expensesFormSchema } from "@/schemas"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useState, useTransition } from "react"
+import { useEffect, useState, useTransition } from "react"
 import { useForm } from "react-hook-form"
+import { toast } from "sonner"
 import * as z from "zod"
 
 
@@ -33,6 +34,26 @@ export function AddExpenseForm({ userId }: { userId: string }) {
   const [error, setError] = useState<string | undefined>("");
   const [success, setSuccess] = useState<string | undefined>("");
   const [isPending, startTransition] = useTransition();
+  const [categories, setCategories] = useState<{ id: string; category: string }[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+
+  useEffect (() => {
+    const fetchCategories = async () => {
+      const result = await fetchUserCategories(userId);
+      if(result.success && result.titles) {
+        const formattedCategpories = result.titles.map((budget) => ({
+          id: budget.id,
+          category: budget.title,
+        }))
+        setCategories(formattedCategpories);
+      } else {
+        console.error(result.error);
+      }
+      setIsLoading(false);
+    };
+    fetchCategories();
+  }, [userId]);
 
   const form = useForm<z.infer<typeof expensesFormSchema>>({
     resolver: zodResolver(expensesFormSchema),
@@ -48,6 +69,7 @@ export function AddExpenseForm({ userId }: { userId: string }) {
     setError("")
     setSuccess("")
 
+    const selectedCategory  = categories.find((cat) => cat.category === values.category);
     const expenseData = {
       id: crypto.randomUUID(),
       title: values.title,
@@ -55,7 +77,7 @@ export function AddExpenseForm({ userId }: { userId: string }) {
       description: values.notes || '',
       amount: values.amount,
       userId,
-      budgetId: undefined,
+      budgetId: selectedCategory?.id,
       tags: undefined,
     };
 
@@ -109,11 +131,18 @@ export function AddExpenseForm({ userId }: { userId: string }) {
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="food">Food</SelectItem>
-                      <SelectItem value="transport">Transport</SelectItem>
-                      <SelectItem value="entertainment">Entertainment</SelectItem>
-                      <SelectItem value="utilities">Utilities</SelectItem>
-                      <SelectItem value="other">Other</SelectItem>
+                      {isLoading ? (
+                        <SelectItem value="loading" disabled>Loading categories..</SelectItem>
+                      ) : categories.length > 0 ? (
+                        categories.map((cat) => (
+                          <SelectItem key={cat.id} value={cat.category}>
+                         {cat.category}
+                         </SelectItem>
+                        ))
+                      ) : (
+                        <SelectItem value="no_categories" disabled>No categories available</SelectItem>
+                      )}
+                      
                     </SelectContent>
                   </Select>
                   <FormMessage />

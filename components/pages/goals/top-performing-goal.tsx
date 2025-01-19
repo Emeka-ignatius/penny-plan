@@ -1,6 +1,6 @@
 "use client"
 
-import { fetchTopPerformingGoals } from "@/actions/budget";
+import { fetchTopPerformingBudget } from "@/actions/budget";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { useEffect, useState } from "react"
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
@@ -17,7 +17,7 @@ export function TopPerformingGoals( {userId}: {userId: string}) {
 
   useEffect(() => {
     async function loadTopGoals() {
-      const response = await fetchTopPerformingGoals(userId);
+      const response = await fetchTopPerformingBudget(userId);
     if(response.success){
       setData(response.data);
     } else {
