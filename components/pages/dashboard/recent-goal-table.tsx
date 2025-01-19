@@ -21,6 +21,8 @@ type Goal = {
   category: string
   targetAmount: number
   currentAmount: number
+  amountLeft: number
+  progress: number
   deadline: string
 }
  
@@ -40,6 +42,7 @@ export function RecentGoalsTable({goals, className }: { goals: Goal[]; className
                 <TableHead>Goal</TableHead>
                 <TableHead>Category</TableHead>
                 <TableHead>Progress</TableHead>
+                <TableHead>Amount Left</TableHead>
                 <TableHead className="text-right">Target</TableHead>
               </TableRow>
             </TableHeader>
@@ -53,13 +56,16 @@ export function RecentGoalsTable({goals, className }: { goals: Goal[]; className
                   <TableCell>
                     <div className="flex items-center gap-2">
                       <Progress 
-                        value={(goal.currentAmount / goal.targetAmount) * 100} 
+                        value={goal.progress} 
                         className="w-[60px]"
                       />
                       <span className="text-sm text-muted-foreground">
-                      {Math.min(100, Math.round((goal.currentAmount / goal.targetAmount)* 100))}%
+                      {goal.progress}
                       </span>
                     </div>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    ${goal.amountLeft.toLocaleString()}
                   </TableCell>
                   <TableCell className="text-right">
                     ${goal.targetAmount.toLocaleString()}

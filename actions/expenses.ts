@@ -1,5 +1,6 @@
 "use server";
 import { db } from "@/lib/db";
+import { updateBudgetLimit } from "./budget";
 
 export async function addExpense(data: {
   id: string;
@@ -29,13 +30,21 @@ export async function addExpense(data: {
         }: undefined
       },
     });
+
+    if(budgetId) {
+      const budgetUpdate = await updateBudgetLimit(budgetId, amount);
+      if (!budgetUpdate.success) {
+        console.error("Failed to update budget limit:", budgetUpdate.error);
+        return { success: false, error: "Failed to update budget limit" };
+      }
+    }
+    
     return { success: true, expense };
   } catch (error) {
     console.error("Error creating expense:", error instanceof Error ? error.message : error);
     return { success: false, error: "Failed to create expense" };
   }
 }
-
 export async function fetchRecentExpenses(userId: string) {
     try {
       return await db.expense.findMany({

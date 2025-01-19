@@ -1,6 +1,11 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { updateBudget } from "@/actions/budget"
+import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Progress } from "@/components/ui/progress"
 import {
   Table,
   TableBody,
@@ -9,27 +14,22 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { Button } from "@/components/ui/button"
-import { Progress } from "@/components/ui/progress"
+import { Status } from "@prisma/client"
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Label } from "@/components/ui/label"
-import { Input } from "@/components/ui/input"
-import { fetchGoalsTableData, updateBudget } from "@/actions/budget"
-import { toast } from "sonner"
-import { revalidate } from "@/data/password-reset"
 import { revalidatePath } from "next/cache"
-import { $Enums } from "@prisma/client"
+import { useRouter } from "next/navigation"
+import { useState } from "react"
+import { toast } from "sonner"
 
 type Goal = {
+  status: Status
   id: string
-  user: string
+  totalBudget: number
   title: string
   category: string
   progress: number
   startDate: string
   targetDate: string
-  status: $Enums.Status
 }
 
 
@@ -37,40 +37,39 @@ export function GoalsTable({goals}: {goals: Goal[]}) {
   const [currentPage, setCurrentPage] = useState(1)
   const itemsPerPage = 5
   const totalPages = Math.ceil(goals.length / itemsPerPage)
-
   const [viewModal, setViewModal] = useState<boolean>(false);
   const [editModal, setEditModal] = useState<boolean>(false);
   const [selectedGoal, setSelectedGoal] = useState<Goal | null>(null);
-
+  const router = useRouter();
   const paginatedGoals = goals.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   )
-
- 
-
+  
+  
   const openViewModal = (goal: Goal) => {
     setSelectedGoal(goal);
     setViewModal(true);
   };
-
+  
   const openEditModal = (goal: Goal) => {
     setSelectedGoal(goal);
     setEditModal(true);
   };
-
+  
+  
   const closeModals = () => {
     setViewModal(false);
     setEditModal(false);
     setSelectedGoal(null);
   };
-
+  
+  
   return (
     <div>
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>User</TableHead>
             <TableHead>Goal Title</TableHead>
             <TableHead>Category</TableHead>
             <TableHead>Progress</TableHead>
@@ -83,13 +82,12 @@ export function GoalsTable({goals}: {goals: Goal[]}) {
         <TableBody>
           {goals.map((goal) => (
             <TableRow key={goal.id}>
-              <TableCell>{goal.user}</TableCell>
               <TableCell>{goal.title}</TableCell>
               <TableCell>{goal.category}</TableCell>
               <TableCell>
                 <div className="flex items-center space-x-2">
                   <Progress value={goal.progress} className="w-[60px]" />
-                  <span>{goal.progress}%</span>
+                  <span>{goal.progress}</span>
                 </div>
               </TableCell>
               <TableCell>{goal.startDate}</TableCell>
@@ -157,7 +155,7 @@ export function GoalsTable({goals}: {goals: Goal[]}) {
             <DialogHeader>
               <DialogTitle>View Goal</DialogTitle>
             </DialogHeader>
-            <p>User: {selectedGoal.user}</p>
+            <p>Total Budget: {selectedGoal.totalBudget}</p>
             <p>Title: {selectedGoal.title}</p>
             <p>Category: {selectedGoal.category}</p>
             <p>Progress: {selectedGoal.progress}%</p>
@@ -187,6 +185,7 @@ export function GoalsTable({goals}: {goals: Goal[]}) {
                 toast('Budget Updated Successfully!');
                 closeModals();
                 revalidatePath('/goals');
+                router.refresh()
               }else {
                 toast('Failed to update budget' + result.message);
               }
