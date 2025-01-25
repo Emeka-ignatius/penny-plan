@@ -46,9 +46,10 @@ export function RecentGoalsTable({goals, className }: { goals: Goal[]; className
                 <TableHead className="text-right">Target</TableHead>
               </TableRow>
             </TableHeader>
-            <TableBody>
-              {goals.map((goal) => (
-                <TableRow key={goal.id}>
+            <TableBody >
+              {goals.length ? (
+              goals.map((goal) => (
+                <TableRow key={goal.id} >
                   <TableCell className="font-medium">{goal.title}</TableCell>
                   <TableCell>
                     <Badge variant="secondary">{goal.category}</Badge>
@@ -65,20 +66,27 @@ export function RecentGoalsTable({goals, className }: { goals: Goal[]; className
                     </div>
                   </TableCell>
                   <TableCell className="text-right">
-                    ${goal.amountLeft.toLocaleString()}
+                  ₦{goal.amountLeft.toLocaleString()}
                   </TableCell>
                   <TableCell className="text-right">
-                    ${goal.targetAmount.toLocaleString()}
+                  ₦{goal.targetAmount.toLocaleString()}
                   </TableCell>
                 </TableRow>
-              ))}
+              ))): (
+                  <div
+                    
+                    className=" w-full text-center"
+                  >
+                    No results.
+                  </div>
+              )}
             </TableBody>
           </Table>
         </CardContent>
           {pathname === '/dashboard' && (
 
-        <CardFooter>
-        <Button type="button" asChild className="w-full">
+        <CardFooter className="">
+        <Button type="button" asChild className=" bottom-0 md:translate-y-48 w-full">
           <Link href='/goals'>Create a budget</Link>
         </Button>
         </CardFooter>

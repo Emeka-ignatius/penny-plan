@@ -1,6 +1,6 @@
 'use server'
 import { db } from "@/lib/db";
-import { $Enums } from "@prisma/client";
+import { Status } from "@prisma/client";
 
 export async function getAllBudgetStats (userId: string) {
     try{
@@ -9,11 +9,11 @@ export async function getAllBudgetStats (userId: string) {
       })
   
       const ongoingGoals = await db.budget.count({
-        where: {userId, status: $Enums.Status.Ongoing},
+        where: {userId, status: Status.Ongoing},
       });
   
       const completedGoals = await db.budget.count({
-        where: { userId, status: $Enums.Status.Completed },
+        where: { userId, status: Status.Completed },
       });
       return {
         success: true,

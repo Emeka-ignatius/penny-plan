@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 }
 
 
-export default function UserGoalsPage({ params }: { params: { userId: string } }) {
+export default function SingleBudgetPage({ params }: { params: { userId: string } }) {
 const user = (params.userId)
-
+  
 
   return (
     <div className="container mx-auto py-10">

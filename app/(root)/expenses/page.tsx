@@ -6,6 +6,7 @@ import { RecentExpensesTable } from "@/components/pages/expenses/recent-expenses
 import { TopCategoriesSummary } from "@/components/pages/expenses/top-categories-summary"
 import MaxWidthWrapper from "@/components/shared/max-widthwrapper"
 import { Metadata } from "next"
+import { redirect } from "next/navigation"
 
 export const metadata: Metadata = {
   title: "General Expenses | Penny Plan",
@@ -17,15 +18,10 @@ export default  async function GeneralExpensesPage() {
 
   const session = await auth();
   const userId = session?.user?.id;
-  // console.log('USER ID:', userId)
 
   if(!userId) {
-    return (
-      <div className="justify-center mx-auto flex items-center">
-        <p className="font-normal text-center text-xl">Error: User not found.</p>
-      </div>
-    );
-  }
+		return redirect('/login')
+	}
   const recentExpenses = await fetchRecentExpenses(userId);
  
   return (

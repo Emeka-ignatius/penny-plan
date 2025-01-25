@@ -45,7 +45,10 @@ export async function fetchRecentBudgets(userId: string) {
       where: {userId},
       orderBy: {status: 'desc'},
       take: 6,
-      include: {expenses: true},
+      include: {expenses : {
+        where: {
+          isDeleted: false
+        }}},
     });
 
     return budgets.map((budget) => {
@@ -84,7 +87,7 @@ export async function fetchGoalsTableData(userId: string, options = { take: 10, 
       orderBy: { status: 'desc' },
       take: options.take,
       skip: options.skip,
-      include: {expenses: true},
+      include: {expenses: {where: {isDeleted: false}}},
     });
 
     return budgets.map((budget) => {
@@ -227,4 +230,34 @@ export async function updateBudgetLimit(budgetId: string, expenseAmount: number)
     console.error("Error updating budget limit:", error);
     return { success: false, error: "Failed to update budget limit" };
   }
+}
+
+export async function getBudgetByUserId(userId: string) {
+  const budget = await db.budget.findFirst({
+    where: {userId}
+  });
+  return budget ? budget.id : null;
+}   
+
+export async function getBudgetDetails(budgetId: string) {
+  try {
+    const budget = await db.budget.findUnique({
+      where: {id: budgetId},
+      include: {
+        expenses: true,
+      },
+    });
+    
+    if(!budget){
+      return {name: "Unknown Budget", expenseCount: 0};
+    }
+    
+    return {
+      name: budget.title,
+      expenseCount: budget.expenses.length
+    };
+  }catch (error) {
+    console.error("Error fetching budget details:", error);
+    return {name: "Unknown Budget", expenseCount: 0};
+  } 
 }

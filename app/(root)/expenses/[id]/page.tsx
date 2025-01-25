@@ -1,52 +1,55 @@
-import { AddExpenseForm } from "@/components/pages/expenses/add-expenses-form"
+import { getExpenseById } from "@/actions/expenses"
+import { auth } from "@/auth"
+// import { AddExpenseForm } from "@/components/pages/expenses/add-expenses-form"
 import { BudgetProgressIndicator } from "@/components/pages/expenses/individual-expenses/budget-progress-indicator"
-import { ExpenseCategoriesManagement } from "@/components/pages/expenses/individual-expenses/expense-categries-management"
+import { ExpenseDetailsForm } from "@/components/pages/expenses/individual-expenses/expense-details-form"
 import { ExpenseHistoryTable } from "@/components/pages/expenses/individual-expenses/expsense-history-table"
 import { PersonalBudgetOverview } from "@/components/pages/expenses/individual-expenses/personal-budget-overview"
 import MaxWidthWrapper from "@/components/shared/max-widthwrapper"
-import { getUserById } from "@/data/user"
 import { Metadata } from "next"
+import { notFound, redirect } from "next/navigation"
 
 export const metadata: Metadata = {
-  title: "User Dashboard | Penny Plan",
-  description: "Manage your personal expenses and budget.",
+	title: "User Dashboard | Penny Plan",
+	description: "Manage your personal expenses and budget.",
 }
 
 
-export default async function UserDashboardPage({
-  params,
+export default async function SingleExpensePage({
+	params,
 }: {
-  params: {id: string}
+	params: Promise<{id: string}>
 }) {
+const expenseId = (await params).id
+if (!expenseId) return notFound()
 
-  const userId = params.id;
+	const session = await auth();
+	const userId = session?.user.id
+	if(!userId) {
+		return redirect('/login')
+	}
+	const expense = await getExpenseById(expenseId)
+  
+	if (!expense) return notFound()
+  
+  	const budgetId = expense.budgetId
 
-  if(!userId) {
-    return <p>Error: userid is required</p>
-  }
-  // console.log('PARAMS ID:',userId)
-
-  const user = await getUserById(userId);
-
-  if (!user) {
-    return <p>Error: User not found</p>;
-  }
-
-  return (
-    <div className="container mx-auto py-10">
-        <MaxWidthWrapper>
-      <h1 className="text-4xl font-bold mb-8">Dashboard for {user.name}</h1>
-      <div className="grid gap-8">
-        <div className="grid md:grid-cols-2 gap-8">
-          <PersonalBudgetOverview userId={user.id} />
-          <BudgetProgressIndicator userId={user.id} />
-        </div>
-        <AddExpenseForm userId={user.id} />
-        <ExpenseCategoriesManagement userId={user.id} />
-        <ExpenseHistoryTable userId={user.id} />
-      </div>
-      </MaxWidthWrapper>
-    </div>
-  )
+	return (
+		<div className="container mx-auto py-10">
+			<MaxWidthWrapper>
+			<h1 className="text-primary text-xl md:text-2xl font-bold mb-8">Dashboard for {session.user.name}</h1>
+			<div className="grid gap-8">
+				<div className="grid md:grid-cols-2 gap-8">
+					<PersonalBudgetOverview userId={userId} budgetId={budgetId!}/>
+					<BudgetProgressIndicator userId={budgetId!} />
+				</div>
+				<div className="grid md:grid-cols-2 gap-8">
+				<ExpenseDetailsForm userId={userId} expense={expense}/>
+				<ExpenseHistoryTable userId={userId} expense={expense} />
+				</div>
+			</div>
+			</MaxWidthWrapper>
+		</div>
+	)
 }
 

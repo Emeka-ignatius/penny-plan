@@ -1,6 +1,6 @@
 import { fetchGoalsTableData, fetchRecentBudgets } from "@/actions/budget"
 import { auth } from "@/auth"
-import { BudgetForm } from "@/components/pages/dashboard/goal-settings"
+import { BudgetForm } from "@/components/pages/dashboard/budget-form"
 import { RecentGoalsTable } from "@/components/pages/dashboard/recent-goal-table"
 import { GoalsFilter } from "@/components/pages/goals/goals-filter"
 import { GoalsOverview } from "@/components/pages/goals/goals-overview"
@@ -9,22 +9,19 @@ import { TopPerformingGoals } from "@/components/pages/goals/top-performing-goal
 import MaxWidthWrapper from "@/components/shared/max-widthwrapper"
 import { $Enums, Status } from "@prisma/client"
 import { Metadata } from "next"
+import { redirect } from "next/navigation"
 export const metadata: Metadata = {
 	title: "Goals Overview | Penny Plan",
 	description: "View and manage goals across the platform.",
 }
 
-export default async function GoalsPage() {
+export default async function BudgetPage() {
 
 	const session = await auth();
 	const userId = session?.user.id;
 
 	if(!userId) {
-		return (
-			<div className="justify-center mx-auto flex items-center">
-				<p className="font-normal text-center text-xl">Error: User not found.</p>
-			</div>
-		);
+		return redirect('/login')
 	}
   const recentBudgets = await fetchRecentBudgets(userId)
   const recentGoalsTable = (await fetchGoalsTableData(userId)).map((goal) => ({

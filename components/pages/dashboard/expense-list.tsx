@@ -13,7 +13,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table"
-import { ArrowUpDown, ChevronDown, MoreHorizontal, ShoppingCart, Car, Film, Zap, MoreVertical } from 'lucide-react'
+import { ArrowUpDown, ChevronDown, MoreHorizontal, ShoppingCart, Car, Film, Zap, MoreVertical, Plane, HeartPulse } from 'lucide-react'
 
 import { Button } from "@/components/ui/button"
 import {
@@ -86,9 +86,9 @@ export const columns: ColumnDef<Expense>[] = [
     },
     cell: ({ row }) => {
       const amount = parseFloat(row.getValue("amount"))
-      const formatted = new Intl.NumberFormat("en-US", {
+      const formatted = new Intl.NumberFormat("en-NG", {
         style: "currency",
-        currency: "USD",
+        currency: "NGN",
       }).format(amount)
       return <div className="text-right font-medium">{formatted}</div>
     },
@@ -104,6 +104,7 @@ export const columns: ColumnDef<Expense>[] = [
     accessorKey: "description",
     header: "Description",
   },
+
   {
     id: "actions",
     enableHiding: false,
@@ -126,8 +127,8 @@ export const columns: ColumnDef<Expense>[] = [
               Copy expense ID
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>View details</DropdownMenuItem>
-            <DropdownMenuItem>Edit</DropdownMenuItem>
+            <DropdownMenuItem><Link href={`/expenses/${expense.id}`}>View details</Link></DropdownMenuItem>
+            <DropdownMenuItem><Link  href={`/expenses/${expense.id}`}>Edit</Link></DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       )
@@ -138,12 +139,18 @@ export const columns: ColumnDef<Expense>[] = [
 function getCategoryIcon(category: string) {
   const normalizedCategory = category.toLowerCase();
   switch (normalizedCategory) {
-    case "food":
+    case "purchase":
       return <ShoppingCart className="h-4 w-4" />;
+    case "grocery":
+      return <ShoppingCart className="h-4 w-4" />;
+    case "travel":
+      return <Plane className="h-4 w-4" />;
     case "transport":
       return <Car className="h-4 w-4" />;
     case "entertainment":
       return <Film className="h-4 w-4" />;
+    case "healthcare":
+      return <HeartPulse className="h-4 w-4" />;
     case "utilities":
       return <Zap className="h-4 w-4" />;
     default:

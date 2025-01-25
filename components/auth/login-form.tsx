@@ -51,12 +51,12 @@ export default function LoginForm() {
             .then((data) => {
                 if(data?.error) {
                     setError(data?.error)
-                    toast('Invalid Credentials!', {
+                    toast.error('Invalid Credentials!', {
                         description: 'Kindly check your email or password'
                     })
                 } else if(data?.success){
                     setSuccess(data?.success)
-                      toast("Successfully Logged In!");
+                      toast.success("Successfully Logged In!");
                     form.reset();
                 }
             })
