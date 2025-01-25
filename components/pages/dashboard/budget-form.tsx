@@ -1,10 +1,11 @@
 "use client";
 
-import { startTransition, useState, useTransition } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 
+import { createBudget } from "@/actions/budget";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -22,15 +23,11 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { Icons } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { toast } from "sonner";
 import { goalFormSchema } from "@/schemas";
-import DatePicker from "react-datepicker";
-import { createBudget } from "@/actions/budget";
-import { Icons } from "@/components/ui/icons";
-import { Calendar } from "@/components/ui/calendar";
-import { FaCalendar } from "react-icons/fa6";
+import { toast } from "sonner";
 
 
 
@@ -62,46 +59,30 @@ export function BudgetForm({ userId, className }: {userId: string; className?: s
       name: values.name,
       totalAmount: values.totalAmount,
       limit: values.limit,
-      startDate: values.startDate,
-      endDate: values.endDate,
+      startDate: new Date(values.startDate).toISOString(),
+      endDate: new Date(values.endDate).toISOString(),
       userId,
     };
       startTransition(async () => {
       const response = await createBudget(budgetData!);
         if (response.success) {
           setSuccess("Budget created successfully!")
-          toast('Success', {
+          toast.success('Success', {
             description: response.message,
         });
         } else {
           setError(typeof response.error || "Failed to create budget!"),
-          toast(`${error} Error`,{
+          toast.error(`${error} Error`,{
             description: response.message || "An error occurred while creating the budget.",
           })
         }
-      toast("Budget added",{
+      toast.success("Budget added",{
         description: `Budget for ${values.name} (${values.title}) with a limit of $${values.limit} has been added.`,
       });
       form.reset();
     }
   )}
-  function CustomDatePicker({ value, onClick }: { value?: string; onClick?: () => void }) {
-    return (
-      <div className="relative">
-        <Input
-          placeholder="Select date"
-          value={value}
-          onClick={onClick}
-          readOnly
-          className="pr-10" // Add padding for the icon
-        />
-        <FaCalendar
-          className="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 cursor-pointer text-gray-400"
-          onClick={onClick}
-        />
-      </div>
-    );
-  }
+
   return (
     <Card className={cn("w-full", className)}>
       <CardHeader>
@@ -186,11 +167,7 @@ export function BudgetForm({ userId, className }: {userId: string; className?: s
                 <FormItem>
                   <FormLabel>Start Date</FormLabel>
                   <FormControl>
-                    <DatePicker 
-                    selected={field.value ? new Date(field.value) : null} 
-                    onChange={(date) => field.onChange(date?.toISOString() || '')} 
-                    customInput={<CustomDatePicker/>}
-                    />
+                  <Input type="date" value={field.value} onChange={(event) => field.onChange(event.target.value)}/>
                   </FormControl>
                   <FormDescription>
                     Select the start date for your budget.
@@ -206,10 +183,7 @@ export function BudgetForm({ userId, className }: {userId: string; className?: s
                 <FormItem>
                   <FormLabel>End Date</FormLabel>
                   <FormControl>
-                  <DatePicker selected={field.value ? new Date(field.value) : null} 
-                  onChange={(date) => field.onChange(date?.toISOString() || '')} 
-                  customInput={<CustomDatePicker/>}
-                  />
+                  <Input type="date" value={field.value} onChange={(event) => field.onChange(event.target.value)}/>
                   </FormControl>
                   <FormDescription>
                     Select the end date for your budget.

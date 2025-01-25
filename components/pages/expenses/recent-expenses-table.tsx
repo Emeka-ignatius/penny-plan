@@ -43,7 +43,7 @@ import { format } from "date-fns";
               {expenses.map((expense) => (
                 <TableRow key={expense.id}>
                   <TableCell>{expense.title}</TableCell>
-                  <TableCell>${expense.amount.toFixed(2)}</TableCell>
+                  <TableCell>₦{expense.amount.toFixed(2)}</TableCell>
                   <TableCell>{expense.category}</TableCell>
                   <TableCell>{format(new Date(expense.date), 'yyyy-MM-dd HH:mm:ss')}</TableCell>
                 </TableRow>

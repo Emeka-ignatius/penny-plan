@@ -53,7 +53,7 @@ export default async function RootLayout({
             <NextTopLoader color="#ffffff"  showSpinner={false} /> 
             <Navbar  user={activeUser }/>
             <div className="flex-1">{children}</div>
-            <Toaster />
+            <Toaster richColors />
             <Footer />
           </div>
         </ThemeProvider>

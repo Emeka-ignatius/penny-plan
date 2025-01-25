@@ -1,29 +1,62 @@
 "use client"
 
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts'
+import { getBudgetDetails } from "@/actions/budget"
+import { getTopExpenseCategories } from "@/actions/expenses"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { useEffect, useState } from "react"
+import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 
-const data = [
-  { name: 'Food', value: 400 },
-  { name: 'Transport', value: 300 },
-  { name: 'Entertainment', value: 300 },
-  { name: 'Utilities', value: 200 },
-]
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042']
 
-export function PersonalBudgetOverview({ userId }: { userId: string }) {
-  // In a real application, you would fetch this data based on the userId
+type budget = {
+name: string;
+expenseCount: number
+};
+
+export function PersonalBudgetOverview({ userId, budgetId }: { userId: string; budgetId: string }) {
+  const [budgetDetails, setBudgetDetails ] = useState<{name: string; expenseCount: number} | null>(null);
+  const [categories, setCategories] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        setLoading(true);
+        const budget = await getBudgetDetails(budgetId)
+        setBudgetDetails(budget);
+        
+        console.log('Budget Name',budget?.name)
+
+        const categories = await getTopExpenseCategories(userId);
+
+        setCategories(categories);
+        console.log("Categories:", categories)
+      } catch (error) {
+        console.error("Error fetching budget overview data:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+   fetchData() 
+  }, [userId, budgetId]);
+
+  if (loading) return <p>Loading...</p>;
+
   return (
     <Card>
       <CardHeader>
         <CardTitle>Personal Budget Overview</CardTitle>
       </CardHeader>
       <CardContent>
+      <div className="mb-4">
+          <p><strong>Budget Name:</strong> {budgetDetails?.name}</p>
+          <p><strong>Total Expenses:</strong> {budgetDetails?.expenseCount}</p>
+        </div>
         <ResponsiveContainer width="100%" height={300}>
           <PieChart>
             <Pie
-              data={data}
+              data={categories}
               cx="50%"
               cy="50%"
               labelLine={false}
@@ -31,7 +64,7 @@ export function PersonalBudgetOverview({ userId }: { userId: string }) {
               fill="#8884d8"
               dataKey="value"
             >
-              {data.map((entry, index) => (
+               {categories.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
               ))}
             </Pie>

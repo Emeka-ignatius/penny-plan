@@ -182,12 +182,12 @@ export function GoalsTable({goals}: {goals: Goal[]}) {
               const result = await updateBudget(selectedGoal.id, updates);
 
               if (result.success){
-                toast('Budget Updated Successfully!');
+                toast.success('Budget Updated Successfully!');
                 closeModals();
                 revalidatePath('/goals');
                 router.refresh()
               }else {
-                toast('Failed to update budget' + result.message);
+                toast.error('Failed to update budget' + result.message);
               }
             }}>
               <div className="space-y-4">

@@ -7,6 +7,7 @@ import { RecentGoalsTable } from "@/components/pages/dashboard/recent-goal-table
 import { DashboardHeader } from "@/components/shared/dashboard-header"
 import { Notification } from "@/components/shared/notification"
 import { Metadata } from "next"
+import { redirect } from "next/navigation"
 
 export const metadata: Metadata = {
   title: "Dashboard | Expense Tracker",
@@ -16,15 +17,9 @@ export const metadata: Metadata = {
 export default async function DashboardPage() {
   const session = await auth();
   const userId = session?.user?.id;
-
   if(!userId) {
-		return (
-			<div className="justify-center mx-auto flex items-center">
-				<p className="font-normal text-center text-xl">Error: User not found.</p>
-			</div>
-		);
+		return redirect('/login')
 	}
-
   const recentBudgets = await fetchRecentBudgets(userId)
   return (
     <DashboardShell>
@@ -34,7 +29,7 @@ export default async function DashboardPage() {
         />
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
         {/* <ExpenseForm className="col-span-full lg:col-span-3"  userId={userId!}/> */}
-        <ExpenseList className="col-span-full lg:col-span-4"  userId={userId!}/>
+        <ExpenseList className="col-span-full lg:col-span-4"  userId={userId}/>
         <RecentGoalsTable goals={recentBudgets} className="col-span-full md:col-span-1 lg:col-span-3" />
         <Analytics className="col-span-full md:col-span-1 lg:col-span-4" />
       </div>

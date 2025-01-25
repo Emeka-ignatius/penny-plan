@@ -86,12 +86,13 @@ export function AddExpenseForm({ userId }: { userId: string }) {
       const result = await addExpense(expenseData!);
       if(result.success){
         setSuccess("Expense added successfully!");
-        toast('Expense created successfully!')
+        toast.success('Expense created successfully!')
         setTimeout(() => {
           form.reset();
         }, 1000);
       } else {
         setError(result.error || "Failed to add expense!")
+        toast.error(`${result.error}`)
       }
     });
   };

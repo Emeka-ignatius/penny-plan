@@ -80,6 +80,7 @@ model Expense {
   date        DateTime @default(now()) // Date of the expense
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  isDeleted   Boolean  @default(false)
   userId      String   // Relation to the user who logged the expense
   user        User     @relation(fields: [userId], references: [id])
   budgetId    String?  // Optional relation to a budget (if applicable)

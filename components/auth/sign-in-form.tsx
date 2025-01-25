@@ -52,11 +52,11 @@ export function SignIn() {
       OnBoarding(values).then((data) => {
         setSuccess(data.success);
         if(data.success){
-          toast( 'Account Created! Check Your Mail To Verify')
+          toast.success( 'Account Created! Check Your Mail To Verify')
           form.reset();
           redirect('/login')
         } else setError(data.error);
-        toast( 'Something Went Wrong! Try Again!')
+        toast.error( 'Something Went Wrong! Try Again!')
       });
     });
  };
