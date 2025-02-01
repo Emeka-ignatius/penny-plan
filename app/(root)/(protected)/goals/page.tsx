@@ -7,7 +7,7 @@ import { GoalsOverview } from "@/components/pages/goals/goals-overview"
 import { GoalsTable } from "@/components/pages/goals/goals-table"
 import { TopPerformingGoals } from "@/components/pages/goals/top-performing-goal"
 import MaxWidthWrapper from "@/components/shared/max-widthwrapper"
-import { $Enums, Status } from "@prisma/client"
+import { Status } from "@prisma/client"
 import { Metadata } from "next"
 import { redirect } from "next/navigation"
 export const metadata: Metadata = {
@@ -29,16 +29,15 @@ export default async function BudgetPage() {
     status: goal.status as Status
    }));
 
-	// console.log('user information:', user)
 	return (
-		<div className="container mx-auto py-10">
+		<div className="px-6 mx-auto py-10">
 			<MaxWidthWrapper>
-			<h1 className="text-primary text-xl md:text-2xl font-bold mb-8">{session.user.name} Goals Overview</h1>
+			<h1 className="text-primary text-xl md:text-2xl font-bold mb-8"><span className="text-orange-700">{session?.user.name}</span> Goals Overview</h1>
 			<GoalsOverview userId={userId}/>
 			<div className="grid gap-8 md:grid-cols-3 lg:grid-cols-4">
-				<div className="flex gap-3 col-span-2 md:col-span-4">
+				<div className="md:flex grid  gap-3 col-span-2 md:col-span-4">
 			<BudgetForm className="" userId={userId} />
-			<RecentGoalsTable goals={recentBudgets}/>
+			<RecentGoalsTable goals={recentBudgets} userId={userId}/>
 			</div>
 				<div className="md:col-span-2 lg:col-span-3">
 					<GoalsFilter />
@@ -46,6 +45,7 @@ export default async function BudgetPage() {
 				</div>
 				<div className="md:col-span-1">
 					<TopPerformingGoals userId={userId}/>
+					{/* <TestButton/> */}
 				</div>
 			</div>
 			</MaxWidthWrapper>

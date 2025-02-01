@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { getTrendInsights } from "@/actions/trends"
 import {
   Table,
   TableBody,
@@ -9,19 +9,23 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { Button } from "@/components/ui/button"
+import { useEffect, useState } from "react"
 
-const insights = [
-  { id: 1, user: "John Doe", category: "Health", progress: "75%", insight: "Improved by 30% this month" },
-  { id: 2, user: "Jane Smith", category: "Career", progress: "60%", insight: "Consistent growth over 3 months" },
-  { id: 3, user: "Bob Johnson", category: "Finance", progress: "90%", insight: "Exceeded savings goal by 15%" },
-  { id: 4, user: "Alice Brown", category: "Personal", progress: "40%", insight: "Slight decline in activity" },
-  { id: 5, user: "Charlie Wilson", category: "Health", progress: "80%", insight: "Achieved personal best this week" },
-]
 
 export function TrendInsightsTable() {
   const [hoveredRow, setHoveredRow] = useState<number | null>(null)
+  const [insights, setInsights] = useState<
+    { user: string; category: string; progress: string; insight: string }[]
+  >([])
 
+
+  useEffect(() => {
+    async function fetchInsights(){
+      const data = await getTrendInsights()
+      setInsights(data ?? [])
+    }
+    fetchInsights()
+  },[])
   return (
     <div className="mb-8">
       <h2 className="text-2xl font-bold mb-4">Trend Insights</h2>
@@ -31,13 +35,12 @@ export function TrendInsightsTable() {
             <TableHead>User/Category</TableHead>
             <TableHead>Progress</TableHead>
             <TableHead>Insights</TableHead>
-            <TableHead>Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {insights.map((insight, index) => (
             <TableRow
-              key={insight.id}
+              key={index}
               className={index % 2 === 0 ? "bg-muted/50" : ""}
               onMouseEnter={() => setHoveredRow(index)}
               onMouseLeave={() => setHoveredRow(null)}
@@ -48,17 +51,6 @@ export function TrendInsightsTable() {
               </TableCell>
               <TableCell>{insight.progress}</TableCell>
               <TableCell>{insight.insight}</TableCell>
-              <TableCell>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className={`transition-opacity duration-200 ${
-                    hoveredRow === index ? "opacity-100" : "opacity-0"
-                  }`}
-                >
-                  View Details
-                </Button>
-              </TableCell>
             </TableRow>
           ))}
         </TableBody>

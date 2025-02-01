@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 
 export default function TrendsOverviewPage() {
   return (
-    <div className="container mx-auto py-10">
-        <MaxWidthWrapper>
+    <div className=" mx-auto py-10">
+        <MaxWidthWrapper className="px-6">
       <TrendsHeader />
       <KeyMetrics />
       <DataVisualization />

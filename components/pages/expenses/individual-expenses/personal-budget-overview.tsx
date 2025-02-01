@@ -2,6 +2,7 @@
 
 import { getBudgetDetails } from "@/actions/budget"
 import { getTopExpenseCategories } from "@/actions/expenses"
+import SkeletonWrapper from "@/components/shared/skeleton-wrapper"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { useEffect, useState } from "react"
 import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
@@ -41,9 +42,9 @@ export function PersonalBudgetOverview({ userId, budgetId }: { userId: string; b
    fetchData() 
   }, [userId, budgetId]);
 
-  if (loading) return <p>Loading...</p>;
 
   return (
+    <SkeletonWrapper isLoading={loading}>
     <Card>
       <CardHeader>
         <CardTitle>Personal Budget Overview</CardTitle>
@@ -74,6 +75,7 @@ export function PersonalBudgetOverview({ userId, budgetId }: { userId: string; b
         </ResponsiveContainer>
       </CardContent>
     </Card>
+    </SkeletonWrapper>
   )
 }
 

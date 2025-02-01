@@ -1,0 +1,33 @@
+import { BarChart2Icon, ChartBarIcon, LayoutDashboard, Receipt, Settings, Target } from "lucide-react";
+
+export const sidebarItems = [
+    {
+      name: "Dashboard",
+      icon: LayoutDashboard,
+      href: "/dashboard",
+    },
+    {
+      name: "Expenses",
+      icon: Receipt,
+      href: "/expenses",
+    },
+    {
+      name: "Goals",
+      icon: Target,
+      href: "/goals",
+    },
+    {
+      name: "Trends",
+      icon: ChartBarIcon,
+      href: "/trends",
+    },
+    {
+      name: "Settings",
+      icon: Settings,
+      href: "/settings",
+    },
+  ]
+  
+  export const navItems = [
+    { name: "Trends", href: "/trends", icon: BarChart2Icon},
+  ]

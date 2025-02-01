@@ -37,7 +37,6 @@ export default async function RootLayout({
 }) {
 
   const session = await auth();
-  const activeUser = await getUserById(session?.user.id ?? '');
 
   return (
     <SessionProvider session={session}>
@@ -49,9 +48,10 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          
           <div className="relative flex min-h-screen flex-col">
             <NextTopLoader color="#ffffff"  showSpinner={false} /> 
-            <Navbar  user={activeUser }/>
+            <Navbar/>
             <div className="flex-1">{children}</div>
             <Toaster richColors />
             <Footer />

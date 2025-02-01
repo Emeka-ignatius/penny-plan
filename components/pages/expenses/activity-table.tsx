@@ -11,6 +11,7 @@ import {
   import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { useEffect, useState } from "react";
 import { getRecentActivities } from "@/actions/activity";
+import SkeletonWrapper from "@/components/shared/skeleton-wrapper";
   
 
   
@@ -38,6 +39,7 @@ import { getRecentActivities } from "@/actions/activity";
     fetchActivities();
   }, []);
     return (
+      <SkeletonWrapper isLoading={loading}>  
       <Card>
       <CardHeader>
         <CardTitle>Recent Platform Activity</CardTitle>
@@ -64,6 +66,8 @@ import { getRecentActivities } from "@/actions/activity";
         </Table>
       </CardContent>
     </Card>
+    </SkeletonWrapper>
+    
     )
   }
   

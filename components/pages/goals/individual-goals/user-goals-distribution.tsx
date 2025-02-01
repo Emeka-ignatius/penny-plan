@@ -1,18 +1,36 @@
 "use client"
 
+import { getTopBudgetCategories } from "@/actions/budget"
+import { getTopExpenseCategories } from "@/actions/expenses"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { useRouter } from "next/navigation"
+import { useEffect, useState } from "react"
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts'
 
-const data = [
-  { name: 'Health', value: 3 },
-  { name: 'Career', value: 2 },
-  { name: 'Personal', value: 4 },
-  { name: 'Finance', value: 1 },
-]
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042']
 
 export function UserGoalsDistribution({ userId }: { userId: string }) {
+  const [data, setData] = useState<{ name: string; value: number }[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const router = useRouter()
+
+  useEffect(() => {
+    async function fetchTopcategories() {
+      try{
+        setLoading(true);
+        const result = await getTopBudgetCategories(userId)
+        setData(result);
+        router.refresh()
+      }catch(error) {
+      setError((error as Error).message);
+    } finally {
+    setLoading(false)
+    }
+  }
+  fetchTopcategories();
+}, [])
   return (
     <Card className="mb-8">
       <CardHeader>

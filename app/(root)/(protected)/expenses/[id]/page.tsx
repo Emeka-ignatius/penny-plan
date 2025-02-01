@@ -6,6 +6,7 @@ import { ExpenseDetailsForm } from "@/components/pages/expenses/individual-expen
 import { ExpenseHistoryTable } from "@/components/pages/expenses/individual-expenses/expsense-history-table"
 import { PersonalBudgetOverview } from "@/components/pages/expenses/individual-expenses/personal-budget-overview"
 import MaxWidthWrapper from "@/components/shared/max-widthwrapper"
+import SkeletonWrapper from "@/components/shared/skeleton-wrapper"
 import { Metadata } from "next"
 import { notFound, redirect } from "next/navigation"
 
@@ -29,13 +30,13 @@ if (!expenseId) return notFound()
 		return redirect('/login')
 	}
 	const expense = await getExpenseById(expenseId)
-  
 	if (!expense) return notFound()
   
   	const budgetId = expense.budgetId
+	const isLoading = !budgetId;
 
 	return (
-		<div className="container mx-auto py-10">
+		<div className="px-6 mx-auto py-10">
 			<MaxWidthWrapper>
 			<h1 className="text-primary text-xl md:text-2xl font-bold mb-8">Dashboard for {session.user.name}</h1>
 			<div className="grid gap-8">

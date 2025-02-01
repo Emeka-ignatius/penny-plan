@@ -43,6 +43,7 @@ export const expensesFormSchema = z.object({
   amount: z.coerce.number().positive({
     message: "Amount must be a positive number.",
   }),
+  transactionDate: z.string().optional().default(""),
   notes: z.string().optional().default(""),
   budgetId: z.string().optional(),
 })

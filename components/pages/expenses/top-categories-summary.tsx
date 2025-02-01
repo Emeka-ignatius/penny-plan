@@ -2,7 +2,9 @@
 
 import { getTopExpenseCategories } from "@/actions/expenses"
 import FormError from "@/components/shared/form-erorr"
+import SkeletonWrapper from "@/components/shared/skeleton-wrapper"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
+import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import { BeatLoader } from "react-spinners"
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts'
@@ -14,6 +16,7 @@ export function TopCategoriesSummary({ userId }: { userId: string }) {
   const [data, setData] = useState<{ name: string; value: number }[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const router = useRouter()
 
   useEffect(() => {
     async function fetchTopcategories() {
@@ -21,6 +24,7 @@ export function TopCategoriesSummary({ userId }: { userId: string }) {
         setLoading(true);
         const result = await getTopExpenseCategories(userId)
         setData(result);
+        router.refresh()
       }catch(error) {
       setError((error as Error).message);
     } finally {
@@ -29,9 +33,9 @@ export function TopCategoriesSummary({ userId }: { userId: string }) {
   }
   fetchTopcategories();
 }, [])
-if(loading) return <div className="flex items-center w-full justify-center"><BeatLoader color="#ffffff"/></div>
-if(error) return <FormError message={error}/>
+if(error) return <FormError className="w-full mx-auto" message={error}/>
   return (
+    <SkeletonWrapper isLoading={loading}>
     <Card>
       <CardHeader>
         <CardTitle>Top Expense Categories</CardTitle>
@@ -58,6 +62,7 @@ if(error) return <FormError message={error}/>
         </ResponsiveContainer>
       </CardContent>
     </Card>
+    </SkeletonWrapper>
   )
 }
 

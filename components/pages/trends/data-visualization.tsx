@@ -1,6 +1,10 @@
 "use client"
 
+import { getTopBudgetCategories } from "@/actions/budget"
+import { getOverallTrendProgression, getTrendsComparison } from "@/actions/trends"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { useRouter } from "next/navigation"
+import { useEffect, useState } from "react"
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import { PieChart, Pie, Cell } from 'recharts'
 import { BarChart, Bar, Legend } from 'recharts'
@@ -30,6 +34,40 @@ const barData = [
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042']
 
 export function DataVisualization() {
+  const [data, setData] = useState<{ name: string; value: number }[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [overallTrend, setOverallTrend] = useState<{ name: string; value: number }[]>([])
+  const [trendsComparison, setTrendsComparison] = useState<{ name: string; value: number }[]>([])
+  const [error, setError] = useState("");
+  const router = useRouter()
+
+  useEffect(() => {
+    async function fetchData() {
+      const trendData = await getOverallTrendProgression()
+      const comparisonData = await getTrendsComparison()
+      setOverallTrend(trendData)
+      setTrendsComparison(comparisonData)
+    }
+    fetchData()
+  }, [])
+
+
+  useEffect(() => {
+    async function fetchTopcategories() {
+      try {
+        setLoading(true)
+        const response = await getTopBudgetCategories()
+        setData(response);
+        router.refresh()
+      }catch(error) {
+      setError((error as Error).message);
+    } finally {
+    setLoading(false)
+      }
+      
+    }
+    fetchTopcategories();
+  }, [])
   return (
     <div className="grid gap-8 md:grid-cols-2 mb-8">
       <Card>
@@ -38,9 +76,9 @@ export function DataVisualization() {
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={300}>
-            <LineChart data={lineData}>
+            <LineChart data={overallTrend}>
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="month" />
               <YAxis />
               <Tooltip />
               <Line type="monotone" dataKey="value" stroke="#8884d8" strokeWidth={2} />
@@ -56,7 +94,7 @@ export function DataVisualization() {
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
-                data={pieData}
+                data={data}
                 cx="50%"
                 cy="50%"
                 labelLine={false}
@@ -65,7 +103,7 @@ export function DataVisualization() {
                 dataKey="value"
                 label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
               >
-                {pieData.map((entry, index) => (
+                {data.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                 ))}
               </Pie>
@@ -80,15 +118,13 @@ export function DataVisualization() {
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={barData}>
+          <BarChart data={trendsComparison}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="name" />
               <YAxis />
               <Tooltip />
               <Legend />
-              <Bar dataKey="health" fill="#0088FE" />
-              <Bar dataKey="career" fill="#00C49F" />
-              <Bar dataKey="finance" fill="#FFBB28" />
+              <Bar dataKey="value" fill="#0088FE" />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>

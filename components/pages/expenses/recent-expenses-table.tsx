@@ -10,9 +10,12 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { format } from "date-fns";
+import { useRouter } from "next/navigation";
 
 
   export function RecentExpensesTable({expenses}: {expenses: any[]}) {
+
+    const router = useRouter();
 
     if(!expenses.length) {
       return(
@@ -41,7 +44,8 @@ import { format } from "date-fns";
             </TableHeader>
             <TableBody>
               {expenses.map((expense) => (
-                <TableRow key={expense.id}>
+                <TableRow key={expense.id} className="cursor-pointer" 
+                onClick={() => router.push(`/expenses/${expense.id}`)}>
                   <TableCell>{expense.title}</TableCell>
                   <TableCell>₦{expense.amount.toFixed(2)}</TableCell>
                   <TableCell>{expense.category}</TableCell>
