@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { AlertTriangle } from 'lucide-react'
+import Link from "next/link"
 
 export function CallToAction() {
   return (
@@ -13,8 +14,10 @@ export function CallToAction() {
             <p className="text-yellow-700 dark:text-yellow-200">Activity dropped by 20% last month</p>
           </div>
         </div>
-        <Button variant="secondary" className="bg-yellow-500 text-yellow-900 hover:bg-yellow-400">
+        <Button variant="secondary" className="bg-yellow-500 dark:text-yellow-100 hover:bg-yellow-400" asChild>
+          <Link href='/onboarding'>
           Take Action
+          </Link>
         </Button>
       </CardContent>
     </Card>

@@ -1,6 +1,6 @@
 'use server'
 import { db } from "@/lib/db";
-import { Status } from "@prisma/client";
+import { Budget, Status } from "@prisma/client";
 
 
 export async function createBudget(data :{
@@ -43,7 +43,7 @@ export async function fetchRecentBudgets(userId: string) {
   try {
     const budgets = await db.budget.findMany({
       where: {userId},
-      orderBy: {status: 'desc'},
+      orderBy: {status: 'asc'},
       take: 6,
       include: {expenses : {
         where: {
@@ -54,8 +54,17 @@ export async function fetchRecentBudgets(userId: string) {
     return budgets.map((budget) => {
       const totalExpenses = budget.expenses.reduce((sum, expense) => sum + expense.amount, 0);
 
+      let status = budget.status;
+      if(totalExpenses === 0) {
+        status = 'Pending';
+      } else if (budget.remainingLimit === 0 || new Date() >= new Date(budget.endDate)){
+        status = 'Completed';
+      } else {
+        status = 'Ongoing'
+      }
+
       let progress = 0
-      if(budget.status !== 'Pending' && budget.totalAmount > 0) {
+      if(status !== 'Pending' && budget.totalAmount > 0) {
         progress = Math.min(
           100,
           Math.round(((budget.totalAmount - budget.remainingLimit) / budget.totalAmount) * 100)
@@ -71,7 +80,7 @@ export async function fetchRecentBudgets(userId: string) {
         amountLeft: budget.remainingLimit,
         deadline: budget.endDate.toISOString().split("T")[0],
         progress,
-        status: budget.status
+        status
       }
 
     });
@@ -80,11 +89,15 @@ export async function fetchRecentBudgets(userId: string) {
   return [];
   }
 }
-export async function fetchGoalsTableData(userId: string, options = { take: 10, skip: 0 }) {
+export async function  fetchGoalsTableData(
+  userId: string, 
+  options = { take: 5, skip: 0 },
+  fields?: string[]
+) {
   try {
     const budgets = await db.budget.findMany({
       where: { userId },
-      orderBy: { status: 'desc' },
+      orderBy: { status: 'asc' },
       take: options.take,
       skip: options.skip,
       include: {expenses: {where: {isDeleted: false}}},
@@ -93,8 +106,20 @@ export async function fetchGoalsTableData(userId: string, options = { take: 10, 
     return budgets.map((budget) => {
       const totalExpenses = budget.expenses.reduce((sum, expense) => sum + expense.amount, 0);
 
+      let status = budget.status;
+      if(status !== 'Completed') {
+
+        if(totalExpenses === 0) {
+          status = 'Pending';
+        } else if (budget.remainingLimit === 0 || new Date() >= new Date(budget.endDate)){
+          status = 'Completed';
+        } else {
+          status = 'Ongoing'
+        }
+      }
+
       let progress = 0
-      if(budget.status !== 'Pending' && budget.totalAmount > 0) {
+      if( totalExpenses > 0 && status !== 'Pending' && budget.totalAmount > 0) {
         progress = Math.min(
           100,
           Math.round(((budget.totalAmount - budget.remainingLimit) / budget.totalAmount) * 100)
@@ -103,12 +128,13 @@ export async function fetchGoalsTableData(userId: string, options = { take: 10, 
       return {
       id: budget.id,
       totalBudget: budget.totalAmount, 
+      limit: budget.limit,
       title: budget.name,
       category: budget.title,
       progress,
       startDate: budget.startDate.toISOString().split("T")[0],
       targetDate: budget.endDate.toISOString().split("T")[0],
-      status: budget.status,
+      status
       };
     });
   } catch (error) {
@@ -116,22 +142,22 @@ export async function fetchGoalsTableData(userId: string, options = { take: 10, 
     return [];
   }
 }
-export async function updateBudget(budgetId: string, updates: { name?: string; limit?: number; totalAmount?: number }) {
+export async function  updateBudget(data: Partial<Budget>): Promise< {
+  success: boolean;
+  updateBudget?: Budget;
+  error?: string;
+  message?: string;
+ }> {
   try {
-    const updatedBudget = await db.budget.update({
-      where: { id: budgetId },
-      data: {
-        ...(updates.name && { name: updates.name }),
-        ...(updates.limit && { limit: updates.limit }),
-        ...(updates.totalAmount && { totalAmount: updates.totalAmount }),
-      },
+    const {id, ...updateFields} = data;
+    if(!id) throw new Error("Budget ID is required");
+
+    const updateBudget = await db.budget.update({
+      where: { id },
+      data: updateFields
     });
 
-    return {
-      success: true,
-      message: "Budget updated successfully",
-      updatedBudget,
-    };
+    return {success: true, message: "Budget updated successfully", updateBudget};
   } catch (error) {
     console.error("Error updating budget:", error);
     return {
@@ -140,18 +166,39 @@ export async function updateBudget(budgetId: string, updates: { name?: string; l
     };
   }
 }
+
+// export async function deletedBudget(id: string): Promise<{success: boolean; error?: string}>{
+//   try {
+//     const budget = await db.budget.findUnique({
+//       where: {id},
+//       select: {id: true}
+//     });
+
+//     if(!budget) {
+//       return {success: true, error: "Budget not found"};
+//     }
+    
+//   }
+// }
+
 export async function fetchTopPerformingBudget(userId: string, limit = 5){
   try {
     const budgets = await db.budget.findMany({
-      where: {userId},
+      where: {userId },
       orderBy: {totalAmount:'desc'},
+      include: {expenses: {where: {isDeleted: false}}}
     })
 
-    const topGoals = budgets.map((budget) => ({
+    const topGoals = budgets.map((budget) => {
+      const totalExpenses = budget.expenses.reduce((sum, expense) => sum + expense.amount, 0);
+      const adjustedRemainingLimit = Math.max(0, budget.totalAmount - totalExpenses);
+      const completionRate = ((budget.totalAmount - adjustedRemainingLimit) / budget.totalAmount) * 100;
+      
+      return{
       id: budget.id,
       name: budget.name,
-      completionRate: ((budget.totalAmount - budget.remainingLimit) / budget.totalAmount) * 100,
-    }))
+      completionRate,
+    }})
     .sort((a, b) => b.completionRate - a.completionRate)
     .slice(0, limit);
 
@@ -174,7 +221,7 @@ export async function updateBudgetLimit(budgetId: string, expenseAmount: number)
   try {
     const budget = await db.budget.findUnique({
       where: {id: budgetId},
-      include: {expenses: true},
+      include: {expenses: {where: {isDeleted: false}}},
     });
 
     if(!budget) {
@@ -183,7 +230,7 @@ export async function updateBudgetLimit(budgetId: string, expenseAmount: number)
 
     const {limit, remainingLimit, expenses, status, endDate } = budget;
 
-    const validExpenses = expenses.filter((expense) => expense.amount !== expenseAmount);
+    const validExpenses = expenses.filter((expense) => !expense.isDeleted && expense.amount !== expenseAmount);
 
       // Calculate total expenses excluding the new expense
       const existingExpenses = validExpenses.reduce((sum, expense) => sum + expense.amount, 0);
@@ -200,12 +247,12 @@ export async function updateBudgetLimit(budgetId: string, expenseAmount: number)
       console.log("New Remaining Limit:", newRemainingLimit);
     
     let updatedStatus = status;
-
-    if (status === "Pending" && totalExpenses > 0) {
-      updatedStatus = "Ongoing";
-    }
-    if (newRemainingLimit === 0 || new Date() >= new Date(endDate)) {
+    if (existingExpenses === 0) {
+      updatedStatus = "Pending";
+    } else if (newRemainingLimit === 0 || new Date() >= new Date(endDate)) {
       updatedStatus = "Completed";
+    } else {
+      updatedStatus = "Ongoing";
     }
 
     console.log("Updating budget:", {
@@ -244,7 +291,7 @@ export async function getBudgetDetails(budgetId: string) {
     const budget = await db.budget.findUnique({
       where: {id: budgetId},
       include: {
-        expenses: true,
+        expenses: {where: {isDeleted: false}},
       },
     });
     
@@ -260,4 +307,56 @@ export async function getBudgetDetails(budgetId: string) {
     console.error("Error fetching budget details:", error);
     return {name: "Unknown Budget", expenseCount: 0};
   } 
+}
+
+export async function getTopBudgetCategories(userId?: string) {
+  const categories = await db.budget.groupBy({
+    by: ['title'],
+    where: {userId},
+    _sum: {
+      totalAmount: true,
+    },
+    orderBy: {
+      _sum: {
+        totalAmount: 'desc',
+      },
+    },
+    take: 5,
+  });
+
+  return categories.map((item) => ({
+    name: item.title,
+    value: item._sum.totalAmount || 0,
+  }));
+}
+
+export async function getBudgetById(userId: string) {
+  const budget = await db.budget.findMany({
+    where: {userId}
+  })
+  return budget
+}
+
+export async function fetchRemainingBudget(categoryId: string) {
+  try {
+    const budget = await db.budget.findUnique({
+      where: { id: categoryId,  },
+      select: { remainingLimit: true,
+        expenses: {
+          where:{isDeleted: false},
+          select: {amount: true}
+        }
+       },
+    });
+
+    if (!budget) {
+      return { success: false, error: "Budget not found" };
+    }
+
+    
+    return { success: true, remainingLimit: budget.remainingLimit };
+  } catch (error) {
+    console.error("Error fetching remaining budget:", error);
+    return { success: false, error: "An error occurred while fetching budget data" };
+  }
 }

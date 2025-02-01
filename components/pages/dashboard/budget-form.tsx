@@ -28,6 +28,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { goalFormSchema } from "@/schemas";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 
 
@@ -36,6 +37,7 @@ export function BudgetForm({ userId, className }: {userId: string; className?: s
   const [error, setError] = useState<string | undefined>("");
   const [success, setSuccess] = useState<string | undefined>("");
   const [isPending, startTransition] = useTransition();
+  const router = useRouter()
 
   const form = useForm<z.infer<typeof goalFormSchema>>({
     resolver: zodResolver(goalFormSchema),
@@ -77,9 +79,11 @@ export function BudgetForm({ userId, className }: {userId: string; className?: s
           })
         }
       toast.success("Budget added",{
-        description: `Budget for ${values.name} (${values.title}) with a limit of $${values.limit} has been added.`,
+        description: `Budget for ${values.name} (${values.title}) with a limit of ₦${values.limit} has been added.`,
       });
       form.reset();
+      router.refresh()
+      
     }
   )}
 
@@ -134,7 +138,7 @@ export function BudgetForm({ userId, className }: {userId: string; className?: s
                 <FormItem>
                   <FormLabel>Total Budget</FormLabel>
                   <FormControl>
-                    <Input type="number" placeholder="5000" {...field} />
+                    <Input type="number" placeholder="5000"  {...field} />
                   </FormControl>
                   <FormDescription>
                     Enter the budget limit in dollars.

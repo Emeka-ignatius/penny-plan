@@ -1,6 +1,6 @@
 {
-    "name": "Expense Tracker",
-    "short_name": "ExpenseTrack",
+    "name": "Penny Plan",
+    "short_name": "Penny Plan",
     "description": "Track and manage your expenses easily",
     "start_url": "/",
     "display": "standalone",

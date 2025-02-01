@@ -1,5 +1,6 @@
 "use client"
 
+import { fetchRemainingBudget } from "@/actions/budget"
 import { addExpense } from "@/actions/expenses"
 import { fetchUserCategories } from "@/actions/stats"
 import { Button } from "@/components/ui/button"
@@ -20,11 +21,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
 import { expensesFormSchema } from "@/schemas"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { PlusIcon } from "lucide-react"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { useEffect, useState, useTransition } from "react"
 import { useForm } from "react-hook-form"
+import { FaBackward } from "react-icons/fa6"
 import { toast } from "sonner"
 import * as z from "zod"
 
@@ -35,7 +41,9 @@ export function AddExpenseForm({ userId }: { userId: string }) {
   const [success, setSuccess] = useState<string | undefined>("");
   const [isPending, startTransition] = useTransition();
   const [categories, setCategories] = useState<{ id: string; category: string }[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [remainingLimit, setRemainingLimit] = useState<number | null>(null);
+  const [isFetchingLimit, setIsFetchingLimit] = useState(false);  const [isLoading, setIsLoading] = useState(true);
+  const router = useRouter()
 
 
   useEffect (() => {
@@ -55,6 +63,21 @@ export function AddExpenseForm({ userId }: { userId: string }) {
     fetchCategories();
   }, [userId]);
 
+ const handleCategoryChange = async (category: string) =>  {
+  setIsFetchingLimit(true);
+  setRemainingLimit(null);
+  const selectedCategory = categories.find((cat) => cat.category === category);
+  if (selectedCategory) {
+    const result = await fetchRemainingBudget(selectedCategory.id);
+    if(result.success && result.remainingLimit) {
+      setRemainingLimit(result.remainingLimit);
+    } else {
+      console.error(result.error);
+    }
+  }
+  setIsFetchingLimit(false)
+ };
+
   const form = useForm<z.infer<typeof expensesFormSchema>>({
     resolver: zodResolver(expensesFormSchema),
     defaultValues: {
@@ -62,6 +85,7 @@ export function AddExpenseForm({ userId }: { userId: string }) {
       category: "",
       amount: 0,
       notes: "",
+      transactionDate: "",
     },
   })
 
@@ -70,6 +94,11 @@ export function AddExpenseForm({ userId }: { userId: string }) {
     setSuccess("")
 
     const selectedCategory  = categories.find((cat) => cat.category === values.category);
+    if(!selectedCategory?.id) {
+      toast.warning("Invalid budget category selected");
+      return;
+    }
+
     const expenseData = {
       id: crypto.randomUUID(),
       title: values.title,
@@ -77,6 +106,7 @@ export function AddExpenseForm({ userId }: { userId: string }) {
       description: values.notes || '',
       amount: values.amount,
       userId,
+      transactionDate: values.transactionDate,
       budgetId: selectedCategory?.id,
       tags: undefined,
     };
@@ -87,12 +117,11 @@ export function AddExpenseForm({ userId }: { userId: string }) {
       if(result.success){
         setSuccess("Expense added successfully!");
         toast.success('Expense created successfully!')
-        setTimeout(() => {
           form.reset();
-        }, 1000);
+          router.refresh()
       } else {
         setError(result.error || "Failed to add expense!")
-        toast.error(`${result.error}`)
+        toast.error(result.error)
       }
     });
   };
@@ -125,7 +154,11 @@ export function AddExpenseForm({ userId }: { userId: string }) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Category</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <Select onValueChange={(value) => {
+                    field.onChange(value);
+                    handleCategoryChange(value);
+                  }} 
+                  defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Select a category" />
@@ -163,6 +196,28 @@ export function AddExpenseForm({ userId }: { userId: string }) {
                 </FormItem>
               )}
             />
+              <FormItem>
+               <FormLabel>Amount left to spend on budget</FormLabel>
+              {isFetchingLimit ? (
+                 <Skeleton className="h-10 w-full" />
+               ) : (
+                 <Input type="text" value={remainingLimit !== null ? remainingLimit : "-"} disabled />
+               )}
+             </FormItem>
+            <FormField
+              control={form.control}
+              name="transactionDate"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Select Expense Day (Optional)</FormLabel>
+                  <FormControl>
+                    <Input type="date" {...field} placeholder="Enter the date you made this expense" />
+                   
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <FormField
               control={form.control}
               name="notes"
@@ -176,8 +231,15 @@ export function AddExpenseForm({ userId }: { userId: string }) {
                 </FormItem>
               )}
             />
+            
             <Button type="submit" disabled={isPending}>
-              {isPending ? "Adding..." : "Add Expense"}
+             <PlusIcon/> {isPending ? "Adding..." : "Add Expense"}
+            </Button>
+            
+            <Button type="button" className="mx-4" asChild>
+              <Link href={`/dashboard`}>
+             <FaBackward/>  Go Back
+             </Link>
             </Button>
           </form>
         </Form>

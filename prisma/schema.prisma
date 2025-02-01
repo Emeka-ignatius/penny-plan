@@ -77,6 +77,7 @@ model Expense {
   category   String
   description String   // Description of the expense (e.g., "Groceries")
   amount      Float    // Amount spent
+  transactionDate DateTime? @default(now())  //Allow user select a day an expense was made
   date        DateTime @default(now()) // Date of the expense
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt

@@ -1,13 +1,31 @@
+'use client'
 import { logout } from '@/actions/main'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { getInitials } from '@/lib/utils'
 import { Avatar, AvatarFallback, AvatarImage } from '@radix-ui/react-avatar'
+import { Session } from 'next-auth'
 import Link from 'next/link'
+import { Skeleton } from '../ui/skeleton'
+import LogInButton from './login-button'
 import { ModeToggle } from '../toggle-mode'
-import { User } from '@prisma/client'
 
-export default function ({user}: {user?: User | null}) {
+interface ProfileButtonClientProps {
+  session: Session | null;
+}
+export default function ProfileButton({session}: ProfileButtonClientProps) {
+ const user = session?.user
+
+ if(session?.user?.role === "loading") {
+  return (
+    <Skeleton className="h-10 w-36 animate-pulse rounded bg-primary/30 text-primary-foreground" />
+  )
+}
+
+if (!user) {
+  return <LogInButton session={session} />;
+}
+
   return (
     
     <div>
@@ -82,8 +100,10 @@ export default function ({user}: {user?: User | null}) {
                 <DropdownMenuItem onClick={async () => logout()}>
                     Log out
                 </DropdownMenuItem>
-				<ModeToggle />
-
+                <div className="md:hidden">
+                         <DropdownMenuSeparator />
+                         <ModeToggle />
+                    </div>
               </DropdownMenuContent>
             </DropdownMenu>
     </div>

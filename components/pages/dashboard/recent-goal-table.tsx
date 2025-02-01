@@ -1,19 +1,20 @@
 'use client'
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
-  } from "@/components/ui/table"
-  import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-  import { Badge } from "@/components/ui/badge"
-  import { Progress } from "@/components/ui/progress"
-import { cn } from "@/lib/utils"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Progress } from "@/components/ui/progress"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+import { cn } from "@/lib/utils"
+import { usePathname, useRouter } from "next/navigation"
+import { CreateGoalButton } from "../goals/individual-goals/create-goal-button"
+import { Skeleton } from "@/components/ui/skeleton"
   
 type Goal = {
   id: string
@@ -27,16 +28,16 @@ type Goal = {
 }
  
 
-export function RecentGoalsTable({goals, className }: { goals: Goal[]; className?: string }) {
+export function RecentGoalsTable({goals, className, userId }: { goals: Goal[]; className?: string, userId: string }) {
   const pathname = usePathname();
-
+  const router = useRouter();
   return (
-      <Card className={cn("w-full", className)}>
+      <Card className={cn("w-full overflow-hidden", className)}>
         <CardHeader>
-          <CardTitle>Recent Goals</CardTitle>
+          <CardTitle>Recent Budget</CardTitle>
         </CardHeader>
         <CardContent>
-          <Table>
+          <Table className="overflow-scroll">
             <TableHeader>
               <TableRow>
                 <TableHead>Goal</TableHead>
@@ -49,7 +50,7 @@ export function RecentGoalsTable({goals, className }: { goals: Goal[]; className
             <TableBody >
               {goals.length ? (
               goals.map((goal) => (
-                <TableRow key={goal.id} >
+                <TableRow key={goal.id}  className="cursor-pointer transition" onClick={() => router.push(`/goals/${goal.id}`)}>
                   <TableCell className="font-medium">{goal.title}</TableCell>
                   <TableCell>
                     <Badge variant="secondary">{goal.category}</Badge>
@@ -77,7 +78,8 @@ export function RecentGoalsTable({goals, className }: { goals: Goal[]; className
                     
                     className=" w-full text-center"
                   >
-                    No results.
+                     <Skeleton className="h-10 w-full"/>
+
                   </div>
               )}
             </TableBody>
@@ -85,9 +87,9 @@ export function RecentGoalsTable({goals, className }: { goals: Goal[]; className
         </CardContent>
           {pathname === '/dashboard' && (
 
-        <CardFooter className="">
-        <Button type="button" asChild className=" bottom-0 md:translate-y-48 w-full">
-          <Link href='/goals'>Create a budget</Link>
+        <CardFooter className=" h-10svh">
+        <Button type="button" asChild className="  w-full">
+          <CreateGoalButton userId={userId} />
         </Button>
         </CardFooter>
           )}

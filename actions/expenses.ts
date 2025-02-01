@@ -12,11 +12,32 @@ export async function addExpense(data: {
 	userId: string;
 	budgetId?: string; // Optional
 	tags?: string[]; // Optional
+	transactionDate: string;
 }) {
-	const { title, description, category, amount, userId, budgetId, tags, id } = data;
+	const { title, description, category, amount, userId, budgetId, tags, id, transactionDate } = data;
 	console.log("Incoming data:", data);
 
 	try {
+		if(budgetId) {
+			const budget = await db.budget.findUnique({
+				where: {id: budgetId},
+				select: {startDate: true, endDate: true},
+			});
+
+			if(!budget){
+				return {success: false, error: 'Budget not found'}
+			}
+
+			const transactionDateObj = new Date(transactionDate);
+			const startDateObj = new Date(budget.startDate)
+			const endDateObj = new Date(budget.endDate);
+
+			if (transactionDateObj < startDateObj || transactionDateObj > endDateObj) {
+				return { success: false, error: "Transaction date must be within the budget period" };
+			  }
+
+		}
+
 		const expense = await db.expense.create({
 			data: {
 				id,
@@ -24,6 +45,7 @@ export async function addExpense(data: {
 				description,
 				category,
 				amount,
+				transactionDate: new Date(transactionDate),
 				user: {connect: {id: userId}},
 				budget: budgetId ? { connect: { id: budgetId } } : undefined,
 				tags: tags && tags.length > 0 
@@ -49,9 +71,9 @@ export async function addExpense(data: {
 export async function fetchRecentExpenses(userId: string) {
 	try {
 		return await db.expense.findMany({
-			where: { userId },
+			where: { userId, isDeleted: false },
 			orderBy: { date: "desc" },
-			take: 10,
+			take: 6,
 		});
 	} catch (error) {
 		console.error("Error fetching recent expenses:", error);
@@ -62,7 +84,7 @@ export async function fetchRecentExpenses(userId: string) {
 export async function getTopExpenseCategories(userId: string) {
 	const categories = await db.expense.groupBy({
 		by: ['category'],
-		where: {userId},
+		where: {userId, isDeleted: false},
 		_sum: {
 			amount: true,
 		},
@@ -79,11 +101,13 @@ export async function getTopExpenseCategories(userId: string) {
 		value: item._sum.amount || 0,
 	}));
 }
+
+
 export async function fetchBudgetProgressDataForAnExpense(budgetId: string) {
 	try {
 		const budget = await db.budget.findUnique({
 			where: {id: budgetId, status: {not: "Completed"}},
-			include: {expenses: true},
+			include: {expenses: {where: {isDeleted: false}}},
 		});
 
 		if(!budget) {
@@ -148,13 +172,14 @@ export async function deletedExpense(
 			return {success: false, error: "Expense not found"};
 		}
 
-		await db.expense.delete({
+		await db.expense.update({
 			where: {id},
+			data: {isDeleted: true}
 		});
 
 		const budget = await db.budget.findUnique({
 			where: {id: expense.budgetId!},
-			include:{expenses: true}
+			include:{expenses: {where: {isDeleted: false}}}
 		})
 
 		if(!budget) {

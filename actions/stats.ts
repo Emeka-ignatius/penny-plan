@@ -1,6 +1,7 @@
 'use server'
 import { db } from "@/lib/db";
 import { Status } from "@prisma/client";
+import { endOfMonth, format, startOfMonth } from "date-fns";
 
 export async function getAllBudgetStats (userId: string) {
     try{
@@ -10,6 +11,10 @@ export async function getAllBudgetStats (userId: string) {
   
       const ongoingGoals = await db.budget.count({
         where: {userId, status: Status.Ongoing},
+      });
+
+      const pendingGoals = await db.budget.count({
+        where: {userId, status: Status.Pending},
       });
   
       const completedGoals = await db.budget.count({
@@ -21,6 +26,7 @@ export async function getAllBudgetStats (userId: string) {
           totalGoals,
           ongoingGoals,
           completedGoals,
+          pendingGoals
         },
       };
     } catch (error) {
@@ -41,3 +47,37 @@ export async function getAllBudgetStats (userId: string) {
       return { success: false, error: "Failed to fetch categories." };
     }
   }
+
+export async function getMonthlyExpenses() {
+  try {
+    const year = new Date().getFullYear();
+    const monthlyExpenses = await Promise.all(
+      Array.from({length: 12}, async (_, index) => {
+        const monthStart = startOfMonth(new Date(year, index));
+        const monthEnd = endOfMonth(new Date(year, index));
+
+        const total = await db.expense.aggregate({
+          where:{
+            createdAt: {
+              gte: monthStart,
+              lte: monthEnd,
+            },
+          },
+          _sum: {
+            amount: true,
+          },
+        });
+
+        return {
+          name: format(monthStart, "MMM"),
+          total: total._sum.amount || 0,
+        };
+      })
+    );
+
+    return {success: true, data: monthlyExpenses};
+  } catch (error) {
+    console.error("Error fetching monthly expenses:", error);
+    return { success: false, error: "Failed to fetch expenses." };
+  }
+}

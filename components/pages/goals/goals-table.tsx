@@ -14,17 +14,17 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { Status } from "@prisma/client"
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
-import { revalidatePath } from "next/cache"
+import { Budget, Status } from "@prisma/client"
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, LoaderCircle } from 'lucide-react'
 import { useRouter } from "next/navigation"
-import { useState } from "react"
+import { useState, useTransition } from "react"
 import { toast } from "sonner"
 
 type Goal = {
   status: Status
   id: string
   totalBudget: number
+  limit: number
   title: string
   category: string
   progress: number
@@ -40,7 +40,11 @@ export function GoalsTable({goals}: {goals: Goal[]}) {
   const [viewModal, setViewModal] = useState<boolean>(false);
   const [editModal, setEditModal] = useState<boolean>(false);
   const [selectedGoal, setSelectedGoal] = useState<Goal | null>(null);
+  const [isPending, startTransition] = useTransition();
+
+
   const router = useRouter();
+
   const paginatedGoals = goals.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
@@ -64,6 +68,20 @@ export function GoalsTable({goals}: {goals: Goal[]}) {
     setSelectedGoal(null);
   };
   
+  const handleUpdate = (updates: Partial<Budget>) => {
+    startTransition(async () => {
+      const result = await updateBudget({id: selectedGoal?.id , ...updates});
+      if (result.success) {
+        toast.success("Budget Updated Successfully!");
+        closeModals();
+        router.refresh();
+        setEditModal(false)
+      } else {
+        toast.error("Failed to update budget: " + result.message);
+      }
+    });
+  };
+
   
   return (
     <div>
@@ -80,7 +98,7 @@ export function GoalsTable({goals}: {goals: Goal[]}) {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {goals.map((goal) => (
+          {paginatedGoals.map((goal) => (
             <TableRow key={goal.id}>
               <TableCell>{goal.title}</TableCell>
               <TableCell>{goal.category}</TableCell>
@@ -156,6 +174,7 @@ export function GoalsTable({goals}: {goals: Goal[]}) {
               <DialogTitle>View Goal</DialogTitle>
             </DialogHeader>
             <p>Total Budget: {selectedGoal.totalBudget}</p>
+            <p>Total Spending Limit: {selectedGoal.limit}</p>
             <p>Title: {selectedGoal.title}</p>
             <p>Category: {selectedGoal.category}</p>
             <p>Progress: {selectedGoal.progress}%</p>
@@ -179,34 +198,30 @@ export function GoalsTable({goals}: {goals: Goal[]}) {
                 limit: formData.get('limit') ? Number(formData.get('limit')) : undefined,
                 totalAmount: formData.get('totalAmount') ? Number(formData.get('totalAmount')) : undefined,
               };
-              const result = await updateBudget(selectedGoal.id, updates);
-
-              if (result.success){
-                toast.success('Budget Updated Successfully!');
-                closeModals();
-                revalidatePath('/goals');
-                router.refresh()
-              }else {
-                toast.error('Failed to update budget' + result.message);
-              }
+              handleUpdate(updates)
             }}>
               <div className="space-y-4">
                 <div>
                   <Label htmlFor="title">Title</Label>
-                  <Input id="title" defaultValue={selectedGoal.title} />
+                  <Input id="title" defaultValue={selectedGoal.title} disabled={!editModal} />
                 </div>
                 <div>
                   <Label htmlFor="amount">Total Amount</Label>
-                  <Input id="totalAmount" type="number" name="totalAmount" defaultValue={0} placeholder="Enter total amount" />
+                  <Input id="totalAmount" type="number" name="totalAmount" disabled={!editModal} defaultValue={selectedGoal.totalBudget} placeholder="Enter total amount" />
                 </div>
                 <div>
                   <Label htmlFor="limit">Limit</Label>
-                  <Input id="limit" name="limit" type="number" defaultValue={0} placeholder="Enter limit" />
+                  <Input id="limit" name="limit" type="number" disabled={!editModal} defaultValue={selectedGoal.limit} placeholder="Enter limit" />
                 </div>
               </div>
-              <Button type="submit" className="mt-4">
-                Save Changes
+              {editModal ? (
+              <Button type="submit" className="mt-4" >
+                {isPending? <LoaderCircle className="animate-spin h-4 w-4" /> : "Save Changes"}
               </Button>
+              ): (
+                <Button variant='secondary' onClick={() => setEditModal(true)} >Edit</Button>
+
+              )}
             </form>
           </DialogContent>
         </Dialog>

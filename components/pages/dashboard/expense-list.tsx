@@ -13,7 +13,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table"
-import { ArrowUpDown, ChevronDown, MoreHorizontal, ShoppingCart, Car, Film, Zap, MoreVertical, Plane, HeartPulse } from 'lucide-react'
+import { ArrowUpDown, ChevronDown, MoreHorizontal, ShoppingCart, Car, Film, Zap, MoreVertical, Plane, HeartPulse, Bike, Wallet2Icon, PieChart, Wallet } from 'lucide-react'
 
 import { Button } from "@/components/ui/button"
 import {
@@ -46,6 +46,10 @@ import { fetchRecentExpenses } from "@/actions/expenses"
 import FormError from "@/components/shared/form-erorr"
 import { BeatLoader } from "react-spinners"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { FaBowlFood } from "react-icons/fa6"
+import SkeletonWrapper from "@/components/shared/skeleton-wrapper"
+import { Skeleton } from "@/components/ui/skeleton"
 
 
 export type Expense = {
@@ -151,8 +155,14 @@ function getCategoryIcon(category: string) {
       return <Film className="h-4 w-4" />;
     case "healthcare":
       return <HeartPulse className="h-4 w-4" />;
+    case 'logistics' : 
+    return <Bike className="h-4 w-4"/>;
     case "utilities":
       return <Zap className="h-4 w-4" />;
+    case "cash disbursement":
+      return <Wallet className="h-4 w-4" />;
+    case "feeding":
+      return <PieChart className="h-4 w-4" />;
     default:
       return <MoreVertical className="h-4 w-4" />;
   }
@@ -167,7 +177,7 @@ export function ExpenseList({ className, userId }: {userId: string; className?: 
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
   const [rowSelection, setRowSelection] = useState({})
-
+  const router = useRouter();
 
   useEffect(() => {
     async function loadExpenses() {
@@ -211,8 +221,7 @@ export function ExpenseList({ className, userId }: {userId: string; className?: 
     },
   })
 
-  if(loading) return <div className="flex items-center w-full justify-center"><BeatLoader color="#ffffff"/></div>
-if(error) return <FormError message={error}/>
+if(error) return <FormError className="w-full" message={error}/>
 
   return (
     <Card className={cn("w-full", className)}>
@@ -223,10 +232,10 @@ if(error) return <FormError message={error}/>
       <CardContent>
         <div className="mb-4 flex items-center gap-4">
           <Input
-            placeholder="Filter expenses..."
-            value={(table.getColumn("description")?.getFilterValue() as string) ?? ""}
+            placeholder="Search expenses by category..."
+            value={(table.getColumn("category")?.getFilterValue() as string) ?? ""}
             onChange={(event) =>
-              table.getColumn("description")?.setFilterValue(event.target.value)
+              table.getColumn("category")?.setFilterValue(event.target.value)
             }
             className="max-w-sm"
           />
@@ -278,11 +287,14 @@ if(error) return <FormError message={error}/>
               ))}
             </TableHeader>
             <TableBody>
-              {table.getRowModel().rows?.length ? (
+              {table.getRowModel().rows?.length ?  (
                 table.getRowModel().rows.map((row) => (
+                  
                   <TableRow
                     key={row.id}
                     data-state={row.getIsSelected() && "selected"}
+                    className="cursor-pointer transition"
+                    // onClick={() => router.push(`/expenses/${table}`)}
                   >
                     {row.getVisibleCells().map((cell) => (
                       <TableCell key={cell.id}>
@@ -300,7 +312,7 @@ if(error) return <FormError message={error}/>
                     colSpan={columns.length}
                     className="h-24 text-center"
                   >
-                    No results.
+                      <Skeleton className="h-10 w-full"/>
                   </TableCell>
                 </TableRow>
               )}

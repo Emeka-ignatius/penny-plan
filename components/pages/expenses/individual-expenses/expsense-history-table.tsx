@@ -1,7 +1,9 @@
 "use client"
 
 import { fetchExpenseByCategory } from "@/actions/expenses"
+import SkeletonWrapper from "@/components/shared/skeleton-wrapper"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Skeleton } from "@/components/ui/skeleton"
 import {
   Table,
   TableBody,
@@ -75,9 +77,9 @@ export function ExpenseHistoryTable({
               </TableRow>
             </TableHeader>
             <TableBody>
-              {expenses.map((expense) => (                
+              {expenses.map((expense) => (   
                   <TableRow key={expense.id}>
-                  <TableCell>${expense.amount.toFixed(2)}</TableCell>
+                  <TableCell>₦{expense.amount.toFixed(2)}</TableCell>
                   <TableCell>{expense.category}</TableCell>
                   <TableCell>{expense.date.toISOString().split("T")[0]}</TableCell>
                   <TableCell>{expense.description}</TableCell>

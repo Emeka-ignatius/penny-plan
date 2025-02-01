@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useTransition } from "react"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -21,15 +21,70 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
+import { useRouter } from "next/navigation"
+import { useForm } from "react-hook-form"
+import { goalFormSchema } from "@/schemas"
+import { z } from "zod"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { createBudget } from "@/actions/budget"
+import { toast } from "sonner"
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
+import { Icons } from "@/components/ui/icons"
 
-export function CreateGoalButton({ userId }: { userId: string }) {
+export function CreateGoalButton({ userId, className }: {userId: string; className?: string}) {
   const [open, setOpen] = useState(false)
+  const [error, setError] = useState<string | undefined>("");
+  const [success, setSuccess] = useState<string | undefined>("");
+  const [isPending, startTransition] = useTransition();
+  const router = useRouter()
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    // Handle form submission here
-    setOpen(false)
-  }
+  const form = useForm<z.infer<typeof goalFormSchema>>({
+    resolver: zodResolver(goalFormSchema),
+    defaultValues: {
+      title: "",
+      name: "",
+      limit: 0,
+      startDate: '',
+      endDate: '',
+      totalAmount: 0,
+    },
+  });
+
+  const  onSubmit = (values: z.infer<typeof goalFormSchema>) => {
+    setError("")
+    setSuccess("")
+
+    const budgetData = {
+      id: crypto.randomUUID(),
+      title: values.title,
+      name: values.name,
+      totalAmount: values.totalAmount,
+      limit: values.limit,
+      startDate: new Date(values.startDate).toISOString(),
+      endDate: new Date(values.endDate).toISOString(),
+      userId,
+    };
+      startTransition(async () => {
+      const response = await createBudget(budgetData!);
+        if (response.success) {
+          setSuccess("Budget created successfully!")
+          toast.success('Success', {
+            description: response.message,
+        });
+        } else {
+          setError(typeof response.error || "Failed to create budget!"),
+          toast.error(`${error} Error`,{
+            description: response.message || "An error occurred while creating the budget.",
+          })
+        }
+      toast.success("Budget added",{
+        description: `Budget for ${values.name} (${values.title}) with a limit of ₦${values.limit} has been added.`,
+      });
+      form.reset();
+      router.refresh()
+      
+    }
+  )}
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -43,62 +98,116 @@ export function CreateGoalButton({ userId }: { userId: string }) {
             Set a new goal to track your progress and achievements.
           </DialogDescription>
         </DialogHeader>
-        <form onSubmit={handleSubmit}>
-          <div className="grid gap-4 py-4">
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="title" className="text-right">
-                Title
-              </Label>
-              <Input id="title" className="col-span-3" />
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 ">
+            <div className="md:grid-cols-2 gap-3 grid">
+            <FormField
+              control={form.control}
+              name="title"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Category</FormLabel>
+                  <FormControl>
+                    <Input placeholder="e.g., Monthly Expenses" {...field} />
+                  </FormControl>
+                  <FormDescription>
+                    Enter the category for your budget.
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Name</FormLabel>
+                  <FormControl>
+                    <Input placeholder="e.g., Personal Budget" {...field} />
+                  </FormControl>
+                  <FormDescription>
+                    Enter a name for your budget.
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+         
+            <FormField
+              control={form.control}
+              name="totalAmount"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Total Budget</FormLabel>
+                  <FormControl>
+                    <Input type="number" placeholder="5000"  {...field} />
+                  </FormControl>
+                  <FormDescription>
+                    Enter the budget limit in dollars.
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="limit"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Spending Limit</FormLabel>
+                  <FormControl>
+                    <Input type="number" placeholder="5000" {...field} />
+                  </FormControl>
+                  <FormDescription>
+                    Enter the budget limit in dollars.
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+           
+            <FormField
+              control={form.control}
+              name="startDate"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Start Date</FormLabel>
+                  <FormControl>
+                  <Input type="date" value={field.value} onChange={(event) => field.onChange(event.target.value)}/>
+                  </FormControl>
+                  <FormDescription>
+                    Select the start date for your goal.
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="endDate"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>End Date</FormLabel>
+                  <FormControl>
+                  <Input type="date" value={field.value} onChange={(event) => field.onChange(event.target.value)}/>
+                  </FormControl>
+                  <FormDescription>
+                    Select the end date for your goal.
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="category" className="text-right">
-                Category
-              </Label>
-              <Select>
-                <SelectTrigger className="col-span-3">
-                  <SelectValue placeholder="Select a category" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="health">Health</SelectItem>
-                  <SelectItem value="career">Career</SelectItem>
-                  <SelectItem value="personal">Personal</SelectItem>
-                  <SelectItem value="finance">Finance</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="targetDate" className="text-right">
-                Target Date
-              </Label>
-              <Input id="targetDate" type="date" className="col-span-3" />
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="description" className="text-right">
-                Description
-              </Label>
-              <Textarea id="description" className="col-span-3" />
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="priority" className="text-right">
-                Priority
-              </Label>
-              <Select>
-                <SelectTrigger className="col-span-3">
-                  <SelectValue placeholder="Select priority" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="low">Low</SelectItem>
-                  <SelectItem value="medium">Medium</SelectItem>
-                  <SelectItem value="high">High</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-          <DialogFooter>
-            <Button type="submit">Create Goal</Button>
-          </DialogFooter>
-        </form>
+            <DialogFooter>
+            <Button type="submit" disabled={isPending} className="w-full">
+              {isPending && (<Icons.spinner className='mr-2 h-4 w-4 animate-spin'/>)} {`Create Goal`}
+            </Button>
+            </DialogFooter>
+          </form>
+        </Form>
       </DialogContent>
     </Dialog>
   )

@@ -5,6 +5,7 @@ import { AddExpenseForm } from "@/components/pages/expenses/add-expenses-form"
 import { RecentExpensesTable } from "@/components/pages/expenses/recent-expenses-table"
 import { TopCategoriesSummary } from "@/components/pages/expenses/top-categories-summary"
 import MaxWidthWrapper from "@/components/shared/max-widthwrapper"
+import SkeletonWrapper from "@/components/shared/skeleton-wrapper"
 import { Metadata } from "next"
 import { redirect } from "next/navigation"
 
@@ -23,9 +24,10 @@ export default  async function GeneralExpensesPage() {
 		return redirect('/login')
 	}
   const recentExpenses = await fetchRecentExpenses(userId);
+  const isLoading = !recentExpenses;
  
   return (
-    <div className="container mx-auto py-10">
+    <div className="px-6 mx-auto py-10">
         <MaxWidthWrapper>
       <h1 className="font-bold text-primary text-xl md:text-2xl mb-8">General Expenses Overview</h1>
       <div className="grid w-full  gap-8">
@@ -34,8 +36,10 @@ export default  async function GeneralExpensesPage() {
         <AddExpenseForm userId={userId} />
         </div>
         <div className="w-1/2">
+        <SkeletonWrapper isLoading={isLoading}>
             <RecentExpensesTable expenses={recentExpenses} />
-            </div>
+            </SkeletonWrapper>
+          </div>
 
           </div>
         <div className="grid md:grid-cols-2 gap-8">
