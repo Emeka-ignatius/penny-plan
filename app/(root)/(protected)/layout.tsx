@@ -1,5 +1,4 @@
 import { auth } from '@/auth'
-import { Navbar } from '@/components/layout/navbar'
 import Sidebar from '@/components/shared/sidebar'
 import React from 'react'
 
@@ -15,7 +14,7 @@ export default async function LayoutDashboard({
     <div>
         <div className="">
             <Sidebar session={session}/>
-            <div className={`${session ? "md:ml-52" : ""}`}>
+            <div className={`${session ? "md:ml-52 ml-0" : ""}`}>
                 {children}
             </div>
         </div>

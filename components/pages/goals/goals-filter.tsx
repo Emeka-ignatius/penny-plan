@@ -17,7 +17,7 @@ export function GoalsFilter() {
   const [status, setStatus] = useState("all")
 
   return (
-    <div className="flex flex-col md:flex-row gap-4 mb-6">
+    <div className="flex flex-col px-6 md:px-0 md:flex-row gap-4 mb-6">
       <div className="flex-1">
         <Label htmlFor="search">Search</Label>
         <Input

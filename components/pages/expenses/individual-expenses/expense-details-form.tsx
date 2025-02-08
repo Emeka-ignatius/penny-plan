@@ -1,16 +1,14 @@
 "use client";
 
 import { deletedExpense, updateExpense } from "@/actions/expenses";
-import SkeletonWrapper from "@/components/shared/skeleton-wrapper";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { Expense } from "@prisma/client";
 import { Edit2, LoaderCircle, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Suspense, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { FaBackward } from "react-icons/fa6";
 import { toast } from "sonner";
 
@@ -71,7 +69,9 @@ export function ExpenseDetailsForm({ userId, expense }: {userId: string; expense
           <Button disabled={isPending} onClick={() => handleUpdate(newExpense)}>{isPending? <LoaderCircle className="animate-spin h-4 w-4" /> : "Save Changes"}</Button>
           </>
         ) : (
-          <Button onClick={() => setIsEditing(true)}><Edit2/>Edit</Button>
+          <Button onClick={() => setIsEditing(true)}>
+            <Edit2/> Edit
+          </Button>
         )}
         <Button variant="destructive" onClick={handleDelete}>
         <Trash2/> Delete

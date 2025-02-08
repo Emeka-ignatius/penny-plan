@@ -73,7 +73,6 @@ export async function fetchRecentExpenses(userId: string) {
 		return await db.expense.findMany({
 			where: { userId, isDeleted: false },
 			orderBy: { date: "desc" },
-			take: 6,
 		});
 	} catch (error) {
 		console.error("Error fetching recent expenses:", error);

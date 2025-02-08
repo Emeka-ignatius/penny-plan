@@ -1,5 +1,6 @@
 import { fetchGoalsTableData, fetchRecentBudgets } from "@/actions/budget"
 import { auth } from "@/auth"
+import TestButton from "@/components/cron-test-button"
 import { BudgetForm } from "@/components/pages/dashboard/budget-form"
 import { RecentGoalsTable } from "@/components/pages/dashboard/recent-goal-table"
 import { GoalsFilter } from "@/components/pages/goals/goals-filter"
@@ -30,16 +31,16 @@ export default async function BudgetPage() {
    }));
 
 	return (
-		<div className="px-6 mx-auto py-10">
+		<div className="md:px-6 mx-auto bg-muted/50 py-10">
 			<MaxWidthWrapper>
-			<h1 className="text-primary text-xl md:text-2xl font-bold mb-8"><span className="text-orange-700">{session?.user.name}</span> Goals Overview</h1>
+			<h1 className="font-bold text-primary text-xl md:px-0 px-6 md:text-2xl mb-8"><span className="text-orange-700">{session?.user.name}</span> Goals Overview</h1>
 			<GoalsOverview userId={userId}/>
-			<div className="grid gap-8 md:grid-cols-3 lg:grid-cols-4">
-				<div className="md:flex grid  gap-3 col-span-2 md:col-span-4">
+			<div className="grid w-full gap-8 md:grid-cols-3  lg:grid-cols-4">
+				<div className="md:flex grid w-full gap-3 col-span-1 md:col-span-4">
 			<BudgetForm className="" userId={userId} />
 			<RecentGoalsTable goals={recentBudgets} userId={userId}/>
 			</div>
-				<div className="md:col-span-2 lg:col-span-3">
+				<div className="md:col-span-2  lg:col-span-3">
 					<GoalsFilter />
 					<GoalsTable goals={recentGoalsTable} />
 				</div>

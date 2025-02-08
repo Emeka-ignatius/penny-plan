@@ -2,6 +2,7 @@
 
 import { updateBudget } from "@/actions/budget"
 import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -14,6 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { cn } from "@/lib/utils"
 import { Budget, Status } from "@prisma/client"
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, LoaderCircle } from 'lucide-react'
 import { useRouter } from "next/navigation"
@@ -33,14 +35,14 @@ type Goal = {
 }
 
 
-export function GoalsTable({goals}: {goals: Goal[]}) {
-  const [currentPage, setCurrentPage] = useState(1)
-  const itemsPerPage = 5
-  const totalPages = Math.ceil(goals.length / itemsPerPage)
+export function GoalsTable({goals, className}: {goals: Goal[]; className?:string}) {
   const [viewModal, setViewModal] = useState<boolean>(false);
   const [editModal, setEditModal] = useState<boolean>(false);
   const [selectedGoal, setSelectedGoal] = useState<Goal | null>(null);
   const [isPending, startTransition] = useTransition();
+  const [currentPage, setCurrentPage] = useState(1)
+  const itemsPerPage = 5
+  const totalPages = Math.ceil(goals.length / itemsPerPage)
 
 
   const router = useRouter();
@@ -50,6 +52,13 @@ export function GoalsTable({goals}: {goals: Goal[]}) {
     currentPage * itemsPerPage
   )
   
+  const handlePrevious = () => {
+    if (currentPage > 1) setCurrentPage(currentPage - 1);
+  };
+  
+  const handleNext = () => {
+    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+  };
   
   const openViewModal = (goal: Goal) => {
     setSelectedGoal(goal);
@@ -84,7 +93,8 @@ export function GoalsTable({goals}: {goals: Goal[]}) {
 
   
   return (
-    <div>
+    <div className="px-6 md:px-0">
+      <Card className={cn("w-full overflow-hidden", className)}>
       <Table>
         <TableHeader>
           <TableRow>
@@ -130,11 +140,12 @@ export function GoalsTable({goals}: {goals: Goal[]}) {
           ))}
         </TableBody>
       </Table>
+      </Card>
       <div className="flex items-center justify-end space-x-2 py-4">
         <Button
           variant="outline"
           size="sm"
-          onClick={() => setCurrentPage(1)}
+          onClick={handlePrevious}
           disabled={currentPage === 1}
         >
           <ChevronsLeft className="h-4 w-4" />
@@ -142,7 +153,7 @@ export function GoalsTable({goals}: {goals: Goal[]}) {
         <Button
           variant="outline"
           size="sm"
-          onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+          onClick={handlePrevious}
           disabled={currentPage === 1}
         >
           <ChevronLeft className="h-4 w-4" />
@@ -153,16 +164,16 @@ export function GoalsTable({goals}: {goals: Goal[]}) {
         <Button
           variant="outline"
           size="sm"
-          onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
-          disabled={currentPage === totalPages}
+          onClick={handleNext}
+          disabled={currentPage === totalPages || totalPages === 0}
         >
           <ChevronRight className="h-4 w-4" />
         </Button>
         <Button
           variant="outline"
           size="sm"
-          onClick={() => setCurrentPage(totalPages)}
-          disabled={currentPage === totalPages}
+          onClick={handleNext}
+          disabled={currentPage === totalPages || totalPages === 0}
         >
           <ChevronsRight className="h-4 w-4" />
         </Button>
@@ -203,7 +214,7 @@ export function GoalsTable({goals}: {goals: Goal[]}) {
               <div className="space-y-4">
                 <div>
                   <Label htmlFor="title">Title</Label>
-                  <Input id="title" defaultValue={selectedGoal.title} disabled={!editModal} />
+                  <Input id="title" name="name" defaultValue={selectedGoal.title} disabled={!editModal} />
                 </div>
                 <div>
                   <Label htmlFor="amount">Total Amount</Label>

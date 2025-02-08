@@ -3,8 +3,8 @@ self.addEventListener('push', function (event){
         
         const data = event.data.json()
         const options = {
-            body: data.body,
-            icon: data.icon || "",
+            body: data.body || 'You have a new update.',
+            icon: data.icon || "/file.svg",
             badge: '',
             vibrate: [100, 50, 100],
             data: {

@@ -1,11 +1,10 @@
 "use client"
 
 import { getTopBudgetCategories } from "@/actions/budget"
-import { getTopExpenseCategories } from "@/actions/expenses"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts'
+import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042']
@@ -30,8 +29,9 @@ export function UserGoalsDistribution({ userId }: { userId: string }) {
     }
   }
   fetchTopcategories();
-}, [])
+}, [userId, router])
   return (
+    <div className="md:px-0 px-6 ">
     <Card className="mb-8">
       <CardHeader>
         <CardTitle>Goals Distribution</CardTitle>
@@ -58,6 +58,7 @@ export function UserGoalsDistribution({ userId }: { userId: string }) {
         </ResponsiveContainer>
       </CardContent>
     </Card>
+    </div>
   )
 }
 

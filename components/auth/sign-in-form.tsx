@@ -163,7 +163,7 @@ export function SignIn() {
               </FormItem>
             )}
           />
-          <FormError message={error} />
+          <FormError className="w-full" message={error} />
 					<FormSuccess message={success} />
           <Button className="w-full" type="submit" disabled={isPending}>
             {isPending && (

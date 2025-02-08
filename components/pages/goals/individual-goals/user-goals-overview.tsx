@@ -31,7 +31,7 @@ export function UserGoalsOverview({ userId }: { userId: string }) {
   }, [userId]);
 
   return (
-    <div className="grid gap-4  md:grid-cols-4 mb-8">
+    <div className="grid gap-4 md:px-0 px-6  md:grid-cols-4 mb-8">
       {statstics.map((stat) => (
         <Card key={stat.title}>
           <CardContent className="flex flex-col items-center justify-center p-6">

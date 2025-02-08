@@ -22,7 +22,7 @@ const steps = [
 
 export function HowItWorksSection() {
   return (
-    <section className="py-20 bg-background">
+    <section className="py-20 bg-muted/50">
       <MaxWidthWrapper>
       <div className="container mx-auto px-4">
         <h2 className="text-3xl font-bold text-center mb-12 text-primary">Your Path to Financial Freedom</h2>

@@ -133,7 +133,7 @@ export default function LoginForm() {
                     </FormItem>
                 )}
                 />
-                <FormError message={error || urlError}/>
+                <FormError className='w-full' message={error || urlError}/>
                 <FormSuccess message={success}/>
                 <Button 
                 type='submit'

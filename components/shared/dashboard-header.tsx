@@ -1,4 +1,3 @@
-import { cn } from "@/lib/utils"
 
 interface DashboardHeaderProps {
   heading: string
@@ -12,7 +11,7 @@ export function DashboardHeader({
   children,
 }: DashboardHeaderProps) {
   return (
-    <div className="flex items-center justify-between px-2">
+    <div className="flex items-center justify-between md:px-2 px-6">
       <div className="grid gap-1">
         <h1 className="font-bold text-xl md:text-2xl">{heading}</h1>
         {text && <p className="text-lg text-muted-foreground">{text}</p>}

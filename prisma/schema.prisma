@@ -33,6 +33,7 @@ model User {
   accounts Account[]
 
   @@map("users")
+  PushSubscription PushSubscription[]
 }
 model Account {
   id                String  @id @default(cuid())
@@ -133,6 +134,16 @@ model Subscriber {
   id        String   @id @default(cuid())
   email     String   @unique
   createdAt DateTime @default(now())
+}
+model PushSubscription {
+  id    String    @id @default(uuid())
+  userId    String  @unique
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  endpoint    String    @unique
+  authKey     String    
+  p256dhKey   String
+  isUnsubscribed   Boolean  @default(false)
+  createdAt   DateTime @default(now())
 }
 enum Role {
   USER

@@ -1,4 +1,5 @@
 'use client'
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
@@ -11,12 +12,31 @@ import {
 } from "@/components/ui/table";
 import { format } from "date-fns";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 
   export function RecentExpensesTable({expenses}: {expenses: any[]}) {
 
     const router = useRouter();
 
+    const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 5; // Adjust this as needed
+  const totalPages = Math.ceil(expenses.length / itemsPerPage);
+  
+  // Slice the goals based on currentPage
+  const paginatedGoals = expenses.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  // Handlers for pagination buttons
+  const handlePrevious = () => {
+    if (currentPage > 1) setCurrentPage(currentPage - 1);
+  };
+  
+  const handleNext = () => {
+    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+  };
     if(!expenses.length) {
       return(
       <div className="justify-center grid items-center ">
@@ -27,6 +47,7 @@ import { useRouter } from "next/navigation";
     }
 
     return (
+      <div className="px-6 md:px-0">
       <Card>
         <CardHeader>
           <CardTitle>Recent Expenses</CardTitle>
@@ -43,7 +64,7 @@ import { useRouter } from "next/navigation";
               </TableRow>
             </TableHeader>
             <TableBody>
-              {expenses.map((expense) => (
+              {paginatedGoals.map((expense) => (
                 <TableRow key={expense.id} className="cursor-pointer" 
                 onClick={() => router.push(`/expenses/${expense.id}`)}>
                   <TableCell>{expense.title}</TableCell>
@@ -53,9 +74,20 @@ import { useRouter } from "next/navigation";
                 </TableRow>
               ))}
             </TableBody>
+            <div className="space-x-2 py-4">
+          <div className=" flex  items-end space-x-2">
+          <Button variant='outline' size='sm' disabled={currentPage === 1} onClick={handlePrevious}>
+            Previous
+          </Button>
+          <Button variant='outline' size='sm' disabled={currentPage === totalPages || totalPages === 0} onClick={handleNext}>
+            Next
+          </Button>
+        </div>
+        </div>
           </Table>
         </CardContent>
       </Card>
+      </div>
     )
   }
   

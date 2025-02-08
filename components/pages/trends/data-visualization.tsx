@@ -67,7 +67,7 @@ export function DataVisualization() {
       
     }
     fetchTopcategories();
-  }, [])
+  }, [router])
   return (
     <div className="grid gap-8 md:grid-cols-2 mb-8">
       <Card>
@@ -76,7 +76,7 @@ export function DataVisualization() {
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={300}>
-            <LineChart data={overallTrend}>
+            <LineChart data={trendsComparison}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="month" />
               <YAxis />

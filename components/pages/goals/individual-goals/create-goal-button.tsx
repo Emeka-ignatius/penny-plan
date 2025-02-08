@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useTransition } from "react"
+import { createBudget } from "@/actions/budget"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -11,25 +11,17 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
-import { useRouter } from "next/navigation"
-import { useForm } from "react-hook-form"
-import { goalFormSchema } from "@/schemas"
-import { z } from "zod"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { createBudget } from "@/actions/budget"
-import { toast } from "sonner"
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Icons } from "@/components/ui/icons"
+import { Input } from "@/components/ui/input"
+import { cn } from "@/lib/utils"
+import { goalFormSchema } from "@/schemas"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useRouter } from "next/navigation"
+import { useState, useTransition } from "react"
+import { useForm } from "react-hook-form"
+import { toast } from "sonner"
+import { z } from "zod"
 
 export function CreateGoalButton({ userId, className }: {userId: string; className?: string}) {
   const [open, setOpen] = useState(false)
@@ -91,7 +83,7 @@ export function CreateGoalButton({ userId, className }: {userId: string; classNa
       <DialogTrigger asChild>
         <Button className="w-full">Create New Goal</Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className={cn('sm:max-w-[425px]', className)}>
         <DialogHeader>
           <DialogTitle>Create New Goal</DialogTitle>
           <DialogDescription>
