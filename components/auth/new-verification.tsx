@@ -39,7 +39,7 @@ export default function NewVerificationForm() {
         setError(data.error || "Verification failed!")
       }
     })
-  }, [token, success, error]);
+  }, [token, success, error, router]);
 
   useEffect(() =>{
     onSubmit();
@@ -58,7 +58,7 @@ export default function NewVerificationForm() {
         <div className="flex items-center w-full justify-center">
           {!success && !error && <BeatLoader/> }
           {success &&  <FormSuccess message={success}/> }
-          {!success && <FormError message={error}/>}
+          {!success && <FormError className="w-full" message={error}/>}
           </div>
           <CardFooter>
 				<Button

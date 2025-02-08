@@ -2,13 +2,14 @@
 import { logout } from '@/actions/main'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { navItems, sidebarItems } from '@/lib/const'
 import { getInitials } from '@/lib/utils'
 import { Avatar, AvatarFallback, AvatarImage } from '@radix-ui/react-avatar'
 import { Session } from 'next-auth'
 import Link from 'next/link'
+import { ModeToggle } from '../toggle-mode'
 import { Skeleton } from '../ui/skeleton'
 import LogInButton from './login-button'
-import { ModeToggle } from '../toggle-mode'
 
 interface ProfileButtonClientProps {
   session: Session | null;
@@ -77,6 +78,19 @@ if (!user) {
               
 					</div>
                 </DropdownMenuLabel>
+                <DropdownMenuSeparator/>
+                {(user.role?.toLowerCase() === 'user' 
+              ? sidebarItems 
+            : navItems).map((link, i) => (
+              <DropdownMenuItem className='md:hidden' asChild key={i}>
+                <Link href={link.href}>
+                  {link.name}
+                 {/* <DropdownMenuShortcut className='h-4 w-4'>
+                   {link.icon}
+                 </DropdownMenuShortcut> */}
+                </Link>
+              </DropdownMenuItem>
+            ))}
                 <DropdownMenuSeparator />
                 {(user?.role === 'USER') && (
                         <DropdownMenuItem asChild>

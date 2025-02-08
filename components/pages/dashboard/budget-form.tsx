@@ -88,6 +88,7 @@ export function BudgetForm({ userId, className }: {userId: string; className?: s
   )}
 
   return (
+    <div className="px-6 md:px-0">
     <Card className={cn("w-full", className)}>
       <CardHeader>
         <CardTitle>Create Budget</CardTitle>
@@ -204,6 +205,7 @@ export function BudgetForm({ userId, className }: {userId: string; className?: s
         </Form>
       </CardContent>
     </Card>
+    </div>
   );
 }
 

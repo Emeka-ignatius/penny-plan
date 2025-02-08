@@ -2,9 +2,7 @@ import MaxWidthWrapper from "@/components/shared/max-widthwrapper"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import Link from "next/link"
-import { styleText } from "util"
 
-export const bgStyleNativeCss = "transform:translateY(-350px) rotate(-45deg);width:560px;height:1380px;background:radial-gradient(68.54% 68.72% at 55.02% 31.46%, hsla(0, 0%, 85%, .08) 0, hsla(0, 0%, 55%, .02) 50%, hsla(0, 0%, 45%, 0) 80%)"
 export function HeroSection() {
 
   return (

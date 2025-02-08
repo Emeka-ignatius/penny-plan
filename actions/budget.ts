@@ -91,15 +91,12 @@ export async function fetchRecentBudgets(userId: string) {
 }
 export async function  fetchGoalsTableData(
   userId: string, 
-  options = { take: 5, skip: 0 },
   fields?: string[]
 ) {
   try {
     const budgets = await db.budget.findMany({
       where: { userId },
       orderBy: { status: 'asc' },
-      take: options.take,
-      skip: options.skip,
       include: {expenses: {where: {isDeleted: false}}},
     });
 

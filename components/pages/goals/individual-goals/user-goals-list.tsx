@@ -50,8 +50,25 @@ export function UserGoalsList({ userId, goals }: { userId: string; goals: Goal[]
     if (!selectedGoal) return;
 
     startTransition(async () => {
-      const result = await updateBudget({ id: selectedGoal.id, ...updates,  startDate: updates.startDate ? new Date(updates.startDate) : undefined,
-        endDate: updates.targetDate ? new Date(updates.targetDate) : undefined});
+
+      const payload: { [key: string]: any } = { id: selectedGoal.id };
+  
+      if (updates.progress !== undefined) {
+        payload.progress = updates.progress;
+      }
+      if (updates.category !== undefined) {
+        payload.category = updates.category;
+      }
+      // If you have date fields, convert them properly:
+      if (updates.startDate) {
+        payload.startDate = new Date(updates.startDate);
+      }
+      if (updates.targetDate) {
+        payload.endDate = new Date(updates.targetDate);
+      }
+  
+
+      const result = await updateBudget(payload)
       if (result.success) {
         const updatedGoals = goalState.map((goal) =>
           goal.id === selectedGoal.id ? { ...goal, ...updates } : goal
@@ -65,7 +82,7 @@ export function UserGoalsList({ userId, goals }: { userId: string; goals: Goal[]
   };
 
   return (
-    <div className="space-y-4  ">
+    <div className="space-y-4  md:px-0 px-6 ">
       {goalState.map((goal) => (
         <Card key={goal.id}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -83,7 +100,7 @@ export function UserGoalsList({ userId, goals }: { userId: string; goals: Goal[]
             <div className="flex justify-between items-center text-sm">
               <span>{goal.progress}% complete</span>
               <span>
-                {goal.startDate.toLocaleString()} - {goal.targetDate.toLocaleString()}
+                {goal.startDate.toLocaleString()} / {goal.targetDate.toLocaleString()}
               </span>
             </div>
             {expandedGoal?.id === goal.id && (
@@ -110,12 +127,14 @@ export function UserGoalsList({ userId, goals }: { userId: string; goals: Goal[]
             </DialogHeader>
             <div className="space-y-4">
               <Input
+                name="category"
                 defaultValue={selectedGoal.category}
                 onChange={(e) => setSelectedGoal({ ...selectedGoal, category: e.target.value })}
                 placeholder="Category"
               />
               <Input
                 type="number"
+                name="progress"
                 defaultValue={selectedGoal.progress}
                 disabled
                 onChange={(e) => setSelectedGoal({ ...selectedGoal, progress: parseInt(e.target.value) })}
@@ -126,7 +145,7 @@ export function UserGoalsList({ userId, goals }: { userId: string; goals: Goal[]
               <Button variant="outline" onClick={closeEditModal}>
                 Cancel
               </Button>
-              <Button disabled={isPending} onClick={() => handleUpdate({ progress: selectedGoal.progress })}>
+              <Button disabled={isPending} onClick={() => handleUpdate({ progress: selectedGoal.progress, category: selectedGoal.category })}>
                 Update
               </Button>
             </DialogFooter>

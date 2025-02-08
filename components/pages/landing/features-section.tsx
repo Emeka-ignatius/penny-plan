@@ -35,7 +35,7 @@ export function FeaturesSection() {
           {features.map((feature) => (
             <Card key={feature.title} className="bg-card hover:bg-card/90 transition-colors duration-300">
               <CardHeader>
-                <feature.icon className="h-12 w-12 text-primary mb-4" />
+                <feature.icon className="h-10  w-10 dark:bg-secondary rounded-full shadow-md px-2 py-2 text-primary mb-4" />
                 <CardTitle className="text-xl text-primary">{feature.title}</CardTitle>
               </CardHeader>
               <CardContent>

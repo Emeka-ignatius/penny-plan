@@ -39,6 +39,7 @@ import SkeletonWrapper from "@/components/shared/skeleton-wrapper";
     fetchActivities();
   }, []);
     return (
+      <div className="px-6 md:px-0">
       <SkeletonWrapper isLoading={loading}>  
       <Card>
       <CardHeader>
@@ -67,6 +68,7 @@ import SkeletonWrapper from "@/components/shared/skeleton-wrapper";
       </CardContent>
     </Card>
     </SkeletonWrapper>
+    </div>
     
     )
   }

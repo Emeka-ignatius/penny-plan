@@ -3,11 +3,10 @@
 import { getTopExpenseCategories } from "@/actions/expenses"
 import FormError from "@/components/shared/form-erorr"
 import SkeletonWrapper from "@/components/shared/skeleton-wrapper"
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
-import { BeatLoader } from "react-spinners"
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts'
+import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042']
@@ -32,9 +31,10 @@ export function TopCategoriesSummary({ userId }: { userId: string }) {
     }
   }
   fetchTopcategories();
-}, [])
+}, [router, userId])
 if(error) return <FormError className="w-full mx-auto" message={error}/>
   return (
+    <div className="px-6 md:px-0">
     <SkeletonWrapper isLoading={loading}>
     <Card>
       <CardHeader>
@@ -63,6 +63,7 @@ if(error) return <FormError className="w-full mx-auto" message={error}/>
       </CardContent>
     </Card>
     </SkeletonWrapper>
+    </div>
   )
 }
 

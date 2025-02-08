@@ -28,6 +28,7 @@ export function TopPerformingGoals( {userId}: {userId: string}) {
   }, [userId]);
 
   return (
+    <div className="px-6 md:px-0">
     <Card>
       <CardHeader>
         <CardTitle>Top-Performing Goals</CardTitle>
@@ -44,6 +45,7 @@ export function TopPerformingGoals( {userId}: {userId: string}) {
         </ResponsiveContainer>
       </CardContent>
     </Card>
+    </div>
   )
 }
 

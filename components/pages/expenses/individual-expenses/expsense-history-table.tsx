@@ -1,9 +1,7 @@
 "use client"
 
 import { fetchExpenseByCategory } from "@/actions/expenses"
-import SkeletonWrapper from "@/components/shared/skeleton-wrapper"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Skeleton } from "@/components/ui/skeleton"
 import {
   Table,
   TableBody,

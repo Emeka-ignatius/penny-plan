@@ -27,15 +27,15 @@ export default  async function GeneralExpensesPage() {
   const isLoading = !recentExpenses;
  
   return (
-    <div className="px-6 mx-auto py-10">
+    <div className="md:px-6 bg-muted/50 px-0 mx-auto py-10">
         <MaxWidthWrapper>
-      <h1 className="font-bold text-primary text-xl md:text-2xl mb-8">General Expenses Overview</h1>
+      <h1 className="font-bold text-primary text-xl md:px-0 px-6 md:text-2xl mb-8">General Expenses Overview</h1>
       <div className="grid w-full  gap-8">
-        <div className=" md:flex gap-8">
-          <div className="w-1/2">
+        <div className=" grid w-full md:flex gap-8">
+          <div className="md:w-1/2">
         <AddExpenseForm userId={userId} />
         </div>
-        <div className="w-1/2">
+        <div className="md:w-1/2">
         <SkeletonWrapper isLoading={isLoading}>
             <RecentExpensesTable expenses={recentExpenses} />
             </SkeletonWrapper>

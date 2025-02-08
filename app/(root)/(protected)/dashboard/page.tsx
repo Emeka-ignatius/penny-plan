@@ -9,7 +9,6 @@ import { DashboardHeader } from "@/components/shared/dashboard-header"
 import { Notification } from "@/components/shared/notification"
 import { Metadata } from "next"
 import { redirect } from "next/navigation"
-import { Suspense } from "react"
 
 export const metadata: Metadata = {
   title: "Dashboard | Expense Tracker",
@@ -24,15 +23,15 @@ export default async function DashboardPage() {
 	}
   const recentBudgets = await fetchRecentBudgets(userId)
   return (
-    <DashboardShell>
+    <DashboardShell className="bg-muted/50">
       <DashboardHeader
           heading={`Hi ${session?.user.name}👋`}
           text="Manage your expenses and financial goals with ease.🧾"
         />
         <UserGoalsOverview  userId={userId}/>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+      <div className="grid mx-auto w-full gap-4 md:grid-cols-2 lg:grid-cols-7">
         <RecentGoalsTable userId={userId} goals={recentBudgets} className="col-span-full md:col-span-1 lg:col-span-3" />
-        <ExpenseList className="col-span-full lg:col-span-4"  userId={userId}/>
+        <ExpenseList className="col-span-full md:col-span-1 lg:col-span-4"  userId={userId}/>
         <Analytics className="col-span-full md:col-span-1 lg:col-span-4" />
       </div>
       <Notification />

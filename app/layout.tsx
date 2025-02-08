@@ -1,15 +1,13 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import { Inter } from 'next/font/google'
-import NextTopLoader from "nextjs-toploader";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
-import { ThemeProvider } from "@/components/ui/theme-provider";
 import { auth } from "@/auth";
-import { getUserById } from "@/data/user";
+import { Footer } from "@/components/layout/footer";
+import { Navbar } from "@/components/layout/navbar";
+import { Toaster } from '@/components/ui/sonner';
+import { ThemeProvider } from "@/components/ui/theme-provider";
+import type { Metadata } from "next";
 import { SessionProvider } from "next-auth/react";
-import {Toaster } from '@/components/ui/sonner';
+import { Geist, Geist_Mono, Inter } from "next/font/google";
+import NextTopLoader from "nextjs-toploader";
+import "./globals.css";
 
 
 const geistSans = Geist({
@@ -44,13 +42,13 @@ export default async function RootLayout({
       <body className={`${inter.className} ${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
           
           <div className="relative flex min-h-screen flex-col">
-            <NextTopLoader color="#ffffff"  showSpinner={false} /> 
+            <NextTopLoader color="#ffffff"   showSpinner={false} /> 
             <Navbar/>
             <div className="flex-1">{children}</div>
             <Toaster richColors />

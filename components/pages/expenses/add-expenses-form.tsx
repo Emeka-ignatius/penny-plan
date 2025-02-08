@@ -127,13 +127,14 @@ export function AddExpenseForm({ userId }: { userId: string }) {
   };
 
   return (
+    <div className="px-6 md:px-0">
     <Card>
       <CardHeader>
         <CardTitle>Add New Expense</CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent >
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+          <form onSubmit={form.handleSubmit(onSubmit)} className=" mx-auto items-center justify-center grid gap-3 space-y-8 md:grid-cols-2">
           <FormField
             control={form.control}
             name="title"
@@ -141,7 +142,7 @@ export function AddExpenseForm({ userId }: { userId: string }) {
               <FormItem>
                 <FormLabel>Title</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter expense title" {...field} />
+                  <Input className="h-12" placeholder="Enter expense title" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -158,9 +159,10 @@ export function AddExpenseForm({ userId }: { userId: string }) {
                     field.onChange(value);
                     handleCategoryChange(value);
                   }} 
+                  
                   defaultValue={field.value}>
                     <FormControl>
-                      <SelectTrigger>
+                      <SelectTrigger className="h-12">
                         <SelectValue placeholder="Select a category" />
                       </SelectTrigger>
                     </FormControl>
@@ -190,7 +192,7 @@ export function AddExpenseForm({ userId }: { userId: string }) {
                 <FormItem>
                   <FormLabel>Amount</FormLabel>
                   <FormControl>
-                    <Input type="number" placeholder="0.00" {...field} />
+                    <Input className="h-12" type="number" placeholder="0.00" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -201,7 +203,7 @@ export function AddExpenseForm({ userId }: { userId: string }) {
               {isFetchingLimit ? (
                  <Skeleton className="h-10 w-full" />
                ) : (
-                 <Input type="text" value={remainingLimit !== null ? remainingLimit : "-"} disabled />
+                 <Input className="h-12" type="text" value={remainingLimit !== null ? remainingLimit : "-"} disabled />
                )}
              </FormItem>
             <FormField
@@ -211,7 +213,7 @@ export function AddExpenseForm({ userId }: { userId: string }) {
                 <FormItem>
                   <FormLabel>Select Expense Day (Optional)</FormLabel>
                   <FormControl>
-                    <Input type="date" {...field} placeholder="Enter the date you made this expense" />
+                    <Input className="h-12" type="date" {...field} placeholder="Enter the date you made this expense" />
                    
                   </FormControl>
                   <FormMessage />
@@ -236,7 +238,7 @@ export function AddExpenseForm({ userId }: { userId: string }) {
              <PlusIcon/> {isPending ? "Adding..." : "Add Expense"}
             </Button>
             
-            <Button type="button" className="mx-4" asChild>
+            <Button type="button" variant='outline' className="mx-4" asChild>
               <Link href={`/dashboard`}>
              <FaBackward/>  Go Back
              </Link>
@@ -245,6 +247,7 @@ export function AddExpenseForm({ userId }: { userId: string }) {
         </Form>
       </CardContent>
     </Card>
+    </div>
   )
 }
 

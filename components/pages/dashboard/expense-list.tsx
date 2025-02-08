@@ -1,9 +1,9 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import {
   ColumnDef,
   ColumnFiltersState,
+  PaginationState,
   SortingState,
   VisibilityState,
   flexRender,
@@ -13,8 +13,11 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table"
-import { ArrowUpDown, ChevronDown, MoreHorizontal, ShoppingCart, Car, Film, Zap, MoreVertical, Plane, HeartPulse, Bike, Wallet2Icon, PieChart, Wallet } from 'lucide-react'
+import { ArrowUpDown, Bike, Car, ChevronDown, Film, HeartPulse, MoreHorizontal, MoreVertical, PieChart, Plane, ShoppingCart, Wallet, Zap } from 'lucide-react'
+import { useEffect, useState } from "react"
 
+import { fetchRecentExpenses } from "@/actions/expenses"
+import FormError from "@/components/shared/form-erorr"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -33,6 +36,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
+import { Skeleton } from "@/components/ui/skeleton"
 import {
   Table,
   TableBody,
@@ -42,14 +46,8 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
-import { fetchRecentExpenses } from "@/actions/expenses"
-import FormError from "@/components/shared/form-erorr"
-import { BeatLoader } from "react-spinners"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { FaBowlFood } from "react-icons/fa6"
-import SkeletonWrapper from "@/components/shared/skeleton-wrapper"
-import { Skeleton } from "@/components/ui/skeleton"
 
 
 export type Expense = {
@@ -177,7 +175,11 @@ export function ExpenseList({ className, userId }: {userId: string; className?: 
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
   const [rowSelection, setRowSelection] = useState({})
-  const router = useRouter();
+
+  const [pagination, setPagination] = useState<PaginationState>({
+    pageIndex: 0,
+    pageSize: 5, 
+  })
 
   useEffect(() => {
     async function loadExpenses() {
@@ -210,6 +212,7 @@ export function ExpenseList({ className, userId }: {userId: string; className?: 
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
     getSortedRowModel: getSortedRowModel(),
+    onPaginationChange: setPagination,
     getFilteredRowModel: getFilteredRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
     onRowSelectionChange: setRowSelection,
@@ -218,6 +221,7 @@ export function ExpenseList({ className, userId }: {userId: string; className?: 
       columnFilters,
       columnVisibility,
       rowSelection,
+      pagination,
     },
   })
 
@@ -239,6 +243,7 @@ if(error) return <FormError className="w-full" message={error}/>
             }
             className="max-w-sm"
           />
+          
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" className="ml-auto">
@@ -287,8 +292,8 @@ if(error) return <FormError className="w-full" message={error}/>
               ))}
             </TableHeader>
             <TableBody>
-              {table.getRowModel().rows?.length ?  (
-                table.getRowModel().rows.map((row) => (
+              {table.getPaginationRowModel().rows?.length ?  (
+                table.getPaginationRowModel().rows.map((row) => (
                   
                   <TableRow
                     key={row.id}
@@ -320,10 +325,7 @@ if(error) return <FormError className="w-full" message={error}/>
           </Table>
         </div>
         <div className="flex items-center justify-end space-x-2 py-4">
-          <div className="flex-1 text-sm text-muted-foreground">
-            {table.getFilteredSelectedRowModel().rows.length} of{" "}
-            {table.getFilteredRowModel().rows.length} row(s) selected.
-          </div>
+        
           <div className="space-x-2">
             <Button
               variant="outline"
