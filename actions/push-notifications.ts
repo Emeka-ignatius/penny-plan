@@ -1,15 +1,17 @@
 "use server"
-import { db } from "@/lib/db"
+import { PrismaClient } from "@prisma/client";
 import { revalidatePath } from "next/cache"
+
+const prisma = new PrismaClient()
 
 export async function savePushSubscription (userId: string, subcription: {endpoint: string; keys: {auth: string; p256dh: string}}){
     try {
-        const existingSubscription = await db.pushSubscription.findUnique({
+        const existingSubscription = await prisma.pushSubscription.findUnique({
             where: {userId},
         });
 
         if(existingSubscription) {
-            await db.pushSubscription.update({
+            await prisma.pushSubscription.update({
                 where: {userId},
                 data: {
                     endpoint: subcription.endpoint,
@@ -18,7 +20,7 @@ export async function savePushSubscription (userId: string, subcription: {endpoi
                 },
             });
         } else {
-            await db.pushSubscription.create({
+            await prisma.pushSubscription.create({
                 data: {
                     userId,
                     endpoint: subcription.endpoint,
@@ -39,7 +41,7 @@ export async function savePushSubscription (userId: string, subcription: {endpoi
 
 // export async function removePushSubscription(endpoint: string) {
 //   try {
-//     await db.pushSubscription.deleteMany({
+//     await prisma.pushSubscription.deleteMany({
 //       where: { endpoint },
 //     });
 
@@ -55,7 +57,7 @@ export async function removePushSubscription(
     endpoint: string
 ) {
  try {
-    const subscription = await db.pushSubscription.findUnique({
+    const subscription = await prisma.pushSubscription.findUnique({
         where: {endpoint},
         select: {isUnsubscribed: true, id: true}
     })
@@ -64,7 +66,7 @@ export async function removePushSubscription(
         return {success: false, error: "Subscription not found"};
     }
 
-    await db.pushSubscription.update({
+    await prisma.pushSubscription.update({
         where: {endpoint},
         data: {isUnsubscribed: true}
     });

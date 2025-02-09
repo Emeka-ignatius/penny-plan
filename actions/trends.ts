@@ -1,12 +1,15 @@
 "use server"
 
-import { db } from "@/lib/db"
+import { PrismaClient } from "@prisma/client";
+
+
+const prisma = new PrismaClient();
 
 export async function fetchTrendMetrics() {
     try {
-        const totalExpenses = await db.expense.count();
+        const totalExpenses = await prisma.expense.count();
 
-        const bestCategory = await db.expense.groupBy({
+        const bestCategory = await prisma.expense.groupBy({
             by: ["category"],
             _count: {id: true},
             orderBy: {_count: {id: 'desc'}},
@@ -14,7 +17,7 @@ export async function fetchTrendMetrics() {
         });
 
 
-        const currentMonthExpenses = await db.expense.aggregate({
+        const currentMonthExpenses = await prisma.expense.aggregate({
             _sum: {amount: true},
             where: {
                 createdAt: {
@@ -22,7 +25,7 @@ export async function fetchTrendMetrics() {
                 },
             },
         });
-        const previousMonthExpenses = await db.expense.aggregate({
+        const previousMonthExpenses = await prisma.expense.aggregate({
             _sum: {amount: true},
             where: {
                 isDeleted: false,
@@ -55,7 +58,7 @@ export async function fetchTrendMetrics() {
 
 export async function getOverallTrendProgression() {
     try {
-      const trends = await db.budget.groupBy({
+      const trends = await prisma.budget.groupBy({
         by: ['createdAt'],
         _count: { id: true },
         orderBy: { createdAt: 'asc' },
@@ -73,7 +76,7 @@ export async function getOverallTrendProgression() {
   
   export async function getTrendsComparison() {
     try {
-      const categories = await db.budget.findMany({
+      const categories = await prisma.budget.findMany({
         include: {
           expenses: {
             select: { amount: true },
@@ -95,7 +98,7 @@ export async function getOverallTrendProgression() {
 
 export async function getTrendInsights() {
   try {
-    const userTrends = await db.budget.findMany({
+    const userTrends = await prisma.budget.findMany({
       include: {
         user: {select: {name: true}},
         expenses: {
