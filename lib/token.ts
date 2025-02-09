@@ -1,9 +1,9 @@
 import { v4 as uuidv4  } from "uuid";
-import { db } from "./db";
+import { PrismaClient } from "@prisma/client";
 import { getPasswordResetTokenByEmail } from "@/data/password-reset";
 import { getVerificationTokenByEmail } from "@/data/verification-token";
 
-
+const prisma = new PrismaClient();
 
 export const generatePasswordResetToken = async (email: string) => {
     const token = uuidv4();
@@ -12,14 +12,14 @@ export const generatePasswordResetToken = async (email: string) => {
     const existingToken = await getPasswordResetTokenByEmail(email);
 
     if (existingToken) {
-        await db.passwordResetToken.delete({
+        await prisma.passwordResetToken.delete({
             where: {
                 id: existingToken.id
             },
         });
     }
 
-    const passwordResetToken = await db.passwordResetToken.create({
+    const passwordResetToken = await prisma.passwordResetToken.create({
         data: {
             email,
             token,
@@ -36,14 +36,14 @@ export const generatePasswordResetToken = async (email: string) => {
         const existingToken = await getVerificationTokenByEmail(email);
 
         if (existingToken) {
-            await db.verificationToken.delete({
+            await prisma.verificationToken.delete({
                 where: {
                     id: existingToken.id
                 },
             });
         }
 
-        const verificationToken = await db.verificationToken.create({
+        const verificationToken = await prisma.verificationToken.create({
             data: {
                 email,
                 token,

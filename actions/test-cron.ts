@@ -1,11 +1,12 @@
 'use server'
-import { db } from '@/lib/db';
+import { PrismaClient } from '@prisma/client';
 
+const prisma = new PrismaClient();
 export async function testCronJob() {
     console.log("Manually running scheduled task...");
 
     try {
-        await db.budget.updateMany({
+        await prisma.budget.updateMany({
             where: {
                 endDate: { lte: new Date() },
                 status: { not: "Completed" },

@@ -1,7 +1,10 @@
-import { db } from "@/lib/db";
+import { PrismaClient } from "@prisma/client";
+
+
+const prisma = new PrismaClient();
 
 export async function getRecentActivities() {
-    const activities = await db.activity.findMany({
+    const activities = await prisma.activity.findMany({
         select: {
             id: true,
             action: true,
