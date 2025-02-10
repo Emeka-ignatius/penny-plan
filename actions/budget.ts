@@ -1,11 +1,14 @@
 'use server'
 
 import { db } from "@/lib/db";
-import { Budget, Status } from "@/prisma/generated/client";
+import { Budget, Expense, Status } from "@/prisma/generated/client";
 
 // import { Budget, PrismaClient, Status } from "@prisma/client";
 
 // const prisma = new PrismaClient();
+type BudgetWithExpenses = Budget & {
+  expenses: Expense[];
+};
 
 export async function createBudget(data :{
 id: string;
@@ -45,7 +48,7 @@ endDate   : string;
 }
 export async function fetchRecentBudgets(userId: string) {
   try {
-    const budgets = await db.budget.findMany({
+    const budgets: BudgetWithExpenses[] = await db.budget.findMany({
       where: {userId},
       orderBy: {status: 'asc'},
       take: 6,
