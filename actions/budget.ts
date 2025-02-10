@@ -1,7 +1,7 @@
 'use server'
 
 import { db } from "@/lib/db";
-import { Budget, Status } from "@prisma/client";
+import { Budget, Status } from "@/prisma/generated/client";
 
 // import { Budget, PrismaClient, Status } from "@prisma/client";
 
