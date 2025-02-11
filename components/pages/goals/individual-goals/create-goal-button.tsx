@@ -83,7 +83,7 @@ export function CreateGoalButton({ userId, className }: {userId: string; classNa
       <DialogTrigger asChild>
         <Button className="w-full">Create New Goal</Button>
       </DialogTrigger>
-      <DialogContent className={cn('sm:max-w-[425px]', className)}>
+      <DialogContent >
         <DialogHeader>
           <DialogTitle>Create New Goal</DialogTitle>
           <DialogDescription>
