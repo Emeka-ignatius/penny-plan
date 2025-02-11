@@ -17,7 +17,7 @@ export const  OnBoarding = async (values: z.infer<typeof SignInSchema>) => {
         return {error: 'Invalid fields!'};
     }
 
-    const {email, password} = validatedFields.data;
+    const {email, name, password} = validatedFields.data;
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const existingUser = await getUserByEmail(email);
@@ -31,6 +31,7 @@ export const  OnBoarding = async (values: z.infer<typeof SignInSchema>) => {
     await prisma.user.create({
         data: {
             email,
+            name,
             password: hashedPassword,
             role: 'USER',
             verificationToken: verificationToken.token,
