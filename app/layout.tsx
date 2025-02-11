@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import { SessionProvider } from "next-auth/react";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
+import { Analytics } from "@vercel/analytics/react"
 import "./globals.css";
 
 
@@ -48,7 +49,8 @@ export default async function RootLayout({
         >
           
           <div className="relative flex min-h-screen flex-col">
-            <NextTopLoader color="#ffffff"   showSpinner={false} /> 
+            <NextTopLoader color="#ffffff"   showSpinner={false} />
+            <Analytics/> 
             <Navbar/>
             <div className="flex-1">{children}</div>
             <Toaster richColors />
