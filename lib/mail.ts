@@ -1,7 +1,7 @@
 import { Resend } from "resend";
+import { toast } from "sonner";
 
-const resend = new Resend('re_34zdpDeA_8BMAgoka6HyogMNNNrsvs2rs');
-// const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = new Resend(process.env.RESEND_API_KEY);
 const domain = process.env.NEXT_PUBLIC_URL;
 
 
@@ -13,6 +13,7 @@ export const onBoardingMail = async (email: string ) => {
             subject: "Welcome To Penny Plan!",
             react: 'Its nice having you onboard user'
         });
+        toast('Yeepee! Signed-Up Successfully!')
         return {success: 'Yeepee! Signed-Up Successfully!'}
     } catch (error) {
         console.error('Error creating account!', error);
