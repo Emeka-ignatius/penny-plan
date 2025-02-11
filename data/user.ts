@@ -9,7 +9,6 @@ export default async function getUserByEmail(email: string) {
                 email,
             },
         });
-        // console.log(user?.name)
         return user;
     } catch {
         return null;
@@ -23,7 +22,6 @@ export async function getUserById(id: string) {
             }
             
         });
-        // console.log(user)
         return user;
     } catch (error) {
         console.error(`Error fetching user with ID ${id}:`, error);

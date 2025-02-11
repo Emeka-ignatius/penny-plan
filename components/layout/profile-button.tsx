@@ -40,6 +40,7 @@ if (!user) {
                 >
                   <Avatar>
                     <AvatarImage
+                    
                     src={user?.image ?? ''}
                     alt={user?.name ?? 'PennyPlan User' }
                     
@@ -54,9 +55,9 @@ if (!user) {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuLabel>
+                <DropdownMenuLabel className='space-y-3' >
                     <Avatar>
-                        <AvatarImage
+                        <AvatarImage className='rounded-full h-8 w-8' 
                         src={user?.image ?? ''}
                         alt={user?.name ?? 'PennyPlan User'}
                         />

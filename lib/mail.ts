@@ -1,19 +1,19 @@
 import { Resend } from "resend";
 import { toast } from "sonner";
+import OnBoardingTemplate from "./email-templates/onboarding";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const domain = process.env.NEXT_PUBLIC_URL;
 
 
-export const onBoardingMail = async (email: string ) => {
+export const onBoardingMail = async (email: string, name: string ) => {
     try {
         await resend.emails.send({
             from: process.env.FROM_EMAIL_ADDRESS!,
             to: email,
             subject: "Welcome To Penny Plan!",
-            react: 'Its nice having you onboard user'
+            react: OnBoardingTemplate({name})
         });
-        toast('Yeepee! Signed-Up Successfully!')
         return {success: 'Yeepee! Signed-Up Successfully!'}
     } catch (error) {
         console.error('Error creating account!', error);

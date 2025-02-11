@@ -3,7 +3,8 @@ import { db } from "./lib/db"
 import getUserByEmail, { getUserById } from "./data/user";
 import { onBoardingMail } from "./lib/mail";
 import authConfig from "./auth.config";
- 
+import {PrismaAdapter } from '@auth/prisma-adapter'
+  
 export const { 
     auth,
     signIn, 
@@ -27,7 +28,7 @@ export const {
                 const existingUser = await getUserByEmail(user.email!);
 
                 if(!existingUser) {
-                    await onBoardingMail(user.email! || '');
+                    await onBoardingMail(user.email!, user.name || '');
                 }
                 return true;
             }
@@ -54,13 +55,20 @@ export const {
 
 
                 };
-                // console.log('Active Session:', session)
         
                 return session;
             }
             return session;
         },
+
+        async jwt({token, user, account}) {
+            if (account && user) {
+                token.email = user.email
+            }
+            return token;
+        },
     },
+  adapter: PrismaAdapter(db),
   session: {
     maxAge: 1800,
     strategy: 'jwt',

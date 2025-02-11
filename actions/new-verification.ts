@@ -3,6 +3,7 @@ import getUserByEmail from "@/data/user";
 import { getVerificationTokenByToken } from "@/data/verification-token";
 import { PrismaClient } from "@prisma/client";
 import { onBoardingMail } from "@/lib/mail";
+import { toast } from "sonner";
 
 
 const prisma = new PrismaClient();
@@ -40,8 +41,10 @@ export const newVerification = async ( token: string) => {
     });
 
     if(existingUser.email && existingUser.name) {
-      await onBoardingMail(existingUser.email);
-    } 
+      await onBoardingMail(existingUser.email, existingUser.name);
+    } else {
+      toast('User email or name not found, cannot send onboarding email')
+    }
     
     return { success: "Email verified" };
   } catch (error) {
