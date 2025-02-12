@@ -19,8 +19,8 @@ export default async function subscribeUser(userId: string) {
       applicationServerKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
     });
     console.log("Subscription Object:", subscription);
-
-    const response = await fetch(`${process.env.NEXT_PUBLIC_URL}/api/subscription`, { 
+    // NEXT_PUBLIC_URL
+    const response = await fetch(`${process.env.DOMAIN_URL}/api/subscription`, { 
         method: "POST",
         body: JSON.stringify({subscription, userId}),
         headers: {"Content-Type" : "application/json"},
