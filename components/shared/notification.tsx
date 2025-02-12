@@ -16,6 +16,30 @@ import unsubscribeUser from "../push notification/unsubscribe-user"
 
 export function Notification() {
   const [isVisible, setIsVisible] = useState(false)
+  const [userId, setUserId] = useState("");
+
+  useEffect(() => {
+    async function fetchUserId() {
+      try {
+        const response = await fetch("/api/session");
+        const data = await response.json();
+        if (data.userId) {
+          setUserId(data.userId);
+        }
+      } catch (error) {
+        console.error("Error fetching user ID:", error);
+      }
+    }
+    fetchUserId();
+  }, []);
+
+  const handleSubscribe = async () => {
+    if (!userId) {
+      console.error("User ID is not available.")
+      return;
+    }
+    await subscribeUser(userId);
+  };
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -43,7 +67,7 @@ export function Notification() {
         <Button
           onClick={(e) => {
             e.stopPropagation(); 
-            subscribeUser(); 
+            handleSubscribe()
             setIsVisible(false); 
           }}
           variant="default"

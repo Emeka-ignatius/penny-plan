@@ -22,7 +22,7 @@ export default async  function unsubscribeUser() {
           if (isUnsubscribed) {
             console.log("User unsubscribed successfully.");
             
-            await fetch("/api/remove-subscription", {
+            await fetch("/api/unsubscribe", {
                 method: "POST",
                 body: JSON.stringify({ endpoint: subscription.endpoint }),
                 headers: { "Content-Type": "application/json" },

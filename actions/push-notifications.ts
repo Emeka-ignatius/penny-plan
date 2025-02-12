@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache"
 
 const prisma = new PrismaClient()
 
-export async function savePushSubscription (userId: string, subcription: {endpoint: string; keys: {auth: string; p256dh: string}}){
+export async function savePushSubscription (userId: string, subscription: {endpoint: string; keys: {auth: string; p256dh: string}}){
     try {
         const existingSubscription = await prisma.pushSubscription.findUnique({
             where: {userId},
@@ -14,18 +14,20 @@ export async function savePushSubscription (userId: string, subcription: {endpoi
             await prisma.pushSubscription.update({
                 where: {userId},
                 data: {
-                    endpoint: subcription.endpoint,
-                    authKey: subcription.keys.auth,
-                    p256dhKey: subcription.keys.p256dh,
+                    endpoint: subscription.endpoint,
+                    authKey: subscription.keys.auth,
+                    p256dhKey: subscription.keys.p256dh,
+                    isUnsubscribed: false,
                 },
             });
         } else {
             await prisma.pushSubscription.create({
                 data: {
                     userId,
-                    endpoint: subcription.endpoint,
-                    authKey: subcription.keys.auth,
-                    p256dhKey: subcription.keys.p256dh,
+                    endpoint: subscription.endpoint,
+                    authKey: subscription.keys.auth,
+                    p256dhKey: subscription.keys.p256dh,
+                    isUnsubscribed: false,
                 },
             });
         }
@@ -37,21 +39,6 @@ export async function savePushSubscription (userId: string, subcription: {endpoi
         return { success: false, message: "Failed to save subscription" };
       }
 }
-
-
-// export async function removePushSubscription(endpoint: string) {
-//   try {
-//     await prisma.pushSubscription.deleteMany({
-//       where: { endpoint },
-//     });
-
-//     return { success: true, message: "Subscription removed successfully" };
-//   } catch (error) {
-//     console.error("Error removing subscription:", error);
-//     return { success: false, message: "Failed to remove subscription" };
-//   }
-// }
-
 
 export async function removePushSubscription(
     endpoint: string
@@ -73,7 +60,7 @@ export async function removePushSubscription(
 
     return {success: true, message: 'Subscription removed successfully'};
  } catch (error) {
-    console.error("Error updating subcription:", error);
+    console.error("Error updating subscription:", error);
     return { success: false, error: "Failed to update subscription" };
 }
 }
