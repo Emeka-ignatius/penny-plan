@@ -143,6 +143,7 @@ model PushSubscription {
   authKey     String    
   p256dhKey   String
   isUnsubscribed   Boolean  @default(false)
+  notificationFrequency String @default("daily")
   createdAt   DateTime @default(now())
 }
 enum Role {

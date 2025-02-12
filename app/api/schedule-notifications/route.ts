@@ -1,6 +1,8 @@
 import { sendPushNotifications } from "@/lib/utils";
 import { NextResponse } from "next/server";
 
+
+
 export async function GET() {
     try {
         await sendPushNotifications();

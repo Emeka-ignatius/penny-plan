@@ -10,4 +10,4 @@ notify_users:
 runs-on: ubuntu-latest
 steps:
 - name: Call API to send notifications
-run: curl -X GET https://pennyplan.com.ng/api/schedule-notifications
+run: curl -X GET https://www.pennyplan.com.ng/api/schedule-notifications
