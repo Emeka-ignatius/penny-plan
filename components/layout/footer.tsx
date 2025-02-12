@@ -31,6 +31,7 @@ export function Footer() {
             </a>
             .
           </p>
+          {new Date().getFullYear()} 
         </div>
         <div className="flex flex-col items-center gap-4 md:flex-row md:px-4 md:gap-2">
           <nav className="flex gap-4">
