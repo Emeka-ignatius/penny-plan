@@ -43,7 +43,7 @@ export async function savePushSubscription (userId: string, subscription: {endpo
             });
         }
 
-        revalidatePath("/")
+        revalidatePath("/dashboard")
         return { success: true, message: "Subscription saved successfully" };
     } catch (error) {
         console.error("Error saving subscription:", error);
@@ -101,6 +101,7 @@ export async function sendPushNotifications() {
         const payload = JSON.stringify({
           title: "💰 Budget Reminder",
           body: "Don't forget to log your expenses today!",
+          icon: '/assets/penny-plan-favicon.png'
         });
   
         for (const user of users) {
@@ -149,6 +150,7 @@ export async function sendPushNotifications() {
                 const payload = JSON.stringify({
                     title: "Don't forget your budget!",
                     body: `You set a budget for ${budget.title}, but haven't created any expenses. Stay on track!`,
+                    icon: '/assets/penny-plan-favicon.png'
                 });
       
                 for (const subscriptions of subscription) {
@@ -194,6 +196,7 @@ export async function notifyFastSpending() {
                 const payload = JSON.stringify({
                     title: "Spending Alert!",
                     body: `You've spent ${Math.round((spent / budget.limit) * 100)}% of your budget in ${daysPassed} days. Slow down!`,
+                    icon: '/assets/penny-plan-favicon.png'
                 });
 
                 for (const subscriptions of subscription) {

@@ -4,8 +4,8 @@ self.addEventListener('push', function (event){
         const data = event.data.json()
         const options = {
             body: data.body || 'You have a new update.',
-            icon: data.icon || "/file.svg",
-            badge: '',
+            icon: data.icon || "/assets/penny-plan-favicon.png",
+            badge: '/assets/penny-plan-favicon.png',
             vibrate: [100, 50, 100],
             data: {
                 dateOfArrival: Date.now(),
