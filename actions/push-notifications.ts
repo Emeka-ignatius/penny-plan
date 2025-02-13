@@ -1,4 +1,5 @@
 "use server"
+import { db } from "@/lib/db";
 import { PrismaClient } from "@prisma/client";
 import { revalidatePath } from "next/cache"
 import webpush from "web-push";
@@ -112,11 +113,118 @@ export async function sendPushNotifications() {
               payload
             );
             console.log(`✅ Notification sent to user ${user.userId}`);
-          } catch (err) {
-            console.error(`❌ Failed to send notification to user ${user.userId}`, err);
+          } catch (err: any) {
+            if(err.statusCode === 410) {
+                console.warn(`❌ Subscription expired for user ${user.userId}. Removing from DB.`)
+                await deletedExpiredSubscription(user.userId);
+            }  else {
+                console.error(`❌ Failed to send notification to user ${user.userId}`, err);
+            }
           }
         }
       } catch (error) {
         console.error("Error sending push notifications:", error);
     }
     }
+
+    
+    export async function notifyInactiveBudgets() {
+        try {
+            const budgets = await prisma.budget.findMany({
+                where: {
+                    createdAt: { lt: new Date(Date.now() - 24 * 60 * 60 * 1000) },
+                    expenses: { none: {} } 
+                },
+                include: {
+                    user: {
+                        include: { PushSubscription: true }, 
+                    },
+                },
+            });
+      
+            for (const budget of budgets) {
+                const subscription = budget.user.PushSubscription;
+      
+                if (!subscription || subscription.length === 0) continue; 
+                const payload = JSON.stringify({
+                    title: "Don't forget your budget!",
+                    body: `You set a budget for ${budget.title}, but haven't created any expenses. Stay on track!`,
+                });
+      
+                for (const subscriptions of subscription) {
+
+                    try {
+                        await webpush.sendNotification(
+                            {
+                                endpoint: subscriptions.endpoint,
+                                keys: { auth: subscriptions.authKey, p256dh: subscriptions.p256dhKey },
+                            },
+                            payload
+                        );
+                        console.log(`✅ Notification sent for inactive budget: ${budget.title}`);
+                    } catch (error) {
+                        console.error(`❌ Failed to send notification for budget: ${budget.title}`, error);
+                    }
+                }
+            }
+        } catch (error) {
+            console.error("❌ Error in notifyInactiveBudgets:", error);
+        }
+      }
+
+export async function notifyFastSpending() {
+    try {
+        const budgets = await prisma.budget.findMany({
+            include: {
+                expenses: true,
+                user: { include: { PushSubscription: true } },
+            },
+        });
+
+        for (const budget of budgets) {
+            const spent = budget.expenses.reduce((total, expense) => total + expense.amount, 0);
+            const totalDays = ((budget.endDate ? new Date(budget.endDate) : new Date()).getTime() - new Date(budget.createdAt).getTime());
+            const daysPassed = Math.ceil(totalDays / (1000 * 60 * 60 * 24)); 
+            const dailyLimit = budget.limit / (daysPassed || 1); 
+
+            if (spent > dailyLimit * daysPassed) {
+                const subscription = budget.user.PushSubscription;
+                if (!subscription || subscription.length === 0) continue; 
+
+                const payload = JSON.stringify({
+                    title: "Spending Alert!",
+                    body: `You've spent ${Math.round((spent / budget.limit) * 100)}% of your budget in ${daysPassed} days. Slow down!`,
+                });
+
+                for (const subscriptions of subscription) {
+
+                    try {
+                        await webpush.sendNotification(
+                            {
+                                endpoint: subscriptions.endpoint,
+                                keys: { auth: subscriptions.authKey, p256dh: subscriptions.p256dhKey },
+                            },
+                            payload
+                        );
+                        console.log(`✅ Fast spending alert sent for budget: ${budget.title}`);
+                    } catch (error) {
+                        console.error(`❌ Failed to send spending alert for budget: ${budget.title}`, error);
+                    }
+                }
+            }
+        }
+    } catch (error) {
+        console.error("❌ Error in notifyFastSpending:", error);
+    }
+}
+    
+export async function deletedExpiredSubscription(userId: string) {
+    try{
+        await db.pushSubscription.deleteMany({
+            where: {userId},
+        });
+        console.log(`🗑️ Deleted expired subscription for user ${userId}`);
+    }  catch (error) {
+        console.error(`⚠️ Error deleting expired subscription for user ${userId}:`, error);
+      }
+}

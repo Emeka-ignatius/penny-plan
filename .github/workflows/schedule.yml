@@ -1,13 +1,35 @@
 name: Scheduled Notifications
 
 on:
-schedule:
-- cron:: "0 * * * *"
-workflow_dispatch:
-
+  schedule:
+    - cron: "0 * * * *"  # Runs every hour (for daily notifications)
+    - cron: "0 */6 * * *"  # Runs every 6 hours (for fast spending alerts)
+    - cron: "0 0 * * *"  # Runs every 24 hours (for inactive budgets)
+  
+  workflow_dispatch: 
 jobs:
-notify_users:
-runs-on: ubuntu-latest
-steps:
-- name: Call API to send notifications
-run: curl -X GET https://www.pennyplan.com.ng/api/schedule-notifications
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Send Daily Notifications
+        run: npm run send-push-notifications
+
+      - name: Notify Inactive Budgets
+        run: npm run notify-inactive-budgets
+
+      - name: Notify Fast Spending
+        run: npm run notify-fast-spending
+
+      - name: Call API to send notifications
+        run: curl -X GET https://www.pennyplan.com.ng/api/schedule-notifications
