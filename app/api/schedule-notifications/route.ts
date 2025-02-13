@@ -1,9 +1,20 @@
 import { sendPushNotifications } from "@/actions/push-notifications";
 import { NextResponse } from "next/server";
 
-
+let lastRequestTime = 0;
+const REQUEST_INTERVAL = 60000;
 
 export async function GET() {
+  const now = Date.now();
+
+  if(now - lastRequestTime < REQUEST_INTERVAL) {
+    return NextResponse.json({
+      success: false,
+      message: "Too many requests, please try again later.",
+    }, {status: 429});
+  }
+  lastRequestTime = now;
+  
     try {
         await sendPushNotifications();
 

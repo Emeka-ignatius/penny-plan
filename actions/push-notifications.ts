@@ -78,9 +78,17 @@ export async function removePushSubscription(
 
 export async function sendPushNotifications() {
     try {
-  
+        const today = new Date().getDay();
+
         const users = await prisma.pushSubscription.findMany({
-          where: {isUnsubscribed: false},
+          where: {isUnsubscribed: false,
+            OR: [
+                {notificationFrequency: "daily"},
+                {notificationFrequency: "weekly", AND: {
+                    reminderDay: today
+                }},
+            ],
+          },
           select: {userId: true, endpoint: true, authKey: true, p256dhKey: true},
         });
   
