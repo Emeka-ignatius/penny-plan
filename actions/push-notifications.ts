@@ -5,8 +5,8 @@ import { revalidatePath } from "next/cache"
 import webpush from "web-push";
 
 
-if(!process.env.DATABASE_URL) {
-    console.error("❌ DATABASE_URL is missing! Check your environment variables.");
+if(!process.env.LIVE_DATABASE_URL) {
+    console.error("❌ LIVE_DATABASE_URL is missing! Check your environment variables.");
     process.exit(1);  
 }
 
