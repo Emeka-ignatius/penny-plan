@@ -16,7 +16,7 @@ export default async function subscribeUser(userId: string) {
     
     const subscription = await registration.pushManager.subscribe({
       userVisibleOnly: true,
-      applicationServerKey: process.env.VAPID_PUBLIC_KEY,
+      applicationServerKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
     });
     console.log("Subscription Object:", subscription);
 
