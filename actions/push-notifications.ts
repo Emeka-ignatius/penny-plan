@@ -1,8 +1,18 @@
 "use server"
 import { PrismaClient } from "@prisma/client";
 import { revalidatePath } from "next/cache"
+import webpush from "web-push";
 
 const prisma = new PrismaClient()
+
+const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!;
+const VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY!;
+
+webpush.setVapidDetails(
+  `mailto:info@websync.com.ng`,
+  VAPID_PUBLIC_KEY,
+  VAPID_PRIVATE_KEY
+);
 
 export async function savePushSubscription (userId: string, subscription: {endpoint: string; keys: {auth: string; p256dh: string}}){
     try {
@@ -64,3 +74,41 @@ export async function removePushSubscription(
     return { success: false, error: "Failed to update subscription" };
 }
 }
+
+
+export async function sendPushNotifications() {
+    try {
+  
+        const users = await prisma.pushSubscription.findMany({
+          where: {isUnsubscribed: false},
+          select: {userId: true, endpoint: true, authKey: true, p256dhKey: true},
+        });
+  
+        if(users.length === 0) {
+          console.log("No users to notify");
+          return;
+        }
+  
+        const payload = JSON.stringify({
+          title: "💰 Budget Reminder",
+          body: "Don't forget to log your expenses today!",
+        });
+  
+        for (const user of users) {
+          try {
+            await webpush.sendNotification(
+              {
+                endpoint: user.endpoint,
+                keys: { auth: user.authKey, p256dh: user.p256dhKey },
+              },
+              payload
+            );
+            console.log(`✅ Notification sent to user ${user.userId}`);
+          } catch (err) {
+            console.error(`❌ Failed to send notification to user ${user.userId}`, err);
+          }
+        }
+      } catch (error) {
+        console.error("Error sending push notifications:", error);
+    }
+    }

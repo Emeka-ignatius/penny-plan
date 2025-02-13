@@ -1,4 +1,4 @@
-import { sendPushNotifications } from "@/lib/utils";
+import { sendPushNotifications } from "@/actions/push-notifications";
 import { NextResponse } from "next/server";
 
 

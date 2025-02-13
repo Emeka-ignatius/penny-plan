@@ -32,12 +32,11 @@ if (!user) {
     <div>
       
          <DropdownMenu>
-          
-              <DropdownMenuTrigger asChild>
-                <Button
+            <DropdownMenuTrigger asChild>
+              <Button
                   variant="ghost"
                   className="relative h-8 w-8 rounded-full"
-                >
+              >
                   <Avatar>
                     <AvatarImage
                     
@@ -76,7 +75,7 @@ if (!user) {
 								{user?.email }
                 
 							</p>
-              
+  
 					</div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator/>
