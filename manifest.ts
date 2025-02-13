@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
 		short_name: 'Penny Plan',
 		description: 'Track and manage your expenses easily',
 		start_url: '/',
-		display: 'fullscreen',
+		display: 'standalone',
 		background_color: '#ffffff',
 		theme_color: '"#000000',
 		icons: [
