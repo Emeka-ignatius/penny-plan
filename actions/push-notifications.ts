@@ -4,6 +4,12 @@ import { PrismaClient } from "@prisma/client";
 import { revalidatePath } from "next/cache"
 import webpush from "web-push";
 
+
+if(!process.env.DATABASE_URL) {
+    console.error("❌ DATABASE_URL is missing! Check your environment variables.");
+    process.exit(1);  
+}
+
 const prisma = new PrismaClient()
 
 // const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!;
