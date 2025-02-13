@@ -8,7 +8,7 @@ export default async function subscribeUser(userId: string) {
  try {
     const registration = await navigator.serviceWorker.register("/sw.js");
     const permission = await Notification.requestPermission();
-    
+      
     if(permission !== 'granted') {
       console.error("Notification permission denied.");
       return;

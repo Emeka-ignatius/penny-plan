@@ -7,16 +7,11 @@ export default function manifest(): MetadataRoute.Manifest {
 		description: 'Track and manage your expenses easily',
 		start_url: '/',
 		display: 'standalone',
-		background_color: '#ffffff',
-		theme_color: '"#000000',
+		background_color: '#fff',
+		theme_color: '"#000',
 		icons: [
 			{
-				src: '/assets/penny-plan-trans.png',
-				sizes: 'any',
-				type: 'image/png',
-			},
-			{
-				src: '/assets/penny-plan-trans.png',
+				src: '/assets/penny-plan-favicon.png',
 				sizes: 'any',
 				type: 'image/png',
 			},
