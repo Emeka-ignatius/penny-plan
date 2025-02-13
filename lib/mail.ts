@@ -3,8 +3,7 @@ import OnBoardingTemplate from "./email-templates/onboarding";
 
 // const resend = new Resend(process.env.RESEND_API_KEY);
 const resend = new Resend('re_34zdpDeA_8BMAgoka6HyogMNNNrsvs2rs');
-// const domain = process.env.NEXT_PUBLIC_URL;
-const domain = process.env.DOMAIN_URL;
+const domain = process.env.NEXT_PUBLIC_URL;
 
 
 export const onBoardingMail = async (email: string, name: string ) => {
