@@ -11,20 +11,20 @@ const testimonials = [
   {
     name: "Sarah Johnson",
     role: "Small Business Owner",
-    content: "ExTracker has transformed how I manage my business finances. The insights it provides are invaluable!",
-    avatar: "/avatars/sarah-johnson.jpg",
+    content: "Penny Plan has transformed how I manage my business finances. The insights it provides are invaluable!",
+    // avatar: "/avatars/sarah-johnson.jpg",
   },
   {
     name: "Michael Chen",
     role: "Freelance Designer",
-    content: "As a freelancer, ExTracker has made expense tracking and invoicing a breeze. I couldn't imagine working without it now.",
-    avatar: "/avatars/michael-chen.jpg",
+    content: "As a freelancer, Penny Plan has made expense tracking a breeze. I couldn't imagine working without it now.",
+    // avatar: "/avatars/michael-chen.jpg",
   },
   {
     name: "Emily Rodriguez",
     role: "Recent Graduate",
-    content: "ExTracker helped me tackle my student loans and build a solid financial foundation. It's user-friendly and incredibly helpful!",
-    avatar: "/avatars/emily-rodriguez.jpg",
+    content: "Penny Plan helped me tackle my student loans and build a solid financial foundation. It's user-friendly and incredibly helpful!",
+    // avatar: "/avatars/emily-rodriguez.jpg",
   },
 ]
 
@@ -48,13 +48,13 @@ export function TestimonialsSection() {
           <Card className="max-w-2xl mx-auto bg-card">
             <CardContent className="pt-6">
               <div className="flex items-center mb-6">
-                <Image
+                {/* <Image
                   src={testimonials[currentIndex].avatar}
                   alt={testimonials[currentIndex].name}
                   width={80}
                   height={80}
                   className="rounded-full mr-4 border-4 border-primary"
-                />
+                /> */}
                 <div>
                   <h3 className="font-semibold text-lg text-primary">{testimonials[currentIndex].name}</h3>
                   <p className="text-sm text-muted-foreground">{testimonials[currentIndex].role}</p>
