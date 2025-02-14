@@ -10,7 +10,6 @@
     "lint": "next lint",
     "postinstall": "prisma generate",
     "send-push-notifications": "tsx scripts/send-push-notifications.ts",
-    "notify-val-message": "tsx scripts/notify-val-message.ts",
     "notify-inactive-budgets": "tsx scripts/notify-inactive-budgets.ts",
     "notify-fast-spending": "tsx scripts/notify-fast-spending.ts"
   },

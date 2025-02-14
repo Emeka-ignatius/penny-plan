@@ -137,54 +137,54 @@ export async function sendPushNotifications() {
     }
     }
 
-    export async function sendValNotifications() {
-        try {
-            const today = new Date().getDay();
+    // export async function sendValNotifications() {
+    //     try {
+    //         const today = new Date().getDay();
     
-            const users = await prisma.pushSubscription.findMany({
-              where: { isUnsubscribed: false,
-                OR: [
-                    { notificationFrequency: "daily" },
-                    { notificationFrequency: "weekly", AND: { reminderDay: today } },
-                ],
-              },
-              select: { userId: true, endpoint: true, authKey: true, p256dhKey: true },
-            });
+    //         const users = await prisma.pushSubscription.findMany({
+    //           where: { isUnsubscribed: false,
+    //             OR: [
+    //                 { notificationFrequency: "daily" },
+    //                 { notificationFrequency: "weekly", AND: { reminderDay: today } },
+    //             ],
+    //           },
+    //           select: { userId: true, endpoint: true, authKey: true, p256dhKey: true },
+    //         });
       
-            if(users.length === 0) {
-              console.log("No users to notify");
-              return;
-            }
+    //         if(users.length === 0) {
+    //           console.log("No users to notify");
+    //           return;
+    //         }
       
-            const payload = JSON.stringify({
-              title: "❤️ Happy Valentine's Day! ❤️",
-              body: "Love your finances the way you love your special one! Stay on top of your budget today. 💰💕",
-              icon: '/assets/penny-plan-favicon.png'  
-            });
+    //         const payload = JSON.stringify({
+    //           title: "❤️ Happy Valentine's Day! ❤️",
+    //           body: "Love your finances the way you love your special one! Stay on top of your budget today. 💰💕",
+    //           icon: '/assets/penny-plan-favicon.png'  
+    //         });
       
-            for (const user of users) {
-              try {
-                await webpush.sendNotification(
-                  {
-                    endpoint: user.endpoint,
-                    keys: { auth: user.authKey, p256dh: user.p256dhKey },
-                  },
-                  payload
-                );
-                console.log(`✅ Valentine notification sent to user ${user.userId}`);
-              } catch (err: any) {
-                if (err.statusCode === 410) {
-                    console.warn(`❌ Subscription expired for user ${user.userId}. Removing from DB.`);
-                    await deletedExpiredSubscription(user.userId);
-                } else {
-                    console.error(`❌ Failed to send notification to user ${user.userId}`, err);
-                }
-              }
-            }
-        } catch (error) {
-            console.error("Error sending Valentine's Day notifications:", error);
-        }
-    }
+    //         for (const user of users) {
+    //           try {
+    //             await webpush.sendNotification(
+    //               {
+    //                 endpoint: user.endpoint,
+    //                 keys: { auth: user.authKey, p256dh: user.p256dhKey },
+    //               },
+    //               payload
+    //             );
+    //             console.log(`✅ Valentine notification sent to user ${user.userId}`);
+    //           } catch (err: any) {
+    //             if (err.statusCode === 410) {
+    //                 console.warn(`❌ Subscription expired for user ${user.userId}. Removing from DB.`);
+    //                 await deletedExpiredSubscription(user.userId);
+    //             } else {
+    //                 console.error(`❌ Failed to send notification to user ${user.userId}`, err);
+    //             }
+    //           }
+    //         }
+    //     } catch (error) {
+    //         console.error("Error sending Valentine's Day notifications:", error);
+    //     }
+    // }
     
     
     export async function notifyInactiveBudgets() {

@@ -1,3 +1,3 @@
-import { handleValPushNotifications } from "@/actions/notify-val-message";
+// import { handleValPushNotifications } from "@/actions/notify-val-message";
 
-handleValPushNotifications();
+// handleValPushNotifications();
