@@ -31,12 +31,12 @@ export default async function BudgetPage() {
    }));
 
 	return (
-		<div className="md:px-6 mx-auto bg-muted/50 py-10">
+		<div className="md:px-6 px-0 mx-auto bg-muted/50 py-10">
 			<MaxWidthWrapper>
 			<h1 className="font-bold text-primary text-xl md:px-0 px-6 md:text-2xl mb-8"><span className="text-orange-700">{session?.user.name}</span> Goals Overview</h1>
 			<GoalsOverview userId={userId}/>
 			<div className="grid w-full gap-8 md:grid-cols-3  lg:grid-cols-4">
-				<div className="md:flex grid w-full gap-3 col-span-1 md:col-span-4">
+				<div className=" grid md:flex  w-full gap-3 col-span-1 md:col-span-4">
 			<BudgetForm className="" userId={userId} />
 			<RecentGoalsTable goals={recentBudgets} userId={userId}/>
 			</div>
@@ -46,7 +46,7 @@ export default async function BudgetPage() {
 				</div>
 				<div className="md:col-span-1">
 					<TopPerformingGoals userId={userId}/>
-					{/* <TestButton/> */}
+					<TestButton/>
 				</div>
 			</div>
 			</MaxWidthWrapper>

@@ -1,6 +1,6 @@
 import { notifyFastSpending } from "@/actions/push-notifications";
 
-export async function handlePushNotifications() {
+export async function handleFastSpendingNotifications() {
   try {
     console.log("💰 Checking for fast spenders...");
     await notifyFastSpending();

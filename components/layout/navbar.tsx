@@ -15,7 +15,6 @@ export async function Navbar() {
 
 	return (
 		<nav className="sticky mx-auto shrink-0 top-0 z-40 pr-0 md:pr-5 h-18 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-			<MaxWidthWrapper >
 			<div className="flex h-full py-4 items-center gap-1 px-2 md:px-0 justify-between">
 				<Link href="/" className=" flex shrink-0 px-5">
 					<Image
@@ -32,27 +31,26 @@ export async function Navbar() {
 						{link.name}
 						</Link>
 					))}
-        {user ? (
-          <>
-          <Button asChild className="w-full rounded-lg md:w-32">
-            <Link href={"/dashboard"}>Dashboard</Link>
-            </Button>
-            {user && <ProfileButton session={session} />}
-          </>
-            ) : (
-          <>
-          <Button asChild variant='outline' size='lg' className="w-full rounded-lg lg:w-32">
-            <Link href="/onboarding">Sign Up</Link>
-              </Button>
-              <Button asChild className="w-full rounded-lg lg:w-32">
-                <Link href="/login">Login</Link>
-            </Button>
-            </>
-          )}
+					{user ? (
+					<>
+					<Button asChild className="w-full rounded-lg md:w-32">
+						<Link href={"/dashboard"}>Dashboard</Link>
+						</Button>
+						{user && <ProfileButton session={session} />}
+					</>
+						) : (
+					<>
+					<Button asChild variant='outline' size='lg' className="w-full rounded-lg lg:w-32">
+						<Link href="/onboarding">Sign Up</Link>
+						</Button>
+						<Button asChild className="w-full rounded-lg lg:w-32">
+							<Link href="/login">Login</Link>
+						</Button>
+						</>
+					)}
 
 		</div>
 		</div>
-		</MaxWidthWrapper>
 		</nav>
 	)
 }

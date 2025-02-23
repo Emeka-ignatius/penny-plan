@@ -10,7 +10,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("LIVE_DATABASE_URL")
+  url      = env("DATABASE_URL")
 }
 
 model User {
@@ -70,6 +70,7 @@ model Budget {
   endDate     DateTime // End date of the budget
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  lastNotified    DateTime? 
 }
 
 model Expense {

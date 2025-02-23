@@ -2,45 +2,83 @@ name: Scheduled Notifications
 
 on:
   schedule:
-    # - cron: "0 * * * *"
-    - cron: "0 */3 * * *"  # Runs every hour (for daily notifications)
+    - cron: "0 */3 * * *"  # Runs every 3 hour (for daily notifications)
     - cron: "0 */6 * * *"  # Runs every 6 hours (for fast spending alerts)
     - cron: "0 0 * * *"  # Runs every 24 hours (for inactive budgets)
   
   workflow_dispatch: 
 jobs:
-  notify:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
+   fast-spending:
+     runs-on: ubuntu-latest
+     if: github.event.schedule == '0 */3 * * *'  # Every 3 hours
+     steps:
+       - name: Checkout repository
+         uses: actions/checkout@v3
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18
+       - name: Set up Node.js
+         uses: actions/setup-node@v3
+         with:
+           node-version: 18
 
-      - name: Set environment variables
-        run: |
-          echo "VAPID_PUBLIC_KEY=${{ secrets.VAPID_PUBLIC_KEY }}" >> $GITHUB_ENV
-          echo "VAPID_PRIVATE_KEY=${{ secrets.VAPID_PRIVATE_KEY }}" >> $GITHUB_ENV
-          echo "LIVE_DATABASE_URL=${{ secrets.DATABASE_URL }}" >> $GITHUB_ENV
-          echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" >> $GITHUB_ENV
-          
-      - name: Install dependencies
-        run: npm install
+       - name: Set environment variables
+         run: |
+           echo "VAPID_PUBLIC_KEY=${{ secrets.VAPID_PUBLIC_KEY }}" >> $GITHUB_ENV
+           echo "VAPID_PRIVATE_KEY=${{ secrets.VAPID_PRIVATE_KEY }}" >> $GITHUB_ENV
+           echo "LIVE_DATABASE_URL=${{ secrets.DATABASE_URL }}" >> $GITHUB_ENV
+           echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" >> $GITHUB_ENV
 
-      - name: Send Daily Notifications
-        run: npm run send-push-notifications
+       - name: Install dependencies
+         run: npm install
 
-      - name: Notify Inactive Budgets
-        run: npm run notify-inactive-budgets
+       - name: Notify Fast Spending
+         run: npm run notify-fast-spending
 
-      # - name: Notify Valentine Message
-      #   run: npm run notify-val-message
+   daily-notifications:
+     runs-on: ubuntu-latest
+     if: github.event.schedule == '0 */6 * * *'  # Every 6 hours
+     steps:
+       - name: Checkout repository
+         uses: actions/checkout@v3
 
-      - name: Notify Fast Spending
-        run: npm run notify-fast-spending
+       - name: Set up Node.js
+         uses: actions/setup-node@v3
+         with:
+           node-version: 18
 
-      - name: Call API to send notifications
-        run: curl -X GET https://www.pennyplan.com.ng/api/schedule-notifications
+       - name: Set environment variables
+         run: |
+           echo "VAPID_PUBLIC_KEY=${{ secrets.VAPID_PUBLIC_KEY }}" >> $GITHUB_ENV
+           echo "VAPID_PRIVATE_KEY=${{ secrets.VAPID_PRIVATE_KEY }}" >> $GITHUB_ENV
+           echo "LIVE_DATABASE_URL=${{ secrets.DATABASE_URL }}" >> $GITHUB_ENV
+           echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" >> $GITHUB_ENV
+
+       - name: Install dependencies
+         run: npm install
+
+       - name: Send Daily Notifications
+         run: npm run send-push-notifications
+
+   inactive-budgets:
+     runs-on: ubuntu-latest
+     if: github.event.schedule == '0 0 * * *'  # Daily at midnight
+     steps:
+       - name: Checkout repository
+         uses: actions/checkout@v3
+
+       - name: Set up Node.js
+         uses: actions/setup-node@v3
+         with:
+           node-version: 18
+
+       - name: Set environment variables
+         run: |
+           echo "VAPID_PUBLIC_KEY=${{ secrets.VAPID_PUBLIC_KEY }}" >> $GITHUB_ENV
+           echo "VAPID_PRIVATE_KEY=${{ secrets.VAPID_PRIVATE_KEY }}" >> $GITHUB_ENV
+           echo "LIVE_DATABASE_URL=${{ secrets.DATABASE_URL }}" >> $GITHUB_ENV
+           echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" >> $GITHUB_ENV
+
+       - name: Install dependencies
+         run: npm install
+
+       - name: Notify Inactive Budgets
+         run: npm run notify-inactive-budgets

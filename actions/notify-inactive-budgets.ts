@@ -1,6 +1,6 @@
 import {notifyInactiveBudgets} from '@/actions/push-notifications'
 
-export async function handlePushNotifications() {
+export async function handleInactiveNotifications() {
   try {
     console.log("⏳ Checking for inactive budgets...");
     await notifyInactiveBudgets();

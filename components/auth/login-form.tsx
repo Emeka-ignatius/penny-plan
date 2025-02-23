@@ -49,17 +49,16 @@ export default function LoginForm() {
         startTransition(() => {
             Login(values, callBackUrl)
             .then((data) => {
-                if(data?.error) {
-                    setError(data?.error)
+                setSuccess(data?.success)
+                if(data?.success){
+                      toast.success("Successfully Logged In!");
+                      form.reset();                
+                    }else setError(data?.error)
                     toast.error('Invalid Credentials!', {
                         description: 'Kindly check your email or password'
-                    })
-                } else if(data?.success){
-                    setSuccess(data?.success)
-                      toast.success("Successfully Logged In!");
-                    form.reset();
-                }
-            })
+                    });
+                
+            }); 
         });
     };
 

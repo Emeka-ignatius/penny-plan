@@ -1,3 +1,3 @@
-import { handlePushNotifications } from "@/actions/notify-inactive-budgets";
+import { handleInactiveNotifications } from "@/actions/notify-inactive-budgets";
 
-handlePushNotifications
+handleInactiveNotifications()

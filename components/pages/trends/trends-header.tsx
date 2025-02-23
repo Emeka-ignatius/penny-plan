@@ -17,7 +17,6 @@ export function TrendsHeader() {
 
   return (
     <div className="mb-8">
-      <h1 className="text-primary text-xl md:text-2xl font-bold mb-8">Trends Overview</h1>
       <div className="flex flex-col md:flex-row gap-4">
         <Select value={timePeriod} onValueChange={setTimePeriod}>
           <SelectTrigger className="w-full md:w-[200px]">

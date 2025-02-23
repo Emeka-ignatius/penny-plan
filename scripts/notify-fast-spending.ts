@@ -1,3 +1,3 @@
-import { handlePushNotifications } from "@/actions/notify-fast-spending";
+import { handleFastSpendingNotifications } from "@/actions/notify-fast-spending";
 
-handlePushNotifications
+handleFastSpendingNotifications()

@@ -134,7 +134,7 @@ export function AddExpenseForm({ userId }: { userId: string }) {
       </CardHeader>
       <CardContent >
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className=" mx-auto items-center justify-center grid gap-3 space-y-8 md:grid-cols-2">
+          <form onSubmit={form.handleSubmit(onSubmit)} className=" mx-auto items-center w-full justify-center gap-3 space-y-8 grid grid-cols-1 md:grid-cols-2">
           <FormField
             control={form.control}
             name="title"
@@ -238,7 +238,7 @@ export function AddExpenseForm({ userId }: { userId: string }) {
              <PlusIcon/> {isPending ? "Adding..." : "Add Expense"}
             </Button>
             
-            <Button type="button" variant='outline' className="mx-4" asChild>
+            <Button type="button" variant='outline' className="" asChild>
               <Link href={`/dashboard`}>
              <FaBackward/>  Go Back
              </Link>

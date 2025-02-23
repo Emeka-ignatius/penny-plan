@@ -6,11 +6,12 @@ import webpush from "web-push";
 
 
 if(!process.env.LIVE_DATABASE_URL) {
-    console.error("❌ LIVE_DATABASE_URL is missing! Check your environment variables.");
+    console.error("❌ DATABASE_URL is missing! Check your environment variables.");
     process.exit(1);  
 }
 
 const prisma = new PrismaClient()
+
 
 // const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!;
 // const VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY!;
@@ -18,11 +19,19 @@ const prisma = new PrismaClient()
 console.log("VAPID_PUBLIC_KEY:", process.env.VAPID_PUBLIC_KEY);
 console.log("VAPID_PRIVATE_KEY:", process.env.VAPID_PRIVATE_KEY);
 
+// console.log("VAPID_PUBLIC_KEY:", process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!);
+// console.log("VAPID_PRIVATE_KEY:", process.env.VAPID_PRIVATE_KEY);
+
 webpush.setVapidDetails(
   `mailto:info@websync.com.ng`,
   process.env.VAPID_PUBLIC_KEY!,
   process.env.VAPID_PRIVATE_KEY!
 );
+// webpush.setVapidDetails(
+//   `mailto:info@websync.com.ng`,
+//   process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
+//   process.env.VAPID_PRIVATE_KEY!
+// );
 
 export async function savePushSubscription (userId: string, subscription: {endpoint: string; keys: {auth: string; p256dh: string}}){
     try {
@@ -189,43 +198,49 @@ export async function sendPushNotifications() {
     
     export async function notifyInactiveBudgets() {
         try {
+            const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
             const budgets = await prisma.budget.findMany({
                 where: {
-                    createdAt: { lt: new Date(Date.now() - 24 * 60 * 60 * 1000) },
-                    expenses: { none: {} } 
+                   status: 'Pending',
                 },
+
                 include: {
                     user: {
                         include: { PushSubscription: true }, 
                     },
                 },
             });
+          
       
             for (const budget of budgets) {
                 const subscription = budget.user.PushSubscription;
-      
-                if (!subscription || subscription.length === 0) continue; 
+                if (!subscription || subscription.length === 0){
+                    console.log(`No subscription for budget ${budget.id}`);
+                    continue; 
+                }
+
+                console.log("Processing budget:", budget.title);
                 const payload = JSON.stringify({
                     title: "Don't forget your budget!",
                     body: `You set a budget for ${budget.title}, but haven't created any expenses. Stay on track!`,
                     icon: '/assets/penny-plan-favicon.png'
                 });
       
-                for (const subscriptions of subscription) {
+                await Promise.all(subscription.map(async (sub)  => {
 
                     try {
                         await webpush.sendNotification(
                             {
-                                endpoint: subscriptions.endpoint,
-                                keys: { auth: subscriptions.authKey, p256dh: subscriptions.p256dhKey },
+                                endpoint: sub.endpoint,
+                                keys: { auth: sub.authKey, p256dh: sub.p256dhKey },
                             },
                             payload
                         );
                         console.log(`✅ Notification sent for inactive budget: ${budget.title}`);
                     } catch (error) {
-                        console.error(`❌ Failed to send notification for budget: ${budget.title}`, error);
+                        console.error(`❌ Failed to send notification for budget: ${budget.title}:`, error);
                     }
-                }
+                }));
             }
         } catch (error) {
             console.error("❌ Error in notifyInactiveBudgets:", error);
@@ -234,42 +249,53 @@ export async function sendPushNotifications() {
 
 export async function notifyFastSpending() {
     try {
+        const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000); 
         const budgets = await prisma.budget.findMany({
+            where: {status: 'Ongoing', 
+               
+            },
             include: {
-                expenses: true,
+                expenses: {where: {isDeleted: false}},
                 user: { include: { PushSubscription: true } },
             },
+            
         });
 
+        const today = new Date();
         for (const budget of budgets) {
             const spent = budget.expenses.reduce((total, expense) => total + expense.amount, 0);
-            const totalDays = ((budget.endDate ? new Date(budget.endDate) : new Date()).getTime() - new Date(budget.createdAt).getTime());
-            const daysPassed = Math.ceil(totalDays / (1000 * 60 * 60 * 24)); 
-            const dailyLimit = budget.limit / (daysPassed || 1); 
+            const start = new Date(budget.startDate);
+            const end = budget.endDate ? new Date (budget.endDate): today;
+            const daysTotal = Math.max(1, Math.ceil((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)));
+            const daysElapsed = Math.max(1, Math.ceil((Math.min(today.getTime(), end.getTime()) - start.getTime()) / (1000 * 60 * 60 * 24)));
+            const dailyLimit = budget.limit / daysTotal;
+            const expectedSpending = dailyLimit * daysElapsed;
 
-            if (spent > dailyLimit * daysPassed) {
+            if (spent > expectedSpending * 0.8) {
                 const subscription = budget.user.PushSubscription;
                 if (!subscription || subscription.length === 0) continue; 
 
                 const payload = JSON.stringify({
                     title: "Spending Alert!",
-                    body: `You've spent ${Math.round((spent / budget.limit) * 100)}% of your budget in ${daysPassed} days. Slow down!`,
+                    body: `You've spent ${Math.round((spent / budget.limit) * 100)}% of your "${budget.title}" in ${daysElapsed} days. Slow down!`,
                     icon: '/assets/penny-plan-favicon.png'
                 });
 
-                for (const subscriptions of subscription) {
+                for (const sub of subscription) {
 
                     try {
                         await webpush.sendNotification(
                             {
-                                endpoint: subscriptions.endpoint,
-                                keys: { auth: subscriptions.authKey, p256dh: subscriptions.p256dhKey },
+                                endpoint: sub.endpoint,
+                                keys: { auth: sub.authKey, p256dh: sub.p256dhKey },
                             },
                             payload
                         );
-                        console.log(`✅ Fast spending alert sent for budget: ${budget.title}`);
+                        console.log(`✅ Fast spending alert sent for budget: ${budget.title} (${Math.round((spent / budget.limit) * 100)}% spent)`);
+                        
+                       
                     } catch (error) {
-                        console.error(`❌ Failed to send spending alert for budget: ${budget.title}`, error);
+                        console.error(`❌ Failed to send spending alert for budget: ${budget.title} (ID: ${budget.id})`, error);
                     }
                 }
             }

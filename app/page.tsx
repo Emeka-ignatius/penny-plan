@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default async function LandingPage() {
   
   return (
-    <div className="flex  flex-col min-h-screen">
+    <div className="flex overflow-hidden  flex-col min-h-screen">
       <main className="flex-grow">
         <>
         <HeroParallaxDemo/>

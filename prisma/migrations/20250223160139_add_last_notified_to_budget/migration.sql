@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Budget" ADD COLUMN     "lastNotified" TIMESTAMP(3) DEFAULT CURRENT_TIMESTAMP;

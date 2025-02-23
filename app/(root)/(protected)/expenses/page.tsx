@@ -32,10 +32,10 @@ export default  async function GeneralExpensesPage() {
       <h1 className="font-bold text-primary text-xl md:px-0 px-6 md:text-2xl mb-8">General Expenses Overview</h1>
       <div className="grid w-full  gap-8">
         <div className=" grid w-full md:flex gap-8">
-          <div className="md:w-1/2">
+          <div className="md:w-1/2 w-full">
         <AddExpenseForm userId={userId} />
         </div>
-        <div className="md:w-1/2">
+        <div className="md:w-1/2 w-full">
         <SkeletonWrapper isLoading={isLoading}>
             <RecentExpensesTable expenses={recentExpenses} />
             </SkeletonWrapper>

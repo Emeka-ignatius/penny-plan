@@ -32,7 +32,7 @@ export default async function SingleBudgetPage({params}: {params: Promise<{id: s
 
 
   return (
-    <div className="mx-auto md:px-6 bg-muted/50 py-10">
+    <div className="mx-auto  md:px-6 bg-muted/50 py-10">
         <MaxWidthWrapper>
       <h1 className="font-bold text-primary text-xl md:px-0 px-6 md:text-2xl mb-8">Hi <span className="text-orange-700">{session?.user.name}</span>, welcome to your goal tracker!</h1>
       <UserGoalsOverview userId={userId} />
