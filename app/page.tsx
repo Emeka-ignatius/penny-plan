@@ -7,7 +7,7 @@ import { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Penny Plan - Take Control of Your Finances",
-  description: "Track expenses, create budgets, and achieve your financial goals with ExTracker.",
+  description: "Track expenses, create budgets, and achieve your financial goals with PennyPlan.",
 }
 
 export default async function LandingPage() {
