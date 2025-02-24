@@ -17,7 +17,6 @@ export default async function LandingPage() {
       <main className="flex-grow">
         <>
         <HeroParallaxDemo/>
-        {/* <HeroSection /> */}
         <FeaturesSection />
         <HowItWorksSection />
         <TestimonialsSection />

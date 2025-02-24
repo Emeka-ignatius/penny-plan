@@ -127,14 +127,14 @@ export function AddExpenseForm({ userId }: { userId: string }) {
   };
 
   return (
-    <div className="px-6 md:px-0">
-    <Card>
+    <>
+    <Card className="max-w-full">
       <CardHeader>
         <CardTitle>Add New Expense</CardTitle>
       </CardHeader>
-      <CardContent >
+      <CardContent className="max-w-full">
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className=" mx-auto items-center w-full justify-center gap-3 space-y-8 grid grid-cols-1 md:grid-cols-2">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="items-center w-full justify-center gap-2 space-y-8 grid grid-cols-1 md:grid-cols-2">
           <FormField
             control={form.control}
             name="title"
@@ -247,7 +247,7 @@ export function AddExpenseForm({ userId }: { userId: string }) {
         </Form>
       </CardContent>
     </Card>
-    </div>
+ </>
   )
 }
 

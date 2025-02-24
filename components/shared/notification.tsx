@@ -61,9 +61,9 @@ export function Notification() {
         </div>
       </CardHeader>
       <CardContent>
-        <p>{`You've spent 80% of your monthly budget. Consider reducing expenses. Let's keep you updated!`}</p>
+        <p>{`Keep track of every penny you spend! Enable notification, let's keep you updated.`}</p>
       </CardContent>
-      <CardFooter className="flex justify-between">
+      <CardFooter className="flex justify-between max-w-full">
         <Button
           onClick={(e) => {
             e.stopPropagation(); 

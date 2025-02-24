@@ -8,7 +8,7 @@ export function DashboardShell({
   ...props
 }: DashboardShellProps) {
   return (
-    <div className={cn("max-w-6xl py-6 mx-auto w-full justify-start   px-0 md:px-6 grid items-start gap-8", className)} {...props}>
+    <div className={cn(" max-w-full mx-auto md:max-w-4xl  lg:max-w-6xl py-6 grid items-start gap-8", className)} {...props}>
       {children}
     </div>
   )

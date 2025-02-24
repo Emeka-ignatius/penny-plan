@@ -25,18 +25,18 @@ export function Analytics({ className }: React.ComponentProps<"div">) {
   }, []);
 
   return (
-    <Card className={cn("w-full", className)}>
+    <Card className={cn("max-w-full", className)}>
       <CardHeader>
         <CardTitle>Monthly Expenses</CardTitle>
         <CardDescription>Your expense trend over the past year.</CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="max-w-full p-4">
         {loading ? (
           <Skeleton className="h-10 w-full" />
         ) : (
           <ResponsiveContainer width="100%" height={350}>
             <BarChart data={data}>
-              <XAxis dataKey="name" stroke="#888888" fontSize={12}  tickLine={false} axisLine={false} />
+              <XAxis dataKey="name" stroke="#888888" fontSize={12}  tickLine={false} axisLine={false} angle={-45} height={60} />
               <YAxis
                 stroke="#888888"
                 fontSize={12}

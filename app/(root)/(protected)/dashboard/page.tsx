@@ -23,13 +23,13 @@ export default async function DashboardPage() {
 	}
   const recentBudgets = await fetchRecentBudgets(userId)
   return (
-    <DashboardShell className="bg-muted/50 overflow-hidden">
+    <DashboardShell className="bg-muted/50">
       <DashboardHeader
           heading={`Hi ${session?.user.name}👋`}
           text="Manage your expenses and financial goals with ease.🧾"
         />
         <UserGoalsOverview  userId={userId}/>
-      <div className="grid md:px-0 px-6 mx-auto w-full gap-4 md:grid-cols-2 lg:grid-cols-7">
+      <div className="grid px-4 max-w-full grid-cols-1 gap-2 md:gap-4 md:grid-cols-2 lg:grid-cols-7">
         <RecentGoalsTable userId={userId} goals={recentBudgets} className="col-span-full md:col-span-1 lg:col-span-3" />
         <ExpenseList className="col-span-full md:col-span-1 lg:col-span-4"  userId={userId}/>
         <Analytics className="col-span-full md:col-span-1 lg:col-span-4" />

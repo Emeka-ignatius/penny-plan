@@ -48,11 +48,11 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           
-          <div className="relative flex min-h-screen flex-col">
+          <div className="relative  flex min-h-screen flex-col">
             <NextTopLoader color="#ffffff"   showSpinner={false} />
             <Analytics/> 
             <Navbar/>
-            <div className="flex-1">{children}</div>
+            <div className="flex-1 max-w-full">{children}</div>
             <Toaster richColors />
             <Footer />
           </div>

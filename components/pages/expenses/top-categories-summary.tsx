@@ -34,13 +34,13 @@ export function TopCategoriesSummary({ userId }: { userId: string }) {
 }, [router, userId])
 if(error) return <FormError className="w-full mx-auto" message={error}/>
   return (
-    <div className="px-6 md:px-0">
+    <>
     <SkeletonWrapper isLoading={loading}>
-    <Card>
+    <Card className="max-w-full">
       <CardHeader>
         <CardTitle>Top Expense Categories</CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="max-w-full">
         <ResponsiveContainer width="100%" height={300}>
           <PieChart>
             <Pie
@@ -63,7 +63,7 @@ if(error) return <FormError className="w-full mx-auto" message={error}/>
       </CardContent>
     </Card>
     </SkeletonWrapper>
-    </div>
+    </>
   )
 }
 

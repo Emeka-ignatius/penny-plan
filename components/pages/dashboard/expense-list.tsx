@@ -228,20 +228,20 @@ export function ExpenseList({ className, userId }: {userId: string; className?: 
 if(error) return <FormError className="w-full" message={error}/>
 
   return (
-    <Card className={cn("w-full", className)}>
+    <Card className={cn("max-w-full", className)}>
       <CardHeader>
         <CardTitle>Recent Expenses</CardTitle>
         <CardDescription>A list of your recent expenses.</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="mb-4 flex items-center gap-4">
+        <div className="mb-4 flex items-center gap-2 md:gap-4">
           <Input
             placeholder="Search expenses by category..."
             value={(table.getColumn("category")?.getFilterValue() as string) ?? ""}
             onChange={(event) =>
               table.getColumn("category")?.setFilterValue(event.target.value)
             }
-            className="max-w-sm"
+            className="max-w-full md:max-w-sm"
           />
           
           <DropdownMenu>
@@ -271,8 +271,8 @@ if(error) return <FormError className="w-full" message={error}/>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        <div className="rounded-md border">
-          <Table>
+        <div className="rounded-md border max-w-full">
+          <Table className="overflow-x-auto">
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow key={headerGroup.id}>
@@ -302,7 +302,7 @@ if(error) return <FormError className="w-full" message={error}/>
                     // onClick={() => router.push(`/expenses/${table}`)}
                   >
                     {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
+                      <TableCell key={cell.id} className="max-w-24 truncate">
                         {flexRender(
                           cell.column.columnDef.cell,
                           cell.getContext()
@@ -324,7 +324,7 @@ if(error) return <FormError className="w-full" message={error}/>
             </TableBody>
           </Table>
         </div>
-        <div className="flex items-center justify-end space-x-2 py-4">
+        <div className="flex items-center justify-end space-x-2 py-4 max-w-full">
         
           <div className="space-x-2">
             <Button

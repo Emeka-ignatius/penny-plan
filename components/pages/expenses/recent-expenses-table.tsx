@@ -47,13 +47,13 @@ import { useState } from "react";
     }
 
     return (
-      <div className="px-6 md:px-0">
-      <Card>
+      <>
+      <Card className="max-w-full">
         <CardHeader>
           <CardTitle>Recent Expenses</CardTitle>
         </CardHeader>
-        <CardContent>
-          <Table>
+        <CardContent className="max-w-full p-2">
+          <Table className="overflow-x-auto">
             <TableCaption>Your list of recent expenses.</TableCaption>
             <TableHeader>
               <TableRow>
@@ -67,15 +67,15 @@ import { useState } from "react";
               {paginatedGoals.map((expense) => (
                 <TableRow key={expense.id} className="cursor-pointer" 
                 onClick={() => router.push(`/expenses/${expense.id}`)}>
-                  <TableCell>{expense.title}</TableCell>
-                  <TableCell>₦{expense.amount.toFixed(2)}</TableCell>
-                  <TableCell>{expense.category}</TableCell>
-                  <TableCell>{format(new Date(expense.date), 'yyyy-MM-dd HH:mm:ss')}</TableCell>
+                  <TableCell className="truncate">{expense.title}</TableCell>
+                  <TableCell className="truncate">₦{expense.amount.toFixed(2)}</TableCell>
+                  <TableCell className="truncate">{expense.category}</TableCell>
+                  <TableCell className="truncate">{format(new Date(expense.date), 'yyyy-MM-dd HH:mm:ss')}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
-            <div className="space-x-2 py-4">
-          <div className=" flex  items-end space-x-2">
+            <div className="space-x-1 py-4 max-w-full">
+          <div className=" flex  items-end space-x-1">
           <Button variant='outline' size='sm' disabled={currentPage === 1} onClick={handlePrevious}>
             Previous
           </Button>
@@ -87,7 +87,7 @@ import { useState } from "react";
           </Table>
         </CardContent>
       </Card>
-      </div>
+      </>
     )
   }
   

@@ -88,16 +88,16 @@ export function BudgetForm({ userId, className }: {userId: string; className?: s
   )}
 
   return (
-    <div className="px-6 md:px-0">
-    <Card className={cn("w-full", className)}>
+    <>
+    <Card className={cn("max-w-full", className)}>
       <CardHeader>
         <CardTitle>Create Budget</CardTitle>
         <CardDescription>Plan and manage your budgets effectively.</CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="max-w-full">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 ">
-            <div className="md:grid-cols-2 gap-3 grid">
+            <div className="md:grid-cols-2 gap-2 grid">
             <FormField
               control={form.control}
               name="title"
@@ -205,7 +205,7 @@ export function BudgetForm({ userId, className }: {userId: string; className?: s
         </Form>
       </CardContent>
     </Card>
-    </div>
-  );
+    </> 
+   );
 }
 

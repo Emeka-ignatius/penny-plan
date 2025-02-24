@@ -17,9 +17,9 @@ export function GoalsFilter() {
   const [status, setStatus] = useState("all")
 
   return (
-    <div className="flex flex-col px-6 md:px-0 md:flex-row gap-4 mb-6">
+    <div className="flex flex-col max-w-full md:flex-row gap-4 mb-6">
       <div className="flex-1">
-        <Label htmlFor="search">Search</Label>
+        <Label htmlFor="search" className="pl-2">Search</Label>
         <Input
           id="search"
           placeholder="Search goals..."
@@ -28,7 +28,7 @@ export function GoalsFilter() {
         />
       </div>
       <div>
-        <Label htmlFor="category">Category</Label>
+        <Label htmlFor="category" className="pl-2">Category</Label>
         <Select value={category} onValueChange={setCategory}>
           <SelectTrigger id="category">
             <SelectValue placeholder="Select category" />
@@ -43,7 +43,7 @@ export function GoalsFilter() {
         </Select>
       </div>
       <div>
-        <Label htmlFor="status">Status</Label>
+        <Label htmlFor="status" className="pl-2">Status</Label>
         <Select value={status} onValueChange={setStatus}>
           <SelectTrigger id="status">
             <SelectValue placeholder="Select status" />

@@ -6,7 +6,7 @@ export default function Login() {
   return (
     <div>
         <MaxWidthWrapper >
-    <div className="md:w-[400px]  w-full justify-center container mx-auto  grid items-center min-h-screen">
+    <div className="md:w-[400px] mx-auto  w-full justify-center  grid items-center min-h-screen">
             <LoginForm/>
             </div>
         </MaxWidthWrapper>

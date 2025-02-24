@@ -28,24 +28,24 @@ export function TopPerformingGoals( {userId}: {userId: string}) {
   }, [userId]);
 
   return (
-    <div className="px-6 md:px-0">
-    <Card>
+    <>
+    <Card className="max-w-full">
       <CardHeader>
         <CardTitle>Top-Performing Goals</CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="max-w-full">
         <ResponsiveContainer width="100%" height={300}>
-          <BarChart data={data} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+          <BarChart data={data} layout="vertical"  margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis type="number" domain={[0, 100]} />
-            <YAxis dataKey="name" type="category" />
+            <YAxis dataKey="name" type="category" textAnchor="end" width={100} />
             <Tooltip />
-            <Bar dataKey="completionRate" fill="#8884d8" />
+            <Bar dataKey="completionRate" fill="#8884d8"  />
           </BarChart>
         </ResponsiveContainer>
       </CardContent>
     </Card>
-    </div>
+    </>
   )
 }
 

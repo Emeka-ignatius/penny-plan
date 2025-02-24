@@ -31,10 +31,10 @@ export function UserGoalsOverview({ userId }: { userId: string }) {
   }, [userId]);
 
   return (
-    <div className="grid gap-4 md:px-0 px-6  md:grid-cols-4 mb-8">
+    <div className="grid gap-2 md:gap-4 px-4  md:grid-cols-4 mb-8">
       {statstics.map((stat) => (
-        <Card key={stat.title}>
-          <CardContent className="flex flex-col items-center justify-center p-6">
+        <Card key={stat.title} className="max-w-full">
+          <CardContent className="flex flex-col items-center justify-center p-4 md:p-6">
             <stat.icon className="h-8 w-8 dark:text-orange-700 mb-2" />
             <h3 className="text-xl font-medium text-muted-foreground mb-1">{stat.title}</h3>
             <p className="text-2xl font-bold">{stat.value}</p>

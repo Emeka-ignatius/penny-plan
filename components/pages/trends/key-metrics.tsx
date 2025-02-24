@@ -55,8 +55,8 @@ export function KeyMetrics() {
   
   return (
     <SkeletonWrapper isLoading={loading}>
-    <div className="grid gap-4 md:grid-cols-3 mb-8">
     <h1 className="text-primary text-xl md:text-2xl font-bold mb-8">Trends Overview</h1>
+    <div className="grid gap-4 md:grid-cols-3 mb-8">
       {metricItems.map((metric) => (
         <Card key={metric.title}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">

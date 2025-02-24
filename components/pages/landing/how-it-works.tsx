@@ -24,7 +24,7 @@ export function HowItWorksSection() {
   return (
     <section className="py-20 bg-muted/50">
       <MaxWidthWrapper>
-      <div className="container mx-auto px-4">
+      <div className=" px-4">
         <h2 className="text-3xl font-bold text-center mb-12 text-primary">Your Path to Financial Freedom</h2>
         <div className="flex flex-col md:flex-row justify-between items-start md:items-stretch space-y-8 md:space-y-0 md:space-x-4">
           {steps.map((step, index) => (

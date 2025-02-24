@@ -42,7 +42,7 @@ export function TestimonialsSection() {
   return (
     <section className="py-20 bg-muted/30">
       <MaxWidthWrapper>
-      <div className="container mx-auto px-4">
+      <div className=" px-4">
         <h2 className="text-3xl font-bold text-center mb-12 text-primary">Hear from Our Happy Users</h2>
         <div className="relative">
           <Card className="max-w-2xl mx-auto bg-card">

@@ -39,14 +39,14 @@ import SkeletonWrapper from "@/components/shared/skeleton-wrapper";
     fetchActivities();
   }, []);
     return (
-      <div className="px-6 md:px-0">
+      <>
       <SkeletonWrapper isLoading={loading}>  
-      <Card>
+      <Card className="max-w-full">
       <CardHeader>
         <CardTitle>Recent Platform Activity</CardTitle>
       </CardHeader>
-      <CardContent>
-        <Table>
+      <CardContent className="max-w-full">
+        <Table className="overflow-x-auto">
           <TableCaption>A list of recent platform activities.</TableCaption>
           <TableHeader>
             <TableRow>
@@ -58,9 +58,9 @@ import SkeletonWrapper from "@/components/shared/skeleton-wrapper";
           <TableBody>
             {activities.map((activity, index) => (
               <TableRow key={index}>
-                <TableCell>{activity.user}</TableCell>
-                <TableCell>{activity.description}</TableCell>
-                <TableCell>{activity.date}</TableCell>
+                <TableCell className="truncate">{activity.user}</TableCell>
+                <TableCell className="truncate">{activity.description}</TableCell>
+                <TableCell className="truncate">{activity.date}</TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -68,7 +68,7 @@ import SkeletonWrapper from "@/components/shared/skeleton-wrapper";
       </CardContent>
     </Card>
     </SkeletonWrapper>
-    </div>
+    </>
     
     )
   }

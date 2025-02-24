@@ -29,7 +29,7 @@ export const products = [
     title: "Goal",
     link: "https://pennyplan.com.ng/goals",
     thumbnail:
-      "/goal.jpg",
+      "/budget.jpg",
   },
   {
     title: "Trends",

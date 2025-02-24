@@ -14,18 +14,18 @@ export async function Navbar() {
 	const user = session?.user;
 
 	return (
-		<nav className="sticky mx-auto shrink-0 top-0 z-40 pr-0 md:pr-5 h-18 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-			<div className="flex h-full py-4 items-center gap-1 px-2 md:px-0 justify-between">
-				<Link href="/" className=" flex shrink-0 px-5">
+		<nav className="sticky top-0 z-40 h-18 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+			<div className="flex h-full py-4 items-center gap-2 px-2  justify-between">
+				<Link href="/" className=" flex shrink-0">
 					<Image
 					width={100}
 					height={100}
 					src='/assets/penny-plan-trans.png'
 					alt=""
-					className="w-full h-full"
+					className="w-auto h-8"
 					/>
 				</Link>
-				<div className="flex h-full w-full justify-end  items-center space-x-4">
+				<div className="flex h-full  items-center space-x-0 md:space-x-4">
 					{navItems.map((link, i) => (
 						<Link key={i} href={link.href} className="text-base hover:text-foreground">
 						{link.name}
@@ -33,17 +33,17 @@ export async function Navbar() {
 					))}
 					{user ? (
 					<>
-					<Button asChild className="w-full rounded-lg md:w-32">
+					<Button asChild className="w-auto rounded-lg md:w-32">
 						<Link href={"/dashboard"}>Dashboard</Link>
 						</Button>
 						{user && <ProfileButton session={session} />}
 					</>
 						) : (
 					<>
-					<Button asChild variant='outline' size='lg' className="w-full rounded-lg lg:w-32">
+					<Button asChild variant='outline' size='lg' className="w-auto rounded-lg lg:w-32">
 						<Link href="/onboarding">Sign Up</Link>
 						</Button>
-						<Button asChild className="w-full rounded-lg lg:w-32">
+						<Button asChild className="w-auto rounded-lg lg:w-32">
 							<Link href="/login">Login</Link>
 						</Button>
 						</>

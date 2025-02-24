@@ -93,9 +93,9 @@ export function GoalsTable({goals, className}: {goals: Goal[]; className?:string
 
   
   return (
-    <div className="px-6 md:px-0">
-      <Card className={cn("w-full overflow-hidden", className)}>
-      <Table>
+    <>
+      <Card className={cn("max-w-full overflow-x-auto rounded-xl", className)}>
+      <Table className="overflow-x-auto">
         <TableHeader>
           <TableRow>
             <TableHead>Goal Title</TableHead>
@@ -110,12 +110,12 @@ export function GoalsTable({goals, className}: {goals: Goal[]; className?:string
         <TableBody>
           {paginatedGoals.map((goal) => (
             <TableRow key={goal.id}>
-              <TableCell>{goal.title}</TableCell>
-              <TableCell>{goal.category}</TableCell>
+              <TableCell className="truncate max-w-[150px]">{goal.title}</TableCell>
+              <TableCell className="truncate">{goal.category}</TableCell>
               <TableCell>
                 <div className="flex items-center space-x-2">
-                  <Progress value={goal.progress} className="w-[60px]" />
-                  <span>{goal.progress}</span>
+                  <Progress value={goal.progress} className="w-full  md:w-[60px]" />
+                  <span className=" truncate">{goal.progress}</span>
                 </div>
               </TableCell>
               <TableCell>{goal.startDate}</TableCell>
@@ -141,7 +141,7 @@ export function GoalsTable({goals, className}: {goals: Goal[]; className?:string
         </TableBody>
       </Table>
       </Card>
-      <div className="flex items-center justify-end space-x-2 py-4">
+      <div className="flex items-center justify-center md:justify-end space-x-2 py-4 max-w-full">
         <Button
           variant="outline"
           size="sm"
@@ -180,24 +180,24 @@ export function GoalsTable({goals, className}: {goals: Goal[]; className?:string
       </div>
       {viewModal && selectedGoal && (
         <Dialog open={viewModal} onOpenChange={closeModals} >
-          <DialogContent>
+          <DialogContent className="max-w-full">
             <DialogHeader>
               <DialogTitle>View Goal</DialogTitle>
             </DialogHeader>
-            <p>Total Budget: {selectedGoal.totalBudget}</p>
-            <p>Total Spending Limit: {selectedGoal.limit}</p>
-            <p>Title: {selectedGoal.title}</p>
-            <p>Category: {selectedGoal.category}</p>
-            <p>Progress: {selectedGoal.progress}%</p>
-            <p>Start Date: {selectedGoal.startDate}</p>
-            <p>Target Date: {selectedGoal.targetDate}</p>
-            <p>Status: {selectedGoal.status}</p>
+            <p className="max-w-full truncate">Total Budget: {selectedGoal.totalBudget}</p>
+            <p className="max-w-full truncate">Total Spending Limit: {selectedGoal.limit}</p>
+            <p className="max-w-full truncate">Title: {selectedGoal.title}</p>
+            <p className="max-w-full truncate">Category: {selectedGoal.category}</p>
+            <p className="max-w-full truncate">Progress: {selectedGoal.progress}%</p>
+            <p className="max-w-full truncate">Start Date: {selectedGoal.startDate}</p>
+            <p className="max-w-full truncate">Target Date: {selectedGoal.targetDate}</p>
+            <p className="max-w-full truncate">Status: {selectedGoal.status}</p>
           </DialogContent>
         </Dialog>
       )}
        {editModal && selectedGoal && (
         <Dialog open={editModal} onOpenChange={closeModals}>
-          <DialogContent>
+          <DialogContent className="max-w-full">
             <DialogHeader>
               <DialogTitle>Edit Goal</DialogTitle>
             </DialogHeader>
@@ -226,7 +226,7 @@ export function GoalsTable({goals, className}: {goals: Goal[]; className?:string
                 </div>
               </div>
               {editModal ? (
-              <Button type="submit" className="mt-4" >
+              <Button type="submit" className="mt-4 max-w-full" >
                 {isPending? <LoaderCircle className="animate-spin h-4 w-4" /> : "Save Changes"}
               </Button>
               ): (
@@ -237,7 +237,7 @@ export function GoalsTable({goals, className}: {goals: Goal[]; className?:string
           </DialogContent>
         </Dialog>
       )}
-    </div>
+      </>
   )
 }
 
