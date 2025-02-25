@@ -49,7 +49,7 @@ jobs:
          run: |
            echo "VAPID_PUBLIC_KEY=${{ secrets.VAPID_PUBLIC_KEY }}" >> $GITHUB_ENV
            echo "VAPID_PRIVATE_KEY=${{ secrets.VAPID_PRIVATE_KEY }}" >> $GITHUB_ENV
-           echo "LIVE_DATABASE_URL=${{ secrets.DATABASE_URL }}" >> $GITHUB_ENV
+           echo "LIVE_DATABASE_URL=${{ secrets.LIVE_DATABASE_URL }}" >> $GITHUB_ENV
            echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" >> $GITHUB_ENV
 
        - name: Install dependencies
@@ -74,7 +74,7 @@ jobs:
          run: |
            echo "VAPID_PUBLIC_KEY=${{ secrets.VAPID_PUBLIC_KEY }}" >> $GITHUB_ENV
            echo "VAPID_PRIVATE_KEY=${{ secrets.VAPID_PRIVATE_KEY }}" >> $GITHUB_ENV
-           echo "LIVE_DATABASE_URL=${{ secrets.DATABASE_URL }}" >> $GITHUB_ENV
+           echo "LIVE_DATABASE_URL=${{ secrets.LIVE_DATABASE_URL }}" >> $GITHUB_ENV
            echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" >> $GITHUB_ENV
 
        - name: Install dependencies
