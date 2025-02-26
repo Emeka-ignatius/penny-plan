@@ -18,6 +18,7 @@ const eslintConfig = [
        "@typescript-eslint/no-unused-expressions": "off",
        "@typescript-eslint/no-explicit-any": "off",
        "react/no-unescaped-entities": "off",
+       "prefer-const": "off",
 
     },
   },
