@@ -25,8 +25,10 @@ export async function getRecentActivities() {
         action: string;
         details: string;
         timestamp: Date;
+        id: string;
         user?: { name: string | null };
     }) => ({
+        id: activity.id,
         user: activity.user?.name || 'Unknown User' ,
         description: `${activity.action} ${activity.details}`,
         date: activity.timestamp.toISOString().split("T")[0],

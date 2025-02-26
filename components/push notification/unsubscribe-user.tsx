@@ -28,9 +28,12 @@ export default async  function unsubscribeUser() {
                 headers: { "Content-Type": "application/json" },
             });
             console.log("Subscription removed from server.");
+
+            localStorage.removeItem("pushSubscribed");
         }
       } catch (error) {
         console.error("Error unsubscribing from notifications:", error);
+        throw error;
       }
       
 }

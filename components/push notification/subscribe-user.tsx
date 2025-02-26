@@ -1,5 +1,5 @@
 
-export default async function subscribeUser(userId: string) {
+export default async function   subscribeUser(userId: string) {
  if(!("serviceWorker" in navigator) || !("PushManager" in window)){
     console.error("Push notifications are not supported in this browser.");
       return;
@@ -26,9 +26,14 @@ export default async function subscribeUser(userId: string) {
         headers: {"Content-Type" : "application/json"},
     });
 
-    const result = await response.json();
-    console.log("Subscription response:", result);
+    if(response.ok) {
+      const result = await response.json();
+      console.log("Subscription response:", result);
+    } else {
+      console.error("Failed to save subscription on server:", await response.text());
+    }
  } catch (error) {
     console.error("Error subscribing to notifications:", error);
+    throw error;
   }
 }

@@ -147,6 +147,8 @@ model PushSubscription {
   notificationFrequency String @default("daily")
   reminderDay          Int?
   createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt 
+  lastActive    DateTime?
 }
 enum Role {
   USER
