@@ -177,7 +177,7 @@ export async function sendEndOfTheMonthNotifications() {
           data: {
             url: "https://www.pennyplan.com.ng/expenses"
           },
-          timestamp: new Date("2025-02-28T11:00:00Z").toISOString(),
+          timestamp: new Date("2025-02-28T13:00:00Z").toISOString(),
         });
   
         for (const user of users) {
