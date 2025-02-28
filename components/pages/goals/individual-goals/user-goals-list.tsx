@@ -13,7 +13,7 @@ import { FaBackward } from "react-icons/fa6";
 
 type Goal = {
   totalBudget: number
-  status: Status
+  status: Status | string
   name?: string;
   id: string
   limit: number

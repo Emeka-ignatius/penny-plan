@@ -1,5 +1,6 @@
 'use server'
 import { Budget, PrismaClient, Status } from "@prisma/client";
+import { format } from "date-fns";
 
 const prisma = new PrismaClient();
 
@@ -39,6 +40,23 @@ endDate   : string;
     return { success: false, message: "Failed to create budget.", error }
   }
 }
+function calculateBudgetStatusAndProgress(budget: Budget, totalExpenses: number): {status: string, progress: number} {
+  let status = budget.status;
+
+  if(totalExpenses === 0) {
+    status = "Pending";
+  } else if (budget.remainingLimit === 0 || new Date() >=new Date(budget.endDate)) {
+    status = "Completed";
+  } else {
+    status = "Ongoing";
+  }
+
+  let progress = 0;
+  if(status !== "Pending" && budget.limit > 0) {
+    progress = Math.min(100, Math.round((totalExpenses / budget.limit) * 100));
+  }
+  return { status, progress};
+}
 export async function fetchRecentBudgets(userId: string) {
   try {
     const budgets = await prisma.budget.findMany({
@@ -51,42 +69,26 @@ export async function fetchRecentBudgets(userId: string) {
         }}},
     });
 
-    return budgets.map((budget) => {
+    return budgets.map((budget: Budget & {expenses: {amount: number; isDeleted: boolean} []}) => {
       const totalExpenses = budget.expenses.reduce((sum, expense) => sum + expense.amount, 0);
-
-      let status = budget.status;
-      if(totalExpenses === 0) {
-        status = 'Pending';
-      } else if (budget.remainingLimit === 0 || new Date() >= new Date(budget.endDate)){
-        status = 'Completed';
-      } else {
-        status = 'Ongoing'
-      }
-
-      let progress = 0
-      if(status !== 'Pending' && budget.totalAmount > 0) {
-        progress = Math.min(
-          100,
-          Math.round(((budget.totalAmount - budget.remainingLimit) / budget.totalAmount) * 100)
-        )
-      }
+      const {status, progress} = calculateBudgetStatusAndProgress(budget as Budget, totalExpenses);
+      
       return {
-
         id: budget.id,
         title: budget.name,
         category: budget.title,
         targetAmount: budget.limit,
         currentAmount: budget.totalAmount,
         amountLeft: budget.remainingLimit,
-        deadline: budget.endDate.toISOString().split("T")[0],
+        deadline: format(budget.endDate, "yyyy-MM-dd"),
         progress,
-        status
-      }
+        status,
+      };
 
     });
   } catch (error ) {
   console.error("Error fetching recent budgets:", error);
-  return [];
+  throw new Error("Failed to fetch recent budgets: " + (error instanceof Error ? error.message : String(error)));
   }
 }
 export async function  fetchGoalsTableData(
@@ -100,28 +102,10 @@ export async function  fetchGoalsTableData(
       include: {expenses: {where: {isDeleted: false}}},
     });
 
-    return budgets.map((budget) => {
+    return budgets.map((budget: Budget & {expenses: {amount: number; isDeleted: boolean}[]}) => {
       const totalExpenses = budget.expenses.reduce((sum, expense) => sum + expense.amount, 0);
-
-      let status = budget.status;
-      if(status !== 'Completed') {
-
-        if(totalExpenses === 0) {
-          status = 'Pending';
-        } else if (budget.remainingLimit === 0 || new Date() >= new Date(budget.endDate)){
-          status = 'Completed';
-        } else {
-          status = 'Ongoing'
-        }
-      }
-
-      let progress = 0
-      if( totalExpenses > 0 && status !== 'Pending' && budget.totalAmount > 0) {
-        progress = Math.min(
-          100,
-          Math.round(((budget.totalAmount - budget.remainingLimit) / budget.totalAmount) * 100)
-        )
-      }
+      const {status, progress} = calculateBudgetStatusAndProgress(budget as Budget, totalExpenses);
+    
       return {
       id: budget.id,
       totalBudget: budget.totalAmount, 
@@ -129,14 +113,14 @@ export async function  fetchGoalsTableData(
       title: budget.name,
       category: budget.title,
       progress,
-      startDate: budget.startDate.toISOString().split("T")[0],
-      targetDate: budget.endDate.toISOString().split("T")[0],
-      status
+      startDate: format(budget.startDate, "yyyy-MM-dd"),
+      targetDate: format(budget.endDate, "yyyy-MM-dd"),
+      status,
       };
     });
   } catch (error) {
     console.error("Error fetching table data:", error);
-    return [];
+    throw new Error("Failed to fetch table data: " + (error instanceof Error ? error.message : String(error)));
   }
 }
 export async function  updateBudget(data: Partial<Budget>): Promise< {
@@ -227,16 +211,16 @@ export async function updateBudgetLimit(budgetId: string, expenseAmount: number)
 
     const {limit, remainingLimit, expenses, status, endDate } = budget;
 
-    const validExpenses = expenses.filter((expense) => !expense.isDeleted && expense.amount !== expenseAmount);
+    // const validExpenses = expenses.filter((expense) => !expense.isDeleted && expense.amount !== expenseAmount);
 
       // Calculate total expenses excluding the new expense
-      const existingExpenses = validExpenses.reduce((sum, expense) => sum + expense.amount, 0);
-      console.log("Filtered Existing Expenses:", existingExpenses);
+      // const existingExpenses = validExpenses.reduce((sum, expense) => sum + expense.amount, 0);
+      // console.log("Filtered Existing Expenses:", existingExpenses);
 
       // Calculate new total expenses including the new expense amount
-      const totalExpenses = existingExpenses + expenseAmount;
-      console.log("Expense Amount:", expenseAmount);
-      console.log("Total Expenses (Including New):", totalExpenses);
+      const totalExpenses = expenses.reduce((sum, expense) => sum + expense.amount, 0) + expenseAmount;
+    console.log("Total Expenses (Including New):", totalExpenses);
+
 
       // Calculate new remaining limit
       const newRemainingLimit = Math.max(0, limit - totalExpenses);
@@ -244,7 +228,7 @@ export async function updateBudgetLimit(budgetId: string, expenseAmount: number)
       console.log("New Remaining Limit:", newRemainingLimit);
     
     let updatedStatus = status;
-    if (existingExpenses === 0) {
+    if (totalExpenses === 0) {
       updatedStatus = "Pending";
     } else if (newRemainingLimit === 0 || new Date() >= new Date(endDate)) {
       updatedStatus = "Completed";
@@ -273,6 +257,8 @@ export async function updateBudgetLimit(budgetId: string, expenseAmount: number)
    catch (error) {
     console.error("Error updating budget limit:", error);
     return { success: false, error: "Failed to update budget limit" };
+  } finally{
+    await prisma.$disconnect();
   }
 }
 
@@ -357,3 +343,41 @@ export async function fetchRemainingBudget(categoryId: string) {
     return { success: false, error: "An error occurred while fetching budget data" };
   }
 }
+
+
+// const transportBudget = await prisma.budget.findFirst({
+//   where: { userId: "cm73kn3yi0001js03ogzvgdd5", title: "Transport" },
+//   include: { expenses: { where: { isDeleted: false } } },
+// });
+
+// if (transportBudget) {
+//   const totalExpenses = transportBudget.expenses.reduce((sum, expense) => sum + expense.amount, 0);
+//   console.log({
+//     totalAmount: transportBudget.totalAmount,
+//     limit: transportBudget.limit,
+//     remainingLimit: transportBudget.remainingLimit,
+//     totalExpenses,
+//     progress: Math.round((totalExpenses / transportBudget.limit) * 100) || 0,
+//   });
+// }
+
+async function fixRemainingLimits() {
+  const budgets = await prisma.budget.findMany({
+    include: { expenses: { where: { isDeleted: false } } },
+  });
+
+  for (const budget of budgets) {
+    const totalExpenses = budget.expenses.reduce((sum, expense) => sum + expense.amount, 0);
+    const newRemainingLimit = Math.max(0, budget.limit - totalExpenses);
+
+    if (newRemainingLimit !== budget.remainingLimit) {
+      await prisma.budget.update({
+        where: { id: budget.id },
+        data: { remainingLimit: newRemainingLimit },
+      });
+      console.log(`Updated ${budget.title} remainingLimit to ${newRemainingLimit}`);
+    }
+  }
+}
+
+fixRemainingLimits().then(() => prisma.$disconnect());

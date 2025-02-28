@@ -13,7 +13,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table"
-import { ArrowUpDown, Bike, Car, ChevronDown, Film, HeartPulse, MoreHorizontal, MoreVertical, PieChart, Plane, ShoppingCart, Wallet, Zap } from 'lucide-react'
+import { ArrowUpDown, Bike, Car, ChevronDown, Film, HeartPulse, MoreHorizontal, MoreVertical, PieChart, Plane, ShoppingBag, ShoppingCart, ShoppingCartIcon, Wallet, Zap } from 'lucide-react'
 import { useEffect, useState } from "react"
 
 import { fetchRecentExpenses } from "@/actions/expenses"
@@ -47,7 +47,6 @@ import {
 } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 
 
 export type Expense = {
@@ -141,8 +140,6 @@ export const columns: ColumnDef<Expense>[] = [
 function getCategoryIcon(category: string) {
   const normalizedCategory = category.toLowerCase();
   switch (normalizedCategory) {
-    case "purchase":
-      return <ShoppingCart className="h-4 w-4" />;
     case "grocery":
       return <ShoppingCart className="h-4 w-4" />;
     case "travel":
@@ -161,6 +158,10 @@ function getCategoryIcon(category: string) {
       return <Wallet className="h-4 w-4" />;
     case "feeding":
       return <PieChart className="h-4 w-4" />;
+    case "withdrawal":
+      return <Wallet className="h-4 w-4" />;
+    case "purchase":
+      return <ShoppingBag className="h-4 w-4" />;
     default:
       return <MoreVertical className="h-4 w-4" />;
   }

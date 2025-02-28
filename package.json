@@ -11,7 +11,9 @@
     "postinstall": "prisma generate",
     "send-push-notifications": "tsx scripts/send-push-notifications.ts",
     "notify-inactive-budgets": "tsx scripts/notify-inactive-budgets.ts",
-    "notify-fast-spending": "tsx scripts/notify-fast-spending.ts"
+    "notify-fast-spending": "tsx scripts/notify-fast-spending.ts",
+    "notify-month-end": "tsx scripts/notify-month-end.ts",
+    "check-completed-budgets": "tsx scripts/check-completed-budgets.ts"
   },
   "prisma": {
     "seed": "ts-node app/prisma/seed.js"

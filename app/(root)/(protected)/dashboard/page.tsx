@@ -5,6 +5,7 @@ import { DashboardShell } from "@/components/pages/dashboard/dashboard"
 import { ExpenseList } from "@/components/pages/dashboard/expense-list"
 import { RecentGoalsTable } from "@/components/pages/dashboard/recent-goal-table"
 import { UserGoalsOverview } from "@/components/pages/goals/individual-goals/user-goals-overview"
+import { TrendInsightsTable } from "@/components/pages/trends/trend-insights-table"
 import { DashboardHeader } from "@/components/shared/dashboard-header"
 import { Notification } from "@/components/shared/notification"
 import { Metadata } from "next"
@@ -34,6 +35,7 @@ export default async function DashboardPage() {
         <ExpenseList className="col-span-full md:col-span-1 lg:col-span-4"  userId={userId}/>
         <Analytics className="col-span-full md:col-span-1 lg:col-span-4" />
       </div>
+      
       <Notification />
     </DashboardShell>
   )

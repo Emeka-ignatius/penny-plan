@@ -180,7 +180,7 @@ export function GoalsTable({goals, className}: {goals: Goal[]; className?:string
       </div>
       {viewModal && selectedGoal && (
         <Dialog open={viewModal} onOpenChange={closeModals} >
-          <DialogContent className="max-w-full">
+          <DialogContent className="w-full">
             <DialogHeader>
               <DialogTitle>View Goal</DialogTitle>
             </DialogHeader>
@@ -197,7 +197,7 @@ export function GoalsTable({goals, className}: {goals: Goal[]; className?:string
       )}
        {editModal && selectedGoal && (
         <Dialog open={editModal} onOpenChange={closeModals}>
-          <DialogContent className="max-w-full">
+          <DialogContent className="w-full">
             <DialogHeader>
               <DialogTitle>Edit Goal</DialogTitle>
             </DialogHeader>

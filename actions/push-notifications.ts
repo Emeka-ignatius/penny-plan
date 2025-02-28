@@ -16,22 +16,22 @@ const prisma = new PrismaClient()
 // const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!;
 // const VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY!;
 
-console.log("VAPID_PUBLIC_KEY:", process.env.VAPID_PUBLIC_KEY);
-console.log("VAPID_PRIVATE_KEY:", process.env.VAPID_PRIVATE_KEY);
-
-// console.log("VAPID_PUBLIC_KEY:", process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!);
+// console.log("VAPID_PUBLIC_KEY:", process.env.VAPID_PUBLIC_KEY);
 // console.log("VAPID_PRIVATE_KEY:", process.env.VAPID_PRIVATE_KEY);
 
-webpush.setVapidDetails(
-  `mailto:info@websync.com.ng`,
-  process.env.VAPID_PUBLIC_KEY!,
-  process.env.VAPID_PRIVATE_KEY!
-);
+console.log("VAPID_PUBLIC_KEY:", process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!);
+console.log("VAPID_PRIVATE_KEY:", process.env.VAPID_PRIVATE_KEY);
+
 // webpush.setVapidDetails(
 //   `mailto:info@websync.com.ng`,
-//   process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
+//   process.env.VAPID_PUBLIC_KEY!,
 //   process.env.VAPID_PRIVATE_KEY!
 // );
+webpush.setVapidDetails(
+  `mailto:info@websync.com.ng`,
+  process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
+  process.env.VAPID_PRIVATE_KEY!
+);
 
 export async function savePushSubscription (userId: string, subscription: {endpoint: string; keys: {auth: string; p256dh: string}}){
     try {
@@ -119,7 +119,65 @@ export async function sendPushNotifications() {
         const payload = JSON.stringify({
           title: "💰 Budget Reminder",
           body: "Don't forget to log your expenses today!",
-          icon: '/assets/penny-plan-favicon.png'
+          icon: '/assets/penny-plan-favicon.png',
+          data: {
+            url: '/expenses'
+          }
+        });
+  
+        for (const user of users) {
+          try {
+            await webpush.sendNotification(
+              {
+                endpoint: user.endpoint,
+                keys: { auth: user.authKey, p256dh: user.p256dhKey },
+              },
+              payload
+            );
+            console.log(`✅ Notification sent to user ${user.userId}`);
+          } catch (err: any) {
+            if(err.statusCode === 410) {
+                console.warn(`❌ Subscription expired for user ${user.userId}. Removing from DB.`)
+                await deletedExpiredSubscription(user.userId);
+            }  else {
+                console.error(`❌ Failed to send notification to user ${user.userId}`, err);
+            }
+          }
+        }
+      } catch (error) {
+        console.error("Error sending push notifications:", error);
+    }
+    }
+export async function sendEndOfTheMonthNotifications() {
+    try {
+        const today = new Date().getDay();
+
+        const users = await prisma.pushSubscription.findMany({
+          where: {isUnsubscribed: false,
+            OR: [
+                {notificationFrequency: "daily"},
+                {notificationFrequency: "weekly", AND: {
+                    reminderDay: today
+                }},
+            ],
+            
+          },
+          select: {userId: true, endpoint: true, authKey: true, p256dhKey: true,},
+        });
+  
+        if(users.length === 0) {
+          console.log("No users to notify");
+          return;
+        }
+  
+        const payload = JSON.stringify({
+          title: "🚨 Stay Financially Conscious with PennyPlan",
+          body: "You’ve just received your monthly salary,log every expense on PennyPlan to stay on track and save more. Be smart with your finances today!",
+          icon:`${process.env.NEXT_PUBLIC_URL}/assets/penny-plan-bg.png`,
+          data: {
+            url: "https://www.pennyplan.com.ng/expenses"
+          },
+          timestamp: new Date("2025-02-28T10:00:00Z").toISOString(),
         });
   
         for (const user of users) {
@@ -236,7 +294,7 @@ export async function sendPushNotifications() {
                             },
                             payload
                         );
-                        console.log(`✅ Notification sent for inactive budget: ${budget.title}`);
+                        console.log(`✅ Notification sent for inactive budget: ${budget.title}, ${budget.userId}`);
                     } catch (error) {
                         console.error(`❌ Failed to send notification for budget: ${budget.title}:`, error);
                     }
@@ -278,7 +336,10 @@ export async function notifyFastSpending() {
                 const payload = JSON.stringify({
                     title: "Spending Alert!",
                     body: `You've spent ${Math.round((spent / budget.limit) * 100)}% of your "${budget.title}" in ${daysElapsed} days. Slow down!`,
-                    icon: '/assets/penny-plan-favicon.png'
+                    icon: '/assets/penny-plan-favicon.png',
+                    data: {
+                        url: "/expenses"
+                    }
                 });
 
                 for (const sub of subscription) {
@@ -295,7 +356,7 @@ export async function notifyFastSpending() {
                         
                        
                     } catch (error) {
-                        console.error(`❌ Failed to send spending alert for budget: ${budget.title} (ID: ${budget.id})`, error);
+                        console.error(`❌ Failed to send spending alert for budget: ${budget.title} (ID: ${budget.id}), ${budget.userId}`, error);
                     }
                 }
             }

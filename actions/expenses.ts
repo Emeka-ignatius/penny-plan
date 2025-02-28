@@ -19,10 +19,11 @@ export async function addExpense(data: {
 	console.log("Incoming data:", data);
 
 	try {
+		const result = await prisma.$transaction(async (tx) => {
 		if(budgetId) {
 			const budget = await prisma.budget.findUnique({
 				where: {id: budgetId},
-				select: {startDate: true, endDate: true},
+				select: {startDate: true, endDate: true, remainingLimit: true},
 			});
 
 			if(!budget){
@@ -37,36 +38,47 @@ export async function addExpense(data: {
 				return { success: false, error: "Transaction date must be within the budget period" };
 			  }
 
+			  if(amount > budget.remainingLimit) {
+				throw new Error("Expense amount exceeds remaining budget limit");
+
+			  }
 		}
 
-		const expense = await prisma.expense.create({
-			data: {
-				id,
-				title,
-				description,
-				category,
-				amount,
-				transactionDate: new Date(transactionDate),
-				user: {connect: {id: userId}},
-				budget: budgetId ? { connect: { id: budgetId } } : undefined,
-				tags: tags && tags.length > 0 
-				? { connect: tags?.map((tag) => ({ id: tag })),
-				}: undefined
-			},
-		});
+		
+			const expense = await tx.expense.create({
+				data: {
+					id,
+					title,
+					description,
+					category,
+					amount,
+					transactionDate: new Date(transactionDate),
+					user: {connect: {id: userId}},
+					budget: budgetId ? { connect: { id: budgetId } } : undefined,
+					tags: tags && tags.length > 0 
+					? { connect: tags?.map((tag) => ({ id: tag })),
+					}: undefined
+				},
+			});
 
-		if(budgetId) {
-			const budgetUpdate = await updateBudgetLimit(budgetId, amount);
-			if (!budgetUpdate.success) {
-				console.error("Failed to update budget limit:", budgetUpdate.error);
-				return { success: false, error: "Failed to update budget limit" };
+			if(budgetId) {
+				const budgetUpdate = await updateBudgetLimit(budgetId, amount);
+				if (!budgetUpdate.success) {
+					console.error("Failed to update budget limit:", budgetUpdate.error);
+					return { success: false, error: "Failed to update budget limit" };
+				}
 			}
-		}
-
-		return { success: true, expense };
+	
+			return { success: true, expense };
+		},
+		{timeout: 15000}
+	);
+		return result;
 	} catch (error) {
 		console.error("Error creating expense:", error instanceof Error ? error.message : error);
 		return { success: false, error: "Failed to create expense" };
+	} finally{
+		await prisma.$disconnect();
 	}
 }
 export async function fetchRecentExpenses(userId: string) {
@@ -74,6 +86,7 @@ export async function fetchRecentExpenses(userId: string) {
 		return await prisma.expense.findMany({
 			where: { userId, isDeleted: false },
 			orderBy: { date: "desc" },
+			include: {budget: true}
 		});
 	} catch (error) {
 		console.error("Error fetching recent expenses:", error);

@@ -14,7 +14,7 @@ export async function testCronJob() {
             data: { status: 'Completed' },
         });
 
-        console.log("Updated budget to completed.");
+        console.log(`Updated budget to completed.`);
         return "Test successful!";
     } catch (error) {
         console.error("Error updating budget:", error);
