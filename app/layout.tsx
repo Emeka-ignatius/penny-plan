@@ -39,27 +39,28 @@ export default async function RootLayout({
 
   return (
     <SessionProvider session={session}>
-    <html lang="en">
-      <body className={`${inter.className} ${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
+      <html lang="en">
+        <body
+          className={`${inter.className} ${geistSans.variable} ${geistMono.variable} antialiased`}
         >
-          
-          <div className="relative  flex min-h-screen flex-col">
-            <NextTopLoader color="#ffffff"   showSpinner={false} />
-            <Analytics/> 
-            <Navbar/>
-            <div className="flex-1 max-w-full">{children}</div>
-            <Toaster richColors />
-            <Footer />
-          </div>
-        </ThemeProvider>
-      </body>
-    </html>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <div className="relative  flex min-h-screen flex-col">
+              <NextTopLoader color="#C2410C" showSpinner={false} />
+              <Analytics />
+              <Navbar />
+              <div className="flex-1 max-w-full">{children}</div>
+              <Toaster richColors />
+              <Footer />
+            </div>
+          </ThemeProvider>
+        </body>
+      </html>
     </SessionProvider>
-  )
+  );
 }
 
