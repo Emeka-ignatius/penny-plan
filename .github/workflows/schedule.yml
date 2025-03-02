@@ -5,7 +5,7 @@ on:
     - cron: "0 */3 * * *"  # Runs every 3 hour (for daily notifications)
     - cron: "0 */6 * * *"  # Runs every 6 hours (for fast spending alerts)
     - cron: "0 0 * * *"  # Runs every 24 hours (for inactive budgets)
-    - cron: "0 13 * * *"   # Runs at 2 pm WAT (for month-end notifications)
+    - cron: "0 9 * * *"   # Runs at 10 am WAT (for new-month notifications)
     - cron: "0 0 * * *"   # Runs daily at midnight UTC (for checking completed budgets, can adjust to e.g., "0 * * * *" for hourly)
 
   
@@ -85,9 +85,9 @@ jobs:
 
        - name: Notify Inactive Budgets
          run: npm run notify-inactive-budgets
-   notify-month-end:
+   notify-new-month:
      runs-on: ubuntu-latest
-     if: github.event.schedule == '0 13 * * *'  # 2pm 
+     if: github.event.schedule == '0 9 * * *'  # 10amWAT 
      steps:
        - name: Checkout repository
          uses: actions/checkout@v3
@@ -107,8 +107,8 @@ jobs:
        - name: Install dependencies
          run: npm install
 
-       - name: Notify month end users
-         run: npm run notify-month-end
+       - name: Notify new month users
+         run: npm run notify-new-month
 
    check-completed-budgets:
     runs-on: ubuntu-latest

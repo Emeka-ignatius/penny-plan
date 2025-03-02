@@ -121,7 +121,7 @@ export async function sendPushNotifications() {
           body: "Don't forget to log your expenses today!",
           icon: '/assets/penny-plan-favicon.png',
           data: {
-            url: '/expenses'
+            url: 'https://www.pennyplan.com.ng/expenses'
           }
         });
   
@@ -148,7 +148,7 @@ export async function sendPushNotifications() {
         console.error("Error sending push notifications:", error);
     }
     }
-export async function sendEndOfTheMonthNotifications() {
+export async function sendNewMonthNotifications() {
     try {
         const today = new Date().getDay();
 
@@ -171,13 +171,13 @@ export async function sendEndOfTheMonthNotifications() {
         }
   
         const payload = JSON.stringify({
-          title: "🚨 Stay Financially Conscious with PennyPlan",
-          body: "You’ve just received your monthly salary,log every expense on PennyPlan to stay on track and save more. Be smart with your finances today!",
-          icon:`${process.env.NEXT_PUBLIC_URL}/assets/penny-plan-bg.png`,
+          title: "🌟 Welcome to a New Month! 🎉",
+          body: "A fresh month brings new opportunities, new goals, and new achievements. Stay positive, stay focused, and make this month amazing! 💪✨",
+          icon:`/assets/penny-plan-favicon.png`,
           data: {
-            url: "https://www.pennyplan.com.ng/expenses"
+            url: "https://www.pennyplan.com.ng/goals"
           },
-          timestamp: new Date(new Date().setUTCHours(13, 0, 0, 0)).toISOString(),
+          timestamp: new Date(new Date().setUTCHours(9, 0, 0, 0)).toISOString(),
         });
   
         for (const user of users) {
@@ -189,7 +189,7 @@ export async function sendEndOfTheMonthNotifications() {
               },
               payload
             );
-            console.log(`✅ Notification sent to user ${user.userId}`);
+            console.log(`✅ New month notification sent to user  ${user.userId}`);
           } catch (err: any) {
             if(err.statusCode === 410) {
                 console.warn(`❌ Subscription expired for user ${user.userId}. Removing from DB.`)
@@ -202,7 +202,62 @@ export async function sendEndOfTheMonthNotifications() {
       } catch (error) {
         console.error("Error sending push notifications:", error);
     }
-    }
+}
+// export async function sendEndOfTheMonthNotifications() {
+//     try {
+//         const today = new Date().getDay();
+
+//         const users = await prisma.pushSubscription.findMany({
+//           where: {isUnsubscribed: false,
+//             OR: [
+//                 {notificationFrequency: "daily"},
+//                 {notificationFrequency: "weekly", AND: {
+//                     reminderDay: today
+//                 }},
+//             ],
+            
+//           },
+//           select: {userId: true, endpoint: true, authKey: true, p256dhKey: true,},
+//         });
+  
+//         if(users.length === 0) {
+//           console.log("No users to notify");
+//           return;
+//         }
+  
+//         const payload = JSON.stringify({
+//           title: "🚨 Stay Financially Conscious with PennyPlan",
+//           body: "You’ve just received your monthly salary,log every expense on PennyPlan to stay on track and save more. Be smart with your finances today!",
+//           icon:`${process.env.NEXT_PUBLIC_URL}/assets/penny-plan-bg.png`,
+//           data: {
+//             url: "https://www.pennyplan.com.ng/expenses"
+//           },
+//           timestamp: new Date(new Date().setUTCHours(13, 0, 0, 0)).toISOString(),
+//         });
+  
+//         for (const user of users) {
+//           try {
+//             await webpush.sendNotification(
+//               {
+//                 endpoint: user.endpoint,
+//                 keys: { auth: user.authKey, p256dh: user.p256dhKey },
+//               },
+//               payload
+//             );
+//             console.log(`✅ Notification sent to user ${user.userId}`);
+//           } catch (err: any) {
+//             if(err.statusCode === 410) {
+//                 console.warn(`❌ Subscription expired for user ${user.userId}. Removing from DB.`)
+//                 await deletedExpiredSubscription(user.userId);
+//             }  else {
+//                 console.error(`❌ Failed to send notification to user ${user.userId}`, err);
+//             }
+//           }
+//         }
+//       } catch (error) {
+//         console.error("Error sending push notifications:", error);
+//     }
+// }
 
     // export async function sendValNotifications() {
     //     try {
