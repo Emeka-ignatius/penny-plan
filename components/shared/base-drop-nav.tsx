@@ -20,7 +20,7 @@ export default function BaseDropNav({
     pathName === "/settings",
   ];
 
-  const closeNav = pathName === "/";
+//   const closeNav = pathName === "/";
 
   const onClickOpen = () => {
     setIsOpen(true);
@@ -41,7 +41,7 @@ export default function BaseDropNav({
         <ChevronDown />
       </div>
       <div
-        className={`absolute top-0 w-full rounded-b-[10px] left-0 bg-secondary overflow-clip ${isOpen || closeNav ? " h-[300px] " : "  h-0 "} `}
+        className={`absolute top-0 w-full rounded-b-[10px] left-0 bg-secondary overflow-clip ${isOpen  ? " h-[300px] " : "  h-0 "} `}
       >
         <div className=" pl-[30px] pt-[20px] absolute ">
           <Link href="/" className=" flex shrink-0">

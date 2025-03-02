@@ -72,88 +72,87 @@ export default function LoginForm() {
     
   return (
     <div className="space-y-6">
-        <Form {...form}>
-            <form 
-            onSubmit={form.handleSubmit(( onSubmit))}
-            className='space-y-4'
-            >
-                <FormField
-                control={form.control}
-                name='email'
-                render={({ field }) => (
-                    <FormItem>
-                    <FormLabel>Email</FormLabel>
-                    <FormControl>
-                        <Input
-                        {...field}
-                        disabled={isPending}
-                        placeholder='email@example.com'
-                        type='email'
-                        />
-                    </FormControl>
-                    <FormMessage/>
-                    </FormItem>
-                )}
-                />
-                <FormField
-                control={form.control}
-                name='password'
-                render={({ field }) => (
-                    <FormItem>
-                    <FormLabel>Password</FormLabel>
-                    <FormControl>
-                        <div className='relative flex items-center mt-2'>
-                        <Input
-                        {...field}
-                        disabled={isPending}
-                        placeholder='Enter a secure password'
-                        type={showPassword ? 'text' : 'password'}
-                        />
-                        <Button type='button'
-                        variant='ghost'
-                        size='sm'
-                        className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                        onClick={() => togglePassword('password')}
-                        >
-                            {showPassword ? (
-                                <EyeOff className='h-4 w-4 text-muted-foreground'/>
-                            ): (
-                                <Eye className='h-4 w-4 text-muted-foreground'/>
-                            )}
-                        </Button>
-                        </div>
-                    </FormControl>
-                    <Button asChild size="sm" variant="link" className='px-0 font-normal'>
-                        <Link href='reset'>
-                        Forgot password?
-                        </Link>
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Email</FormLabel>
+                <FormControl>
+                  <Input
+                    {...field}
+                    disabled={isPending}
+                    placeholder="email@example.com"
+                    type="email"
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="password"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Password</FormLabel>
+                <FormControl>
+                  <div className="relative flex items-center mt-2">
+                    <Input
+                      {...field}
+                      disabled={isPending}
+                      placeholder="Enter a secure password"
+                      type={showPassword ? "text" : "password"}
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                      onClick={() => togglePassword("password")}
+                    >
+                      {showPassword ? (
+                        <EyeOff className="h-4 w-4 text-muted-foreground" />
+                      ) : (
+                        <Eye className="h-4 w-4 text-muted-foreground" />
+                      )}
                     </Button>
-                    <FormMessage/>
-                    </FormItem>
-                )}
-                />
-                <FormError className='w-full' message={error || urlError}/>
-                <FormSuccess message={success}/>
-                <Button 
-                type='submit'
-                className='w-full '
-                disabled={isPending}
+                  </div>
+                </FormControl>
+                <Button
+                  asChild
+                  size="sm"
+                  variant="link"
+                  className="px-0 font-normal"
                 >
-                    {isPending && (
-                        <Icons.spinner className='mr-2 h-4 w-4 animate-spin'/>
-                    )}
-                
-                {`Login`}
+                  <Link href="reset">Forgot password?</Link>
                 </Button>
-                <Button variant='link' asChild size='sm' className='font-normal w-full'>
-                    <Link href='/onboarding'>
-                    {`Don't have an account? Sign-Up`}
-                    </Link>
-                </Button>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormError className="w-full" message={error || urlError} />
+          <FormSuccess message={success} />
+          <Button type="submit" className="w-full " disabled={isPending}>
+            {isPending && (
+              <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />
+            )}
 
-            </form>
-        </Form>
-        <div className="relative">
+            {isPending ? "Logging In" : "Login"}
+          </Button>
+          <Button
+            variant="link"
+            asChild
+            size="sm"
+            className="font-normal w-full"
+          >
+            <Link href="/onboarding">{`Don't have an account? Sign-Up`}</Link>
+          </Button>
+        </form>
+      </Form>
+      <div className="relative">
         <div className="absolute inset-0 flex items-center">
           <span className="w-full border-t" />
         </div>
@@ -163,7 +162,7 @@ export default function LoginForm() {
           </span>
         </div>
       </div>
-                <Social/>
+      <Social />
     </div>
-  )
+  );
 }

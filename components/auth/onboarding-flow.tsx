@@ -15,11 +15,14 @@ export function OnboardingFlow() {
   const prevStep = () => setCurrentStep((prev) => Math.max(prev - 1, 0))
 
   return (
-    <Card className="w-[400px]">
+    <Card className="">
       <CardHeader>
-        <CardTitle className="text-center mx-auto">{steps[currentStep]}</CardTitle>
+        <CardTitle className="text-center mx-auto">
+          {steps[currentStep]}
+        </CardTitle>
         <CardDescription className="text-center mx-auto">
-          {currentStep === 0 && "Track your expenses effortlessly with Penny Plan"}
+          {currentStep === 0 &&
+            "Track your expenses effortlessly with Penny Plan"}
           {currentStep === 1 && "Create your account to get started"}
           {currentStep === 2 && "Set your preferences"}
         </CardDescription>
@@ -27,7 +30,9 @@ export function OnboardingFlow() {
       <CardContent>
         {currentStep === 0 && (
           <div className="text-start">
-            <p className="mb-4">Welcome to PennyPlan, your personal expense tracking assistant.</p>
+            <p className="mb-4">
+              Welcome to PennyPlan, your personal expense tracking assistant.
+            </p>
             <p>With Penny Plan, you can:</p>
             <ul className="list-disc list-inside text-left mt-2">
               <li>Easily log your daily expenses</li>
@@ -52,12 +57,15 @@ export function OnboardingFlow() {
           </Button>
         )}
         {currentStep === steps.length - 1 && (
-          <Button onClick={() => console.log("Finish onboarding")} className="ml-auto">
+          <Button
+            onClick={() => console.log("Finish onboarding")}
+            className="ml-auto"
+          >
             Finish
           </Button>
         )}
       </CardFooter>
     </Card>
-  )
+  );
 }
 
