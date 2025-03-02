@@ -5,9 +5,9 @@ import React from 'react'
 export default function Auth() {
   return (
     <div>
-        <MaxWidthWrapper className='w-full justify-center   grid items-center min-h-screen'>
-        <OnboardingFlow/>
-        </MaxWidthWrapper>
+      <MaxWidthWrapper className="w-full justify-center py-[20px]   grid items-center min-h-screen">
+        <OnboardingFlow />
+      </MaxWidthWrapper>
     </div>
-  )
+  );
 }

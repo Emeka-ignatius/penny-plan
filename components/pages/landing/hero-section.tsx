@@ -8,8 +8,8 @@ export function HeroSection() {
   return (
     <section  className={`relative  bg-gradient-to-r from-primary to-primary-foreground py-20 text-primary-foreground overflow-hidden`}>
       <MaxWidthWrapper>
-      <div className="container  mx-auto px-4 relative z-10">
-        <div className="flex flex-col md:flex-row items-center">
+      <div className="  mx-auto relative z-10">
+        <div className="flex mx-[70px] flex-col md:flex-row items-center">
           <div className="md:w-1/2 mb-10 md:mb-0">
             <h1 className="text-4xl md:text-6xl font-bold mb-4">
             Take Control of Your Finances
