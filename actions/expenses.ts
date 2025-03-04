@@ -61,6 +61,15 @@ export async function addExpense(data: {
 				},
 			});
 
+			await tx.activity.create({
+				data: {
+					action: "Created Expense",
+					details: `${title} for ${category}`,
+					userId,
+					timestamp: new Date(),
+				}
+			});
+
 			if(budgetId) {
 				const budgetUpdate = await updateBudgetLimit(budgetId, amount);
 				if (!budgetUpdate.success) {

@@ -39,8 +39,9 @@ export async function getAllBudgetStats (userId: string) {
   export async function fetchUserCategories(userId: string) {
     try {
       const budgets = await prisma.budget.findMany({
-        where: {userId},
-        select: { id: true, title: true},
+        where: {userId, status: {not: Status.Completed}},
+        select: { id: true, title: true, status: true, endDate: true },
+       
       });
       return {success: true, titles: budgets};
     } catch (error) {

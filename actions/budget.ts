@@ -33,6 +33,16 @@ endDate   : string;
   
        }
       })
+
+      await prisma.activity.create({
+        data: {
+          id: id,
+          action: "Budget",
+          details: `${data.name} (${data.title}, ${data.limit})`,
+          userId,
+          timestamp: new Date(),  
+        },  
+      })
       return { success: true, budget, message: "Budget created successfully!" }
 }
    catch (error) {
@@ -130,13 +140,25 @@ export async function  updateBudget(data: Partial<Budget>): Promise< {
   message?: string;
  }> {
   try {
-    const {id, ...updateFields} = data;
+    const {id,userId, ...updateFields} = data;
     if(!id) throw new Error("Budget ID is required");
+    if (!userId) throw new Error("User ID is required");
+
 
     const updateBudget = await prisma.budget.update({
       where: { id },
       data: updateFields
     });
+
+    await prisma.activity.create({
+      data: {
+        id: id,
+        action: "Budget",
+        details: `${data.title} (${data.title})`,
+        userId: userId,
+        timestamp: new Date(),
+      },
+    })
 
     return {success: true, message: "Budget updated successfully", updateBudget};
   } catch (error) {
