@@ -9,6 +9,7 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import { Analytics } from "@vercel/analytics/react"
 import "./globals.css";
+import { InstallPrompt } from "@/components/shared/install-prompt";
 
 
 const geistSans = Geist({
@@ -52,6 +53,7 @@ export default async function RootLayout({
             <div className="relative  flex min-h-screen flex-col">
               <NextTopLoader color="#C2410C" showSpinner={false} />
               <Analytics />
+              <InstallPrompt />
               <Navbar />
               <div className="flex-1 max-w-full">{children}</div>
               <Toaster richColors />

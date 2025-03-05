@@ -13,7 +13,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table"
-import { ArrowUpDown, Bike, Car, ChevronDown, Film, HeartPulse, MoreHorizontal, MoreVertical, PieChart, Plane, ShoppingBag, ShoppingCart, ShoppingCartIcon, Wallet, Zap } from 'lucide-react'
+import { ArrowUpDown, Bike, Car, ChevronDown, Film, HeartPulse, MoreHorizontal, MoreVertical, PieChart, Plane, ShoppingBag, ShoppingCart, ShoppingCartIcon, Utensils, Wallet, Zap } from 'lucide-react'
 import { useEffect, useState } from "react"
 
 import { fetchRecentExpenses } from "@/actions/expenses"
@@ -144,6 +144,8 @@ function getCategoryIcon(category: string) {
       return <ShoppingCart className="h-4 w-4" />;
     case "travel":
       return <Plane className="h-4 w-4" />;
+    case "lunch":
+      return <Utensils className="h-4 w-4" />;
     case "transport":
       return <Car className="h-4 w-4" />;
     case "entertainment":
