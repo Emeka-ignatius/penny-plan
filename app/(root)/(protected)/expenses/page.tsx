@@ -21,6 +21,8 @@ export default async function GeneralExpensesPage() {
   if (!userId) {
     return redirect("/login");
   }
+
+
   const recentExpenses = await fetchRecentExpenses(userId);
   const isLoading = !recentExpenses;
 
@@ -43,7 +45,6 @@ export default async function GeneralExpensesPage() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-8 overflow-x-hidden">
           <TopCategoriesSummary userId={userId} />
-          <ActivityTable />
         </div>
       </div>
       </MaxWidthWrapper>

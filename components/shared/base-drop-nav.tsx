@@ -14,8 +14,8 @@ export default function BaseDropNav({
   const pathName = usePathname();
   const check = [
     pathName === "/dashboard",
-    pathName === "/expenses",
     pathName === "/goals",
+    pathName === "/expenses",
     pathName === "/trends",
     pathName === "/settings",
   ];

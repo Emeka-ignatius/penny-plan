@@ -37,8 +37,8 @@ endDate   : string;
       await prisma.activity.create({
         data: {
           id: id,
-          action: "Budget",
-          details: `${data.name} (${data.title}, ${data.limit})`,
+          action: "Created Budget",
+          details: `called ${data.name} (${data.title})`,
           userId,
           timestamp: new Date(),  
         },  
@@ -153,8 +153,8 @@ export async function  updateBudget(data: Partial<Budget>): Promise< {
     await prisma.activity.create({
       data: {
         id: id,
-        action: "Budget",
-        details: `${data.title} (${data.title})`,
+        action: "Created Budget",
+        details: `called ${data.name} (${data.title})`,
         userId: userId,
         timestamp: new Date(),
       },

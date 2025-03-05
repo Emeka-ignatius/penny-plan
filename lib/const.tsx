@@ -15,14 +15,14 @@ export const sidebarItems = [
     href: "/dashboard",
   },
   {
-    name: "Expenses",
-    icon: Receipt,
-    href: "/expenses",
-  },
-  {
     name: "Goals",
     icon: Target,
     href: "/goals",
+  },
+  {
+    name: "Expenses",
+    icon: Receipt,
+    href: "/expenses",
   },
   {
     name: "Trends",

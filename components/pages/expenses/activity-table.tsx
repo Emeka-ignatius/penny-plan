@@ -12,10 +12,11 @@ import {
 import { useEffect, useState } from "react";
 import { getRecentActivities } from "@/actions/activity";
 import SkeletonWrapper from "@/components/shared/skeleton-wrapper";
+import { cn } from "@/lib/utils";
   
 
   
-  export function ActivityTable() {
+  export function ActivityTable({ className, initialActivities }: { className: string, initialActivities?: { user: string; description: string; date: string }[] }) {
     const [activities, setActivities] = useState<
     { user: string; description: string; date: string }[]
   >([]);
@@ -36,12 +37,19 @@ import SkeletonWrapper from "@/components/shared/skeleton-wrapper";
       }
     }
 
-    fetchActivities();
-  }, []);
+    if (initialActivities) {
+      setActivities(initialActivities);
+      setLoading(false);
+    } else {
+
+      fetchActivities();
+    }
+  }, [initialActivities]);
+
     return (
       <>
       <SkeletonWrapper isLoading={loading}>  
-      <Card className="max-w-full">
+      <Card className={cn("max-w-full", className)}>
       <CardHeader>
         <CardTitle>Recent Platform Activity</CardTitle>
       </CardHeader>
@@ -56,18 +64,27 @@ import SkeletonWrapper from "@/components/shared/skeleton-wrapper";
             </TableRow>
           </TableHeader>
           <TableBody>
-            {activities.map((activity, index) => (
+            {activities.length > 0 ? (
+            activities.map((activity, index) => (
               <TableRow key={index}>
                 <TableCell className="truncate">{activity.user}</TableCell>
                 <TableCell className="truncate">{activity.description}</TableCell>
                 <TableCell className="truncate">{activity.date}</TableCell>
               </TableRow>
-            ))}
+            ))
+          ): (
+            <TableRow>
+            <TableCell colSpan={3} className="text-center text-muted-foreground">
+              No recent activities.
+            </TableCell>
+          </TableRow>
+          )}
           </TableBody>
         </Table>
       </CardContent>
     </Card>
     </SkeletonWrapper>
+    {error && <p className="text-red-500 text-center">{error}</p>}
     </>
     
     )

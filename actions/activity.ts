@@ -21,16 +21,11 @@ export async function getRecentActivities() {
         take: 5,
     });
 
-    return activities.map((activity: {
-        action: string;
-        details: string;
-        timestamp: Date;
-        id: string;
-        user?: { name: string | null };
-    }) => ({
+    // console.log("Fetched activities:", activities);
+    return activities.map((activity: any) => ({
         id: activity.id,
         user: activity.user?.name || 'Unknown User' ,
         description: `${activity.action} ${activity.details}`,
         date: activity.timestamp.toISOString().split("T")[0],
-    }))
+    }));
 }

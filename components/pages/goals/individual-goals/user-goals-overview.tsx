@@ -13,6 +13,8 @@ export function UserGoalsOverview({ userId }: { userId: string }) {
     { title: "Pending 🔒", value: 0, icon: HourglassIcon },
   ])
 
+ 
+
   useEffect(() => {
     async function loadTopBudgets() {
       const response = await getAllBudgetStats(userId)
@@ -28,10 +30,13 @@ export function UserGoalsOverview({ userId }: { userId: string }) {
       }
     }
     loadTopBudgets();
+
+   
   }, [userId]);
 
   return (
     <div className="grid gap-2 md:gap-4 px-4  md:grid-cols-4 mb-8">
+      
       {statstics.map((stat) => (
         <Card key={stat.title} className="max-w-full">
           <CardContent className="flex flex-col items-center justify-center p-4 md:p-6">
@@ -41,6 +46,7 @@ export function UserGoalsOverview({ userId }: { userId: string }) {
           </CardContent>
         </Card>
       ))}
+      
     </div>
   )
 }

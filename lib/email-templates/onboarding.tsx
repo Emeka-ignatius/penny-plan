@@ -17,15 +17,14 @@ const OnBoardingTemplate = ({ name = "" }: OnBoardingTemplateProps) => {
         <Body>
             <Container>
      <Section>
-      <Text>Welcome to Penny Plan!</Text>
         <Text>Dear {name},</Text>
       <Text>{`It's nice having you onboard`}, <strong>{name}</strong>! 🎉</Text>
-      <Text>{`We’re excited to have you here. Let's get started!`}</Text>
+      <Text>{`Let's get started!`}</Text>
       </Section>
       <Section>
       <Button
                   href="https://www.pennyplan.com.ng/goals" 
-                  className=" cursor-pointer rounded-full text-white text-[13px] bg-primary "
+                  className=" cursor-pointer rounded-xl text-white text-[13px] bg-[#C2410C]"
                   style={{ padding: "10px 20px", margin: "0 auto" }}
                 >
                   Create your first goal!

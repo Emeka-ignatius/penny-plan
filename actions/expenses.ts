@@ -64,7 +64,7 @@ export async function addExpense(data: {
 			await tx.activity.create({
 				data: {
 					action: "Created Expense",
-					details: `${title} for ${category}`,
+					details: `called ${title} from ${category}`,
 					userId,
 					timestamp: new Date(),
 				}
