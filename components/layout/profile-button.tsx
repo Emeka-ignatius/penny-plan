@@ -35,11 +35,10 @@ if (!user) {
             <DropdownMenuTrigger asChild>
               <Button
                   variant="ghost"
-                  className="relative h-8 w-8 rounded-full"
+                  className="relative h-8 w-8 rounded-full border-2 p-4 border-[#C2410C]"
               >
                   <Avatar>
                     <AvatarImage
-                    
                     src={user?.image ?? ''}
                     alt={user?.name ?? 'PennyPlan User' }
                     
