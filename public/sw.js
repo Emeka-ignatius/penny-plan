@@ -4,9 +4,14 @@ self.addEventListener("install", (event) => {
             return cache.addAll([
                 "/",
                 "/manifest.ts",
-                "/android-chrome-192x192.png",
-                "/android-chrome-512x512.png",
-            ]);
+                "/icons/android-chrome-192x192.png",
+                "/icons/android-chrome-512x512.png",
+                "/assets/penny-plan-favicon.png",
+            ]).catch((error) => {
+                console.error("Failed to cache resources during install:", error);
+                // Allow the service worker to install even if caching fails
+                return Promise.resolve();
+            });
         })
     );
 });
@@ -37,7 +42,7 @@ self.addEventListener('push', function (event){
     }
 })
 
-self.addEventListener('notificationclick', function (event){
+self.addEventListener('notificationclick', (event) => {
     console.log('Notification click received.')
     event.notification.close()
     event.waitUntil(clients.openWindow('https://www.pennyplan.com.ng/'))
