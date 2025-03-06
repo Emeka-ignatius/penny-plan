@@ -13,7 +13,9 @@
     "notify-inactive-budgets": "tsx scripts/notify-inactive-budgets.ts",
     "notify-fast-spending": "tsx scripts/notify-fast-spending.ts",
     "notify-new-month": "tsx scripts/notify-new-month.ts",
-    "check-completed-budgets": "tsx scripts/check-completed-budgets.ts"
+    "notify-month-end": "tsx scripts/notify-month-end.ts",
+    "check-completed-budgets": "tsx scripts/check-completed-budgets.ts",
+    "send-budget-completion-notifications": "tsx scripts/send-budget-completion-notifications.ts"
   },
   "prisma": {
     "seed": "ts-node app/prisma/seed.js"

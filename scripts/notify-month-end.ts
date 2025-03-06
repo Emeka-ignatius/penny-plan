@@ -1,3 +1,3 @@
-// import { handleMonthEndPushNotifications } from "@/actions/notify-month-end";
+import { handleMonthEndPushNotifications } from "@/actions/notify-month-end";
 
-// handleMonthEndPushNotifications();
+handleMonthEndPushNotifications();

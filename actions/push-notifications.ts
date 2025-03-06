@@ -1,6 +1,6 @@
 "use server"
 import { db } from "@/lib/db";
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient, Status } from "@prisma/client";
 import { revalidatePath } from "next/cache"
 import webpush from "web-push";
 
@@ -27,6 +27,7 @@ webpush.setVapidDetails(
   process.env.VAPID_PUBLIC_KEY!,
   process.env.VAPID_PRIVATE_KEY!
 );
+
 // webpush.setVapidDetails(
 //   `mailto:info@websync.com.ng`,
 //   process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
@@ -203,61 +204,61 @@ export async function sendNewMonthNotifications() {
         console.error("Error sending push notifications:", error);
     }
 }
-// export async function sendEndOfTheMonthNotifications() {
-//     try {
-//         const today = new Date().getDay();
+export async function sendEndOfTheMonthNotifications() {
+    try {
+        const today = new Date().getDay();
 
-//         const users = await prisma.pushSubscription.findMany({
-//           where: {isUnsubscribed: false,
-//             OR: [
-//                 {notificationFrequency: "daily"},
-//                 {notificationFrequency: "weekly", AND: {
-//                     reminderDay: today
-//                 }},
-//             ],
+        const users = await prisma.pushSubscription.findMany({
+          where: {isUnsubscribed: false,
+            OR: [
+                {notificationFrequency: "daily"},
+                {notificationFrequency: "weekly", AND: {
+                    reminderDay: today
+                }},
+            ],
             
-//           },
-//           select: {userId: true, endpoint: true, authKey: true, p256dhKey: true,},
-//         });
+          },
+          select: {userId: true, endpoint: true, authKey: true, p256dhKey: true,},
+        });
   
-//         if(users.length === 0) {
-//           console.log("No users to notify");
-//           return;
-//         }
+        if(users.length === 0) {
+          console.log("No users to notify");
+          return;
+        }
   
-//         const payload = JSON.stringify({
-//           title: "🚨 Stay Financially Conscious with PennyPlan",
-//           body: "You’ve just received your monthly salary,log every expense on PennyPlan to stay on track and save more. Be smart with your finances today!",
-//           icon:`${process.env.NEXT_PUBLIC_URL}/assets/penny-plan-bg.png`,
-//           data: {
-//             url: "https://www.pennyplan.com.ng/expenses"
-//           },
-//           timestamp: new Date(new Date().setUTCHours(13, 0, 0, 0)).toISOString(),
-//         });
+        const payload = JSON.stringify({
+          title: "🚨 Stay Financially Conscious with PennyPlan",
+          body: "You’ve just received your monthly salary,log every expense on PennyPlan to stay on track and save more. Be smart with your finances today!",
+          icon:`${process.env.NEXT_PUBLIC_URL}/assets/penny-plan-bg.png`,
+          data: {
+            url: "https://www.pennyplan.com.ng/expenses"
+          },
+          timestamp: new Date(new Date().setUTCHours(9, 0, 0, 0)).toISOString(),
+        });
   
-//         for (const user of users) {
-//           try {
-//             await webpush.sendNotification(
-//               {
-//                 endpoint: user.endpoint,
-//                 keys: { auth: user.authKey, p256dh: user.p256dhKey },
-//               },
-//               payload
-//             );
-//             console.log(`✅ Notification sent to user ${user.userId}`);
-//           } catch (err: any) {
-//             if(err.statusCode === 410) {
-//                 console.warn(`❌ Subscription expired for user ${user.userId}. Removing from DB.`)
-//                 await deletedExpiredSubscription(user.userId);
-//             }  else {
-//                 console.error(`❌ Failed to send notification to user ${user.userId}`, err);
-//             }
-//           }
-//         }
-//       } catch (error) {
-//         console.error("Error sending push notifications:", error);
-//     }
-// }
+        for (const user of users) {
+          try {
+            await webpush.sendNotification(
+              {
+                endpoint: user.endpoint,
+                keys: { auth: user.authKey, p256dh: user.p256dhKey },
+              },
+              payload
+            );
+            console.log(`✅ Notification sent to user ${user.userId}`);
+          } catch (err: any) {
+            if(err.statusCode === 410) {
+                console.warn(`❌ Subscription expired for user ${user.userId}. Removing from DB.`)
+                await deletedExpiredSubscription(user.userId);
+            }  else {
+                console.error(`❌ Failed to send notification to user ${user.userId}`, err);
+            }
+          }
+        }
+      } catch (error) {
+        console.error("Error sending push notifications:", error);
+    }
+}
 
     // export async function sendValNotifications() {
     //     try {
@@ -306,10 +307,10 @@ export async function sendNewMonthNotifications() {
     //     } catch (error) {
     //         console.error("Error sending Valentine's Day notifications:", error);
     //     }
-    // }
+// }
     
     
-    export async function notifyInactiveBudgets() {
+export async function notifyInactiveBudgets() {
         try {
             const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
             const budgets = await prisma.budget.findMany({
@@ -358,7 +359,7 @@ export async function sendNewMonthNotifications() {
         } catch (error) {
             console.error("❌ Error in notifyInactiveBudgets:", error);
         }
-      }
+ }
 
 export async function notifyFastSpending() {
     try {
@@ -421,6 +422,121 @@ export async function notifyFastSpending() {
     }
 }
     
+export async function sendBudgetCompletionNotifications() {
+    try {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0) 
+
+        const completedBudgets = await prisma.budget.findMany({
+            where: {
+                status: Status.Completed,
+                updatedAt: {
+                    gte: today,
+                    lt: new Date(today.getTime() + 24 * 60 * 60 * 1000),
+                },
+            },
+            include: {
+                user: {select: {id: true, name: true}},
+                expenses: {where: {isDeleted: false}, select: {amount: true}},
+            },
+        });
+
+        if (completedBudgets.length === 0) {
+            console.log("No budget completed today.");
+            return;
+        }
+
+        const userSubscriptions = await prisma.pushSubscription.findMany({
+            where: {
+                userId: {in: completedBudgets.map((budget) => budget.user.id)},
+                isUnsubscribed: false,
+            },
+
+            select: {userId: true, endpoint: true, authKey: true, p256dhKey: true},
+        });
+
+        if (userSubscriptions.length === 0) {
+            console.log("No users subscribed to notifications for completed budgets.");
+            return; 
+        }
+
+        const subscriptionsByUser = userSubscriptions.reduce((acc, sub) => {
+            if (!acc[sub.userId]) acc[sub.userId] = [];
+            acc[sub.userId].push(sub);
+            return acc;
+        }, {} as {[key: string]: typeof userSubscriptions});
+
+        for (const budget of completedBudgets) {
+            const userId = budget.user.id;
+            const userName = budget.user.name || "user";
+            const budgetTitle = budget.title || "untitled Budget";
+
+            const insights = getTrendInsightsForBudget(budget);
+            const {financialStatus, progress, remainingBalance, insight} = insights
+            
+            let notificationTitle, notificationBody;
+      switch (financialStatus) {
+        case "Profitable":
+          notificationTitle = `Congratulations ${userName}! You’re Soaring High on Profit!`;
+          notificationBody = `Your budget "${budgetTitle}" has just completed its cycle, and you spent ${progress}% of your budget! Saving ${remainingBalance.fixed()}%. Great job!`;
+          break;
+        case "Average":
+          notificationTitle = `Well Done ${userName}! Your Budget is on Track!`;
+          notificationBody = `Your budget "${budgetTitle}" has completed, with ${progress}% spent. You’re managing well—keep an eye on expenses to maintain balance.`;
+          break;
+        case "Loss":
+          notificationTitle = `Caution ${userName}! Your Budget is in Loss.`;
+          notificationBody = `Your budget "${budgetTitle}" has completed, with ${progress}% spent. Consider adjusting your spending to avoid financial strain.`;
+          break;
+        case "Critical":
+          notificationTitle = `Alert ${userName}! Your Budget is Critical!`;
+          notificationBody = `Your budget "${budgetTitle}" has completed, with ${progress}% of your funds spent. Urgent action is needed to regain financial stability.`;
+          break;
+        default:
+          notificationTitle = `Budget Update for you ${userName}`;
+          notificationBody = `Your budget "${budgetTitle}" has completed its cycle. Check your insights for details.`;
+      }
+
+      const userSubs = subscriptionsByUser[userId] || [];
+
+      const payload = JSON.stringify({
+        title: notificationTitle,
+        body: notificationBody,
+        icon: `${process.env.NEXT_PUBLIC_URL}/assets/penny-plan-favicon.png`,
+        data: {
+          url: 'https://www.pennyplan.com.ng/trends',
+          timestamp: new Date().toISOString(),
+        }
+      });
+      
+      for (const subscription of userSubs) {
+          try {
+            await webpush.sendNotification(
+                {
+                    endpoint: subscription.endpoint,
+                    keys: {auth: subscription.authKey, p256dh: subscription.p256dhKey}
+                },
+                payload
+            );
+            console.log(`✅ Notification sent to user ${subscription.userId} for budget ${budgetTitle}`);
+          } catch (err: any) {
+            if (err.statusCode === 410) {
+              console.warn(`❌ Subscription expired for user ${subscription.userId}. Removing from DB.`);
+              await deletedExpiredSubscription(subscription.userId);
+            } else {
+              console.error(`❌ Failed to send notification to user ${subscription.userId}:`, err);
+            }
+          }
+      }
+
+
+        }
+    } catch (error) {
+        console.error("Error sending budget completion notifications:", error);
+      } finally {
+        await prisma.$disconnect();
+      }
+}
 export async function deletedExpiredSubscription(userId: string) {
     try{
         await db.pushSubscription.deleteMany({
