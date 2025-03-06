@@ -38,5 +38,5 @@ export const sidebarItems = [
 
 export const navItems = [
   { name: "Home", href: "/", icon: HomeIcon },
-  // { name: "Trends", href: "/trends", icon: BarChart2Icon },
+  { name: "Trends", href: "/trends", icon: BarChart2Icon },
 ];
