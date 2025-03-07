@@ -1,4 +1,4 @@
-function getTrendInsightsForBudget(budget: any) {
+export function getTrendInsightsForBudget(budget: any) {
     const totalExpenses = budget.expenses.reduce((acc: number, exp: { amount: number }) => acc + exp.amount, 0);
   
     // Calculate remaining balance at the end of the budget period

@@ -1,4 +1,5 @@
 "use server"
+import { getTrendInsightsForBudget } from "@/data/trends-insight";
 import { db } from "@/lib/db";
 import { PrismaClient, Status } from "@prisma/client";
 import { revalidatePath } from "next/cache"
