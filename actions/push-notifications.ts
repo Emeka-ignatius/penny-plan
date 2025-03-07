@@ -230,7 +230,7 @@ export async function sendEndOfTheMonthNotifications() {
         const payload = JSON.stringify({
           title: "🚨 Stay Financially Conscious with PennyPlan",
           body: "You’ve just received your monthly salary,log every expense on PennyPlan to stay on track and save more. Be smart with your finances today!",
-          icon:`${process.env.NEXT_PUBLIC_URL}/assets/penny-plan-bg.png`,
+          icon:`/assets/penny-plan-favicon.png`,
           data: {
             url: "https://www.pennyplan.com.ng/expenses"
           },
