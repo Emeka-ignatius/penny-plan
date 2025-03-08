@@ -2,6 +2,7 @@ import { CtaSection } from "@/components/pages/landing/cta-section"
 import { FeaturesSection } from "@/components/pages/landing/features-section"
 import { HeroParallaxDemo } from "@/components/pages/landing/hero-parallex"
 import { HowItWorksSection } from "@/components/pages/landing/how-it-works"
+import { OnboardingVideo } from "@/components/pages/landing/onboarding-video"
 import { TestimonialsSection } from "@/components/pages/landing/testimonial-section"
 import { Metadata } from "next"
 
@@ -19,6 +20,7 @@ export default async function LandingPage() {
         <HeroParallaxDemo/>
         <FeaturesSection />
         <HowItWorksSection />
+        <OnboardingVideo/>
         <TestimonialsSection />
         <CtaSection />
         </>

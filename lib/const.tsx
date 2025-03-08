@@ -1,6 +1,7 @@
 import {
   BarChart2Icon,
   ChartBarIcon,
+  HelpCircle,
   HomeIcon,
   LayoutDashboard,
   Receipt,
@@ -30,6 +31,11 @@ export const sidebarItems = [
     href: "/trends",
   },
   {
+    name: "Help",
+    icon: HelpCircle,
+    href: "/trends",
+  },
+  {
     name: "Settings",
     icon: Settings,
     href: "/settings",
@@ -39,4 +45,5 @@ export const sidebarItems = [
 export const navItems = [
   { name: "Home", href: "/", icon: HomeIcon },
   { name: "Trends", href: "/trends", icon: BarChart2Icon },
+  {name: "Help", href: "/help", icon: HelpCircle},
 ];

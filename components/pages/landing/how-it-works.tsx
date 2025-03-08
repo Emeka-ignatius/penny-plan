@@ -1,6 +1,8 @@
 import MaxWidthWrapper from "@/components/shared/max-widthwrapper"
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { UserPlus, FileSpreadsheet, TrendingUp } from 'lucide-react'
+import { UserPlus, FileSpreadsheet, TrendingUp, TargetIcon } from 'lucide-react'
+import Link from "next/link";
 
 const steps = [
   {
@@ -9,13 +11,18 @@ const steps = [
     icon: UserPlus,
   },
   {
-    title: "Track Your Finances",
-    description: "Easily log expenses and income with our intuitive interface.",
+    title: "Create a budget / goal",
+    description: "Easily access the goals page on your personalised dashboard to create your first goal/budget.",
+    icon: TargetIcon,
+  },
+  {
+    title: "Log Every Expense",
+    description: "Now you've created a budget now it's time to easily log expenses and income with our intuitive interface.",
     icon: FileSpreadsheet,
   },
   {
     title: "Achieve Your Goals",
-    description: "Watch your financial health improve as you reach your targets.",
+    description: "Watch your financial health improve as you reach your targets .",
     icon: TrendingUp,
   },
 ]
@@ -28,7 +35,7 @@ export function HowItWorksSection() {
           <h2 className="text-3xl font-bold text-center mb-12 text-primary">
             Your Path to Financial Freedom
           </h2>
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-stretch space-y-8 md:space-y-0 md:space-x-4">
+          <div className="flex flex-col md:flex-row justify-between items-start pb-8 md:items-stretch space-y-8 md:space-y-0 md:space-x-4">
             {steps.map((step, index) => (
               <Card
                 key={step.title}
@@ -48,7 +55,13 @@ export function HowItWorksSection() {
                 </CardContent>
               </Card>
             ))}
+           
           </div>
+          <div className="justify-center items-center mx-auto grid ">
+          <Button asChild >
+              <Link href='/help'>Need More Guide?</Link>
+            </Button>
+            </div>
         </div>
       </MaxWidthWrapper>
     </section>
