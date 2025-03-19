@@ -15,7 +15,8 @@
     "notify-new-month": "tsx scripts/notify-new-month.ts",
     "notify-month-end": "tsx scripts/notify-month-end.ts",
     "check-completed-budgets": "tsx scripts/check-completed-budgets.ts",
-    "send-budget-completion-notifications": "tsx scripts/send-budget-completion-notifications.ts"
+    "send-budget-completion-notifications": "tsx scripts/send-budget-completion-notifications.ts",
+    "clean-categories": "tsx scripts/clean-categories.ts"
   },
   "prisma": {
     "seed": "ts-node app/prisma/seed.js"
@@ -41,11 +42,15 @@
     "@tanstack/react-table": "^8.20.6",
     "@types/bcryptjs": "^2.4.6",
     "@vercel/analytics": "^1.5.0",
+    "axios": "^1.8.3",
     "bcryptjs": "^2.4.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "framer-motion": "^12.0.6",
+    "google-auth-library": "^9.15.1",
+    "jwt-decode": "^4.0.0",
+    "lodash.debounce": "^4.0.8",
     "lucide-react": "^0.469.0",
     "next": "15.1.3",
     "next-auth": "^5.0.0-beta.25",
@@ -74,6 +79,8 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@types/axios": "^0.9.36",
+    "@types/lodash": "^4.17.16",
     "@types/node": "^20",
     "@types/node-cron": "^3.0.11",
     "@types/react": "^19",

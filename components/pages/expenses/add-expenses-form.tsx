@@ -1,6 +1,7 @@
 "use client"
 
 import { fetchRemainingBudget } from "@/actions/budget"
+import { categorizeExpense } from "@/actions/categorize-expense"
 import { addExpense } from "@/actions/expenses"
 import { fetchUserCategories } from "@/actions/stats"
 import { Button } from "@/components/ui/button"
@@ -28,11 +29,13 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { PlusIcon } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useEffect, useState, useTransition } from "react"
+import { useCallback, useEffect, useState, useTransition } from "react"
 import { useForm } from "react-hook-form"
 import { FaBackward } from "react-icons/fa6"
 import { toast } from "sonner"
+import debounce from "lodash/debounce";
 import * as z from "zod"
+import { logFeedback } from "@/actions/feedback"
 
 
 
@@ -42,7 +45,10 @@ export function AddExpenseForm({ userId }: { userId: string }) {
   const [isPending, startTransition] = useTransition();
   const [categories, setCategories] = useState<{ id: string; category: string }[]>([]);
   const [remainingLimit, setRemainingLimit] = useState<number | null>(null);
-  const [isFetchingLimit, setIsFetchingLimit] = useState(false);  const [isLoading, setIsLoading] = useState(true);
+  const [isFetchingLimit, setIsFetchingLimit] = useState(false);  
+  const [isLoading, setIsLoading] = useState(true);
+  const [suggestedCategory, setSuggestedCategory] = useState<string | null>(null);
+  const [isSuggesting, setIsSuggesting] = useState(false);
   const router = useRouter()
 
 
@@ -63,7 +69,9 @@ export function AddExpenseForm({ userId }: { userId: string }) {
     fetchCategories();
   }, [userId]);
 
- const handleCategoryChange = async (category: string) =>  {
+  
+  
+  const handleCategoryChange = async (category: string) =>  {
   setIsFetchingLimit(true);
   setRemainingLimit(null);
   const selectedCategory = categories.find((cat) => cat.category === category);
@@ -88,6 +96,51 @@ export function AddExpenseForm({ userId }: { userId: string }) {
       transactionDate: "",
     },
   })
+ 
+  const suggestCategory = useCallback(
+    debounce(async (description: string) => {
+      console.log("Suggesting category for:", description);
+      if (description.trim().length < 3) {
+        setSuggestedCategory(null)
+        return;
+      }
+      setIsSuggesting(true);
+        const category = await categorizeExpense(description, userId);
+        setIsSuggesting(false);
+        if (category.includes("API request failed") || category === "No budget with category name. Create One!") {
+          setSuggestedCategory("Unable to suggest a category");
+        } else {
+        setSuggestedCategory(category);
+        // Auto-set category if it matches a user-defined category
+        // if (categories.find((cat) => cat.category === category)) {
+        //   form.setValue("category", category);
+        // }
+      }
+    }, 500), // 500ms delay
+    [categories, form, userId] 
+  );
+  const handleFeedback = async (suggestedCategory: string, isCorrect: boolean) => {
+    const description = form.getValues("title") || form.getValues("notes") || "Feedback description";
+    await logFeedback(description, suggestedCategory, isCorrect, userId);
+    toast.success("Thank you for your feedback!");
+
+    if(isCorrect) {
+
+      if (categories.some((cat) => cat.category.toLowerCase()  === suggestedCategory.toLowerCase())) {
+        form.setValue("category", suggestedCategory, {shouldValidate: true, shouldDirty: true});
+        await handleCategoryChange(suggestedCategory);
+      } else {
+        toast.warning("Suggested category not found in your budget categories");
+      }
+    } else {
+      form.setValue("category", "", {shouldValidate: true, shouldDirty: true});
+      setRemainingLimit(null);
+      toast.info("Please select a category manually");
+    }
+  };
+
+
+
 
   const onSubmit = (values: z.infer<typeof expensesFormSchema>) => {
     setError("")
@@ -118,7 +171,7 @@ export function AddExpenseForm({ userId }: { userId: string }) {
         setSuccess("Expense added successfully!");
         toast.success('Expense created successfully!')
           form.reset();
-          router.refresh()
+          router.refresh();
       } else {
         setError(result.error || "Failed to add expense!")
         toast.error(result.error)
@@ -142,7 +195,13 @@ export function AddExpenseForm({ userId }: { userId: string }) {
               <FormItem>
                 <FormLabel>Title</FormLabel>
                 <FormControl>
-                  <Input className="h-12" placeholder="Enter expense title" {...field} />
+                  <Input className="h-12" placeholder="Enter expense title" {...field}
+                  onChange={(e) => {
+                    field.onChange(e);
+                    suggestCategory(e.target.value); 
+                    
+                  }}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -160,7 +219,7 @@ export function AddExpenseForm({ userId }: { userId: string }) {
                     handleCategoryChange(value);
                   }} 
                   
-                  defaultValue={field.value}>
+                  value={field.value}>
                     <FormControl>
                       <SelectTrigger className="h-12">
                         <SelectValue placeholder="Select a category" />
@@ -182,6 +241,32 @@ export function AddExpenseForm({ userId }: { userId: string }) {
                     </SelectContent>
                   </Select>
                   <FormMessage />
+                  {isSuggesting ? (
+                    <p className="text-sm text-muted-foreground">Suggesting...</p>
+                  ) : suggestedCategory && !isSuggesting && (
+                    <div className="flex items-center gap-2">
+                    <p className="text-sm text-muted-foreground flex items-center gap-1">
+                      <span className="inline-flex items-center px-2 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-medium">
+                        AI Suggestion: {suggestedCategory}
+                      </span>
+                    </p>
+                    <button
+                    type="button"
+                      onClick={() => handleFeedback(suggestedCategory, true)}
+                      className="text-green-500 m-0 bg-transparent hover:bg-inherit hover:text-green-700"
+                    >
+                      👍
+                    </button>
+                    <button
+                    type="button"
+
+                      onClick={() => handleFeedback(suggestedCategory, false)}
+                      className="text-red-500 m-0 bg-transparent hover:bg-inherit hover:text-red-700"
+                    >
+                      👎
+                    </button>
+                  </div>
+                  )}
                 </FormItem>
               )}
             />
@@ -227,7 +312,12 @@ export function AddExpenseForm({ userId }: { userId: string }) {
                 <FormItem>
                   <FormLabel>Notes (Optional)</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="Add any additional details..." {...field} />
+                    <Textarea placeholder="Add any additional details..." {...field} 
+                    onChange={(e) => {
+                      field.onChange(e);
+                      suggestCategory(e.target.value); 
+                    }}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

@@ -1,10 +1,12 @@
 import { fetchGoalsTableData } from "@/actions/budget"
 import { auth } from "@/auth"
+import { BudgetInsight } from "@/components/pages/goals/individual-goals/budget-insight"
 import { UserGoalsDistribution } from "@/components/pages/goals/individual-goals/user-goals-distribution"
 import { UserGoalsList } from "@/components/pages/goals/individual-goals/user-goals-list"
 import { UserGoalsOverview } from "@/components/pages/goals/individual-goals/user-goals-overview"
 import MaxWidthWrapper from "@/components/shared/max-widthwrapper"
 import { Metadata } from "next"
+
 import { notFound, redirect } from "next/navigation"
 
 export const metadata: Metadata = {
@@ -13,7 +15,8 @@ export const metadata: Metadata = {
 }
 
 
-export default async function SingleBudgetPage({params}: {params: Promise<{id: string}>}) {
+export default async function SingleBudgetPage({params, category }: {params: Promise<{id: string}>, category: string}) {
+  
 
   const budgetId = (await params).id;
   if (!budgetId) return notFound();
@@ -26,7 +29,8 @@ export default async function SingleBudgetPage({params}: {params: Promise<{id: s
   }
 
   const goals = await fetchGoalsTableData(userId, ['title', 'progress', 'status'])
-  
+
+
   const filteredGoals = goals?.filter(goal => goal.id === budgetId);
   if (!filteredGoals || filteredGoals.length === 0) return notFound();
 
@@ -37,8 +41,9 @@ export default async function SingleBudgetPage({params}: {params: Promise<{id: s
       <h1 className="font-bold text-primary text-xl md:px-0 px-6 md:text-2xl mb-8">Hi <span className="text-orange-700">{session?.user.name}</span>, welcome to your goal tracker!</h1>
       <UserGoalsOverview userId={userId} />
       <div className="grid gap-8 md:grid-cols-3">
-        <div className="md:col-span-2 col">
+        <div className="md:col-span-2 col gap-3">
           <UserGoalsList   userId={userId!} goals={filteredGoals!} />
+      <BudgetInsight userId={userId} budgetId={budgetId}/>
         </div>
         <div>
           <UserGoalsDistribution userId={userId!} />

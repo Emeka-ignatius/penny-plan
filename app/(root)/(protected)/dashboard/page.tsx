@@ -7,7 +7,6 @@ import { ExpenseList } from "@/components/pages/dashboard/expense-list"
 import { RecentGoalsTable } from "@/components/pages/dashboard/recent-goal-table"
 import { ActivityTable } from "@/components/pages/expenses/activity-table"
 import { UserGoalsOverview } from "@/components/pages/goals/individual-goals/user-goals-overview"
-import { CompactTimeComponent } from "@/components/shared/compact-timer"
 import { DashboardHeader } from "@/components/shared/dashboard-header"
 import { Notification } from "@/components/shared/notification"
 import { Metadata } from "next"
@@ -27,11 +26,25 @@ export default async function DashboardPage() {
   const activities = await getRecentActivities();
   const recentBudgets = await fetchRecentBudgets(userId);
 
+  const currentHour = new Date().getHours();
+  let greeting = "Good morning"; 
+  let emoji = "☀️👋";
+
+  if (currentHour >= 12 && currentHour < 17) {
+    greeting = "Good afternoon";
+    emoji = "🌞😎"
+  } else if (currentHour >= 17 && currentHour < 22) {
+    greeting = "Good evening";
+    emoji = "🌆🌙"
+  } else if (currentHour >= 22 && currentHour <= 23) {
+    greeting = "Goodnight";
+    emoji = "🌙💤"
+  }
 
   return (
     <DashboardShell className="bg-muted/50">
       <DashboardHeader
-          heading={`Hi ${session?.user.name}👋`}
+          heading={`${greeting}, ${session?.user.name} ${emoji}`}
           text="Manage your expenses and financial goals with ease.🧾"
         />
         <UserGoalsOverview  userId={userId}/>

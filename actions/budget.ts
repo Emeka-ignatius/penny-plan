@@ -17,11 +17,12 @@ endDate   : string;
     {
         try {
         const {title, name, limit, startDate, endDate, totalAmount, id, userId } = data
+        const trimmedTitle = title.trim();
         console.log("Sending Budget Response:", data, userId)
       const budget = await prisma.budget.create({
        data: {
         id,
-          title,
+          title: trimmedTitle,
           name,
           totalAmount,
           limit,
@@ -403,3 +404,16 @@ async function fixRemainingLimits() {
 }
 
 fixRemainingLimits().then(() => prisma.$disconnect());
+
+export async function fetchBugdgetDetails(budgetId: string) {
+  try {
+    const budget = await prisma.budget.findUnique({
+      where: {id: budgetId},
+      select: {limit: true, remainingLimit: true},
+    });
+    return {success: true, budget};
+  } catch ( error) {
+    console.error("Error fetching budget details:", error);
+    return { success: false, error: "Failed to fetch budget details" };
+  }
+}

@@ -115,7 +115,7 @@ if (!user) {
                 </DropdownMenuItem>
                 <div className="md:hidden">
                          <DropdownMenuSeparator />
-                         <ModeToggle />
+                         {/* <ModeToggle /> */}
                     </div>
               </DropdownMenuContent>
             </DropdownMenu>

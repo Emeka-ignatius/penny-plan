@@ -43,7 +43,15 @@ export async function getAllBudgetStats (userId: string) {
         select: { id: true, title: true, status: true, endDate: true },
        
       });
-      return {success: true, titles: budgets};
+
+      const trimmedBudgets = budgets.map((budget) => ({
+        id: budget.id,
+        title: budget.title.trim(),
+        status: budget.status,
+        endDate: budget.endDate
+      }))
+      
+      return {success: true, titles: trimmedBudgets};
     } catch (error) {
       console.error("Error fetching categories:", error instanceof Error ? error.message : error);
       return { success: false, error: "Failed to fetch categories." };

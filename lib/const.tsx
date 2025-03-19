@@ -33,7 +33,7 @@ export const sidebarItems = [
   {
     name: "Help",
     icon: HelpCircle,
-    href: "/trends",
+    href: "/help",
   },
   {
     name: "Settings",

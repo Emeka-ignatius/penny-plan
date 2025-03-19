@@ -37,7 +37,7 @@ export default function Sidebar({ session }: SidebarClientProps) {
           href={link.href} 
           icon={link.icon} />
         ))}
-        <ModeToggle />
+        {/* <ModeToggle /> */}
       </div>
     </div>
   );

@@ -15,7 +15,7 @@ name: string;
 expenseCount: number
 };
 
-export function PersonalBudgetOverview({ userId, budgetId }: { userId: string; budgetId: string }) {
+export function PersonalBudgetOverview({ userId, budgetId }: { userId: string; budgetId: string,}) {
   const [budgetDetails, setBudgetDetails ] = useState<{name: string; expenseCount: number} | null>(null);
   const [categories, setCategories] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -54,6 +54,7 @@ export function PersonalBudgetOverview({ userId, budgetId }: { userId: string; b
           <p><strong>Budget Name:</strong> {budgetDetails?.name}</p>
           <p><strong>Total Expenses:</strong> {budgetDetails?.expenseCount}</p>
         </div>
+       
         <ResponsiveContainer width="100%" height={300}>
           <PieChart>
             <Pie
