@@ -279,3 +279,28 @@ export async function fetchExpenseHistory(userId: string, budgetId: string){
     return { success: false, error: "Failed to fetch expense history" };
   }
 }
+export async function fetchPastTransactionsForCategory(userId: string, category: string) {
+	try {
+		const transactions = await prisma.expense.findMany({
+			where: {
+				userId, 
+				category: {
+					equals: category,
+					mode: 'insensitive',
+				},
+			},
+			select: {
+				amount: true,
+				transactionDate: true,
+			},
+			orderBy: {
+				transactionDate: 'desc',
+			},
+			take: 50,
+		});
+		return {success: true, transactions};
+	} catch(error) {
+		console.error("Error fetching past transactions:", error);
+		return { success: false, error: "Failed to fetch past transactions" };
+	}
+}

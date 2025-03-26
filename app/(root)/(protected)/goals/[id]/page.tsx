@@ -9,15 +9,19 @@ import { Metadata } from "next"
 
 import { notFound, redirect } from "next/navigation"
 
+
+type SingleBudgetPageProps = {
+  params: Promise<{id: string}>;
+}
+
 export const metadata: Metadata = {
   title: "Your Goals | Penny Plan",
   description: "Manage your personal goals and track your progress.",
 }
 
 
-export default async function SingleBudgetPage({params, category }: {params: Promise<{id: string}>, category: string}) {
+export default async function SingleBudgetPage({params }: SingleBudgetPageProps) {
   
-
   const budgetId = (await params).id;
   if (!budgetId) return notFound();
 

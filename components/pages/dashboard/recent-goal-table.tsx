@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
+import { Skeleton } from "@/components/ui/skeleton"
 import {
   Table,
   TableBody,
@@ -14,7 +15,6 @@ import {
 import { cn } from "@/lib/utils"
 import { usePathname, useRouter } from "next/navigation"
 import { CreateGoalButton } from "../goals/individual-goals/create-goal-button"
-import { Skeleton } from "@/components/ui/skeleton"
   
 type Goal = {
   id: string
@@ -48,6 +48,7 @@ export function RecentGoalsTable({goals, className, userId }: { goals: Goal[]; c
               </TableRow>
             </TableHeader>
             <TableBody >
+            
               {goals.length ? (
               goals.map((goal) => (
                 <TableRow key={goal.id}  className="cursor-pointer transition" onClick={() => router.push(`/goals/${goal.id}`)}>
@@ -74,13 +75,15 @@ export function RecentGoalsTable({goals, className, userId }: { goals: Goal[]; c
                   </TableCell>
                 </TableRow>
               ))): (
-                  <div
-                    
-                    className=" w-full text-center"
-                  >
-                     <Skeleton className="h-10 w-full"/>
-
-                  </div>
+                <>
+                {Array.from({length: 3}).map((_, index) => (
+                  <TableRow key={index}>
+                    <TableCell colSpan={7}>
+                      <Skeleton className="h-10 w-full"/>
+                    </TableCell>
+                  </TableRow>
+                ))}
+                </>
               )}
             </TableBody>
           </Table>

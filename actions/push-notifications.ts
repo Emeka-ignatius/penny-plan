@@ -17,23 +17,23 @@ const prisma = new PrismaClient()
 // const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!;
 // const VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY!;
 
-// console.log("VAPID_PUBLIC_KEY:", process.env.VAPID_PUBLIC_KEY);
-// console.log("VAPID_PRIVATE_KEY:", process.env.VAPID_PRIVATE_KEY);
-
-console.log("VAPID_PUBLIC_KEY:", process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!);
+console.log("VAPID_PUBLIC_KEY:", process.env.VAPID_PUBLIC_KEY);
 console.log("VAPID_PRIVATE_KEY:", process.env.VAPID_PRIVATE_KEY);
 
-// webpush.setVapidDetails(
-//   `mailto:info@websync.com.ng`,
-//   process.env.VAPID_PUBLIC_KEY!,
-//   process.env.VAPID_PRIVATE_KEY!
-// );
+// console.log("VAPID_PUBLIC_KEY:", process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!);
+// console.log("VAPID_PRIVATE_KEY:", process.env.VAPID_PRIVATE_KEY);
 
 webpush.setVapidDetails(
   `mailto:info@websync.com.ng`,
-  process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
+  process.env.VAPID_PUBLIC_KEY!,
   process.env.VAPID_PRIVATE_KEY!
 );
+
+// webpush.setVapidDetails(
+//   `mailto:info@websync.com.ng`,
+//   process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
+//   process.env.VAPID_PRIVATE_KEY!
+// );
 
 export async function savePushSubscription (userId: string, subscription: {endpoint: string; keys: {auth: string; p256dh: string}}){
     try {

@@ -1,6 +1,5 @@
 import { fetchRecentExpenses } from "@/actions/expenses";
 import { auth } from "@/auth";
-import { ActivityTable } from "@/components/pages/expenses/activity-table";
 import { AddExpenseForm } from "@/components/pages/expenses/add-expenses-form";
 import { RecentExpensesTable } from "@/components/pages/expenses/recent-expenses-table";
 import { TopCategoriesSummary } from "@/components/pages/expenses/top-categories-summary";
@@ -14,14 +13,20 @@ export const metadata: Metadata = {
   description: "View platform-wide expense activities and summaries.",
 };
 
-export default async function GeneralExpensesPage() {
+export default async function GeneralExpensesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ budgetId?: string; category?: string }>;
+}) {
   const session = await auth();
   const userId = session?.user?.id;
 
   if (!userId) {
     return redirect("/login");
   }
-
+  const resolvedSearchParams = await searchParams;
+  const budgetId = resolvedSearchParams.budgetId;
+  const preSelectedCategory = resolvedSearchParams.category;
 
   const recentExpenses = await fetchRecentExpenses(userId);
   const isLoading = !recentExpenses;
@@ -35,7 +40,7 @@ export default async function GeneralExpensesPage() {
       <div className="grid gap-2 max-w-full md:gap-8 ">
         <div className="grid w-full md:flex gap-2 md:gap-8 ">
           <div className="w-full max-w-full">
-            <AddExpenseForm userId={userId} />
+            <AddExpenseForm userId={userId} preSelectedCategory={preSelectedCategory} budgetId={budgetId}/>
           </div>
           <div className="w-full max-w-full overflow-x-hidden">
             <SkeletonWrapper isLoading={isLoading}>

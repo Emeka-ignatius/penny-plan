@@ -156,6 +156,8 @@ function getCategoryIcon(category: string) {
     return <Bike className="h-4 w-4"/>;
     case "utilities":
       return <Zap className="h-4 w-4" />;
+    case "utility":
+      return <Zap className="h-4 w-4" />;
     case "cash disbursement":
       return <Wallet className="h-4 w-4" />;
     case "feeding":
@@ -163,6 +165,8 @@ function getCategoryIcon(category: string) {
     case "Household Essentials":
       return <Package className="h-4 w-4" />;
     case "withdrawal":
+      return <Wallet className="h-4 w-4" />;
+    case "savings":
       return <Wallet className="h-4 w-4" />;
     case "purchase":
       return <ShoppingBag className="h-4 w-4" />;
@@ -317,14 +321,15 @@ if(error) return <FormError className="w-full" message={error}/>
                   </TableRow>
                 ))
               ) : (
-                <TableRow>
-                  <TableCell
-                    colSpan={columns.length}
-                    className="h-24 text-center"
-                  >
-                      <Skeleton className="h-10 w-full"/>
+                <>
+                  {Array.from({length: 3}).map((_, index) => (
+                <TableRow key={index}>
+                  <TableCell colSpan={7}>
+                    <Skeleton className="h-10 w-full"/>
                   </TableCell>
                 </TableRow>
+                ))}
+                </>
               )}
             </TableBody>
           </Table>

@@ -82,7 +82,7 @@ export function UserGoalsList({ userId, goals }: { userId: string; goals: Goal[]
   };
 
   return (
-    <div className="space-y-4  md:px-0 px-6 ">
+    <div className="space-y-4 px-4 mb-8 ">
       {goalState.map((goal) => (
         <Card key={goal.id}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">

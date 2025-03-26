@@ -1,5 +1,4 @@
 "use client"
-
 import { fetchRemainingBudget } from "@/actions/budget"
 import { categorizeExpense } from "@/actions/categorize-expense"
 import { addExpense } from "@/actions/expenses"
@@ -36,10 +35,11 @@ import { toast } from "sonner"
 import debounce from "lodash/debounce";
 import * as z from "zod"
 import { logFeedback } from "@/actions/feedback"
+import { suggestAmounts } from "@/actions/suggest-amount"
 
 
 
-export function AddExpenseForm({ userId }: { userId: string }) {
+export function AddExpenseForm({ userId,preSelectedCategory,budgetId }: { userId: string, preSelectedCategory?: string, budgetId?: string }) {
   const [error, setError] = useState<string | undefined>("");
   const [success, setSuccess] = useState<string | undefined>("");
   const [isPending, startTransition] = useTransition();
@@ -49,8 +49,20 @@ export function AddExpenseForm({ userId }: { userId: string }) {
   const [isLoading, setIsLoading] = useState(true);
   const [suggestedCategory, setSuggestedCategory] = useState<string | null>(null);
   const [isSuggesting, setIsSuggesting] = useState(false);
+  const [suggestedAmounts, setSuggestedAmounts] = useState<number[]>([]);
+  const [isFetchingSuggestions, setIsFetchingSuggestions] = useState(false);
   const router = useRouter()
 
+  const form = useForm<z.infer<typeof expensesFormSchema>>({
+    resolver: zodResolver(expensesFormSchema),
+    defaultValues: {
+      title: '',
+      category: preSelectedCategory || "",
+      amount: 0,
+      notes: "",
+      transactionDate: "",
+    },
+  })
 
   useEffect (() => {
     const fetchCategories = async () => {
@@ -61,15 +73,39 @@ export function AddExpenseForm({ userId }: { userId: string }) {
           category: budget.title,
         }))
         setCategories(formattedCategpories);
-      } else {
-        console.error(result.error);
+
+        if(preSelectedCategory && budgetId) {
+          const selectedCategory = formattedCategpories.find(
+            (cat) => cat.category === preSelectedCategory
+          );
+          if(selectedCategory) {
+            form.setValue("category", preSelectedCategory, {shouldValidate: true, shouldDirty: true})
+            setIsFetchingLimit(true);
+            const result = await fetchRemainingBudget(budgetId);
+            if (result.success && result.remainingLimit !== undefined) {
+              setRemainingLimit(result.remainingLimit);
+            } else {
+              toast.error("Failed to fetch remaining budget limit");
+            }
+            setIsFetchingLimit(false);
+
+            setIsFetchingSuggestions(true);
+            const amountSuggestions = await suggestAmounts(userId, preSelectedCategory);
+            if (amountSuggestions.success) {
+              setSuggestedAmounts(amountSuggestions.suggestions);
+            } else {
+              setSuggestedAmounts([]);
+            }
+            setIsFetchingSuggestions(false);
+          }
+
+        }
       }
       setIsLoading(false);
     };
     fetchCategories();
-  }, [userId]);
+  }, [userId,preSelectedCategory, budgetId, form]);
 
-  
   
   const handleCategoryChange = async (category: string) =>  {
   setIsFetchingLimit(true);
@@ -80,23 +116,24 @@ export function AddExpenseForm({ userId }: { userId: string }) {
     if(result.success && result.remainingLimit) {
       setRemainingLimit(result.remainingLimit);
     } else {
-      console.error(result.error);
+        toast.error("Failed to fetch remaining budget limit");
     }
+
+    setIsFetchingSuggestions(true);
+      const amountSuggestions = await suggestAmounts(userId, category);
+      if (amountSuggestions.success) {
+        setSuggestedAmounts(amountSuggestions.suggestions);
+      } else {
+        setSuggestedAmounts([]);
+      }
+      setIsFetchingSuggestions(false)
   }
   setIsFetchingLimit(false)
  };
 
-  const form = useForm<z.infer<typeof expensesFormSchema>>({
-    resolver: zodResolver(expensesFormSchema),
-    defaultValues: {
-      title: '',
-      category: "",
-      amount: 0,
-      notes: "",
-      transactionDate: "",
-    },
-  })
+
  
+
   const suggestCategory = useCallback(
     debounce(async (description: string) => {
       console.log("Suggesting category for:", description);
@@ -119,6 +156,8 @@ export function AddExpenseForm({ userId }: { userId: string }) {
     }, 500), // 500ms delay
     [categories, form, userId] 
   );
+
+
   const handleFeedback = async (suggestedCategory: string, isCorrect: boolean) => {
     const description = form.getValues("title") || form.getValues("notes") || "Feedback description";
     await logFeedback(description, suggestedCategory, isCorrect, userId);
@@ -135,11 +174,10 @@ export function AddExpenseForm({ userId }: { userId: string }) {
     } else {
       form.setValue("category", "", {shouldValidate: true, shouldDirty: true});
       setRemainingLimit(null);
+      setSuggestedAmounts([])
       toast.info("Please select a category manually");
     }
   };
-
-
 
 
   const onSubmit = (values: z.infer<typeof expensesFormSchema>) => {
@@ -165,12 +203,24 @@ export function AddExpenseForm({ userId }: { userId: string }) {
     };
 
     console.log("Expense data to be submitted:", expenseData);
+
     startTransition(async () => {
       const result = await addExpense(expenseData!);
       if(result.success){
         setSuccess("Expense added successfully!");
         toast.success('Expense created successfully!')
-          form.reset();
+          form.reset({
+            title: "",
+            category: "",
+            amount: 0,
+            notes: "",
+            transactionDate: "",
+          });
+          setRemainingLimit(null);
+          setSuggestedCategory(null);
+          setSuggestedAmounts([]);
+          setIsSuggesting(false);
+          setIsFetchingSuggestions(false);
           router.refresh();
       } else {
         setError(result.error || "Failed to add expense!")
@@ -277,8 +327,41 @@ export function AddExpenseForm({ userId }: { userId: string }) {
                 <FormItem>
                   <FormLabel>Amount</FormLabel>
                   <FormControl>
-                    <Input className="h-12" type="number" placeholder="0.00" {...field} />
+                    <Input className="h-12" 
+                     type="number"
+                     placeholder="0.00" 
+                    {...field}
+                    />
                   </FormControl>
+                  {form.getValues("category") && (
+                    <div className="mt-2">
+                      <p className="text-sm text-muted-foreground mb-1">Suggested Amounts:</p>
+                      {isFetchingSuggestions ? (
+                        <div className="flex gap-2">
+                          <Skeleton className="h-8 w-16 rounded-full" />
+                          <Skeleton className="h-8 w-16 rounded-full" />
+                          <Skeleton className="h-8 w-16 rounded-full" />
+                        </div>
+                      ) : suggestedAmounts.length > 0 ? (
+                        <div className="flex flex-wrap gap-2">
+                          {suggestedAmounts.map((amount, index) => (
+                            <button
+                              key={index}
+                              type="button"
+                              className="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-sm font-medium hover:bg-blue-200 transition-colors"
+                              onClick={() => {
+                                form.setValue("amount", amount, { shouldValidate: true, shouldDirty: true });
+                              }}
+                            >
+                              ₦{amount.toFixed(2)}
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-sm text-muted-foreground">No suggestions available.</p>
+                      )}
+                    </div>
+                  )}
                   <FormMessage />
                 </FormItem>
               )}

@@ -137,7 +137,7 @@ export function CreateGoalButton({ userId, className }: {userId: string; classNa
                     <Input type="number" placeholder="5000"  {...field} />
                   </FormControl>
                   <FormDescription>
-                    Enter the budget limit in dollars.
+                    Enter the budget limit in naira.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -153,7 +153,7 @@ export function CreateGoalButton({ userId, className }: {userId: string; classNa
                     <Input type="number" placeholder="5000" {...field} />
                   </FormControl>
                   <FormDescription>
-                    Enter the budget limit in dollars.
+                    Enter the budget limit in naira.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>

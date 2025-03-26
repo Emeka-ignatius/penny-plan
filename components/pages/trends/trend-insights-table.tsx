@@ -1,6 +1,8 @@
 "use client";
 
 import { getTrendInsights } from "@/actions/trends";
+import SkeletonWrapper from "@/components/shared/skeleton-wrapper";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,

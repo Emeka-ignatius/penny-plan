@@ -58,7 +58,7 @@ export async function getAllBudgetStats (userId: string) {
     }
   }
 
-export async function getMonthlyExpenses() {
+export async function getMonthlyExpenses(userId: string) {
   try {
     const year = new Date().getFullYear();
     const monthlyExpenses = await Promise.all(
@@ -68,6 +68,7 @@ export async function getMonthlyExpenses() {
 
         const total = await prisma.expense.aggregate({
           where:{
+            userId: userId,
             createdAt: {
               gte: monthStart,
               lte: monthEnd,

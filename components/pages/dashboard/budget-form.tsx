@@ -142,7 +142,7 @@ export function BudgetForm({ userId, className }: {userId: string; className?: s
                     <Input type="number" placeholder="5000"  {...field} />
                   </FormControl>
                   <FormDescription>
-                    Enter the budget limit in dollars.
+                    Enter the budget limit in naira.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -158,7 +158,7 @@ export function BudgetForm({ userId, className }: {userId: string; className?: s
                     <Input type="number" placeholder="5000" {...field} />
                   </FormControl>
                   <FormDescription>
-                    Enter the budget limit in dollars.
+                    Enter the budget limit in naira.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>

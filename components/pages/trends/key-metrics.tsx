@@ -54,7 +54,7 @@ export function KeyMetrics() {
   ];
   
   return (
-    <SkeletonWrapper isLoading={loading}>
+    <>
     <h1 className="text-primary text-xl md:text-2xl font-bold mb-8">Trends Overview</h1>
     <div className="grid gap-4 md:grid-cols-3 mb-8">
       {metricItems.map((metric) => (
@@ -66,12 +66,14 @@ export function KeyMetrics() {
             <metric.icon className={`h-4 w-4 ${metric.color}`} />
           </CardHeader>
           <CardContent>
+          <SkeletonWrapper isLoading={loading}>
             <div className={`text-2xl font-bold ${metric.color}`}>{metric.value}</div>
+        </SkeletonWrapper>
           </CardContent>
         </Card>
       ))}
     </div>
-    </SkeletonWrapper>
+      </>
   )
 }
 
