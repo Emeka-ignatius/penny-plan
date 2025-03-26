@@ -10,17 +10,13 @@ import { Metadata } from "next"
 import { notFound, redirect } from "next/navigation"
 
 
-type SingleBudgetPageProps = {
-  params: Promise<{id: string}>;
-}
-
 export const metadata: Metadata = {
   title: "Your Goals | Penny Plan",
   description: "Manage your personal goals and track your progress.",
 }
 
 
-export default async function SingleBudgetPage({params }: SingleBudgetPageProps) {
+export default async function SingleBudgetPage({params }: {params: Promise<{id: string}>}) {
   
   const budgetId = (await params).id;
   if (!budgetId) return notFound();
@@ -46,7 +42,7 @@ export default async function SingleBudgetPage({params }: SingleBudgetPageProps)
       <UserGoalsOverview userId={userId} />
       <div className="grid gap-8 md:grid-cols-3">
         <div className="md:col-span-2 col gap-3">
-          <UserGoalsList   userId={userId!} goals={filteredGoals!} />
+          <UserGoalsList   userId={userId} goals={filteredGoals} />
       <BudgetInsight userId={userId} budgetId={budgetId}/>
         </div>
         <div>

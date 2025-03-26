@@ -10,6 +10,8 @@ import MaxWidthWrapper from "@/components/shared/max-widthwrapper"
 import { Status } from "@prisma/client"
 import { Metadata } from "next"
 import { redirect } from "next/navigation"
+
+
 export const metadata: Metadata = {
 	title: "Goals Overview | Penny Plan",
 	description: "View and manage goals across the platform.",

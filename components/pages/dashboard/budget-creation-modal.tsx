@@ -1,16 +1,15 @@
 'use client'
 import { suggestBudgetNames, suggestBudgetTitles, suggestLimitAmount, suggestTotalAmount } from '@/actions/ai-budget-suggestions';
 import { createBudget } from '@/actions/budget';
-import React, { useEffect, useState } from 'react'
-import { toast } from 'sonner';
-import Confetti from "react-confetti";
+import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import Confetti from "react-confetti";
+import { toast } from 'sonner';
 import CreateFirstExpense from './create-first-expense';
 
 export default function BudgetCreationModal( {userId, isNewUser}: {userId: string, isNewUser: boolean}) {

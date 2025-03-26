@@ -7,7 +7,6 @@ import { getInitials } from '@/lib/utils'
 import { Avatar, AvatarFallback, AvatarImage } from '@radix-ui/react-avatar'
 import { Session } from 'next-auth'
 import Link from 'next/link'
-import { ModeToggle } from '../toggle-mode'
 import { Skeleton } from '../ui/skeleton'
 import LogInButton from './login-button'
 

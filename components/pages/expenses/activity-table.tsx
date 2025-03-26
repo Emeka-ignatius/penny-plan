@@ -1,5 +1,7 @@
 "use client";
 
+import { getRecentActivities } from "@/actions/activity";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
   TableBody,
@@ -9,12 +11,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { useEffect, useState } from "react";
-import { getRecentActivities } from "@/actions/activity";
 import { cn } from "@/lib/utils";
-import { Skeleton } from "@/components/ui/skeleton";
-import SkeletonWrapper from "@/components/shared/skeleton-wrapper";
+import { useEffect, useState } from "react";
 
 export function ActivityTable({
   className,

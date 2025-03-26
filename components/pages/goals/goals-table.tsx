@@ -1,14 +1,12 @@
 "use client"
 
 import { updateBudget } from "@/actions/budget"
-import SkeletonWrapper from "@/components/shared/skeleton-wrapper"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Progress } from "@/components/ui/progress"
-import { Skeleton } from "@/components/ui/skeleton"
 import {
   Table,
   TableBody,

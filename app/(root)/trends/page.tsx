@@ -4,6 +4,7 @@ import { KeyMetrics } from "@/components/pages/trends/key-metrics"
 import { TrendInsightsTable } from "@/components/pages/trends/trend-insights-table"
 import MaxWidthWrapper from "@/components/shared/max-widthwrapper"
 import { Metadata } from "next"
+
 export const metadata: Metadata = {
   title: "Trends Overview | Penny Plan",
   description: "Visualize and analyze your trends over time.",

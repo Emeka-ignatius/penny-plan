@@ -1,9 +1,8 @@
 "use client";
 import { navItems, sidebarItems } from "@/lib/const";
-import { ModeToggle } from "../toggle-mode";
+import { Session } from "next-auth";
 import { Skeleton } from "../ui/skeleton";
 import { NavbarButton } from "./navbar-button";
-import { Session } from "next-auth";
 
 interface SidebarClientProps {
   session: Session | null;
