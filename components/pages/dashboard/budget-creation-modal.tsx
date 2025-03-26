@@ -386,19 +386,19 @@ export default function BudgetCreationModal( {userId, isNewUser}: {userId: strin
 
           <DialogFooter className='items-center mx-auto justify-center'>
             {step === 0 ? (
-              <>
+              <div className='flex gap-3'>
                 <Button variant="outline" onClick={() => setIsOpen(false)}>
                   Cancel
                 </Button>
                 <Button onClick={handleNext}>Continue</Button>
-              </>
+              </div>
             ) : step < 6 ? (
-              <>
+              <div className='flex gap-3'>
                 <Button variant="outline" onClick={handleBack}>
                   Back
                 </Button>
                 <Button onClick={handleNext}>Next</Button>
-              </>
+              </div>
             ) : (
               <Button onClick={handleCreateBudget}>Create Budget</Button>
             )}
