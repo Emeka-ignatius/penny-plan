@@ -10,6 +10,7 @@ import { ActivityTable } from "@/components/pages/expenses/activity-table"
 import { UserGoalsOverview } from "@/components/pages/goals/individual-goals/user-goals-overview"
 import { DashboardHeader } from "@/components/shared/dashboard-header"
 import { Notification } from "@/components/shared/notification"
+import { db } from "@/lib/db"
 import { Metadata } from "next"
 import { redirect } from "next/navigation"
 
@@ -27,7 +28,7 @@ export default async function DashboardPage() {
   const activities = await getRecentActivities();
   const recentBudgets = await fetchRecentBudgets(userId);
 
-  const budgets = await prisma?.budget.findMany({
+  const budgets = await db.budget.findMany({
     where: {userId},
     select: {id: true},
   });
