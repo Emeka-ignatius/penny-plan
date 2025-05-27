@@ -52,10 +52,8 @@ export const {
                     role: user?.role,
                     image: user?.image,
                     emailVerified: user?.emailVerified!
-
-
                 };
-        
+                // console.log({session, user});
                 return session;
             }
             return session;
@@ -65,6 +63,7 @@ export const {
             if (account && user) {
                 token.email = user.email
             }
+            // console.log({token});
             return token;
         },
     },

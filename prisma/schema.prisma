@@ -31,6 +31,7 @@ model User {
   activities Activity[] //Relation to activities logged by the user
   tags Tag[]
   accounts Account[]
+  feedbacks Feedback[]
 
   @@map("users")
   PushSubscription PushSubscription[]
@@ -150,6 +151,18 @@ model PushSubscription {
   updatedAt   DateTime @updatedAt 
   lastActive    DateTime?
 }
+model Feedback {
+  id    String    @id @default(uuid())
+  userId    String
+  description String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  status    String @default("pending")
+  category  String?
+  rating    Int?
+  user      User    @relation(fields: [userId], references: [id])
+}
+
 enum Role {
   USER
   ADMIN

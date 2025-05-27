@@ -14,7 +14,6 @@ export default function TrendsOverviewPage() {
   return (
     <div className=" bg-muted/50 mx-auto py-10">
         <MaxWidthWrapper className="px-6">
-      {/* <TrendsHeader /> */}
       <KeyMetrics />
       <DataVisualization />
       <TrendInsightsTable />

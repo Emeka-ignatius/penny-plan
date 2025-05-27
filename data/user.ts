@@ -39,3 +39,22 @@ export async function getUser() {
         return null
     }
 }
+export async function getUserForEmail() {
+    try{
+        const users = await prisma.user.findMany({
+            where: {
+              role: "USER",
+            },
+            select: {
+              email: true,
+              name: true, // To personalize the email
+            },
+          });
+
+        return users;
+    }  catch(error) {
+        console.error(`Error fetching users`, error);
+        return null
+    }
+}
+
