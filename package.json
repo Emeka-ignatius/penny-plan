@@ -1,5 +1,5 @@
 {
-  "name": "pennyplan",
+  "name": "pennyplan-web",
   "version": "0.1.0",
   "private": true,
   "type": "commonjs",
@@ -21,7 +21,9 @@
     "notify-month-end": "tsx scripts/notify-month-end.ts",
     "check-completed-budgets": "tsx scripts/check-completed-budgets.ts",
     "send-budget-completion-notifications": "tsx scripts/send-budget-completion-notifications.ts",
-    "clean-categories": "tsx scripts/clean-categories.ts"
+    "clean-categories": "tsx scripts/clean-categories.ts",
+    "typecheck": "tsc --noEmit",
+    "api:generate": "node scripts/generate-api-client.mjs"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.7.4",
@@ -63,6 +65,7 @@
     "next-themes": "^0.4.4",
     "nextjs-toploader": "^3.7.15",
     "node-cron": "^3.0.3",
+    "openapi-fetch": "^0.17.0",
     "react": "^19.0.0",
     "react-chartjs-2": "^5.3.0",
     "react-confetti": "^6.4.0",
@@ -97,6 +100,7 @@
     "@types/ws": "^8.18.2",
     "eslint": "^9",
     "eslint-config-next": "15.1.3",
+    "openapi-typescript": "^7.13.0",
     "postcss": "^8",
     "prisma": "^7.10.0",
     "tailwindcss": "^3.4.1",
