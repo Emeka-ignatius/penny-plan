@@ -1,10 +1,12 @@
-import { PrismaClient } from "@prisma/client";
+// activity-table.tsx is a client component and imports this module, so without
+// "use server" Next bundles it - and Prisma - into the browser bundle.
+'use server'
+import { db } from "@/lib/db";
 
 
-const prisma = new PrismaClient();
 
 export async function getRecentActivities() {
-    const activities = await prisma.activity.findMany({
+    const activities = await db.activity.findMany({
         select: {
             id: true,
             action: true,

@@ -7,7 +7,7 @@ import { GoalsOverview } from "@/components/pages/goals/goals-overview"
 import { GoalsTable } from "@/components/pages/goals/goals-table"
 import { TopPerformingGoals } from "@/components/pages/goals/top-performing-goal"
 import MaxWidthWrapper from "@/components/shared/max-widthwrapper"
-import { Status } from "@prisma/client"
+import { Status } from "@/prisma/generated/prisma/client"
 import { Metadata } from "next"
 import { redirect } from "next/navigation"
 

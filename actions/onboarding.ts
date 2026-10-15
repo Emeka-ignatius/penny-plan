@@ -1,6 +1,6 @@
 'use server'
 import getUserByEmail from '@/data/user';
-import { PrismaClient } from '@prisma/client';
+import { db } from '@/lib/db';
 import { sendVerificationMail } from '@/lib/mail';
 import { generateverificationToken } from '@/lib/token';
 import { SignInSchema } from '@/schemas';
@@ -8,7 +8,6 @@ import bcrypt from 'bcryptjs';
 import { z } from 'zod';
 
 
-const prisma = new PrismaClient();
 
 export const  OnBoarding = async (values: z.infer<typeof SignInSchema>) => {
     const validatedFields = SignInSchema.safeParse(values);
@@ -28,7 +27,7 @@ export const  OnBoarding = async (values: z.infer<typeof SignInSchema>) => {
 
     const verificationToken = await generateverificationToken(email);
 
-    await prisma.user.create({
+    await db.user.create({
         data: {
             email,
             name,

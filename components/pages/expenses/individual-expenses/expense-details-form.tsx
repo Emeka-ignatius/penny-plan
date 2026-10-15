@@ -4,7 +4,7 @@ import { deletedExpense, updateExpense } from "@/actions/expenses";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Expense } from "@prisma/client";
+import { Expense } from "@/prisma/generated/prisma/client";
 import { Edit2, LoaderCircle, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";

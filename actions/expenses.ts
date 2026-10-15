@@ -1,8 +1,8 @@
 "use server";
 import { updateBudgetLimit } from "./budget";
-import {PrismaClient, Expense } from "@prisma/client";
+import { db } from "@/lib/db";
+import { Expense } from "@/prisma/generated/prisma/client";
 
-const prisma = new PrismaClient();
 
 export async function addExpense(data: {
 	id: string;
@@ -19,9 +19,9 @@ export async function addExpense(data: {
 	console.log("Incoming data:", data);
 
 	try {
-		const result = await prisma.$transaction(async (tx) => {
+		const result = await db.$transaction(async (tx) => {
 		if(budgetId) {
-			const budget = await prisma.budget.findUnique({
+			const budget = await db.budget.findUnique({
 				where: {id: budgetId},
 				select: {startDate: true, endDate: true, remainingLimit: true},
 			});
@@ -87,12 +87,12 @@ export async function addExpense(data: {
 		console.error("Error creating expense:", error instanceof Error ? error.message : error);
 		return { success: false, error: "Failed to create expense" };
 	} finally{
-		await prisma.$disconnect();
+		await db.$disconnect();
 	}
 }
 export async function fetchRecentExpenses(userId: string) {
 	try {
-		return await prisma.expense.findMany({
+		return await db.expense.findMany({
 			where: { userId, isDeleted: false },
 			orderBy: { date: "desc" },
 			include: {budget: true}
@@ -104,7 +104,7 @@ export async function fetchRecentExpenses(userId: string) {
 	}
 
 export async function getTopExpenseCategories(userId: string) {
-	const categories = await prisma.expense.groupBy({
+	const categories = await db.expense.groupBy({
 		by: ['category'],
 		where: {userId, isDeleted: false},
 		_sum: {
@@ -127,7 +127,7 @@ export async function getTopExpenseCategories(userId: string) {
 
 export async function fetchBudgetProgressDataForAnExpense(budgetId: string) {
 	try {
-		const budget = await prisma.budget.findUnique({
+		const budget = await db.budget.findUnique({
 			where: {id: budgetId, status: {not: "Completed"}},
 			include: {expenses: {where: {isDeleted: false}}},
 		});
@@ -153,7 +153,7 @@ export async function fetchBudgetProgressDataForAnExpense(budgetId: string) {
 	}
 }
 export async function getExpenseById (id: string) {
-	const expense = await prisma.expense.findUnique({
+	const expense = await db.expense.findUnique({
 		where: {id}
 	})
 	return expense
@@ -171,7 +171,7 @@ export async function updateExpense(data: Partial<Expense>): Promise< {
 		if (!id) throw new Error("Expense ID is required.");
 
 
-		const updateExpense = await prisma.expense.update({
+		const updateExpense = await db.expense.update({
 			where: {id},
 			data
 		});
@@ -185,7 +185,7 @@ export async function deletedExpense(
 	id: string
 ):Promise<{success: boolean; error?: string}>{
 	try{
-		const expense = await prisma.expense.findUnique({
+		const expense = await db.expense.findUnique({
 			where: {id},
 			select: {budgetId: true, amount: true},
 		});
@@ -194,12 +194,12 @@ export async function deletedExpense(
 			return {success: false, error: "Expense not found"};
 		}
 
-		await prisma.expense.update({
+		await db.expense.update({
 			where: {id},
 			data: {isDeleted: true}
 		});
 
-		const budget = await prisma.budget.findUnique({
+		const budget = await db.budget.findUnique({
 			where: {id: expense.budgetId!},
 			include:{expenses: {where: {isDeleted: false}}}
 		})
@@ -212,7 +212,7 @@ export async function deletedExpense(
 		const remainingLimit = budget.limit - totalExpenses;
 
 
-		await prisma.budget.update({
+		await db.budget.update({
 			where: {id: budget.id},
 			data: {remainingLimit},
 		}) 
@@ -237,7 +237,7 @@ export async function fetchExpenseByCategory(userId: string, category: string): 
   }[];
 }> {
   try {
-    const expenses = await prisma.expense.findMany({
+    const expenses = await db.expense.findMany({
       where: {
         userId,
         category: category === 'all' ? undefined : category,
@@ -259,7 +259,7 @@ export async function fetchExpenseByCategory(userId: string, category: string): 
 }
 export async function fetchExpenseHistory(userId: string, budgetId: string){
  try {
-	const expenses = await prisma.expense.findMany({
+	const expenses = await db.expense.findMany({
 		where: {
 			userId,
 			budgetId,
@@ -281,7 +281,7 @@ export async function fetchExpenseHistory(userId: string, budgetId: string){
 }
 export async function fetchPastTransactionsForCategory(userId: string, category: string) {
 	try {
-		const transactions = await prisma.expense.findMany({
+		const transactions = await db.expense.findMany({
 			where: {
 				userId, 
 				category: {

@@ -1,10 +1,9 @@
-import { PrismaClient } from '@prisma/client';
+import { db } from '@/lib/db';
 
 
-const prisma = new PrismaClient();
 export default async function getUserByEmail(email: string) {
     try {
-        const user = await prisma.user.findUnique({
+        const user = await db.user.findUnique({
             where: {
                 email,
             },
@@ -16,7 +15,7 @@ export default async function getUserByEmail(email: string) {
 }
 export async function getUserById(id: string) {
     try {
-        const user = await prisma.user.findUnique({
+        const user = await db.user.findUnique({
             where: {
                 id,
             }
@@ -31,7 +30,7 @@ export async function getUserById(id: string) {
  
 export async function getUser() {
     try{
-        const user = await prisma.user.findMany()
+        const user = await db.user.findMany()
 
         return user;
     }  catch(error) {
@@ -41,7 +40,7 @@ export async function getUser() {
 }
 export async function getUserForEmail() {
     try{
-        const users = await prisma.user.findMany({
+        const users = await db.user.findMany({
             where: {
               role: "USER",
             },

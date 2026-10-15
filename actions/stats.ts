@@ -1,24 +1,24 @@
 'use server'
-import { PrismaClient,Status } from "@prisma/client";
+import { db } from "@/lib/db";
+import { Status } from "@/prisma/generated/prisma/client";
 import { endOfMonth, format, startOfMonth } from "date-fns";
 
-const prisma = new PrismaClient();
 
 export async function getAllBudgetStats (userId: string) {
     try{
-      const totalGoals = await prisma.budget.count({
+      const totalGoals = await db.budget.count({
         where: {userId},
       })
   
-      const ongoingGoals = await prisma.budget.count({
+      const ongoingGoals = await db.budget.count({
         where: {userId, status: Status.Ongoing},
       });
 
-      const pendingGoals = await prisma.budget.count({
+      const pendingGoals = await db.budget.count({
         where: {userId, status: Status.Pending},
       });
   
-      const completedGoals = await prisma.budget.count({
+      const completedGoals = await db.budget.count({
         where: { userId, status: Status.Completed },
       });
       return {
@@ -38,7 +38,7 @@ export async function getAllBudgetStats (userId: string) {
 
   export async function fetchUserCategories(userId: string) {
     try {
-      const budgets = await prisma.budget.findMany({
+      const budgets = await db.budget.findMany({
         where: {userId, status: {not: Status.Completed}},
         select: { id: true, title: true, status: true, endDate: true },
        
@@ -66,7 +66,7 @@ export async function getMonthlyExpenses(userId: string) {
         const monthStart = startOfMonth(new Date(year, index));
         const monthEnd = endOfMonth(new Date(year, index));
 
-        const total = await prisma.expense.aggregate({
+        const total = await db.expense.aggregate({
           where:{
             userId: userId,
             createdAt: {

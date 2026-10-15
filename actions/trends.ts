@@ -1,21 +1,20 @@
 "use server"
 
-import { PrismaClient } from "@prisma/client";
+import { db } from "@/lib/db";
 
 
-const prisma = new PrismaClient();
 
 export async function fetchTrendMetrics() {
     try {
       // Total number of non-deleted expenses
-        const totalExpenses = await prisma.expense.count({
+        const totalExpenses = await db.expense.count({
           where: {
             isDeleted: false,
           },
         });
 
    // Best-performing category (most frequent, excluding deleted expenses)
-        const bestCategory = await prisma.expense.groupBy({
+        const bestCategory = await db.expense.groupBy({
             by: ["category"],
             _count: {id: true},
             where: {
@@ -27,7 +26,7 @@ export async function fetchTrendMetrics() {
 
         // Current month expenses
         const currentMonthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-        const currentMonthExpenses = await prisma.expense.aggregate({
+        const currentMonthExpenses = await db.expense.aggregate({
             _sum: {amount: true},
             where: {
                 createdAt: {
@@ -41,7 +40,7 @@ export async function fetchTrendMetrics() {
        // Previous month expenses
         const previousMonthStart = new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1);
         const previousMonthEnd = new Date(new Date().getFullYear(), new Date().getMonth(), 0); // Last day of previous month
-        const previousMonthExpenses = await prisma.expense.aggregate({
+        const previousMonthExpenses = await db.expense.aggregate({
             _sum: {amount: true},
             where: {
                 isDeleted: false,
@@ -84,14 +83,14 @@ export async function fetchTrendMetrics() {
         console.error("Error fetching trend metrics:", error);
         return { totalTrendsTracked: 0, bestPerformingCategory: "N/A", recentGrowth: "0.00" };
       } finally {
-        await prisma.$disconnect();
+        await db.$disconnect();
       }
 }
 
 export async function getOverallTrendProgression() {
   try {
     // Fetch all budgets with their createdAt dates
-    const budgets = await prisma.budget.findMany({
+    const budgets = await db.budget.findMany({
       select: {
         createdAt: true,
       },
@@ -123,19 +122,19 @@ export async function getOverallTrendProgression() {
     console.error("Error fetching overall trend progression:", error);
     return [];
   } finally {
-    await prisma.$disconnect();
+    await db.$disconnect();
   }
 }
   
   export async function getTrendsComparison() {
     try {
-      const expenseTotals = await prisma.budget.groupBy({
+      const expenseTotals = await db.budget.groupBy({
        by: ["id"],
        _sum: {totalAmount: true},
       });
   
       const budgetIds = expenseTotals.map((entry) => entry.id);
-      const budgets = await prisma.budget.findMany({
+      const budgets = await db.budget.findMany({
         where: {
           id: { in: budgetIds },
         },
@@ -156,13 +155,13 @@ export async function getOverallTrendProgression() {
       console.error("Error fetching trends comparison:", error);
       return [];
     } finally {
-      await prisma.$disconnect();
+      await db.$disconnect();
     }
 }
 
 export async function getTrendInsights() {
   try {
-    const completedBudgets = await prisma.budget.findMany({
+    const completedBudgets = await db.budget.findMany({
       where: {
         status: "Completed", 
       },

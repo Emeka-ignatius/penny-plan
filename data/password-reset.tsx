@@ -1,13 +1,12 @@
-import { PrismaClient } from '@prisma/client';
+import { db } from '@/lib/db';
 
 
-const prisma = new PrismaClient();
 
 export const revalidate = 0;
 
 export const getPasswordResetTokenByToken = async (token: string) => {
 	try {
-		const passwordResetToken = await prisma.passwordResetToken.findUnique({
+		const passwordResetToken = await db.passwordResetToken.findUnique({
 			where: { token },
 		});
 		return passwordResetToken;
@@ -17,7 +16,7 @@ export const getPasswordResetTokenByToken = async (token: string) => {
 };
 export const getPasswordResetTokenByEmail = async (email: string) => {
 	try {
-		const passwordResetToken = await prisma.passwordResetToken.findFirst({
+		const passwordResetToken = await db.passwordResetToken.findFirst({
 			where: { email },
 		});
 		return passwordResetToken;

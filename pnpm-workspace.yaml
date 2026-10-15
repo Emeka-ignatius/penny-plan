@@ -1,0 +1,19 @@
+# pnpm settings for pennyplan.
+# As of pnpm 10.2x, pnpm config lives here rather than in package.json's "pnpm" field.
+# See https://pnpm.io/settings
+
+# pnpm blocks dependency build scripts by default. These packages genuinely need
+# theirs to run; without them the app breaks in specific ways:
+#   @prisma/client, @prisma/engines, prisma -> query engine binaries, DB access
+#   esbuild                                -> tsx, which runs every scripts/*.ts cron job
+#   sharp                                  -> next/image optimization
+#   tesseract.js                           -> receipt OCR
+#   unrs-resolver                          -> eslint import resolution
+onlyBuiltDependencies:
+  - "@prisma/client"
+  - "@prisma/engines"
+  - esbuild
+  - prisma
+  - sharp
+  - tesseract.js
+  - unrs-resolver

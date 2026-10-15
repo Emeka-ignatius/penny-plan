@@ -16,7 +16,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
-import { Budget, Status } from "@prisma/client"
+import { Budget, Status } from "@/prisma/generated/prisma/client"
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, LoaderCircle } from 'lucide-react'
 import { useRouter } from "next/navigation"
 import { useState, useTransition } from "react"
