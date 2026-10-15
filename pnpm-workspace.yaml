@@ -6,3 +6,8 @@
 onlyBuiltDependencies:
   - sharp
   - unrs-resolver
+
+# Security: Next pins an old postcss; force a patched one. Re-run `pnpm audit --prod` after
+# upgrades and drop this once Next ships the fix.
+overrides:
+  postcss: ">=8.5.23"
