@@ -1,10 +1,8 @@
-import { auth } from "@/auth";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { Toaster } from '@/components/ui/sonner';
 import { ThemeProvider } from "@/components/ui/theme-provider";
 import type { Metadata } from "next";
-import { SessionProvider } from "next-auth/react";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import { Analytics } from "@vercel/analytics/react"
@@ -30,16 +28,13 @@ export const metadata: Metadata = {
   description: "Track and manage your expenses easily",
 }
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
 
-  const session = await auth();
-
   return (
-    <SessionProvider session={session}>
       <html lang="en">
         <body
           className={`${inter.className} ${geistSans.variable} ${geistMono.variable} antialiased`}
@@ -62,7 +57,6 @@ export default async function RootLayout({
           </ThemeProvider>
         </body>
       </html>
-    </SessionProvider>
   );
 }
 

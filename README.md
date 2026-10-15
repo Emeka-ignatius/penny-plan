@@ -1,4 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+PennyPlan web app (PWA), part of the v2 rebuild. See `CLAUDE.md` for how this repo relates to the API, and `legacy/` for the v1 code awaiting port.
+
+Originally bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
 

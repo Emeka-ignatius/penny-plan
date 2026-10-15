@@ -17,10 +17,13 @@ PennyPlan **never holds, moves, collects, saves or lends money**. The UI must ne
 - The API is versioned under `/v1`. Point the app at it with `NEXT_PUBLIC_API_URL`.
 
 ## Migration state (read this first)
-This repo was the whole v1 app and is **still deployed**. The server-side v1 code (`actions/`, `data/`, `app/api/`, `auth.ts`, `scripts/`, `prisma/`) is **legacy and is being removed milestone by milestone** as the API takes over each concern. Rules:
-- **Do not extend legacy server code.** New server behaviour goes in `pennyplan-api`.
-- **Delete a legacy file in the same change that replaces it** with a call through `lib/api`.
-- Do not delete legacy code that has not been replaced: production still depends on it.
+This repo was the whole v1 app. The v2 rebuild happens on branch **`feat/upgrade-v2`** and nothing reaches `main` (production) until the owner has tested it. The last production commit is tagged **`v1-final`**.
+
+On this branch the v1 server code, the NextAuth-dependent shell and the feature screens live in **`legacy/`**. It is **reference only**, excluded from the build, lint and typecheck. Only the landing page, theme, UI kit (`components/ui`) and install prompt remain live. Rules:
+- **Do not import from `legacy/`, fix it, or extend it.** Port a screen by rebuilding it against `lib/api` in the live tree.
+- **Delete the legacy file in the same change that replaces it.**
+- **Re-add dependencies when you port.** Packages used only by legacy screens (forms, charts, dates, tables) were removed; check `git show v1-final:package.json` for the old versions, and mind the bundle budget before adding any.
+- Legacy server logic is ported in the **API** repo, not here.
 
 ## Stack
 Next.js (App Router), React, TypeScript, Tailwind. Target: TanStack Query for server state, Redux Toolkit for local/offline state, Workbox PWA, Dexie/IndexedDB outbox, Auth0 (M1). pnpm 10.

@@ -42,8 +42,7 @@ export const sidebarItems = [
   },
 ];
 
+// Trends and Help return as those pages are rebuilt against the v2 API.
 export const navItems = [
   { name: "Home", href: "/", icon: HomeIcon },
-  { name: "Trends", href: "/trends", icon: BarChart2Icon },
-  {name: "Help", href: "/help", icon: HelpCircle},
 ];

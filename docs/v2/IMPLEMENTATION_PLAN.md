@@ -256,7 +256,7 @@ testable. Tasks are listed **API first, then web**, per PRD §8.4 step 5.
 
 | Planned | Done | Reason |
 | --- | --- | --- |
-| Web: strip server-side code in one commit | **Deferred**: removed per milestone as each concern is ported | The web repo is the deployed v1 app; every component calls those server actions. Deleting them now would take production down for ~20 weeks |
+| Web: strip server-side code in one commit | **Done on branch `feat/upgrade-v2`** (Oct 15). I first deferred it to protect production; the owner overruled: this is a rebuild to the PRD, done on a branch and tested before anything reaches `main`. Server code, auth-dependent shell and feature screens moved to `legacy/` (reference only, history kept via `git mv`); tag `v1-final` marks the last production commit | Production is unaffected until the branch is merged |
 | Web: `src/lib/api`, `src/features/*` | `lib/api`, `features/*` (no `src/` move) | Moving 98 components into `src/` is churn with no benefit |
 | Repo names `pennyplan-*` | Folder names `penny-plan`, `penny-plan-backend`, `penny-plan-docs` | Matches the existing workspace. Rename on GitHub when the remotes are created |
 | NestJS (version unspecified) | **NestJS 11** | v12 is ESM-only and does not load under a CommonJS + Jest setup; also pinned the Prisma CLI to 7.10 because the `latest` tag is an 8.0 release candidate |
@@ -295,9 +295,9 @@ testable. Tasks are listed **API first, then web**, per PRD §8.4 step 5.
 | **Acceptance** | Entries created with client UUIDs are de-duplicated server-side; last write wins on edits (F3) |
 | **Flags** | STRICT `ledger` + `prisma`. Depends on M1 freeing the `Account` name |
 
-### M2b · Legacy data migration — OPTIONAL, 1–2 weeks
+### M2b · Legacy data migration — REQUIRED (21 live users), 1–2 weeks
 
-> Activate only after checking production row counts. Skip entirely on a clean cut.
+> **Activated.** Owner confirmed (Oct 15): the live database has up to **21 users**; the test database holds only a test account. Treat the live data as real. The test database can be used to rehearse this migration.
 
 | | |
 | --- | --- |
@@ -512,7 +512,7 @@ Two more this plan surfaces:
 
 | Question | Blocks |
 | --- | --- |
-| Which host for the API? PRD §4.1 says Docker on AWS; the web app is on Vercel today. Redis and Postgres (Neon) placement affects latency against the 300 ms p95 target | M0 |
+| API host: owner says **Vercel or DigitalOcean** (PRD §4.1 said Docker on AWS). Recommendation: **DigitalOcean** (App Platform or a Droplet running the Docker image) for the API and workers, **Vercel** for the web app. The API is a long-lived server with BullMQ workers and webhooks, which Vercel's serverless model does not suit. Needs a final decision; also decide where Redis runs | M6 (queues); Dockerfile already host-agnostic |
 | ~~Is the Neon WebSocket adapter the right fit for long-lived queue workers?~~ **Resolved:** use the `pg` adapter (ADR 0002) | ~~M6~~ |
 
 ---
@@ -520,6 +520,6 @@ Two more this plan surfaces:
 ## 11. Immediate next steps
 
 1. Commit the pnpm + Prisma 7 baseline (currently uncommitted).
-2. Confirm production row counts → decide M2b in or out.
+2. ~~Confirm production row counts~~ Answered: up to 21 live users, so M2b is in. Still needed: exact row counts per table, for the reconciliation baseline.
 3. Approve this plan, or mark the milestones you want resequenced.
 4. Start M0: create the three repos, scaffold, and write all 14 CLAUDE.md files before any feature code.
