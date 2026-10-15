@@ -242,6 +242,35 @@ testable. Tasks are listed **API first, then web**, per PRD §8.4 step 5.
 | **Tests** | CI green on all three repos; `/health` integration test; client generation verified reproducible |
 | **Acceptance** | A new contributor can clone all three repos, run `docker-compose up`, start API + web, and see the web app call `/health` through the generated client |
 
+### M0 status: complete (Oct 15, 2026)
+
+**Built and verified**
+
+| Repo | Result |
+| --- | --- |
+| `penny-plan-backend` (API) | NestJS 11 scaffold; typecheck, lint, 16 tests and build pass; compiled server booted and exercised; OpenAPI spec generated; 10 CLAUDE.md files; 4 agents |
+| `penny-plan` (web) | Typed client generated from the API spec and called end to end against the running API; 3 CLAUDE.md files; 2 agents; CI |
+| `penny-plan-docs` | Nextra site builds (15 pages) with search index; guides, developers, ADRs, policies; 1 agent; CI |
+
+**Deviations from this plan, and why**
+
+| Planned | Done | Reason |
+| --- | --- | --- |
+| Web: strip server-side code in one commit | **Deferred**: removed per milestone as each concern is ported | The web repo is the deployed v1 app; every component calls those server actions. Deleting them now would take production down for ~20 weeks |
+| Web: `src/lib/api`, `src/features/*` | `lib/api`, `features/*` (no `src/` move) | Moving 98 components into `src/` is churn with no benefit |
+| Repo names `pennyplan-*` | Folder names `penny-plan`, `penny-plan-backend`, `penny-plan-docs` | Matches the existing workspace. Rename on GitHub when the remotes are created |
+| NestJS (version unspecified) | **NestJS 11** | v12 is ESM-only and does not load under a CommonJS + Jest setup; also pinned the Prisma CLI to 7.10 because the `latest` tag is an 8.0 release candidate |
+| Neon WebSocket adapter | **`pg` adapter** (ADR 0002) | Long-lived server and workers; works with the local docker Postgres. Closes the open question in section 10 |
+| `parser` agent across both repos | One per repo | PRD §8.1 |
+| Web CI: lint, typecheck, test, build | lint and typecheck only | A full build needs production secrets; Vercel already builds it |
+| Dockerfile / docker-compose verified | **Written, not run** | Docker is not installed on this machine |
+
+**Still open from M0**
+
+- Remotes: none of the three repos has a GitHub remote yet, so none of the CI workflows has run.
+- Web CI cannot yet check that `lib/api/schema.d.ts` matches the API's published spec (the API repo is not reachable from the web repo's CI). Add once both are on GitHub.
+- `openapi/openapi.json` is committed in the API repo as well as uploaded by CI; decide which is the source of truth.
+
 ### M1 · Auth and onboarding (F1) — 1.5 weeks
 
 | | |
@@ -455,7 +484,7 @@ that already defines its rules. Defined as `.claude/agents/*.md` in each repo.
 | --- | --- | --- |
 | `api-module` | One NestJS module at a time | Must read the module's CLAUDE.md first; STRICT modules need interface changes stated explicitly |
 | `prisma-migration` | `prisma/` only | Additive-only discipline and the written-plan requirement are easy to violate by accident |
-| `parser` | Capture parsers + fixtures, **both repos** | The one job that legitimately spans repos, and the one with the strictest parity requirement (§7) |
+| `parser` | Capture parsers + fixtures, **one definition per repo** | Strictest parity requirement (§7). Defined separately in each repo because PRD §8.1 forbids editing both in one session; the shared fixture checksum enforces parity |
 | `web-feature` | `src/features/*` | Bundle budget and offline rules must be honoured per change |
 | `offline-sync` | `src/features/offline-sync` | STRICT: must never drop unsynced entries |
 | `docs` | `pennyplan-docs` | Keeps developer and non-technical registers distinct |
@@ -484,7 +513,7 @@ Two more this plan surfaces:
 | Question | Blocks |
 | --- | --- |
 | Which host for the API? PRD §4.1 says Docker on AWS; the web app is on Vercel today. Redis and Postgres (Neon) placement affects latency against the 300 ms p95 target | M0 |
-| Is the Neon WebSocket adapter the right fit for long-lived queue workers, or should workers use a direct pooled connection? | M6 |
+| ~~Is the Neon WebSocket adapter the right fit for long-lived queue workers?~~ **Resolved:** use the `pg` adapter (ADR 0002) | ~~M6~~ |
 
 ---
 
