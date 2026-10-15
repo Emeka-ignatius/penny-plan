@@ -351,7 +351,7 @@ testable. Tasks are listed **API first, then web**, per PRD §8.4 step 5.
 
 | | |
 | --- | --- |
-| **API** | BullMQ on Redis; one scheduler that **only enqueues**; port all 8 cron scripts to workers; `NotificationPref` + `NotificationLog` with idempotency keys; quiet hours; per-type opt-out; behaviour-based timing (user's usual logging time, skip if already logged); web push + email channels; **delete the GitHub Actions cron workflow** |
+| **API** | BullMQ on Redis; workers deployed as **Vercel Daemons** (beta: production only, so test workers locally with Docker; handle `SIGTERM`; all jobs idempotent); one scheduler that **only enqueues**; port all 8 cron scripts to workers; `NotificationPref` + `NotificationLog` with idempotency keys; quiet hours; per-type opt-out; behaviour-based timing (user's usual logging time, skip if already logged); web push + email channels; **delete the GitHub Actions cron workflow** |
 | **Web** | Notification preferences UI; `POST /v1/push/subscribe` |
 | **Docs** | Queue topology; adding a job type; idempotency and retry runbook |
 | **Migrations** | Additive: `notification_prefs`, `notification_logs` |
@@ -512,7 +512,7 @@ Two more this plan surfaces:
 
 | Question | Blocks |
 | --- | --- |
-| API host: owner says **Vercel or DigitalOcean** (PRD §4.1 said Docker on AWS). Recommendation: **DigitalOcean** (App Platform or a Droplet running the Docker image) for the API and workers, **Vercel** for the web app. The API is a long-lived server with BullMQ workers and webhooks, which Vercel's serverless model does not suit. Needs a final decision; also decide where Redis runs | M6 (queues); Dockerfile already host-agnostic |
+| ~~API host~~ **Decided (Oct 15): Vercel.** HTTP API as a Vercel Function (zero-config NestJS); queue workers as Vercel Daemons (public beta: production only, no preview, no autoscaling); Redis external. Accepted risks and mitigations in docs ADR 0004. **Still open:** which Redis provider, and the closest region for Nigerian users | M6 |
 | ~~Is the Neon WebSocket adapter the right fit for long-lived queue workers?~~ **Resolved:** use the `pg` adapter (ADR 0002) | ~~M6~~ |
 
 ---
