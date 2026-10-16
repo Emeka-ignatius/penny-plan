@@ -283,6 +283,14 @@ testable. Tasks are listed **API first, then web**, per PRD §8.4 step 5.
 | **Acceptance** | *New user logs first expense within 60 s of signup; onboarding ≤ 4 screens* (F1) |
 | **Flags** | STRICT `auth`. Existing users have bcrypt passwords + OAuth links — if preserving them, M2b must run before legacy auth is dropped |
 
+### M1 status (Oct 15, 2026)
+
+API side built: Auth0 token validation, user provisioning, `GET/PATCH /v1/me`, Swagger with Auth0 sign-in. 51 tests. The additive migration `20261015160000_m1_auth0_user_fields` was applied to the **test** database (which matched the pre-M1 schema exactly and had all 14 prior migrations recorded) and then verified with 18 checks against the real database: idempotent and concurrent provisioning, linking by verified email only, phone-only users, enums, and cross-user isolation of the scoped client. Test data was removed afterwards.
+
+**Not yet done for M1:** web sign-in (Auth0 on the web app), Auth0 tenant (owner to create; steps in docs, *Developers > Testing the API*).
+
+**Live database finding (affects M2b):** the live database records only **2** applied migrations while the repo has 14, so its migration history does not match. Before any migration runs there, compare it with the schema (`prisma migrate diff`, read-only), then baseline it with `prisma migrate resolve`. Rehearse on the test database first. Live counts (Oct 15): 21 users, 8 OAuth links, 135 expenses, 39 budgets, 154 activities, 6 push subscriptions.
+
 ### M2 · Ledger: entries, accounts, categories (F7a) — 2 weeks
 
 | | |
