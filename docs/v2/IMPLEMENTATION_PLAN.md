@@ -287,7 +287,11 @@ testable. Tasks are listed **API first, then web**, per PRD §8.4 step 5.
 
 API side built: Auth0 token validation, user provisioning, `GET/PATCH /v1/me`, Swagger with Auth0 sign-in. 51 tests. The additive migration `20261015160000_m1_auth0_user_fields` was applied to the **test** database (which matched the pre-M1 schema exactly and had all 14 prior migrations recorded) and then verified with 18 checks against the real database: idempotent and concurrent provisioning, linking by verified email only, phone-only users, enums, and cross-user isolation of the scoped client. Test data was removed afterwards.
 
-**Not yet done for M1:** web sign-in (Auth0 on the web app), Auth0 tenant (owner to create; steps in docs, *Developers > Testing the API*).
+**Verified end to end (Oct 16, 2026):** dev tenant `pennyplan-dev` with the `PennyPlan API` and a Swagger sign-in app. The owner signed in with Google from Swagger and `GET /v1/me` returned their profile. The API **linked the existing v1 test account** (same id, no duplicate user, expense still attached) by its verified email, which is the path the 21 live users will take. Bugs found and fixed on the way: Swagger sent the wrong OAuth return address, and a security header (`Cross-Origin-Opener-Policy`) blocked the sign-in popup; both now covered by tests.
+
+**Still to do for M1:** web sign-in (Auth0 on the web app; design decision pending: browser PKCE vs server-side session). Google sign-in currently uses Auth0's shared development keys, which are not for production: create real Google OAuth credentials before launch.
+
+**Dev-tool note:** the Auth0 MCP server was granted narrow dev-tenant scopes; run `npx @auth0/auth0-mcp-server logout` when finished with it.
 
 **Live database finding (affects M2b):** the live database records only **2** applied migrations while the repo has 14, so its migration history does not match. Before any migration runs there, compare it with the schema (`prisma migrate diff`, read-only), then baseline it with `prisma migrate resolve`. Rehearse on the test database first. Live counts (Oct 15): 21 users, 8 OAuth links, 135 expenses, 39 budgets, 154 activities, 6 push subscriptions.
 
