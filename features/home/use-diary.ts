@@ -42,7 +42,8 @@ export function useDiary(userId: string | undefined) {
     if (!ownerOk.current) return undefined;
     setSync("syncing");
     const result = await syncOutbox(db, sendViaProxy);
-    if (result.state === "synced" || result.state === "nothing") {
+    // Only pull the server's list when nothing of ours was just sent (open, reconnect): after our own save we already have it.
+    if (result.state === "nothing") {
       try {
         const res = await createApiClient().GET("/v1/entries", { params: { query: { limit: 50 } } });
         if (res.response.ok && res.data) await mergeServerEntries(db, res.data.items);

@@ -36,9 +36,11 @@ export function HomeScreen() {
     if (diary.owner === "ok") void rejectedItems(diary.db).then(setRejected);
   }, [diary.db, diary.owner, diary.counts, diary.entries]);
 
-  const changed = async () => {
-    await diary.refresh();
+  // One refresh of today's number per change: after the send finishes, not before and after.
+  const syncAndRefresh = async () => {
+    const result = await diary.runSync();
     setVersion((v) => v + 1);
+    return result;
   };
 
   if (diary.owner === "mismatch") {
@@ -63,12 +65,8 @@ export function HomeScreen() {
       <h1 className="text-xl font-semibold">{me.data ? copy.hello(me.data.name) : " "}</h1>
       <SyncBanner lang={lang} online={diary.online} sync={diary.sync} outcome={diary.outcome} counts={diary.counts} />
       <SafeToSpend lang={lang} refreshKey={version} />
-      <QuickEntry db={diary.db} lang={lang} onChanged={changed} runSync={async () => {
-        const result = await diary.runSync();
-        setVersion((v) => v + 1);
-        return result;
-      }} />
-      <NeedsALook items={rejected} db={diary.db} lang={lang} onChanged={changed} runSync={diary.runSync} />
+      <QuickEntry db={diary.db} lang={lang} onChanged={diary.refresh} runSync={syncAndRefresh} />
+      <NeedsALook items={rejected} db={diary.db} lang={lang} onChanged={diary.refresh} runSync={syncAndRefresh} />
       <EntryList entries={diary.entries} lang={lang} />
     </main>
   );
