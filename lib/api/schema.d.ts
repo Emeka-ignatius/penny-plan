@@ -3,6 +3,496 @@
  * Source: the pennyplan-api OpenAPI spec. Regenerate with `pnpm api:generate`.
  */
 export interface paths {
+    "/v1/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get my profile
+         * @description Returns the signed-in user. The first time a person signs in, their account is created (or linked to their existing PennyPlan v1 account when the verified email matches).
+         */
+        get: operations["UsersController_me"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete my account and all my data
+         * @description Permanent. Removes everything you logged, your settings and your history, all at once or not at all. You must send `{ "confirmation": "DELETE MY ACCOUNT" }`.
+         */
+        delete: operations["PrivacyController_deleteMe"];
+        options?: never;
+        head?: never;
+        /**
+         * Update my profile
+         * @description Only name, language, incomePattern and timezone can be changed. Any other field (role, email, id) is rejected.
+         */
+        patch: operations["UsersController_update"];
+        trace?: never;
+    };
+    "/v1/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List my entries
+         * @description Newest first. Deleted entries are never listed. Use `nextCursor` from the response as `?cursor=` for the next page.
+         */
+        get: operations["EntriesController_list"];
+        put?: never;
+        /**
+         * Add an entry
+         * @description You choose the `id` (a UUID). If the same id is sent again, for example after a dropped connection, you get the stored entry back (200) and nothing is duplicated. Money is whole kobo.
+         */
+        post: operations["EntriesController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/entries/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sync offline entries
+         * @description Send entries saved offline, oldest first (up to 200). Each is handled independently; one bad entry does not block the rest. Last write wins by `clientUpdatedAt`. A result of `stale` means the server already had a newer edit. Safe to retry: results are idempotent.
+         */
+        post: operations["EntriesController_sync"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/entries/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get one entry */
+        get: operations["EntriesController_get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete an entry
+         * @description A soft delete. Safe to repeat.
+         */
+        delete: operations["EntriesController_remove"];
+        options?: never;
+        head?: never;
+        /**
+         * Change an entry
+         * @description Only the fields you send are changed.
+         */
+        patch: operations["EntriesController_update"];
+        trace?: never;
+    };
+    "/v1/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List my money accounts
+         * @description Banks, wallets, cash and ajo. These are labels you keep, not bank links.
+         */
+        get: operations["AccountsController_list"];
+        put?: never;
+        /** Add a money account */
+        post: operations["AccountsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/accounts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Archive a money account
+         * @description It disappears from the list but past entries keep it. Safe to repeat.
+         */
+        delete: operations["AccountsController_archive"];
+        options?: never;
+        head?: never;
+        /** Change a money account */
+        patch: operations["AccountsController_update"];
+        trace?: never;
+    };
+    "/v1/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List categories
+         * @description The built-in categories (airtime, transport, food, ajo...) plus your own. Built-ins have `isDefault: true`.
+         */
+        get: operations["CategoriesController_list"];
+        put?: never;
+        /** Add my own category */
+        post: operations["CategoriesController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/categories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Archive one of my categories
+         * @description Past entries keep it. Built-in categories cannot be archived.
+         */
+        delete: operations["CategoriesController_archive"];
+        options?: never;
+        head?: never;
+        /**
+         * Rename one of my categories
+         * @description Built-in categories cannot be changed.
+         */
+        patch: operations["CategoriesController_update"];
+        trace?: never;
+    };
+    "/v1/capture/text": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Turn a short message into a draft entry
+         * @description Type it the way you would say it: "airtime 500", "gave mum 5k", "bus 300 yesterday", "received 20k from Ada". You get back a DRAFT to confirm: amount, income or expense, category, account, date. Nothing is saved yet. Save it with `POST /v1/entries`, then call `confirm` so we learn whether we got it right. If `canSave` is false, no amount was found. If `reasons` is not empty, ask the person to check those points.
+         */
+        post: operations["CaptureController_text"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/capture/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a capture and its draft */
+        get: operations["CaptureController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/capture/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Say which entry this draft became
+         * @description Call after saving the entry. We compare what you saved with our draft: if you changed nothing it counts as correct, otherwise we keep what you changed as a labelled example. Safe to repeat.
+         */
+        post: operations["CaptureController_confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/budgets/safe-to-spend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How much is safe to spend today
+         * @description Works with irregular income: no monthly salary needed. Uses your overall weekly budget (or monthly, if that is all you set). With no budget it estimates from the money you logged coming in over the last 4 weeks and says so in `basis`. The `message` is written to be shown as is, and never shames.
+         */
+        get: operations["BudgetsController_safeToSpend"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/budgets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My budgets and how much of each is used
+         * @description Budgets repeat every week or month. A category budget includes its sub-categories.
+         */
+        get: operations["BudgetsController_list"];
+        put?: never;
+        /**
+         * Set a budget
+         * @description For all spending, or for one category. One per category and period.
+         */
+        post: operations["BudgetsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/budgets/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a budget
+         * @description Safe to repeat.
+         */
+        delete: operations["BudgetsController_archive"];
+        options?: never;
+        head?: never;
+        /** Change a budget’s amount */
+        patch: operations["BudgetsController_update"];
+        trace?: never;
+    };
+    "/v1/insights/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Spending summary for a period
+         * @description What the home screen needs: totals, change against the period before, your top three spending areas, and a bar per day. Days, weeks (Monday to Sunday) and months follow YOUR timezone.
+         */
+        get: operations["InsightsController_summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/insights/weekly": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your weekly digest
+         * @description One summary, one pattern, one practical tip, written in your language (English and Pidgin today; Yoruba, Igbo and Hausa fall back to English). Built only from your own numbers, never judgemental, and never recommends a financial product. The `recap` part contains no amounts, so it is safe to share.
+         */
+        get: operations["InsightsController_weekly"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/habits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My logging streak and badges
+         * @description Rewards the habit of logging, never of spending less. A streak is not broken until a whole day passes without an entry. A day counts for the day the transaction happened, so entries synced later from offline still count.
+         */
+        get: operations["HabitsController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My notification settings
+         * @description One entry per kind of notification, with sensible defaults until you change them. WhatsApp and email are never on by default.
+         */
+        get: operations["NotificationsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/preferences/{type}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Change one notification setting
+         * @description Switch it on or off, choose where it goes (push, in-app, email, WhatsApp), and set quiet hours. WhatsApp can only be chosen after you consent to WhatsApp messages (`PUT /v1/me/consents/WHATSAPP_MESSAGING`).
+         */
+        patch: operations["NotificationsController_update"];
+        trace?: never;
+    };
+    "/v1/push/subscribe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Allow push notifications on this device
+         * @description Send the subscription your browser gives you. Only real push-service addresses are accepted. One device per account for now.
+         */
+        post: operations["NotificationsController_subscribe"];
+        /**
+         * Stop push notifications on this device
+         * @description Safe to repeat.
+         */
+        delete: operations["NotificationsController_unsubscribe"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/consents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What I have agreed to
+         * @description One entry per purpose. Nothing is agreed to until you say yes.
+         */
+        get: operations["PrivacyController_consents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/consents/{purpose}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Say yes or no to one purpose
+         * @description Every change is kept as part of your record. Repeating your current answer changes nothing. Withdrawing WHATSAPP_MESSAGING also switches WhatsApp notifications off.
+         */
+        put: operations["PrivacyController_setConsent"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download all my data
+         * @description Everything PennyPlan holds about you. `format=json` (default) is complete; `format=csv` is your entries as a spreadsheet. Amounts are in kobo, with a naira column in the spreadsheet.
+         */
+        get: operations["PrivacyController_export"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/health": {
         parameters: {
             query?: never;
@@ -38,7 +528,618 @@ export interface paths {
 }
 export type webhooks = Record<string, never>;
 export interface components {
-    schemas: never;
+    schemas: {
+        ErrorResponse: {
+            /**
+             * @description Stable machine-readable code
+             * @example UNAUTHORIZED
+             */
+            code: string;
+            /**
+             * @description Safe, human-readable message
+             * @example Invalid or expired token
+             */
+            message: string;
+            /**
+             * @description Extra detail, e.g. the list of validation problems on a 400
+             * @example [
+             *       "language: Invalid option"
+             *     ]
+             */
+            details?: Record<string, never>;
+        };
+        MeResponse: {
+            id: string;
+            email: string | null;
+            phone: string | null;
+            name: string | null;
+            image: string | null;
+            /** @enum {string} */
+            role: "USER" | "ORG_ADMIN" | "ADMIN";
+            /** @enum {string} */
+            language: "EN" | "PCM" | "YO" | "IG" | "HA";
+            /** @enum {string|null} */
+            incomePattern: "DAILY" | "WEEKLY" | "MONTHLY" | "IRREGULAR" | null;
+            /** @example Africa/Lagos */
+            timezone: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        UpdateMeRequest: {
+            name?: string;
+            /** @enum {string} */
+            language?: "EN" | "PCM" | "YO" | "IG" | "HA";
+            /** @enum {string} */
+            incomePattern?: "DAILY" | "WEEKLY" | "MONTHLY" | "IRREGULAR";
+            /** @example Africa/Lagos */
+            timezone?: string;
+        };
+        EntryResponse: {
+            /**
+             * @description Generated by the client
+             * @example 3f2b8c1e-5a47-4d0e-9b6a-1c2d3e4f5a6b
+             */
+            id: string;
+            /** @enum {string} */
+            type: "EXPENSE" | "INCOME";
+            /**
+             * @description Whole kobo. 150000 kobo = NGN 1,500
+             * @example 150000
+             */
+            amountKobo: number;
+            /** @example NGN */
+            currency: string;
+            categoryId: string | null;
+            accountId: string | null;
+            /**
+             * Format: date-time
+             * @description When the transaction happened
+             */
+            occurredAt: string;
+            note: string | null;
+            counterparty: string | null;
+            /** @enum {string} */
+            source: "MANUAL" | "WHATSAPP" | "VOICE" | "ALERT" | "RECEIPT" | "IMPORT";
+            /** @description 0 to 1; how sure the capture was */
+            confidence: number | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            /**
+             * Format: date-time
+             * @description The client’s last edit time (drives last-write-wins)
+             */
+            clientUpdatedAt: string;
+            /**
+             * Format: date-time
+             * @description Set when the entry was deleted
+             */
+            deletedAt: string | null;
+        };
+        EntryPage: {
+            items: components["schemas"]["EntryResponse"][];
+            /** @description Pass as ?cursor= to get the next page. Null on the last page */
+            nextCursor: string | null;
+        };
+        CreateEntryRequest: {
+            /**
+             * @description A UUID you generate. Sending the same id again never creates a duplicate
+             * @example 3f2b8c1e-5a47-4d0e-9b6a-1c2d3e4f5a6b
+             */
+            id: string;
+            /** @enum {string} */
+            type: "EXPENSE" | "INCOME";
+            /**
+             * @description Whole kobo; decimals are rejected
+             * @example 50000
+             */
+            amountKobo: number;
+            /**
+             * Format: date-time
+             * @example 2026-10-16T09:30:00Z
+             */
+            occurredAt: string;
+            /** @example cat_airtime_data */
+            categoryId?: string | null;
+            accountId?: string | null;
+            /** @example airtime */
+            note?: string | null;
+            counterparty?: string | null;
+            /**
+             * @default MANUAL
+             * @enum {string}
+             */
+            source: "MANUAL" | "WHATSAPP" | "VOICE" | "ALERT" | "RECEIPT";
+            confidence?: number | null;
+            /**
+             * Format: date-time
+             * @description Defaults to now
+             */
+            clientUpdatedAt?: string;
+        };
+        SyncEntryRequest: {
+            /**
+             * @description A UUID you generate. Sending the same id again never creates a duplicate
+             * @example 3f2b8c1e-5a47-4d0e-9b6a-1c2d3e4f5a6b
+             */
+            id: string;
+            /** @enum {string} */
+            type: "EXPENSE" | "INCOME";
+            /**
+             * @description Whole kobo; decimals are rejected
+             * @example 50000
+             */
+            amountKobo: number;
+            /**
+             * Format: date-time
+             * @example 2026-10-16T09:30:00Z
+             */
+            occurredAt: string;
+            /** @example cat_airtime_data */
+            categoryId?: string | null;
+            accountId?: string | null;
+            /** @example airtime */
+            note?: string | null;
+            counterparty?: string | null;
+            /**
+             * @default MANUAL
+             * @enum {string}
+             */
+            source: "MANUAL" | "WHATSAPP" | "VOICE" | "ALERT" | "RECEIPT";
+            confidence?: number | null;
+            /**
+             * Format: date-time
+             * @description Required for sync: when the client last edited this entry
+             */
+            clientUpdatedAt?: string;
+            /**
+             * @description true marks this entry as deleted
+             * @default false
+             */
+            deleted: boolean;
+        };
+        SyncRequest: {
+            /** @description Up to 200 entries, oldest first */
+            entries: components["schemas"]["SyncEntryRequest"][];
+        };
+        SyncError: {
+            code: string;
+            message: string;
+            details?: Record<string, never>;
+        };
+        SyncResultResponse: {
+            id: string | null;
+            /**
+             * @description "stale" means the server already has a newer edit and kept it
+             * @enum {string}
+             */
+            status: "created" | "updated" | "unchanged" | "stale" | "rejected";
+            /** @description The server’s version after this item was handled */
+            entry?: components["schemas"]["EntryResponse"];
+            error?: components["schemas"]["SyncError"];
+        };
+        SyncResponse: {
+            /** @description One result per submitted entry, in the same order */
+            results: components["schemas"]["SyncResultResponse"][];
+        };
+        UpdateEntryRequest: {
+            /** @enum {string} */
+            type?: "EXPENSE" | "INCOME";
+            amountKobo?: number;
+            /** Format: date-time */
+            occurredAt?: string;
+            categoryId?: Record<string, never> | null;
+            accountId?: string | null;
+            note?: string | null;
+            counterparty?: string | null;
+            /** Format: date-time */
+            clientUpdatedAt?: string;
+        };
+        AccountResponse: {
+            id: string;
+            /** @example OPay */
+            name: string;
+            /** @enum {string} */
+            type: "BANK" | "WALLET" | "CASH" | "AJO" | "OTHER";
+            /** @description Typed in by you; PennyPlan never reads bank balances */
+            openingBalanceKobo: number | null;
+            /** Format: date-time */
+            archivedAt: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        CreateAccountRequest: {
+            /** @example OPay */
+            name: string;
+            /** @enum {string} */
+            type: "BANK" | "WALLET" | "CASH" | "AJO" | "OTHER";
+            openingBalanceKobo?: number | null;
+        };
+        UpdateAccountRequest: {
+            name?: string;
+            /** @enum {string} */
+            type?: "BANK" | "WALLET" | "CASH" | "AJO" | "OTHER";
+            openingBalanceKobo?: number | null;
+        };
+        CategoryResponse: {
+            /** @example cat_airtime_data */
+            id: string;
+            /** @example Airtime & data */
+            name: string;
+            /** @enum {string} */
+            kind: "EXPENSE" | "INCOME";
+            parentId: string | null;
+            /** @example smartphone */
+            icon: string | null;
+            /** @description true for the built-in categories, which cannot be changed */
+            isDefault: boolean;
+            sortOrder: number;
+        };
+        CreateCategoryRequest: {
+            /** @example Generator fuel */
+            name: string;
+            /** @enum {string} */
+            kind: "EXPENSE" | "INCOME";
+            /** @description A category or built-in to nest under (one level deep, same kind) */
+            parentId?: string | null;
+            icon?: string | null;
+        };
+        UpdateCategoryRequest: {
+            name?: string;
+            icon?: string | null;
+        };
+        CaptureTextRequest: {
+            /**
+             * @description What you spent or received, in your own words
+             * @example gave mum 5k
+             */
+            text: string;
+        };
+        DraftCategory: {
+            /** @example cat_money_given_family */
+            id: string;
+            /** @example money_given_family */
+            key: string | null;
+            /** @example Family support */
+            name: string;
+            /** @description The word that made us choose it, so the app can explain */
+            matched: string | null;
+        };
+        DraftEntry: {
+            /**
+             * @description Whole kobo. Null when no amount was found
+             * @example 500000
+             */
+            amountKobo: number | null;
+            /** @enum {string} */
+            type: "EXPENSE" | "INCOME";
+            category: components["schemas"]["DraftCategory"] | null;
+            accountId: string | null;
+            /**
+             * @description A bank or wallet you mentioned that is not one of your accounts yet
+             * @example opay
+             */
+            accountHint: string | null;
+            /** Format: date-time */
+            occurredAt: string;
+            note: string | null;
+            counterparty: string | null;
+            /**
+             * @description 0 to 1: how sure we are
+             * @example 0.85
+             */
+            confidence: number;
+            /** @enum {string} */
+            level: "high" | "medium" | "low";
+            /** @description Plain-words reasons to double-check. Empty when it looks solid */
+            reasons: string[];
+            /** @description false when there is nothing to save (no amount found) */
+            canSave: boolean;
+        };
+        CaptureResponse: {
+            id: string;
+            /** @enum {string} */
+            channel: "TEXT" | "VOICE" | "ALERT" | "RECEIPT" | "WHATSAPP";
+            /** @enum {string} */
+            status: "DRAFT" | "CONFIRMED" | "EDITED" | "FAILED";
+            draft: components["schemas"]["DraftEntry"];
+            /** @description The entry this became, once confirmed */
+            entryId: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        ConfirmCaptureRequest: {
+            /** @description The id of the entry you saved from this draft (via POST /v1/entries) */
+            entryId: string;
+        };
+        ConfirmCaptureResponse: {
+            /** @enum {string} */
+            status: "CONFIRMED" | "EDITED";
+            /** @description true if you changed anything before saving */
+            edited: boolean;
+            /**
+             * @description What you changed: amount, type, category, account, date
+             * @example [
+             *       "category"
+             *     ]
+             */
+            changes?: string[];
+        };
+        SafeToSpendResponse: {
+            /**
+             * @description What the figure is based on
+             * @enum {string}
+             */
+            basis: "budget" | "recent_income" | "none";
+            /** @enum {string} */
+            period: "WEEK" | "MONTH";
+            /** @description What you could spend each remaining day. Null when there is nothing to base it on */
+            dailyAllowanceKobo: number | null;
+            spentTodayKobo: number;
+            /** @description Allowance minus today’s spending. Negative means past today’s amount */
+            leftTodayKobo: number | null;
+            /** @description Left of the whole period’s money */
+            remainingInPeriodKobo: number | null;
+            daysLeft: number;
+            /** Format: date-time */
+            periodStart: string;
+            /** Format: date-time */
+            periodEnd: string;
+            /** @description A plain, kind sentence you can show as is */
+            message: string;
+        };
+        BudgetResponse: {
+            id: string;
+            categoryId: string | null;
+            /**
+             * @description Null for an overall budget
+             * @example Food
+             */
+            categoryName: string | null;
+            /** @enum {string} */
+            period: "WEEK" | "MONTH";
+            amountKobo: number;
+            /** @description Spent so far this week/month */
+            spentKobo: number;
+            /** @description Left this period. Negative once it is used up */
+            remainingKobo: number;
+            /** @example 62 */
+            percentUsed: number;
+            /**
+             * @description under 80% / 80-100% / over
+             * @enum {string}
+             */
+            status: "on_track" | "near" | "over";
+            /** Format: date-time */
+            periodStart: string;
+            /**
+             * Format: date-time
+             * @description The start of the next period (exclusive)
+             */
+            periodEnd: string;
+            /** @description Days left in this period, counting today */
+            daysLeft: number;
+        };
+        CreateBudgetRequest: {
+            /**
+             * @description A category (and its sub-categories). Leave out for a budget on all spending
+             * @example cat_food
+             */
+            categoryId?: string | null;
+            /**
+             * @description WEEK is Monday to Sunday; MONTH is the calendar month. It repeats every period
+             * @enum {string}
+             */
+            period: "WEEK" | "MONTH";
+            /**
+             * @description Whole kobo. 2000000 kobo = NGN 20,000
+             * @example 2000000
+             */
+            amountKobo: number;
+        };
+        UpdateBudgetRequest: {
+            /** @example 2500000 */
+            amountKobo: number;
+        };
+        TotalsResponse: {
+            expenseKobo: number;
+            incomeKobo: number;
+            /** @description Income minus spending. Negative means more went out than came in */
+            netKobo: number;
+            entryCount: number;
+        };
+        PreviousPeriodResponse: {
+            /** Format: date-time */
+            start: string;
+            /** Format: date-time */
+            end: string;
+            expenseKobo: number;
+            incomeKobo: number;
+        };
+        TopCategoryResponse: {
+            categoryId: string | null;
+            /**
+             * @description Sub-categories roll up to their parent
+             * @example Transport
+             */
+            name: string;
+            spentKobo: number;
+            /** @example 34 */
+            percentOfSpending: number;
+        };
+        DailySpendResponse: {
+            /** @example 2026-10-16 */
+            date: string;
+            expenseKobo: number;
+        };
+        SummaryResponse: {
+            /** @enum {string} */
+            period: "today" | "week" | "month" | "last_week" | "last_month";
+            /** Format: date-time */
+            start: string;
+            /**
+             * Format: date-time
+             * @description Exclusive
+             */
+            end: string;
+            totals: components["schemas"]["TotalsResponse"];
+            /** @description The equivalent period before this one, for comparison */
+            previous: components["schemas"]["PreviousPeriodResponse"];
+            /**
+             * @description Spending change vs the previous period. Null when there is nothing to compare
+             * @example -12
+             */
+            expenseChangePercent: number | null;
+            /** @description Your three biggest spending areas */
+            topCategories: components["schemas"]["TopCategoryResponse"][];
+            /** @description One entry per day (empty for "today") */
+            dailySpend: components["schemas"]["DailySpendResponse"][];
+            /** @description Days in this period on which you logged something */
+            daysLogged: number;
+        };
+        DigestPart: {
+            kind: string;
+            text: string;
+        };
+        RecapResponse: {
+            headline: string;
+            daysLogged: number;
+            topCategory: string | null;
+            streakDays: number;
+        };
+        WeeklyDigestResponse: {
+            /**
+             * @description The language the text is written in
+             * @enum {string}
+             */
+            language: "EN" | "PCM";
+            /** @description The language you chose. Differs when we have no translation yet (Yoruba, Igbo, Hausa fall back to English) */
+            requestedLanguage: string;
+            summary: string;
+            pattern: components["schemas"]["DigestPart"];
+            tip: components["schemas"]["DigestPart"];
+            /** @description Safe to turn into a shareable card: it contains no money amounts */
+            recap: components["schemas"]["RecapResponse"];
+            /** @description The numbers behind the digest */
+            summaryData: components["schemas"]["SummaryResponse"];
+        };
+        StreakResponse: {
+            /** @description Days in a row you logged, ending today (or yesterday, if you have not logged yet today) */
+            current: number;
+            longest: number;
+            loggedToday: boolean;
+        };
+        WeekDay: {
+            /** @example 2026-10-16 */
+            date: string;
+            logged: boolean;
+        };
+        WeekResponse: {
+            /**
+             * @description The Monday of this week, in your timezone
+             * @example 2026-10-12
+             */
+            start: string;
+            /** @description Monday to Sunday */
+            days: components["schemas"]["WeekDay"][];
+            daysLogged: number;
+            /** @example 5 */
+            target: number;
+            /** @description true once you have logged on 5 of the 7 days */
+            badgeEarned: boolean;
+        };
+        StarterResponse: {
+            /**
+             * @description The day you joined
+             * @example 2026-10-15
+             */
+            startedOn: string;
+            /** @description Which day since you joined it is today (1 is the first) */
+            dayNumber: number;
+            /** @description Of your first 7 days, the days you logged */
+            daysLogged: number;
+            target: number;
+            /** @description true during your first 7 days */
+            active: boolean;
+            completed: boolean;
+        };
+        HabitsResponse: {
+            streak: components["schemas"]["StreakResponse"];
+            thisWeek: components["schemas"]["WeekResponse"];
+            starterChallenge: components["schemas"]["StarterResponse"];
+        };
+        QuietHours: {
+            /** @example 22:00 */
+            start: string;
+            /**
+             * @description May be earlier than the start: the quiet window then runs past midnight
+             * @example 06:00
+             */
+            end: string;
+        };
+        PrefResponse: {
+            /** @enum {string} */
+            type: "DAILY_REMINDER" | "OVERSPENDING_ALERT" | "WEEKLY_DIGEST";
+            enabled: boolean;
+            channels: ("PUSH" | "IN_APP" | "EMAIL" | "WHATSAPP")[];
+            quietHours: components["schemas"]["QuietHours"] | null;
+            /** @description true until you change this one */
+            isDefault: boolean;
+        };
+        UpdatePrefRequest: {
+            enabled?: boolean;
+            /** @description WhatsApp needs your consent first. Email needs an email on your account */
+            channels?: ("PUSH" | "IN_APP" | "EMAIL" | "WHATSAPP")[];
+            /** @description null switches quiet hours off. Push and email are held during quiet hours; in-app notices are not */
+            quietHours?: components["schemas"]["QuietHours"] | null;
+        };
+        PushKeys: {
+            p256dh: string;
+            auth: string;
+        };
+        PushSubscribeRequest: {
+            /** @example https://fcm.googleapis.com/fcm/send/... */
+            endpoint: string;
+            keys: components["schemas"]["PushKeys"];
+        };
+        PushUnsubscribeRequest: {
+            endpoint: string;
+        };
+        ConsentResponse: {
+            /** @enum {string} */
+            purpose: "TERMS" | "PRIVACY" | "MARKETING" | "AI_PROCESSING" | "WHATSAPP_MESSAGING" | "ORG_SHARING";
+            /** @description Always false until you have said yes */
+            granted: boolean;
+            /** @description false if you have never answered this one */
+            recorded: boolean;
+            /** @description The version of the notice you saw */
+            version: string | null;
+            /** Format: date-time */
+            at: string | null;
+        };
+        SetConsentRequest: {
+            granted: boolean;
+            /**
+             * @description The version of the notice you were shown
+             * @example 2026-10
+             */
+            version?: string | null;
+        };
+        DeleteAccountRequest: {
+            /**
+             * @description Type exactly this to confirm. It cannot be undone
+             * @example DELETE MY ACCOUNT
+             */
+            confirmation: string;
+        };
+        DeleteAccountResponse: {
+            dataRemoved: boolean;
+            /** @description false: your sign-in is removed from our login provider as a separate step */
+            loginRemoved: boolean;
+            note: string;
+        };
+    };
     responses: never;
     parameters: never;
     requestBodies: never;
@@ -47,6 +1148,1356 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    UsersController_me: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PrivacyController_deleteMe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteAccountRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeleteAccountResponse"];
+                };
+            };
+            /** @description The confirmation text was not exact */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    UsersController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMeRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeResponse"];
+                };
+            };
+            /** @description Unknown field or invalid value */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    EntriesController_list: {
+        parameters: {
+            query?: {
+                /** @description Search in the note and counterparty */
+                q?: unknown;
+                accountId?: unknown;
+                categoryId?: unknown;
+                type?: "EXPENSE" | "INCOME";
+                /** @description ISO date-time; entries on or before */
+                to?: unknown;
+                /** @description ISO date-time; entries on or after */
+                from?: unknown;
+                cursor?: unknown;
+                /** @description 1 to 100, default 50 */
+                limit?: unknown;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryPage"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    EntriesController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateEntryRequest"];
+            };
+        };
+        responses: {
+            /** @description An entry with this id already existed; returned unchanged */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryResponse"];
+                };
+            };
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryResponse"];
+                };
+            };
+            /** @description Invalid amount, date, category or account */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    EntriesController_sync: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SyncRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncResponse"];
+                };
+            };
+            /** @description The batch itself is malformed (empty or too large) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    EntriesController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    EntriesController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    EntriesController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateEntryRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    AccountsController_list: {
+        parameters: {
+            query?: {
+                includeArchived?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountResponse"][];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    AccountsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAccountRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description You already have an account with that name */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    AccountsController_archive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    AccountsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAccountRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    CategoriesController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryResponse"][];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    CategoriesController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCategoryRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    CategoriesController_archive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not yours, or a built-in */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    CategoriesController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCategoryRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not yours, or a built-in */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    CaptureController_text: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CaptureTextRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CaptureResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    CaptureController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CaptureResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    CaptureController_confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmCaptureRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConfirmCaptureResponse"];
+                };
+            };
+            /** @description Unknown entry */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Already confirmed with a different entry */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    BudgetsController_safeToSpend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SafeToSpendResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    BudgetsController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetResponse"][];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    BudgetsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateBudgetRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description You already have a budget for that category and period */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    BudgetsController_archive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    BudgetsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateBudgetRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    InsightsController_summary: {
+        parameters: {
+            query?: {
+                /** @description Default: week */
+                period?: "today" | "week" | "month" | "last_week" | "last_month";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SummaryResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    InsightsController_weekly: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeeklyDigestResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    HabitsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HabitsResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    NotificationsController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrefResponse"][];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    NotificationsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                type: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePrefRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrefResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    NotificationsController_subscribe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PushSubscribeRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    NotificationsController_unsubscribe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PushUnsubscribeRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PrivacyController_consents: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentResponse"][];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PrivacyController_setConsent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                purpose: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetConsentRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PrivacyController_export: {
+        parameters: {
+            query?: {
+                format?: "json" | "csv";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A file download */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                    "text/csv": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     HealthController_live: {
         parameters: {
             query?: never;

@@ -14,9 +14,11 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "api:generate": "node scripts/generate-api-client.mjs"
+    "api:generate": "node scripts/generate-api-client.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
+    "@auth0/nextjs-auth0": "^4.32.1",
     "@radix-ui/react-avatar": "^1.1.2",
     "@radix-ui/react-dialog": "^1.1.5",
     "@radix-ui/react-dropdown-menu": "^2.1.4",
@@ -30,10 +32,12 @@
     "@radix-ui/react-slot": "^1.1.2",
     "@radix-ui/react-toast": "^1.2.4",
     "@radix-ui/react-tooltip": "^1.1.7",
+    "@tanstack/react-query": "^5.104.3",
     "@vercel/analytics": "^1.5.0",
     "chart.js": "^4.4.8",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "dexie": "^4.4.6",
     "framer-motion": "^12.0.6",
     "lucide-react": "^0.469.0",
     "next": "15.5.28",
@@ -57,9 +61,11 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.28",
+    "fake-indexeddb": "^6.2.6",
     "openapi-typescript": "^7.13.0",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.7"
   }
 }
