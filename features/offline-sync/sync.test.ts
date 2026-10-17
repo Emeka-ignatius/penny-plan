@@ -230,3 +230,19 @@ describe("a different person on the same phone", () => {
     expect(await bindOwner(db, "user-b")).toBe("ok");
   });
 });
+
+describe("remembering who this phone belongs to", () => {
+  it("opens with no signal using what was saved", async () => {
+    const { saveProfile, savedProfile } = await import("./owner");
+    expect(await savedProfile(db)).toEqual({ ownerId: null, name: null, lang: "EN" });
+    await saveProfile(db, { id: "user-a", name: "Fusco", lang: "PCM" });
+    expect(await savedProfile(db)).toEqual({ ownerId: "user-a", name: "Fusco", lang: "PCM" });
+  });
+
+  it("is wiped with everything else when the phone is cleared", async () => {
+    const { saveProfile, savedProfile } = await import("./owner");
+    await saveProfile(db, { id: "user-a", name: "Fusco", lang: "PCM" });
+    await clearLocalData(db);
+    expect((await savedProfile(db)).ownerId).toBeNull();
+  });
+});

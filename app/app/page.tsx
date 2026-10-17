@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { HomeScreen } from "@/features/home/home-screen";
 import { auth0 } from "@/lib/auth0";
 import { Providers } from "./providers";
+import { RegisterServiceWorker } from "./register-sw";
 
 export const metadata: Metadata = { title: "My diary | PennyPlan" };
 export const dynamic = "force-dynamic";
@@ -13,6 +14,7 @@ export default async function AppHome() {
   if (!session) redirect("/auth/login?returnTo=/app");
   return (
     <Providers>
+      <RegisterServiceWorker />
       <HomeScreen />
     </Providers>
   );

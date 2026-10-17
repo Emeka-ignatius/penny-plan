@@ -6,7 +6,9 @@ import { Button } from "@/components/ui/button";
 import { createApiClient } from "@/lib/api";
 import { homeCopy } from "@/lib/messages/copy";
 import type { Lang } from "@/lib/messages/messages";
+import { getDb } from "@/features/offline-sync/db";
 import { rejectedItems } from "@/features/offline-sync/outbox";
+import { saveProfile, savedProfile, type SavedProfile } from "@/features/offline-sync/owner";
 import type { OutboxItem } from "@/features/offline-sync/db";
 import { EntryList, NeedsALook } from "./entry-list";
 import { QuickEntry } from "./quick-entry";
@@ -26,9 +28,18 @@ export function HomeScreen() {
     },
     retry: 1,
   });
-  const lang: Lang = me.data?.language === "PCM" ? "PCM" : "EN";
+  // With no signal the profile call fails, so fall back to what this phone remembers.
+  const [saved, setSaved] = useState<SavedProfile | null>(null);
+  useEffect(() => {
+    void savedProfile(getDb()).then(setSaved);
+  }, []);
+  useEffect(() => {
+    if (me.data) void saveProfile(getDb(), { id: me.data.id, name: me.data.name, lang: me.data.language === "PCM" ? "PCM" : "EN" });
+  }, [me.data]);
+  const lang: Lang = me.data ? (me.data.language === "PCM" ? "PCM" : "EN") : (saved?.lang ?? "EN");
+  const name = me.data ? me.data.name : (saved?.name ?? null);
   const copy = homeCopy(lang);
-  const diary = useDiary(me.data?.id);
+  const diary = useDiary(me.data?.id ?? saved?.ownerId ?? undefined);
   const [rejected, setRejected] = useState<OutboxItem[]>([]);
   const [version, setVersion] = useState(0); // bumps when entries change, so today's number refreshes
 
@@ -62,7 +73,7 @@ export function HomeScreen() {
 
   return (
     <main className="mx-auto max-w-xl space-y-4 p-4 pb-24">
-      <h1 className="text-xl font-semibold">{me.data ? copy.hello(me.data.name) : " "}</h1>
+      <h1 className="text-xl font-semibold">{me.data || saved?.ownerId ? copy.hello(name) : " "}</h1>
       <SyncBanner lang={lang} online={diary.online} sync={diary.sync} outcome={diary.outcome} counts={diary.counts} />
       <SafeToSpend lang={lang} refreshKey={version} />
       <QuickEntry db={diary.db} lang={lang} onChanged={diary.refresh} runSync={syncAndRefresh} />
