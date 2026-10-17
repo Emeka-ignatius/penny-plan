@@ -57,3 +57,12 @@ The web copy of the amount/phrase parser is a **light preview only**; the API's 
 
 ## Related
 PRD and plan: `penny-plan/docs/v2/` (`IMPLEMENTATION_PLAN.md`). API conventions: `pennyplan-api/CLAUDE.md`.
+
+## Experience (hard rules)
+Every detail is part of the product: error wording, button states, empty screens.
+- **Words:** every message comes from `lib/messages` (`messages.ts` for problems, `copy.ts` for everything else). Never write user-facing text inline. Tests ban jargon (kobo, token, API, status codes) and blame (invalid, wrong, failed, error). Say what happened, then what to do. Reassure when true: "saved on your phone" is a good state.
+- **Money:** people type and read naira. Never show kobo. Convert with `lib/money.ts` only.
+- **Never lose what a person typed.** A failed read or save keeps the box filled. Undo beats "Are you sure?".
+- **Buttons:** at least 48 px tall, a visible busy state ("Saving…") and disabled while busy, labelled by what they do.
+- **Offline is normal, not an alarm.** Logging works with no signal; show calm status, not red errors. Sign-in expiry keeps the outbox and offers one clear "Sign in" button.
+- **Pidgin lines** (`PCM`) are a first pass and need a native speaker's review before launch.

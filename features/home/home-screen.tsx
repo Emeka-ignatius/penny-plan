@@ -1,0 +1,75 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { createApiClient } from "@/lib/api";
+import { homeCopy } from "@/lib/messages/copy";
+import type { Lang } from "@/lib/messages/messages";
+import { rejectedItems } from "@/features/offline-sync/outbox";
+import type { OutboxItem } from "@/features/offline-sync/db";
+import { EntryList, NeedsALook } from "./entry-list";
+import { QuickEntry } from "./quick-entry";
+import { SafeToSpend } from "./safe-to-spend";
+import { SyncBanner } from "./sync-banner";
+import { useDiary } from "./use-diary";
+
+const api = createApiClient();
+
+export function HomeScreen() {
+  const me = useQuery({
+    queryKey: ["me"],
+    queryFn: async () => {
+      const res = await api.GET("/v1/me");
+      if (!res.response.ok || !res.data) throw new Error("unavailable");
+      return res.data;
+    },
+    retry: 1,
+  });
+  const lang: Lang = me.data?.language === "PCM" ? "PCM" : "EN";
+  const copy = homeCopy(lang);
+  const diary = useDiary(me.data?.id);
+  const [rejected, setRejected] = useState<OutboxItem[]>([]);
+  const [version, setVersion] = useState(0); // bumps when entries change, so today's number refreshes
+
+  useEffect(() => {
+    if (diary.owner === "ok") void rejectedItems(diary.db).then(setRejected);
+  }, [diary.db, diary.owner, diary.counts, diary.entries]);
+
+  const changed = async () => {
+    await diary.refresh();
+    setVersion((v) => v + 1);
+  };
+
+  if (diary.owner === "mismatch") {
+    return (
+      <main className="mx-auto max-w-xl space-y-4 p-4">
+        <h1 className="text-xl font-semibold">{copy.otherPersonTitle}</h1>
+        <p>{copy.otherPersonBody(diary.unsentFromOther)}</p>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <Button asChild className="h-12 text-base">
+            <a href="/auth/logout">{copy.otherPersonSignOut}</a>
+          </Button>
+          <Button variant="outline" className="h-12 text-base" onClick={() => void diary.clearForNewPerson()}>
+            {copy.otherPersonClear}
+          </Button>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="mx-auto max-w-xl space-y-4 p-4 pb-24">
+      <h1 className="text-xl font-semibold">{me.data ? copy.hello(me.data.name) : " "}</h1>
+      <SyncBanner lang={lang} online={diary.online} sync={diary.sync} outcome={diary.outcome} counts={diary.counts} />
+      <SafeToSpend lang={lang} refreshKey={version} />
+      <QuickEntry db={diary.db} lang={lang} onChanged={changed} runSync={async () => {
+        const result = await diary.runSync();
+        setVersion((v) => v + 1);
+        return result;
+      }} />
+      <NeedsALook items={rejected} db={diary.db} lang={lang} onChanged={changed} runSync={diary.runSync} />
+      <EntryList entries={diary.entries} lang={lang} />
+    </main>
+  );
+}

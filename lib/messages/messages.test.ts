@@ -1,13 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { formatNaira, formatNairaShort, parseNairaInput } from "../money";
 import { allMessages, friendlyError, type Lang } from "./messages";
+import { BLAME, JARGON } from "./rules";
 
 const LANGS: Lang[] = ["EN", "PCM"];
-
-/** Words a person should never have to read. If one appears, the message is written for engineers, not people. */
-const JARGON = /\b(kobo|uuid|token|api|json|null|undefined|exception|stack|endpoint|payload|request|server error|status|http|cors|jwt|bearer|session expired|401|403|404|405|409|413|500|502|503|undefined)\b/i;
-/** Words that make people feel accused or alarmed. */
-const BLAME = /\b(invalid|illegal|forbidden|denied|wrong|your fault|failed|failure|error|bad|unauthorized|unauthorised|violation|rejected)\b/i;
 
 describe.each(LANGS)("every message (%s) follows the experience rules", (lang) => {
   const messages = allMessages(lang);

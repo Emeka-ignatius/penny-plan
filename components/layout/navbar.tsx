@@ -3,9 +3,18 @@ import Image from "next/image";
 import { navItems } from "@/lib/const";
 import { Button } from "../ui/button";
 import BaseDropNav from "../shared/base-drop-nav";
+import { auth0 } from "@/lib/auth0";
 
-// TODO(M1): the signed-in state (Dashboard link, profile menu) returns with Auth0.
-function AuthButtons() {
+// Plain links, not <Link>: these are handled by the sign-in middleware, so they must not be prefetched.
+async function AuthButtons() {
+  const session = await auth0.getSession();
+  if (session) {
+    return (
+      <Button asChild className="w-auto bg-[#C2410C] hover:bg-[#C2410C] text-white rounded-lg lg:w-32">
+        <a href="/app">My diary</a>
+      </Button>
+    );
+  }
   return (
     <>
       <Button
@@ -14,13 +23,13 @@ function AuthButtons() {
         size="lg"
         className="w-auto bg-white hover:bg-white hover:text-black text-black rounded-lg lg:w-32"
       >
-        <Link href="/onboarding">Sign Up</Link>
+        <a href="/auth/login?screen_hint=signup&returnTo=/app">Sign Up</a>
       </Button>
       <Button
         asChild
         className="w-auto bg-[#C2410C] hover:bg-[#C2410C]  text-white rounded-lg lg:w-32"
       >
-        <Link href="/login">Login</Link>
+        <a href="/auth/login?returnTo=/app">Login</a>
       </Button>
     </>
   );
