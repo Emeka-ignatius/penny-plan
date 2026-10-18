@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatNaira, formatNairaShort, parseNairaInput } from "../money";
+import { formatNaira, formatNairaShort, parseNairaInput } from "@/lib/money";
 import { allMessages, friendlyError, type Lang } from "./messages";
 import { BLAME, JARGON } from "./rules";
 
@@ -36,6 +36,7 @@ describe.each(LANGS)("every message (%s) follows the experience rules", (lang) =
   it("every message that needs the person to act says what to do", () => {
     for (const m of messages.filter((x) => x.next === "sign-in")) expect(m.body.toLowerCase()).toMatch(/sign in|tap/);
     for (const m of messages.filter((x) => x.next === "retry")) expect(m.body.toLowerCase()).toMatch(/try|allow|permission|fewer/);
+    for (const m of messages.filter((x) => x.next === "allow")) expect(m.body.toLowerCase()).toMatch(/allow/);
   });
 });
 
@@ -173,5 +174,23 @@ describe("money: people type and read naira, never kobo", () => {
       expect(parsed.ok).toBe(true);
       if (parsed.ok) expect(formatNaira(parsed.kobo)).toMatch(/^₦[\d,]+(\.\d\d)?$/);
     }
+  });
+});
+
+describe("the AI gateway's reasons get their own kind words", () => {
+  it.each([
+    ["CONSENT_REQUIRED", "Allow voice and Penny first", "allow"],
+    ["QUOTA_REACHED", "That's enough for today", "none"],
+    ["AI_NOT_CONFIGURED", "Not switched on yet", "none"],
+    ["AI_UNAVAILABLE", "Penny is busy", "retry"],
+    ["NOTHING_HEARD", "We didn't hear anything", "retry"],
+  ])("%s", (reason, title, next) => {
+    for (const code of ["FORBIDDEN", "TOO_MANY_REQUESTS", "SERVICE_UNAVAILABLE", "BAD_GATEWAY", "UNPROCESSABLE_ENTITY"]) {
+      expect(friendlyError({ code, details: { reason } })).toMatchObject({ title, next });
+    }
+  });
+  it("still treats an ordinary forbidden or busy server the old way", () => {
+    expect(friendlyError({ code: "BAD_GATEWAY" }).title).toBe("We're having trouble");
+    expect(friendlyError({ code: "FORBIDDEN", details: { other: 1 } }).title).toBe("That didn't work");
   });
 });

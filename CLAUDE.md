@@ -19,11 +19,10 @@ PennyPlan **never holds, moves, collects, saves or lends money**. The UI must ne
 ## Migration state (read this first)
 This repo was the whole v1 app. The v2 rebuild happens on branch **`feat/upgrade-v2`** and nothing reaches `main` (production) until the owner has tested it. The last production commit is tagged **`v1-final`**.
 
-On this branch the v1 server code, the NextAuth-dependent shell and the feature screens live in **`legacy/`**. It is **reference only**, excluded from the build, lint and typecheck. Only the landing page, theme, UI kit (`components/ui`) and install prompt remain live. Rules:
-- **Do not import from `legacy/`, fix it, or extend it.** Port a screen by rebuilding it against `lib/api` in the live tree.
-- **Delete the legacy file in the same change that replaces it.**
-- **Re-add dependencies when you port.** Packages used only by legacy screens (forms, charts, dates, tables) were removed; check `git show v1-final:package.json` for the old versions, and mind the bundle budget before adding any.
-- Legacy server logic is ported in the **API** repo, not here.
+The v1 code (NextAuth shell, server actions, feature screens) has been **removed from the tree** (Oct 18, 2026). It is all in git: check out the tag **`v1-final`** (or `main`) to read any of it, for example `git show v1-final:path/to/file`. Rules:
+- **Never restore or import v1 code.** Rebuild a screen against `lib/queries` and `DESIGN.md`; v1 is for reading only.
+- **Re-add dependencies when you need them.** Packages used only by v1 screens (forms, charts, dates, tables) were removed; check `git show v1-final:package.json` for the old versions, and mind the bundle budget before adding any.
+- v1 server logic is ported in the **API** repo, not here.
 
 ## Stack
 Next.js (App Router), React, TypeScript, Tailwind. Target: TanStack Query for server state, Redux Toolkit for local/offline state, Workbox PWA, Dexie/IndexedDB outbox, Auth0 (M1). pnpm 10.
@@ -52,7 +51,7 @@ The web copy of the amount/phrase parser is a **light preview only**; the API's 
 ## Nested CLAUDE.md files (read the nearest one before editing; it overrides this file)
 | File | Strict | Governs |
 | --- | --- | --- |
-| `features/offline-sync/CLAUDE.md` | yes | Outbox format, conflict rules, never drop unsynced entries |
+| `lib/offline-sync/CLAUDE.md` | yes | Outbox format, conflict rules, never drop unsynced entries |
 | `lib/api/CLAUDE.md` | yes | Generated API client only |
 
 ## Related
@@ -66,3 +65,41 @@ Every detail is part of the product: error wording, button states, empty screens
 - **Buttons:** at least 48 px tall, a visible busy state ("Saving…") and disabled while busy, labelled by what they do.
 - **Offline is normal, not an alarm.** Logging works with no signal; show calm status, not red errors. Sign-in expiry keeps the outbox and offers one clear "Sign in" button.
 - **Pidgin lines** (`PCM`) are a first pass and need a native speaker's review before launch.
+## Design system
+- `DESIGN.md` is the single source of truth for all UI: colors, type, spacing, components, sheets vs pages, copy and states.
+- Read it before building or changing any component or screen.
+- Use its tokens only; never hard-code hex values, font sizes or radii.
+- If a design need isn't covered, propose an addition to DESIGN.md first instead of inventing a value.
+
+## Data layer (how the web talks to the API)
+One path, always: **component → `lib/queries/<domain>.ts` → `lib/query/api.ts` → `/api/proxy/v1/...` → the API.**
+- `lib/api` is the generated client only (strict). `lib/query/api.ts` is the one shared `api` instance plus `unwrap()`, which returns the data or throws an `ApiProblem` (a lost connection becomes `offline: true`). `lib/query/keys.ts` holds every query key.
+- Each endpoint is wrapped **once**, in `lib/queries/<domain>.ts` (a hook for reads, a plain function for writes). **Components never call `api.GET/POST` themselves.**
+- Anything computed from entries lives under the `derived` key; after a send, one `invalidateQueries({ queryKey: keys.derived })` refreshes all of it.
+- `pnpm api:map` prints every API endpoint and the file that calls it (`--md` writes `docs/API_MAP.md`, `--check` fails on a call to an endpoint that does not exist). Run it when adding a screen.
+
+## UI components
+- **Use shadcn/ui** (`components/ui`, installed and configured) for every control: Button, Input, Label, Card, Badge, Skeleton, ToggleGroup, Tabs, Drawer, Sheet, Sonner. Add more with `pnpm dlx shadcn@latest add <name>`.
+- Inside the app (`.pp-app`), shadcn's colours are themed from the DESIGN.md tokens in `app/globals.css`; `lib/theme/tokens.test.ts` fails if they drift. Do not restyle shadcn components with hex values.
+- Own components (`components/pp`, `components/shared`) exist only for things shadcn does not have: the category icon tiles, the entry row, the app shell, the responsive sheet.
+- Tailwind scans `app`, `components` and `lib`. A new top-level folder with classes in it must be added to `tailwind.config.ts` `content`, or its styles silently disappear.
+
+## Project structure (Next.js App Router conventions)
+```
+app/
+  (site)/                  public pages (landing); own layout with navbar + footer
+  app/                     the signed-in app, URL /app/...
+    layout.tsx             server: session check, then providers and the app frame
+    page.tsx               Home;  loading.tsx and error.tsx sit beside it
+    _components/           private (not routes): shell, sheets, home cards, providers
+    _lib/                  private logic and hooks used by these screens (+ tests)
+    activity/              /app/activity  page.tsx, loading.tsx, _components/, _lib/
+  api/proxy/[...path]/     route handler: the only way the browser reaches the API
+components/                shared UI: ui/ (shadcn), shared/, category-icons
+lib/                       api/ (generated, strict), query/ + queries/ (data layer), offline-sync/ (strict),
+                           bff/, messages/, money, theme, auth0
+hooks/                     shared hooks
+```
+- Code used by **one route** lives next to it in `_components` / `_lib` (the underscore keeps it out of routing). Code used by **several** routes goes in the nearest shared folder above, then top-level `components/`, `lib/` or `hooks/`.
+- Every route folder can carry `page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`; add `loading.tsx` and `error.tsx` with each new screen.
+- There is no `features/` folder. A new screen is a new folder under `app/app/`.

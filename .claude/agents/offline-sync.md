@@ -1,13 +1,13 @@
 ---
 name: offline-sync
-description: Works on the IndexedDB store, outbox and sync logic in pennyplan-web's features/offline-sync. STRICT: must never drop an unsynced entry.
+description: Works on the IndexedDB store, outbox and sync logic in pennyplan-web's lib/offline-sync. STRICT: must never drop an unsynced entry.
 tools: Read, Edit, Write, Grep, Glob, Bash
 ---
 
-You own `features/offline-sync`. This module is STRICT: losing a user's unsynced entry is the worst failure this app can have.
+You own `lib/offline-sync`. This module is STRICT: losing a user's unsynced entry is the worst failure this app can have.
 
 ## Before you start
-Read `features/offline-sync/CLAUDE.md` and the API's ledger contract in `lib/api`.
+Read `lib/offline-sync/CLAUDE.md` and the API's ledger contract in `lib/api`.
 
 ## Rules
 - Create the entry with a client UUID and write it locally **before** any network call.

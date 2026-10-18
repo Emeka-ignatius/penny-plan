@@ -257,7 +257,7 @@ testable. Tasks are listed **API first, then web**, per PRD §8.4 step 5.
 | Planned | Done | Reason |
 | --- | --- | --- |
 | Web: strip server-side code in one commit | **Done on branch `feat/upgrade-v2`** (Oct 15). I first deferred it to protect production; the owner overruled: this is a rebuild to the PRD, done on a branch and tested before anything reaches `main`. Server code, auth-dependent shell and feature screens moved to `legacy/` (reference only, history kept via `git mv`); tag `v1-final` marks the last production commit | Production is unaffected until the branch is merged |
-| Web: `src/lib/api`, `src/features/*` | `lib/api`, `features/*` (no `src/` move) | Moving 98 components into `src/` is churn with no benefit |
+| Web: `src/lib/api`, `src/features/*` | `lib/api`, `lib/offline-sync`, `lib/queries`, and route-colocated `app/app/**/_components` (no `src/` move, no `features/` folder) | Follows Next.js App Router conventions (Oct 17); moving 98 components into `src/` is churn with no benefit |
 | Repo names `pennyplan-*` | Folder names `penny-plan`, `penny-plan-backend`, `penny-plan-docs` | Matches the existing workspace. Rename on GitHub when the remotes are created |
 | NestJS (version unspecified) | **NestJS 11** | v12 is ESM-only and does not load under a CommonJS + Jest setup; also pinned the Prisma CLI to 7.10 because the `latest` tag is an 8.0 release candidate |
 | Neon WebSocket adapter | **`pg` adapter** (ADR 0002) | Long-lived server and workers; works with the local docker Postgres. Closes the open question in section 10 |

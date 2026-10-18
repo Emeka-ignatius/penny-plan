@@ -1,6 +1,6 @@
 import Link from "next/link"
-import { Icons } from "../ui/icons"
-import MaxWidthWrapper from "../shared/max-widthwrapper"
+import { Icons } from "@/components/ui/icons"
+import MaxWidthWrapper from "@/components/shared/max-widthwrapper"
 import Image from "next/image"
 
 export function Footer() {

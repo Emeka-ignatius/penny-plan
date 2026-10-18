@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { navItems } from "@/lib/const";
-import { Button } from "../ui/button";
-import BaseDropNav from "../shared/base-drop-nav";
+import { Button } from "@/components/ui/button";
+import BaseDropNav from "@/components/shared/base-drop-nav";
 import { auth0 } from "@/lib/auth0";
 
 // Plain links, not <Link>: these are handled by the sign-in middleware, so they must not be prefetched.

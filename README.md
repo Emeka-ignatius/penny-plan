@@ -1,4 +1,4 @@
-PennyPlan web app (PWA), part of the v2 rebuild. See `CLAUDE.md` for how this repo relates to the API, and `legacy/` for the v1 code awaiting port.
+PennyPlan web app (PWA), part of the v2 rebuild. See `CLAUDE.md` for how this repo relates to the API, and the git tag `v1-final` for the old v1 code.
 
 Originally bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 

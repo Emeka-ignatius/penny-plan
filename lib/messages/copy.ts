@@ -43,6 +43,151 @@ export interface HomeCopy {
   otherPersonBody: (unsent: number) => string;
   otherPersonSignOut: string;
   otherPersonClear: string;
+  navHome: string;
+  navActivity: string;
+  navInsights: string;
+  navBudgets: string;
+  navAdd: string;
+  navSettings: string;
+  navMain: string;
+  safeOverline: string;
+  setLimit: string;
+  leftFor: (amount: string, period: "WEEK" | "MONTH", days: number) => string;
+  streakLine: (days: number) => string;
+  tipTitle: string;
+  pennyLabel: string;
+  pennyExamples: string[];
+  seeAll: string;
+  addTitle: string;
+  addHint: string;
+  logIt: string;
+  checkThis: string;
+  categoryLabel: string;
+  chooseCategory: string;
+  changeCategory: string;
+  editTitle: string;
+  delete: string;
+  entryRemoved: string;
+  dayTotal: (label: string, amount: string) => string;
+  moreOlder: string;
+  nothingOlder: string;
+  back: string;
+  dailyLimit: string;
+  leftThisPeriod: (period: "WEEK" | "MONTH") => string;
+  paceOnTrack: string;
+  paceAhead: string;
+  percentLeft: (pct: number) => string;
+  viewBreakdown: string;
+  paceTitle: string;
+  paceSoFar: (spent: string, period: "week" | "month") => string;
+  paceBefore: (label: string, amount: string) => string;
+  quickLogsTitle: string;
+  quickLogged: (what: string, amount: string) => string;
+  weekMore: (n: number) => string;
+  trustLine: string;
+  pasteLabel: string;
+  pasteBlocked: string;
+  chipsLabel: string;
+  activitySubtitle: string;
+  searchPlaceholder: string;
+  clearSearch: string;
+  periodAll: string;
+  periodToday: string;
+  periodWeek: string;
+  periodMonth: string;
+  typeAll: string;
+  categoryAll: string;
+  showing: (shown: number, total: number) => string;
+  noMatchTitle: string;
+  noMatchBody: string;
+  clearFilters: string;
+  exportLabel: string;
+  exportReady: string;
+  searchingOlder: string;
+  edit: string;
+  moreActions: string;
+  entryCount: (n: number) => string;
+  daySpent: (amount: string) => string;
+  dayIn: (amount: string) => string;
+  searchLabel: string;
+  insightsSubtitle: string;
+  periodLastWeek: string;
+  periodLastMonth: string;
+  insightsSpentTitle: Record<
+    "week" | "last_week" | "month" | "last_month",
+    string
+  >;
+  insightsTop: (name: string, percent: number) => string;
+  insightsLess: (percent: number, before: string) => string;
+  insightsMore: (percent: number, before: string) => string;
+  insightsSame: (before: string) => string;
+  insightsBeforeWas: (label: string, amount: string) => string;
+  insightsNoneTitle: string;
+  insightsNoneBody: string;
+  insightsOfflineTitle: string;
+  insightsOfflineBody: string;
+  daysLoggedLine: (logged: number, total: number) => string;
+  byDayTitle: string;
+  busiestDay: (day: string, amount: string) => string;
+  byCategoryTitle: string;
+  everythingElse: string;
+  receivedLine: (amount: string) => string;
+  noteTitle: string;
+  entriesLabel: string;
+  daysLoggedLabel: string;
+  kpiLeft: string;
+  kpiLeftHint: (percent: number) => string;
+  kpiLeftOver: string;
+  kpiSafeHint: (days: number, perDay: string) => string;
+  pacingTitle: string;
+  pacingLine: (spent: string, entries: number, names: string, percent: number) => string;
+  spentOnlyLine: (spent: string, entries: number) => string;
+  sameDayLine: (thisAmount: string, day: string, lastAmount: string) => string;
+  whenWords: Record<"today" | "week" | "last_week" | "month" | "last_month", string>;
+  chargesTitle: string;
+  chargesLine: (amount: string, count: number, when: string) => string;
+  shareLabel: string;
+  shareTitle: string;
+  shareText: (headline: string, topCategory: string | null) => string;
+  shareCopied: string;
+  andJoin: (names: string[]) => string;
+  speakLabel: string;
+  speakDone: string;
+  listening: (elapsed: string) => string;
+  readingVoice: string;
+  heardLabel: string;
+  heardNoAmount: (text: string) => string;
+  consentTitle: string;
+  consentBody: string;
+  consentAllow: string;
+  consentNotNow: string;
+  askThinking: string;
+  askAiFrom: string;
+  askTitle: string;
+  askSubtitle: string;
+  askPlaceholder: string;
+  askButton: string;
+  askQuick: string[];
+  askQuickLabel: string;
+  askFrom: string;
+  askUnknown: string;
+  askCategoryTotal: (amount: string, category: string, when: string, count: number) => string;
+  askCategoryNone: (category: string, when: string) => string;
+  askSpent: (amount: string, when: string, count: number) => string;
+  askReceived: (amount: string, when: string) => string;
+  askNothing: (when: string) => string;
+  askNoneReceived: (when: string) => string;
+  askTop: (category: string, amount: string, percent: number, when: string) => string;
+  askSafeFallback: string;
+  askStreakFallback: string;
+  habitsTitle: string;
+  habitsCount: (n: number) => string;
+  habitsLook: string;
+  chargesAdvice: string;
+  habitRepeated: (label: string, amount: string, count: number, total: string, when: string) => string;
+  habitLogging: (logged: number, target: number) => string;
+  habitAhead: (left: string, days: number) => string;
+  habitsNone: string;
 }
 
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
@@ -67,14 +212,16 @@ const EN: HomeCopy = {
   amountUnreadable: 'We couldn\'t read that amount. Try "1500" or "1.5k".',
   amountZero: "The amount needs to be more than ₦0.",
   amountTooBig: "That amount is too large for us to keep. Please check it.",
-  offlineDraft: "No connection, so we couldn't read it for you. Check the amount and save. It will send when you're back online.",
+  offlineDraft:
+    "No connection, so we couldn't read it for you. Check the amount and save. It will send when you're back online.",
   saved: "Saved",
   savedOnPhone: "Saved on your phone",
   undo: "Undo",
   undone: "Removed",
   recentTitle: "Recent",
   emptyList: "Nothing logged yet. Your first entry will show here.",
-  waitingToSend: (n) => `${n} ${plural(n, "entry is", "entries are")} saved on your phone, waiting to send`,
+  waitingToSend: (n) =>
+    `${n} ${plural(n, "entry is", "entries are")} saved on your phone, waiting to send`,
   allSaved: "Everything is saved",
   needLook: (n) => `${n} ${plural(n, "entry needs", "entries need")} a look`,
   safeTitle: "Safe to spend today",
@@ -89,6 +236,166 @@ const EN: HomeCopy = {
       : "This phone holds entries from another account. Sign out, or clear them to start fresh.",
   otherPersonSignOut: "Sign out",
   otherPersonClear: "Clear and start fresh",
+  navHome: "Home",
+  navActivity: "Activity",
+  navInsights: "Insights",
+  navBudgets: "Budgets",
+  navAdd: "Add",
+  navSettings: "Settings",
+  navMain: "Main",
+  safeOverline: "Safe to spend today",
+  setLimit: "Set a weekly limit",
+  leftFor: (amount, period, days) =>
+    `${amount} left for the ${period === "WEEK" ? "week" : "month"} · ${days} ${days === 1 ? "day" : "days"} to go`,
+  streakLine: (days) =>
+    days <= 0
+      ? "Log something today to start your streak"
+      : `${days} ${days === 1 ? "day" : "days"} logged in a row`,
+  tipTitle: "Penny's tip",
+  pennyLabel: "What did you spend on?",
+  pennyExamples: ["rice 4500", "bus 300 yesterday", "gave mama 5k"],
+  seeAll: "See all",
+  addTitle: "Add a spend",
+  addHint: "Type it the way you say it.",
+  logIt: "Log it",
+  checkThis: "Check this",
+  categoryLabel: "Category",
+  chooseCategory: "Choose a category",
+  changeCategory: "Change category",
+  editTitle: "Edit entry",
+  delete: "Delete",
+  entryRemoved: "Removed",
+  dayTotal: (label, amount) => `${label} · ${amount}`,
+  moreOlder: "Show older entries",
+  nothingOlder: "That's everything so far",
+  back: "Back",
+  dailyLimit: "Daily limit",
+  leftThisPeriod: (period) =>
+    period === "WEEK" ? "Left this week" : "Left this month",
+  paceOnTrack: "On track",
+  paceAhead: "A bit ahead of pace",
+  percentLeft: (pct) => `${pct}% left`,
+  viewBreakdown: "View budget breakdown",
+  paceTitle: "Spending pace",
+  paceSoFar: (spent, period) => `You spent ${spent} so far this ${period}.`,
+  paceBefore: (label, amount) => `${label}: ${amount}.`,
+  quickLogsTitle: "Quick logs",
+  quickLogged: (what, amount) => `Logged ${what} ${amount}`,
+  weekMore: (n) =>
+    `${n} more ${n === 1 ? "day" : "days"} to reach this week's goal`,
+  trustLine:
+    "Only you can see your entries. PennyPlan records your spending and never holds your money.",
+  pasteLabel: "Paste",
+  pasteBlocked:
+    "We couldn't reach your clipboard. Press and hold in the box, then choose Paste.",
+  chipsLabel: "Quick add",
+  activitySubtitle: "Everything you've logged, newest first.",
+  searchPlaceholder: "Search notes, names, categories or amounts",
+  clearSearch: "Clear search",
+  periodAll: "All time",
+  periodToday: "Today",
+  periodWeek: "This week",
+  periodMonth: "This month",
+  typeAll: "All",
+  categoryAll: "All categories",
+  showing: (shown, total) =>
+    shown === total
+      ? `${shown} ${shown === 1 ? "entry" : "entries"}`
+      : `Showing ${shown} of ${total}`,
+  noMatchTitle: "Nothing matches that",
+  noMatchBody: "Try a different word, or clear the filters.",
+  clearFilters: "Clear filters",
+  exportLabel: "Export",
+  exportReady: "Your spreadsheet is ready",
+  searchingOlder: "Looking through older entries…",
+  edit: "Edit",
+  moreActions: "More actions",
+  entryCount: (n) => `${n} ${n === 1 ? "entry" : "entries"}`,
+  daySpent: (amount) => `${amount} spent`,
+  dayIn: (amount) => `+${amount} in`,
+  searchLabel: "Search",
+  insightsSubtitle: "Where your money went, in plain words.",
+  periodLastWeek: "Last week",
+  periodLastMonth: "Last month",
+  insightsSpentTitle: {
+    week: "Spent this week",
+    last_week: "Spent last week",
+    month: "Spent this month",
+    last_month: "Spent last month",
+  },
+  insightsTop: (name, percent) => `Most of it went on ${name} (${percent}%).`,
+  insightsLess: (percent, before) => `That is ${percent}% less than ${before}.`,
+  insightsMore: (percent, before) => `That is ${percent}% more than ${before}.`,
+  insightsSame: (before) => `About the same as ${before}.`,
+  insightsBeforeWas: (label, amount) => `${label}: ${amount} in total.`,
+  insightsNoneTitle: "Nothing spent in this period yet",
+  insightsNoneBody: "Log a spend and it will show up here.",
+  insightsOfflineTitle: "These numbers need a connection",
+  insightsOfflineBody:
+    "Your entries are safe on this phone. Reconnect to see this page.",
+  daysLoggedLine: (logged, total) =>
+    `You logged on ${logged} of ${total} days.`,
+  byDayTitle: "Day by day",
+  busiestDay: (day, amount) => `Your busiest day was ${day}, with ${amount}.`,
+  byCategoryTitle: "Where it went",
+  everythingElse: "Everything else",
+  receivedLine: (amount) => `You received ${amount}.`,
+  noteTitle: "Penny's note",
+  entriesLabel: "Entries",
+  daysLoggedLabel: "Days logged",
+  kpiLeft: "Left from what came in",
+  kpiLeftHint: (percent) => `${percent}% of what came in`,
+  kpiLeftOver: "More went out than came in",
+  kpiSafeHint: (days, perDay) => `${days} ${days === 1 ? "day" : "days"} left · ${perDay} a day`,
+  pacingTitle: "In a sentence",
+  pacingLine: (spent, entries, names, percent) => `You spent ${spent} across ${entries} ${entries === 1 ? "entry" : "entries"}. ${names} made up ${percent}% of it.`,
+  spentOnlyLine: (spent, entries) => `You spent ${spent} across ${entries} ${entries === 1 ? "entry" : "entries"}.`,
+  sameDayLine: (thisAmount, day, lastAmount) => `Today you've spent ${thisAmount}. Last ${day} it was ${lastAmount}.`,
+  whenWords: { today: "today", week: "this week", last_week: "last week", month: "this month", last_month: "last month" },
+  chargesTitle: "Small costs add up",
+  chargesLine: (amount, count, when) => `You paid ${amount} in POS and bank charges across ${count} ${count === 1 ? "entry" : "entries"} ${when}.`,
+  shareLabel: "Share my week",
+  shareTitle: "My week on PennyPlan",
+  shareText: (headline, topCategory) => (topCategory ? `${headline}. Most of my spending went on ${topCategory}.` : `${headline}.`),
+  shareCopied: "Copied. Paste it wherever you like.",
+  askTitle: "Ask Penny",
+  askSubtitle: "Answers come from your own entries.",
+  askPlaceholder: 'Try "how much on food this month?"',
+  askButton: "Ask",
+  askQuick: ["How much on food this month?", "What are my total POS charges?", "Am I on track today?"],
+  askQuickLabel: "Quick questions",
+  askFrom: "From your entries",
+  askUnknown: "I can tell you what you spent or received, on what, and when. Try one of the questions below.",
+  askCategoryTotal: (amount, category, when, count) => `You spent ${amount} on ${category} ${when}, across ${count} ${count === 1 ? "entry" : "entries"}.`,
+  askCategoryNone: (category, when) => `You haven't logged anything on ${category} ${when}.`,
+  askSpent: (amount, when, count) => `You spent ${amount} ${when}, across ${count} ${count === 1 ? "entry" : "entries"}.`,
+  askReceived: (amount, when) => `You received ${amount} ${when}.`,
+  askNothing: (when) => `You haven't logged any spending ${when}.`,
+  askNoneReceived: (when) => `You haven't logged any money in ${when}.`,
+  askTop: (category, amount, percent, when) => `Most of your spending ${when} went on ${category}: ${amount} (${percent}%).`,
+  askSafeFallback: "Open Home to see today's safe-to-spend number.",
+  askStreakFallback: "I couldn't reach your streak right now. Try again when you're online.",
+  habitsTitle: "Habits worth a look",
+  habitsCount: (n) => `${n} ${n === 1 ? "thing" : "things"} to look at`,
+  habitsLook: "See these entries",
+  chargesAdvice: "Fewer, larger withdrawals usually mean fewer charges.",
+  habitRepeated: (label, amount, count, total, when) => `You logged ${label} ${amount} ${count} times ${when}: ${total} in total. Small spends add up.`,
+  habitLogging: (logged, target) => `You've logged ${logged} of ${target} days this week. A quick note each day keeps these numbers true.`,
+  habitAhead: (left, days) => `You're a bit ahead of pace on your limit. ${left} is left for ${days} ${days === 1 ? "day" : "days"}.`,
+  habitsNone: "Nothing stands out yet. Keep logging and tips will show up here.",
+  speakLabel: "Speak",
+  speakDone: "Done",
+  listening: (elapsed) => `Listening… ${elapsed}. Tap Done when you finish.`,
+  readingVoice: "Reading what you said…",
+  heardLabel: "We heard:",
+  heardNoAmount: (text) => `We heard “${text}”, but couldn't find an amount. Add one, like "bus 300".`,
+  consentTitle: "Let Penny use AI?",
+  consentBody: "For voice, we send your recording to a speech service to turn it into text, and we don't keep it. For questions, we send your question with names and numbers removed. Your entries are never sent. You can change this in settings.",
+  consentAllow: "Allow",
+  consentNotNow: "Not now",
+  askThinking: "Thinking…",
+  askAiFrom: "Worked out from your own numbers",
+  andJoin: (names) => (names.length <= 1 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`),
 };
 
 const PCM: HomeCopy = {
@@ -105,8 +412,14 @@ const PCM: HomeCopy = {
   saving: "I dey save…",
   saved: "E don save",
   savedOnPhone: "E don save for your phone",
+  pennyLabel: "Wetin you spend money on?",
+  addHint: "Type am as you dey talk am.",
+  logIt: "Log am",
+  navAdd: "Add",
   allSaved: "Everything don save",
   recentTitle: "Wetin you do recently",
+  activitySubtitle: "Everything wey you don log, newest first.",
+  noMatchTitle: "Nothing match that one",
   emptyList: "You never log anything. Your first one go show here.",
   safeTitle: "Wetin you fit spend today",
   leftToday: "Wetin remain today",

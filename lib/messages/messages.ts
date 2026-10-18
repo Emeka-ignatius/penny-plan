@@ -12,7 +12,7 @@
 export type Lang = "EN" | "PCM";
 
 /** What the screen should offer next: a sign-in button, a retry button, or just let the person fix the field. */
-export type NextStep = "sign-in" | "retry" | "fix" | "none";
+export type NextStep = "sign-in" | "retry" | "fix" | "allow" | "none";
 
 export interface FriendlyMessage {
   title: string;
@@ -52,6 +52,14 @@ const EN: Catalogue = {
     next: "sign-in",
     tone: "info",
   },
+  aiConsent: { title: "Allow voice and Penny first", body: "We send your recording to a speech service to turn it into text. Tap Allow. You can change this in settings.", next: "allow", tone: "info" },
+  aiQuota: { title: "That's enough for today", body: "You've used today's voice and Penny questions. Typing still works, and it starts again tomorrow.", next: "none", tone: "info" },
+  aiOff: { title: "Not switched on yet", body: "Voice and Penny's answers aren't ready yet. Typing works as always.", next: "none", tone: "info" },
+  aiBusy: { title: "Penny is busy", body: "We couldn't reach the helper just now. Please try again in a moment. Your entries are safe.", next: "retry", tone: "info" },
+  heardNothing: { title: "We didn't hear anything", body: "Try again, a little closer to the phone.", next: "retry", tone: "info" },
+  micBlocked: { title: "The microphone is blocked", body: "Allow the microphone for PennyPlan in your browser settings, or type instead.", next: "none", tone: "info" },
+  micUnsupported: { title: "Voice isn't available here", body: "This browser can't record. You can type or paste instead.", next: "none", tone: "info" },
+  micTooShort: { title: "That was very short", body: "Try again, and speak a little longer before you stop.", next: "retry", tone: "info" },
   serverTrouble: {
     title: "We're having trouble",
     body: "We hit a problem on our side. Your entries are safe. Please try again in a moment.",
@@ -254,6 +262,21 @@ export function friendlyError(error: ErrorLike | unknown, lang: Lang = "EN"): Fr
   // The request never reached us: a lost connection is a calm, expected state for this app.
   if (e.offline || error instanceof TypeError) return pick("offline", lang);
 
+  // The AI gateway says exactly what happened in `details.reason`; that is more precise than the status code.
+  const reason = typeof e.details === "object" && e.details !== null && !Array.isArray(e.details) ? (e.details as { reason?: unknown }).reason : undefined;
+  switch (reason) {
+    case "CONSENT_REQUIRED":
+      return pick("aiConsent", lang);
+    case "QUOTA_REACHED":
+      return pick("aiQuota", lang);
+    case "AI_NOT_CONFIGURED":
+      return pick("aiOff", lang);
+    case "AI_UNAVAILABLE":
+      return pick("aiBusy", lang);
+    case "NOTHING_HEARD":
+      return pick("heardNothing", lang);
+  }
+
   switch (e.code) {
     case "SESSION_EXPIRED":
     case "UNAUTHORIZED":
@@ -287,3 +310,6 @@ export function friendlyError(error: ErrorLike | unknown, lang: Lang = "EN"): Fr
 
 /** Every message in a language, for the test that checks the tone rules. */
 export const allMessages = (lang: Lang): FriendlyMessage[] => Object.values(CATALOGUES[lang]);
+
+/** A catalogue message by its key, for problems the screen itself detects (a blocked microphone) rather than the API. */
+export const kindWords = (key: "micBlocked" | "micUnsupported" | "micTooShort" | "aiConsent", lang: Lang = "EN"): FriendlyMessage => pick(key, lang);

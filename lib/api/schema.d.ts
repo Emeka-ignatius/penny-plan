@@ -187,7 +187,7 @@ export interface paths {
         patch: operations["CategoriesController_update"];
         trace?: never;
     };
-    "/v1/capture/text": {
+    "/v1/assistant/ask": {
         parameters: {
             query?: never;
             header?: never;
@@ -197,47 +197,10 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Turn a short message into a draft entry
-         * @description Type it the way you would say it: "airtime 500", "gave mum 5k", "bus 300 yesterday", "received 20k from Ada". You get back a DRAFT to confirm: amount, income or expense, category, account, date. Nothing is saved yet. Save it with `POST /v1/entries`, then call `confirm` so we learn whether we got it right. If `canSave` is false, no amount was found. If `reasons` is not empty, ask the person to check those points.
+         * Ask Penny a question about your own numbers
+         * @description Needs the person to have agreed to `AI_PROCESSING`. The assistant is given your question (names, phone numbers and account numbers removed) and a few query tools; the figures come from your own entries through those tools, never from the model. There is a daily limit per person. Errors carry a `details.reason`: `CONSENT_REQUIRED`, `QUOTA_REACHED`, `AI_NOT_CONFIGURED` or `AI_UNAVAILABLE`.
          */
-        post: operations["CaptureController_text"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/capture/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get a capture and its draft */
-        get: operations["CaptureController_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/capture/{id}/confirm": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Say which entry this draft became
-         * @description Call after saving the entry. We compare what you saved with our draft: if you changed nothing it counts as correct, otherwise we keep what you changed as a labelled example. Safe to repeat.
-         */
-        post: operations["CaptureController_confirm"];
+        post: operations["AssistantController_ask"];
         delete?: never;
         options?: never;
         head?: never;
@@ -309,6 +272,103 @@ export interface paths {
         patch: operations["BudgetsController_update"];
         trace?: never;
     };
+    "/v1/habits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My logging streak and badges
+         * @description Rewards the habit of logging, never of spending less. A streak is not broken until a whole day passes without an entry. A day counts for the day the transaction happened, so entries synced later from offline still count.
+         */
+        get: operations["HabitsController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/capture/text": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Turn a short message into a draft entry
+         * @description Type it the way you would say it: "airtime 500", "gave mum 5k", "bus 300 yesterday", "received 20k from Ada". You get back a DRAFT to confirm: amount, income or expense, category, account, date. Nothing is saved yet. Save it with `POST /v1/entries`, then call `confirm` so we learn whether we got it right. If `canSave` is false, no amount was found. If `reasons` is not empty, ask the person to check those points.
+         */
+        post: operations["CaptureController_text"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/capture/voice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Turn a short voice note into a draft entry
+         * @description Send one short audio recording (about 20 seconds at most) as the `audio` field. It is turned into text by the AI gateway and then read by the same rules as typed text, so you get the same DRAFT to confirm. The audio is not stored. Needs the person to have agreed to `AI_PROCESSING`, and there is a daily limit. Errors carry `details.reason`: `CONSENT_REQUIRED`, `QUOTA_REACHED`, `AI_NOT_CONFIGURED`, `AI_UNAVAILABLE` or `NOTHING_HEARD`.
+         */
+        post: operations["CaptureController_voice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/capture/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a capture and its draft */
+        get: operations["CaptureController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/capture/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Say which entry this draft became
+         * @description Call after saving the entry. We compare what you saved with our draft: if you changed nothing it counts as correct, otherwise we keep what you changed as a labelled example. Safe to repeat.
+         */
+        post: operations["CaptureController_confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/insights/summary": {
         parameters: {
             query?: never;
@@ -341,26 +401,6 @@ export interface paths {
          * @description One summary, one pattern, one practical tip, written in your language (English and Pidgin today; Yoruba, Igbo and Hausa fall back to English). Built only from your own numbers, never judgemental, and never recommends a financial product. The `recap` part contains no amounts, so it is safe to share.
          */
         get: operations["InsightsController_weekly"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/habits": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * My logging streak and badges
-         * @description Rewards the habit of logging, never of spending less. A streak is not broken until a whole day passes without an entry. A day counts for the day the transaction happened, so entries synced later from offline still count.
-         */
-        get: operations["HabitsController_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -789,82 +829,13 @@ export interface components {
             name?: string;
             icon?: string | null;
         };
-        CaptureTextRequest: {
-            /**
-             * @description What you spent or received, in your own words
-             * @example gave mum 5k
-             */
-            text: string;
+        AskRequest: {
+            /** @example How much did I spend on food this month? */
+            question: string;
         };
-        DraftCategory: {
-            /** @example cat_money_given_family */
-            id: string;
-            /** @example money_given_family */
-            key: string | null;
-            /** @example Family support */
-            name: string;
-            /** @description The word that made us choose it, so the app can explain */
-            matched: string | null;
-        };
-        DraftEntry: {
-            /**
-             * @description Whole kobo. Null when no amount was found
-             * @example 500000
-             */
-            amountKobo: number | null;
-            /** @enum {string} */
-            type: "EXPENSE" | "INCOME";
-            category: components["schemas"]["DraftCategory"] | null;
-            accountId: string | null;
-            /**
-             * @description A bank or wallet you mentioned that is not one of your accounts yet
-             * @example opay
-             */
-            accountHint: string | null;
-            /** Format: date-time */
-            occurredAt: string;
-            note: string | null;
-            counterparty: string | null;
-            /**
-             * @description 0 to 1: how sure we are
-             * @example 0.85
-             */
-            confidence: number;
-            /** @enum {string} */
-            level: "high" | "medium" | "low";
-            /** @description Plain-words reasons to double-check. Empty when it looks solid */
-            reasons: string[];
-            /** @description false when there is nothing to save (no amount found) */
-            canSave: boolean;
-        };
-        CaptureResponse: {
-            id: string;
-            /** @enum {string} */
-            channel: "TEXT" | "VOICE" | "ALERT" | "RECEIPT" | "WHATSAPP";
-            /** @enum {string} */
-            status: "DRAFT" | "CONFIRMED" | "EDITED" | "FAILED";
-            draft: components["schemas"]["DraftEntry"];
-            /** @description The entry this became, once confirmed */
-            entryId: string | null;
-            /** Format: date-time */
-            createdAt: string;
-        };
-        ConfirmCaptureRequest: {
-            /** @description The id of the entry you saved from this draft (via POST /v1/entries) */
-            entryId: string;
-        };
-        ConfirmCaptureResponse: {
-            /** @enum {string} */
-            status: "CONFIRMED" | "EDITED";
-            /** @description true if you changed anything before saving */
-            edited: boolean;
-            /**
-             * @description What you changed: amount, type, category, account, date
-             * @example [
-             *       "category"
-             *     ]
-             */
-            changes?: string[];
+        AskResponse: {
+            /** @description A short, plain answer written from your own numbers */
+            answer: string;
         };
         SafeToSpendResponse: {
             /**
@@ -941,6 +912,130 @@ export interface components {
         UpdateBudgetRequest: {
             /** @example 2500000 */
             amountKobo: number;
+        };
+        StreakResponse: {
+            /** @description Days in a row you logged, ending today (or yesterday, if you have not logged yet today) */
+            current: number;
+            longest: number;
+            loggedToday: boolean;
+        };
+        WeekDay: {
+            /** @example 2026-10-16 */
+            date: string;
+            logged: boolean;
+        };
+        WeekResponse: {
+            /**
+             * @description The Monday of this week, in your timezone
+             * @example 2026-10-12
+             */
+            start: string;
+            /** @description Monday to Sunday */
+            days: components["schemas"]["WeekDay"][];
+            daysLogged: number;
+            /** @example 5 */
+            target: number;
+            /** @description true once you have logged on 5 of the 7 days */
+            badgeEarned: boolean;
+        };
+        StarterResponse: {
+            /**
+             * @description The day you joined
+             * @example 2026-10-15
+             */
+            startedOn: string;
+            /** @description Which day since you joined it is today (1 is the first) */
+            dayNumber: number;
+            /** @description Of your first 7 days, the days you logged */
+            daysLogged: number;
+            target: number;
+            /** @description true during your first 7 days */
+            active: boolean;
+            completed: boolean;
+        };
+        HabitsResponse: {
+            streak: components["schemas"]["StreakResponse"];
+            thisWeek: components["schemas"]["WeekResponse"];
+            starterChallenge: components["schemas"]["StarterResponse"];
+        };
+        CaptureTextRequest: {
+            /**
+             * @description What you spent or received, in your own words
+             * @example gave mum 5k
+             */
+            text: string;
+        };
+        DraftCategory: {
+            /** @example cat_money_given_family */
+            id: string;
+            /** @example money_given_family */
+            key: string | null;
+            /** @example Family support */
+            name: string;
+            /** @description The word that made us choose it, so the app can explain */
+            matched: string | null;
+        };
+        DraftEntry: {
+            /**
+             * @description Whole kobo. Null when no amount was found
+             * @example 500000
+             */
+            amountKobo: number | null;
+            /** @enum {string} */
+            type: "EXPENSE" | "INCOME";
+            category: components["schemas"]["DraftCategory"] | null;
+            accountId: string | null;
+            /**
+             * @description A bank or wallet you mentioned that is not one of your accounts yet
+             * @example opay
+             */
+            accountHint: string | null;
+            /** Format: date-time */
+            occurredAt: string;
+            note: string | null;
+            counterparty: string | null;
+            /**
+             * @description 0 to 1: how sure we are
+             * @example 0.85
+             */
+            confidence: number;
+            /** @enum {string} */
+            level: "high" | "medium" | "low";
+            /** @description Plain-words reasons to double-check. Empty when it looks solid */
+            reasons: string[];
+            /** @description false when there is nothing to save (no amount found) */
+            canSave: boolean;
+        };
+        CaptureResponse: {
+            id: string;
+            /** @enum {string} */
+            channel: "TEXT" | "VOICE" | "ALERT" | "RECEIPT" | "WHATSAPP";
+            /** @enum {string} */
+            status: "DRAFT" | "CONFIRMED" | "EDITED" | "FAILED";
+            draft: components["schemas"]["DraftEntry"];
+            /** @description The entry this became, once confirmed */
+            entryId: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** @description For a voice note: what was heard, as text. Null for anything typed or pasted */
+            transcript?: string | null;
+        };
+        ConfirmCaptureRequest: {
+            /** @description The id of the entry you saved from this draft (via POST /v1/entries) */
+            entryId: string;
+        };
+        ConfirmCaptureResponse: {
+            /** @enum {string} */
+            status: "CONFIRMED" | "EDITED";
+            /** @description true if you changed anything before saving */
+            edited: boolean;
+            /**
+             * @description What you changed: amount, type, category, account, date
+             * @example [
+             *       "category"
+             *     ]
+             */
+            changes?: string[];
         };
         TotalsResponse: {
             expenseKobo: number;
@@ -1023,51 +1118,6 @@ export interface components {
             recap: components["schemas"]["RecapResponse"];
             /** @description The numbers behind the digest */
             summaryData: components["schemas"]["SummaryResponse"];
-        };
-        StreakResponse: {
-            /** @description Days in a row you logged, ending today (or yesterday, if you have not logged yet today) */
-            current: number;
-            longest: number;
-            loggedToday: boolean;
-        };
-        WeekDay: {
-            /** @example 2026-10-16 */
-            date: string;
-            logged: boolean;
-        };
-        WeekResponse: {
-            /**
-             * @description The Monday of this week, in your timezone
-             * @example 2026-10-12
-             */
-            start: string;
-            /** @description Monday to Sunday */
-            days: components["schemas"]["WeekDay"][];
-            daysLogged: number;
-            /** @example 5 */
-            target: number;
-            /** @description true once you have logged on 5 of the 7 days */
-            badgeEarned: boolean;
-        };
-        StarterResponse: {
-            /**
-             * @description The day you joined
-             * @example 2026-10-15
-             */
-            startedOn: string;
-            /** @description Which day since you joined it is today (1 is the first) */
-            dayNumber: number;
-            /** @description Of your first 7 days, the days you logged */
-            daysLogged: number;
-            target: number;
-            /** @description true during your first 7 days */
-            active: boolean;
-            completed: boolean;
-        };
-        HabitsResponse: {
-            streak: components["schemas"]["StreakResponse"];
-            thisWeek: components["schemas"]["WeekResponse"];
-            starterChallenge: components["schemas"]["StarterResponse"];
         };
         QuietHours: {
             /** @example 22:00 */
@@ -1836,7 +1886,7 @@ export interface operations {
             };
         };
     };
-    CaptureController_text: {
+    AssistantController_ask: {
         parameters: {
             query?: never;
             header?: never;
@@ -1845,87 +1895,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CaptureTextRequest"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CaptureResponse"];
-                };
-            };
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Missing, invalid or expired token */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    CaptureController_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CaptureResponse"];
-                };
-            };
-            /** @description Missing, invalid or expired token */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    CaptureController_confirm: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ConfirmCaptureRequest"];
+                "application/json": components["schemas"]["AskRequest"];
             };
         };
         responses: {
@@ -1934,16 +1904,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ConfirmCaptureResponse"];
-                };
-            };
-            /** @description Unknown entry */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
+                    "application/json": components["schemas"]["AskResponse"];
                 };
             };
             /** @description Missing, invalid or expired token */
@@ -1955,7 +1916,8 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            404: {
+            /** @description The person has not agreed to AI processing (`details.reason` is CONSENT_REQUIRED) */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1963,8 +1925,26 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Already confirmed with a different entry */
-            409: {
+            /** @description Today's limit is reached (`details.reason` is QUOTA_REACHED) */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The AI helper could not be reached (`details.reason` is AI_UNAVAILABLE) */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description AI is not switched on (`details.reason` is AI_NOT_CONFIGURED) */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -2157,6 +2137,242 @@ export interface operations {
             };
         };
     };
+    HabitsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HabitsResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    CaptureController_text: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CaptureTextRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CaptureResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    CaptureController_voice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    audio: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CaptureResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The person has not agreed to AI processing (`details.reason` is CONSENT_REQUIRED) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Nothing could be heard (`details.reason` is NOTHING_HEARD) */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Today's limit is reached (`details.reason` is QUOTA_REACHED) */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    CaptureController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CaptureResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    CaptureController_confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmCaptureRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConfirmCaptureResponse"];
+                };
+            };
+            /** @description Unknown entry */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Already confirmed with a different entry */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     InsightsController_summary: {
         parameters: {
             query?: {
@@ -2211,34 +2427,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WeeklyDigestResponse"];
-                };
-            };
-            /** @description Missing, invalid or expired token */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    HabitsController_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HabitsResponse"];
                 };
             };
             /** @description Missing, invalid or expired token */
