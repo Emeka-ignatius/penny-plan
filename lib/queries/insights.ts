@@ -29,3 +29,16 @@ export const useWeeklyDigest = () =>
     retry: 1,
     staleTime: 10 * 60_000,
   });
+
+/**
+ * GET /v1/insights/weekday-pattern: the usual amount on each weekday over the last finished weeks, for spending
+ * (optionally one category) or money received. `enough: false` means too little history, so show nothing.
+ */
+export const useWeekdayPattern = (type: "EXPENSE" | "INCOME", { weeks = 6, categoryId, enabled = true }: { weeks?: number; categoryId?: string; enabled?: boolean } = {}) =>
+  useQuery({
+    enabled,
+    queryKey: keys.weekdayPattern(type, weeks, categoryId ?? null),
+    queryFn: () => unwrap(api.GET("/v1/insights/weekday-pattern", { params: { query: { type, weeks, ...(categoryId && { categoryId }) } } })),
+    retry: 1,
+    staleTime: 10 * 60_000,
+  });

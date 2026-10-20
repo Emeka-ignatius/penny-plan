@@ -1,85 +1,114 @@
 "use client";
 
-import { Sparkle } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { ResponsiveSheet } from "@/components/shared/responsive-sheet";
 import { useApp } from "@/app/app/_components/app-provider";
+import { useAccountList } from "@/lib/queries/accounts";
 import { useCategories } from "@/lib/queries/categories";
 import { createEntry } from "@/lib/offline-sync/outbox";
-import { useAnnounceSaved } from "./use-announce-saved";
 import { readText } from "@/lib/queries/capture";
 import { ApiProblem } from "@/lib/query/api";
-import { parseNairaInput } from "@/lib/money";
+import { formatNaira, parseNairaInput } from "@/lib/money";
 import { friendlyError, type FriendlyMessage } from "@/lib/messages/messages";
 import { cn } from "@/lib/utils";
+import { useAnnounceSaved } from "./use-announce-saved";
 import { CategoryGrid } from "./category-grid";
-import { AmountField, CategoryChip, NoteField, TypeToggle } from "./entry-fields";
-import { draftFromCapture, offlineDraft, type Draft } from "../../_lib/draft";
+import { AmountField, NoteField, TypeToggle } from "./entry-fields";
+import { ChannelChips } from "./add/channel-chips";
+import { InputTabs } from "./add/input-tabs";
+import { QuickCategories } from "./add/quick-categories";
+import { WhenPicker } from "./add/when-picker";
+import { draftFromCapture, offlineDraft, type CaptureResponse } from "../../_lib/draft";
+import { blankForm, formFromDraft, isFilled, withType, type Form } from "../../_lib/add/form";
+import { isoFromWhen } from "../../_lib/add/when";
 
-type Step = "type" | "confirm" | "category";
+type View = "form" | "category";
 
-const sameDay = (iso: string) => new Date(iso).toDateString() === new Date().toDateString();
+const LAST_ACCOUNT = "pp-last-account";
+const lastAccount = (): string | null => {
+  try {
+    return localStorage.getItem(LAST_ACCOUNT);
+  } catch {
+    return null; // private window or blocked storage: no default, nothing breaks
+  }
+};
+const rememberAccount = (id: string | null) => {
+  try {
+    if (id) localStorage.setItem(LAST_ACCOUNT, id);
+  } catch {
+    // not remembered; harmless
+  }
+};
 
-/** The Add sheet: type it the way you say it, check the card, save. Works with no signal. */
+/**
+ * The Add sheet. One screen, three ways to start (type it, say it, paste it) and one card to check and save: the amount
+ * in a box, a category in one tap, when it happened, a note if wanted. Nothing needs a connection except reading
+ * words or a voice note. What was keyed stays if the sheet is closed by accident, until it is logged or cleared.
+ */
 export function AddEntrySheet() {
   const { copy, lang, diary, addOpen, addSeed, addCapture, closeSheet } = useApp();
   const announceSaved = useAnnounceSaved();
-  const { nameOf } = useCategories();
+  const { list, nameOf } = useCategories();
+  const accounts = useAccountList();
 
-  const [step, setStep] = useState<Step>("type");
+  const [view, setView] = useState<View>("form");
+  const [form, setForm] = useState<Form>(blankForm);
   const [text, setText] = useState("");
   const [reading, setReading] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [draft, setDraft] = useState<Draft | null>(null);
   const [problem, setProblem] = useState<FriendlyMessage | null>(null);
   const [amountProblem, setAmountProblem] = useState<string | null>(null);
 
-  const reset = () => {
-    setStep("type");
+  const patch = (changes: Partial<Form>) => setForm((f) => ({ ...f, ...changes }));
+  const startAgain = () => {
+    setForm(blankForm());
     setText("");
-    setDraft(null);
     setProblem(null);
     setAmountProblem(null);
+    setView("form");
   };
 
+  /** Words (typed or pasted) are read by the API and fill the card. With no signal, the card gets the words and the number found. */
   const read = async (typedRaw: string) => {
     const typed = typedRaw.trim();
     if (!typed || reading) return;
     setReading(true);
     setProblem(null);
     try {
-      const capture = await readText(typed);
-      const next = draftFromCapture(capture);
+      const next = draftFromCapture(await readText(typed));
       if (!next) return setProblem({ title: "Add an amount", body: copy.noAmount, next: "fix", tone: "info" });
-      setDraft(next);
-      setStep("confirm");
+      setForm(formFromDraft(next));
+      setAmountProblem(null);
+      setText("");
     } catch (error) {
       // The server answered with a problem (signed out, busy): say so kindly. What they typed stays in the box.
       if (error instanceof ApiProblem && !error.offline) return setProblem(friendlyError(error, lang));
-      // No signal. We cannot read it for them, so give a simple form with what they typed, and say so.
-      setDraft(offlineDraft(typed));
-      setStep("confirm");
+      setForm(formFromDraft(offlineDraft(typed)));
+      setText("");
     } finally {
       setReading(false);
     }
   };
 
-  // Opening from the Penny Bar on Home brings the typed words along and reads them straight away.
-  useEffect(() => {
-    if (!addOpen) return reset();
-    if (addCapture) {
-      // A voice note the API has already read: go straight to the card. If no amount was heard, keep the words to fix.
-      const heard = draftFromCapture(addCapture);
-      if (heard) {
-        setDraft(heard);
-        setStep("confirm");
-      } else {
-        setText(addCapture.transcript ?? "");
-        setProblem({ title: "Add an amount", body: copy.heardNoAmount(addCapture.transcript ?? ""), next: "fix", tone: "info" });
-      }
-      return;
+  /** A voice note the API has already read. If no amount was heard, say what was heard so the person can fix it. */
+  const fillFromCapture = (capture: CaptureResponse) => {
+    const heard = draftFromCapture(capture);
+    if (heard) {
+      setForm(formFromDraft(heard));
+      setAmountProblem(null);
+      setProblem(null);
+    } else {
+      setText(capture.transcript ?? "");
+      setProblem({ title: "Add an amount", body: copy.heardNoAmount(capture.transcript ?? ""), next: "fix", tone: "info" });
     }
+  };
+
+  // Opening from the Home bar brings typed words (or a voice note) along; they are read straight away.
+  useEffect(() => {
+    if (!addOpen) return;
+    setView("form");
+    if (addCapture) return fillFromCapture(addCapture);
     if (addSeed) {
       setText(addSeed);
       void read(addSeed);
@@ -87,22 +116,31 @@ export function AddEntrySheet() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [addOpen, addCapture]);
 
-  const onRead = (e: FormEvent) => {
-    e.preventDefault();
-    void read(text);
-  };
+  // A blank card starts on the channel used last time, if it is still there. Words that name one keep theirs.
+  useEffect(() => {
+    if (!addOpen || form.accountId || isFilled(form) || accounts.length === 0) return;
+    const last = lastAccount();
+    if (last && accounts.some((a) => a.id === last)) setForm((f) => (f.accountId ? f : { ...f, accountId: last }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [addOpen, accounts]);
 
-  async function save(e: FormEvent) {
-    e.preventDefault();
-    if (!draft || saving) return;
-    const parsed = parseNairaInput(draft.amountText);
+  async function save(another: boolean) {
+    if (saving) return;
+    const parsed = parseNairaInput(form.amountText.replace(/\.$/, ""));
     if (!parsed.ok) return setAmountProblem({ empty: copy.noAmount, unreadable: copy.amountUnreadable, zero: copy.amountZero, "too-big": copy.amountTooBig }[parsed.reason]);
     setAmountProblem(null);
     setSaving(true);
     try {
-      const entry = await createEntry(diary.db, { type: draft.type, amountKobo: parsed.kobo, occurredAt: draft.occurredAt, categoryId: draft.categoryId, accountId: draft.accountId, note: draft.note, counterparty: draft.counterparty, confidence: draft.confidence });
-      const captureId = draft.captureId;
-      closeSheet();
+      const entry = await createEntry(diary.db, { type: form.type, amountKobo: parsed.kobo, occurredAt: isoFromWhen(form.when), categoryId: form.categoryId, accountId: form.accountId, note: form.note, counterparty: form.counterparty, confidence: form.confidence });
+      const captureId = form.captureId;
+      const account = form.accountId;
+      rememberAccount(account);
+      startAgain();
+      if (!another) closeSheet();
+      else {
+        setForm((f) => ({ ...f, accountId: account })); // the next one is probably from the same place
+        document.getElementById("add-top")?.scrollIntoView({ block: "start" });
+      }
       void announceSaved(entry.id, { captureId });
     } catch {
       setProblem({ title: "We couldn't save that", body: "Please check the amount and try again.", next: "fix", tone: "info" });
@@ -111,89 +149,97 @@ export function AddEntrySheet() {
     }
   }
 
-  const title = step === "category" ? copy.chooseCategory : step === "confirm" ? copy.checkTitle : copy.addTitle;
-  const categoryName = draft ? (nameOf(draft.categoryId) ?? draft.categoryName) : null;
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    void save(false);
+  };
+
+  const typed = parseNairaInput(form.amountText.replace(/\.$/, ""));
+  const kindOf = (id: string) => list.find((c) => c.id === id)?.kind;
+  const showCheck = form.uncertain || form.reasons.length > 0 || !!form.transcript || form.offline;
 
   return (
-    <ResponsiveSheet open={addOpen} onClose={closeSheet} title={title} description={step === "type" ? copy.addHint : undefined}>
-      {step === "type" && (
-        <form onSubmit={onRead} className="space-y-4 pt-2">
-          <div className="flex items-center gap-2 rounded-pp-lg border border-pp-outline bg-pp-surface px-4 focus-within:ring-2 focus-within:ring-pp-brand">
-            <Sparkle aria-hidden size={22} strokeWidth={1.75} className="shrink-0 text-pp-brand" fill="currentColor" fillOpacity={0.2} />
-            <label htmlFor="add-text" className="sr-only">
-              {copy.pennyLabel}
-            </label>
-            <input id="add-text" value={text} onChange={(e) => setText(e.target.value)} placeholder={copy.pennyExamples[0]} autoComplete="off" enterKeyHint="go" disabled={reading} autoFocus className="h-14 min-w-0 flex-1 bg-transparent text-body-lg outline-none placeholder:text-pp-ink-subtle" />
-          </div>
-          <Button size="app" type="submit" block loading={reading} disabled={!text.trim()}>
-            {reading ? copy.quickBusy : copy.quickButton}
-          </Button>
-        </form>
-      )}
+    <ResponsiveSheet open={addOpen} onClose={closeSheet} title={view === "category" ? copy.chooseCategory : copy.addTitle}>
+      <span id="add-top" />
 
-      {step === "confirm" && draft && (
-        <form onSubmit={save} className="space-y-4 pt-2">
-          {draft.offline && (
-            <p role="status" className="rounded-pp-md bg-pp-warning-container p-3 text-body-sm">
-              {copy.offlineDraft}
-            </p>
-          )}
-          {draft.transcript && (
-            <p className="rounded-pp-md bg-muted p-3 text-body-sm">
-              <span className="font-semibold">{copy.heardLabel}</span> “{draft.transcript}”
-            </p>
-          )}
-          <div className={cn("space-y-4 rounded-pp-lg border bg-pp-surface p-4", draft.uncertain ? "border-pp-warning" : "border-pp-outline")}>
-            {draft.uncertain && <p className="text-label-md text-pp-warning">{copy.checkThis}</p>}
-            <TypeToggle value={draft.type} onChange={(t) => setDraft({ ...draft, type: t, ...(t !== draft.type && { categoryId: null, categoryName: null }) })} />
-            <AmountField value={draft.amountText} onChange={(v) => setDraft({ ...draft, amountText: v })} problem={amountProblem} autoFocus={draft.offline} />
-            <CategoryChip categoryId={draft.categoryId} name={categoryName} type={draft.type} onClick={() => setStep("category")} />
-            <p className="text-body-sm text-pp-ink-muted">{sameDay(draft.occurredAt) ? copy.dateToday : new Date(draft.occurredAt).toLocaleDateString("en-NG", { day: "numeric", month: "short" })}</p>
-            {draft.reasons.length > 0 && (
-              <ul className="list-disc space-y-1 rounded-pp-md bg-pp-warning-container p-3 pl-7 text-body-sm">
-                {draft.reasons.map((r) => (
-                  <li key={r}>{r}</li>
-                ))}
-              </ul>
-            )}
-            <NoteField value={draft.note} onChange={(v) => setDraft({ ...draft, note: v })} />
-          </div>
-          <div className="grid gap-2">
-            <Button size="app" type="submit" block loading={saving}>
-              {saving ? copy.saving : copy.save}
-            </Button>
-            <Button size="app" type="button" variant="ghost" block onClick={reset} disabled={saving}>
-              {copy.cancel}
-            </Button>
-          </div>
-        </form>
-      )}
-
-      {step === "category" && draft && (
+      {view === "category" && (
         <div className="space-y-3 pt-2">
           <CategoryGrid
-            type={draft.type}
-            selectedId={draft.categoryId}
-            onPick={(id, name) => {
-              setDraft({ ...draft, categoryId: id, categoryName: name });
-              setStep("confirm");
+            type={form.type}
+            selectedId={form.categoryId}
+            onPick={(id) => {
+              patch({ categoryId: id });
+              setView("form");
             }}
           />
-          <Button size="app" type="button" variant="ghost" block onClick={() => setStep("confirm")}>
+          <Button size="app" type="button" variant="ghost" block onClick={() => setView("form")}>
             {copy.back}
           </Button>
         </div>
       )}
 
-      {problem && (
-        <div role="status" className="mt-4 rounded-pp-md bg-pp-warning-container p-3 text-body-sm">
-          <p className="text-label-md">{problem.title}</p>
-          <p>{problem.body}</p>
-          {problem.next === "sign-in" && (
-            <a href="/auth/login?returnTo=/app" className="mt-2 inline-flex h-12 items-center rounded-pp-md bg-pp-brand px-4 text-label-lg text-pp-on-brand">
-              {copy.signInAgain}
-            </a>
+      {view === "form" && (
+        <div className="space-y-4 pt-2">
+          <TypeToggle value={form.type} onChange={(t) => setForm((f) => withType(f, t, kindOf))} />
+
+          <InputTabs text={text} onText={setText} onRead={(words) => void read(words)} onCapture={fillFromCapture} reading={reading} />
+
+          {problem && (
+            <div role="status" className="rounded-pp-md bg-pp-warning-container p-3 text-body-sm">
+              <p className="text-label-md">{problem.title}</p>
+              <p>{problem.body}</p>
+              {problem.next === "sign-in" && (
+                <a href="/auth/login?returnTo=/app" className="mt-2 inline-flex h-12 items-center rounded-pp-md bg-pp-brand px-4 text-label-lg text-pp-on-brand">
+                  {copy.signInAgain}
+                </a>
+              )}
+            </div>
           )}
+
+          <form onSubmit={onSubmit} className="space-y-4">
+            {showCheck && (
+              <div role="status" className={cn("space-y-2 rounded-pp-md p-3 text-body-sm", form.uncertain || form.reasons.length > 0 || form.offline ? "bg-pp-warning-container" : "bg-muted")}>
+                {form.offline && <p>{copy.offlineDraft}</p>}
+                {form.transcript && (
+                  <p>
+                    <span className="font-semibold">{copy.heardLabel}</span> “{form.transcript}”
+                  </p>
+                )}
+                {(form.uncertain || form.reasons.length > 0) && <p className="text-label-md">{copy.checkThis}</p>}
+                {form.reasons.length > 0 && (
+                  <ul className="list-disc space-y-1 pl-5">
+                    {form.reasons.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+
+            <AmountField value={form.amountText} onChange={(amountText) => patch({ amountText })} problem={amountProblem} />
+
+            <QuickCategories type={form.type} selectedId={form.categoryId} onPick={(id) => patch({ categoryId: id })} onMore={() => setView("category")} />
+
+            <ChannelChips accounts={accounts} selectedId={form.accountId} onPick={(accountId) => patch({ accountId })} />
+
+            <WhenPicker when={form.when} onChange={(when) => patch({ when })} />
+
+            <NoteField value={form.note} onChange={(note) => patch({ note })} />
+
+            <div className="sticky bottom-0 -mx-1 space-y-2 bg-background px-1 pb-1 pt-3">
+              <Button size="app" type="submit" block loading={saving}>
+                {saving ? copy.saving : typed.ok ? `${copy.logIt} · ${formatNaira(typed.kobo)}` : copy.logIt}
+              </Button>
+              <Button size="app" type="button" variant="tonal" block disabled={saving} onClick={() => void save(true)}>
+                {copy.saveAnother}
+              </Button>
+              {isFilled(form) && (
+                <Button size="app" type="button" variant="ghost" block disabled={saving} onClick={startAgain}>
+                  {copy.cancel}
+                </Button>
+              )}
+            </div>
+          </form>
         </div>
       )}
     </ResponsiveSheet>

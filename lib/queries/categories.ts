@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { api, unwrap } from "@/lib/query/api";
 import { keys } from "@/lib/query/keys";
@@ -49,4 +49,24 @@ export function useCategories() {
   const list = query.data ?? saved ?? [];
   const nameOf = (id: string | null | undefined) => list.find((c) => c.id === id)?.name ?? null;
   return { list, nameOf, ready: list.length > 0 };
+}
+
+/** GET /v1/categories, as the API sends it (with which are built in), for the Settings screen. */
+export const useCategoryList = () =>
+  useQuery({
+    queryKey: keys.categoryList,
+    queryFn: () => unwrap(api.GET("/v1/categories")),
+    retry: 1,
+    staleTime: 5 * 60_000,
+  });
+
+/** POST /v1/categories, PATCH /v1/categories/{id}, DELETE /v1/categories/{id} (hides it; past entries keep it). */
+export function useCategoryActions() {
+  const queryClient = useQueryClient();
+  const refresh = () => queryClient.invalidateQueries({ queryKey: keys.categories });
+  return {
+    create: useMutation({ mutationFn: (body: { name: string; kind: "EXPENSE" | "INCOME"; parentId?: string | null }) => unwrap(api.POST("/v1/categories", { body })), onSuccess: refresh }),
+    rename: useMutation({ mutationFn: ({ id, name }: { id: string; name: string }) => unwrap(api.PATCH("/v1/categories/{id}", { params: { path: { id } }, body: { name } })), onSuccess: refresh }),
+    remove: useMutation({ mutationFn: (id: string) => unwrap(api.DELETE("/v1/categories/{id}", { params: { path: { id } } })), onSuccess: refresh }),
+  };
 }

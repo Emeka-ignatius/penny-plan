@@ -227,6 +227,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/budgets/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How the last few weeks or months went against the limit you had
+         * @description Finished periods only, oldest first. Each is compared with the limit in effect when it ended, so an edit never rewrites the past. A period before you had a budget comes back with no limit and is not counted. `exact: false` means the limit predates our records of changes. Overall by default, or one category (with its sub-categories). `unspentKobo` is a record of what was left under the limit, not a balance: PennyPlan holds no money.
+         */
+        get: operations["BudgetsController_history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/budgets/activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How many entries sit behind each budget
+         * @description This week or month, one item per budget. A category budget counts its sub-categories. Worked out in one pass, so it is cheap to call alongside the list.
+         */
+        get: operations["BudgetsController_activity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/budgets": {
         parameters: {
             query?: never;
@@ -401,6 +441,26 @@ export interface paths {
          * @description One summary, one pattern, one practical tip, written in your language (English and Pidgin today; Yoruba, Igbo and Hausa fall back to English). Built only from your own numbers, never judgemental, and never recommends a financial product. The `recap` part contains no amounts, so it is safe to share.
          */
         get: operations["InsightsController_weekly"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/insights/weekday-pattern": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your usual day of the week
+         * @description The usual amount spent (or received) on each weekday over the last few finished weeks, quiet weeks included. Amounts and weekdays only: no names, shops or notes. `enough: false` means fewer than 3 weeks have anything logged, so the app should say nothing rather than guess. Weeks (Monday to Sunday) and weekdays follow YOUR timezone. A category can narrow spending, and includes its sub-categories.
+         */
+        get: operations["InsightsController_weekdayPattern"];
         put?: never;
         post?: never;
         delete?: never;
@@ -860,6 +920,56 @@ export interface components {
             /** @description A plain, kind sentence you can show as is */
             message: string;
         };
+        HistoryPeriodResponse: {
+            /** Format: date-time */
+            start: string;
+            /**
+             * Format: date-time
+             * @description The start of the next period (exclusive)
+             */
+            end: string;
+            spentKobo: number;
+            /** @description The limit in effect when the period ended. Null if you had no such budget then */
+            limitKobo: number | null;
+            /** @example 74 */
+            percentUsed: number | null;
+            /**
+             * @description Null when there was no limit
+             * @enum {string|null}
+             */
+            status: "on_track" | "near" | "over" | null;
+            /** @description False when the limit comes from before we began recording changes, so an earlier edit may be missing */
+            exact: boolean;
+        };
+        HistorySummaryResponse: {
+            /** @description Periods that had a budget */
+            countedPeriods: number;
+            /** @description Of those, how many stayed within the limit */
+            underLimitCount: number;
+            averagePercentUsed: number | null;
+            /** @description What was left under the limit, added up. A plain record, never a balance: PennyPlan holds no money */
+            unspentKobo: number;
+        };
+        BudgetHistoryResponse: {
+            /** @enum {string} */
+            period: "WEEK" | "MONTH";
+            categoryId: string | null;
+            /**
+             * @description Null for all spending
+             * @example Food
+             */
+            categoryName: string | null;
+            /** @description Finished periods, oldest first. The current one is not included */
+            periods: components["schemas"]["HistoryPeriodResponse"][];
+            summary: components["schemas"]["HistorySummaryResponse"];
+        };
+        BudgetActivityResponse: {
+            budgetId: string;
+            /** @description Expenses logged this week/month that count toward this budget */
+            entryCount: number;
+            /** Format: date-time */
+            lastEntryAt: string | null;
+        };
         BudgetResponse: {
             id: string;
             categoryId: string | null;
@@ -1118,6 +1228,32 @@ export interface components {
             recap: components["schemas"]["RecapResponse"];
             /** @description The numbers behind the digest */
             summaryData: components["schemas"]["SummaryResponse"];
+        };
+        WeekdayStatResponse: {
+            /**
+             * @description 1 = Monday ... 7 = Sunday
+             * @example 5
+             */
+            weekday: number;
+            /** @description Added up over all the weeks asked for */
+            totalKobo: number;
+            /** @description A usual day: the total divided by the number of weeks, quiet weeks included */
+            averageKobo: number;
+            /** @description How many different days of this weekday had something logged */
+            daysWithEntries: number;
+        };
+        WeekdayPatternResponse: {
+            /** @enum {string} */
+            type: "EXPENSE" | "INCOME";
+            weeks: number;
+            /** @description Weeks in which anything at all was logged */
+            weeksWithEntries: number;
+            /** @description False when fewer than 3 weeks have anything logged. Show nothing rather than a guess */
+            enough: boolean;
+            /** @description A usual week: all the weeks added up, divided by the number of weeks */
+            averageWeeklyKobo: number;
+            /** @description Always seven, Monday first */
+            days: components["schemas"]["WeekdayStatResponse"][];
         };
         QuietHours: {
             /** @example 22:00 */
@@ -1982,6 +2118,76 @@ export interface operations {
             };
         };
     };
+    BudgetsController_history: {
+        parameters: {
+            query: {
+                /** @description Leave out for all spending */
+                categoryId?: unknown;
+                /** @description How many finished periods. Default 4, at most 12 */
+                periods?: unknown;
+                period: "WEEK" | "MONTH";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetHistoryResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    BudgetsController_activity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BudgetActivityResponse"][];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     BudgetsController_list: {
         parameters: {
             query?: never;
@@ -2427,6 +2633,48 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WeeklyDigestResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    InsightsController_weekdayPattern: {
+        parameters: {
+            query: {
+                /** @description Spending only */
+                categoryId?: unknown;
+                /** @description Default 6, at most 12 */
+                weeks?: unknown;
+                type: "EXPENSE" | "INCOME";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeekdayPatternResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
             /** @description Missing, invalid or expired token */

@@ -20,6 +20,7 @@ import { mergeServerEntries } from "@/lib/offline-sync/hydrate";
 import { recentEntries } from "@/lib/offline-sync/outbox";
 import { cn } from "@/lib/utils";
 import { ensureCovered } from "../../_lib/ensure-covered";
+import { saveFile } from "../../_lib/save-file";
 import { useRemoveEntry } from "../../_components/entries/use-remove-entry";
 import { EntryCard, EntryRow } from "../../_components/entry-row";
 import { useApp } from "../../_components/app-provider";
@@ -109,14 +110,7 @@ export function ActivityScreen() {
     setExporting(true);
     try {
       const { blob, filename } = await downloadEntriesCsv();
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      saveFile(blob, filename);
       toast(copy.exportReady);
     } catch (error) {
       const message = friendlyError(error, lang);

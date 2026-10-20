@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, unwrap } from "@/lib/query/api";
 import { keys } from "@/lib/query/keys";
 
@@ -11,3 +11,15 @@ export const useMe = () =>
     queryFn: () => unwrap(api.GET("/v1/me")),
     retry: 1,
   });
+
+export type MeChanges = { name?: string; language?: "EN" | "PCM" | "YO" | "IG" | "HA"; incomePattern?: "DAILY" | "WEEKLY" | "MONTHLY" | "IRREGULAR"; timezone?: string };
+
+/** PATCH /v1/me: change the name, language, how money comes in, or time zone. Anything else is refused by the API. */
+export const useUpdateMe = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (changes: MeChanges) => unwrap(api.PATCH("/v1/me", { body: changes })),
+    // Today's allowance, weeks and months all depend on the time zone, so everything computed from entries is read again.
+    onSuccess: () => Promise.all([queryClient.invalidateQueries({ queryKey: keys.me }), queryClient.invalidateQueries({ queryKey: keys.derived })]),
+  });
+};

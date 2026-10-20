@@ -188,6 +188,86 @@ export interface HomeCopy {
   habitLogging: (logged: number, target: number) => string;
   habitAhead: (left: string, days: number) => string;
   habitsNone: string;
+  budgetsSubtitle: string;
+  budgetsOverallTitle: string;
+  budgetsCategoryTitle: string;
+  budgetsEmptyTitle: string;
+  budgetsEmptyBody: string;
+  budgetAdd: string;
+  budgetNewTitle: string;
+  budgetEditTitle: string;
+  budgetOf: (spent: string, limit: string) => string;
+  budgetLeftLine: (amount: string, days: number) => string;
+  budgetOverBy: (amount: string) => string;
+  budgetNear: string;
+  budgetAllSpending: string;
+  budgetAppliesTo: string;
+  budgetHowOften: string;
+  budgetEveryWeek: string;
+  budgetEveryMonth: string;
+  budgetLimitLabel: (period: "WEEK" | "MONTH") => string;
+  budgetNoSalary: string;
+  budgetIncludesSub: string;
+  budgetExists: string;
+  budgetSaved: string;
+  budgetRemoved: string;
+  budgetRemove: string;
+  budgetEdit: (name: string) => string;
+  budgetFilterAll: string;
+  budgetFilterOnTrack: string;
+  budgetFilterLook: string;
+  budgetUsedPct: (pct: number) => string;
+  budgetPerDay: (amount: string, days: number) => string;
+  budgetAdjust: string;
+  budgetStartsAgain: (when: string) => string;
+  budgetSetOverall: (period: "WEEK" | "MONTH") => string;
+  budgetSetOverallBody: string;
+  budgetTipNear: (name: string, pct: number, perDay: string, days: number) => string;
+  budgetTipOver: (name: string, amount: string, when: string) => string;
+  budgetTipSteady: string;
+  budgetNothingHere: string;
+  budgetNoneThisPeriod: (period: "WEEK" | "MONTH") => string;
+  budgetSpentSoFar: string;
+  budgetQuickLabel: string;
+  budgetRaiseTo: (amount: string) => string;
+  budgetRaisedTo: (amount: string) => string;
+  budgetDaysToGo: (days: number) => string;
+  budgetPacingLabel: string;
+  budgetPacingWell: string;
+  budgetLeftShort: (amount: string) => string;
+  budgetOnComfortable: string;
+  budgetRecordedSpent: (amount: string) => string;
+  budgetRemainingOf: string;
+  budgetBadge: (today: string, days: number) => string;
+  tabType: string;
+  whenLabel: string;
+  dateYesterday: string;
+  dateChoose: string;
+  moreCategories: string;
+  saveAnother: string;
+  pastePlaceholder: string;
+  budgetQuickAdd: (amount: string) => string;
+  budgetAddQuickLabel: string;
+  budgetADay: (amount: string) => string;
+  budgetCountsInTotal: string;
+  budgetPlannedMore: (planned: string, limit: string) => string;
+  budgetPlannedLine: (amount: string) => string;
+  budgetAlreadySet: string;
+  budgetChooseFirst: string;
+  weekdayNames: string[];
+  budgetHistoryTitle: (period: "WEEK" | "MONTH") => string;
+  budgetHistoryLine: (under: number, of: number, period: "WEEK" | "MONTH") => string;
+  budgetHistoryAverage: (percent: number) => string;
+  budgetHistoryUnspent: (amount: string, period: "WEEK" | "MONTH") => string;
+  budgetHistoryNotExact: string;
+  budgetHistoryNoLimit: string;
+  budgetHistoryBar: (when: string, percent: number | null, limit: string) => string;
+  budgetEntriesCount: (n: number) => string;
+  incomeTitle: string;
+  incomeWeek: (amount: string) => string;
+  incomeDay: (day: string, amount: string, times: number, weeks: number) => string;
+  incomeNote: (weeks: number) => string;
+  budgetTipWeekday: (name: string | null, amount: string, day: string, left: string) => string;
 }
 
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
@@ -383,6 +463,86 @@ const EN: HomeCopy = {
   habitLogging: (logged, target) => `You've logged ${logged} of ${target} days this week. A quick note each day keeps these numbers true.`,
   habitAhead: (left, days) => `You're a bit ahead of pace on your limit. ${left} is left for ${days} ${days === 1 ? "day" : "days"}.`,
   habitsNone: "Nothing stands out yet. Keep logging and tips will show up here.",
+  budgetsSubtitle: "Pick a limit for a week or a month, and see how much is left.",
+  budgetsOverallTitle: "All your spending",
+  budgetsCategoryTitle: "By category",
+  budgetsEmptyTitle: "No budgets yet",
+  budgetsEmptyBody: "A budget is a limit you pick for the week or month. Start with one for all your spending.",
+  budgetAdd: "Add a budget",
+  budgetNewTitle: "Add a budget",
+  budgetEditTitle: "Change budget",
+  budgetOf: (spent, limit) => `${spent} of ${limit}`,
+  budgetLeftLine: (amount, days) => `${amount} left · ${days} ${days === 1 ? "day" : "days"} to go`,
+  budgetOverBy: (amount) => `Over by ${amount}`,
+  budgetNear: "Nearly used up",
+  budgetAllSpending: "All spending",
+  budgetAppliesTo: "What is it for?",
+  budgetHowOften: "How often?",
+  budgetEveryWeek: "Every week",
+  budgetEveryMonth: "Every month",
+  budgetLimitLabel: (period) => (period === "WEEK" ? "Limit for the week (₦)" : "Limit for the month (₦)"),
+  budgetNoSalary: "No salary needed. Pick an amount that feels right, and change it any time.",
+  budgetIncludesSub: "Includes everything under it, like bus and keke for Transport.",
+  budgetExists: "You already have a budget for this. Change its amount instead.",
+  budgetSaved: "Budget saved",
+  budgetRemoved: "Budget removed",
+  budgetRemove: "Remove budget",
+  budgetEdit: (name) => `Change ${name} budget`,
+  budgetFilterAll: "All",
+  budgetFilterOnTrack: "On track",
+  budgetFilterLook: "Needs a look",
+  budgetUsedPct: (pct) => `${pct}% used`,
+  budgetPerDay: (amount, days) => `About ${amount} a day for ${days} ${days === 1 ? "day" : "days"}`,
+  budgetAdjust: "Adjust limit",
+  budgetStartsAgain: (when) => `Starts again ${when}`,
+  budgetSetOverall: (period) => (period === "WEEK" ? "Set a weekly limit" : "Set a monthly limit"),
+  budgetSetOverallBody: "One limit for all your spending is the easiest place to start.",
+  budgetTipNear: (name, pct, perDay, days) => `${name} is ${pct}% used with ${days} ${days === 1 ? "day" : "days"} to go. About ${perDay} a day keeps you inside it.`,
+  budgetTipOver: (name, amount, when) => `${name} is ${amount} over this ${when}. Want to adjust the limit?`,
+  budgetTipSteady: "You're inside every limit so far. Nice and steady.",
+  budgetNothingHere: "Nothing here right now.",
+  budgetSpentSoFar: "Spent so far",
+  budgetQuickLabel: "Change the limit in one tap",
+  budgetRaiseTo: (amount) => `Raise to ${amount}`,
+  budgetRaisedTo: (amount) => `Limit is now ${amount}`,
+  budgetDaysToGo: (days) => `${days} ${days === 1 ? "day" : "days"} to go`,
+  budgetPacingLabel: "How it is going",
+  budgetPacingWell: "Pacing well",
+  budgetLeftShort: (amount) => `${amount} left`,
+  budgetOnComfortable: "On comfortable track",
+  budgetRecordedSpent: (amount) => `${amount} logged so far`,
+  budgetRemainingOf: "remaining of",
+  weekdayNames: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+  budgetHistoryTitle: (period) => (period === "WEEK" ? "How your last weeks went" : "How your last months went"),
+  budgetHistoryLine: (under, of, period) => `You stayed within your limit in ${under} of the last ${of} ${period === "WEEK" ? "weeks" : "months"}.`,
+  budgetHistoryAverage: (percent) => `${percent}% of your limit used on average`,
+  budgetHistoryUnspent: (amount, period) => `${amount} was left under your limit across these ${period === "WEEK" ? "weeks" : "months"}.`,
+  budgetHistoryNotExact: "Some older limits were set before we kept a record of changes, so those bars may be a little off.",
+  budgetHistoryNoLimit: "No limit then",
+  budgetHistoryBar: (when, percent, limit) => (percent === null ? `${when}: no limit then` : `${when}: ${percent}% of ${limit} used`),
+  budgetEntriesCount: (n) => `${n} ${n === 1 ? "entry" : "entries"} logged`,
+  incomeTitle: "When money usually comes in",
+  incomeWeek: (amount) => `About ${amount} in a usual week`,
+  incomeDay: (day, amount, times, weeks) => `${day}s · about ${amount} · ${times} of ${weeks} weeks`,
+  incomeNote: (weeks) => `From what you logged in the last ${weeks} weeks.`,
+  budgetTipWeekday: (name, amount, day, left) => `You usually spend about ${amount} on ${day}s${name ? ` on ${name}` : ""}. You have ${left} left.`,
+  budgetQuickAdd: (amount) => `+${amount}`,
+  budgetAddQuickLabel: "Add to the amount",
+  budgetADay: (amount) => `About ${amount} a day`,
+  budgetCountsInTotal: "Spending here also counts toward your limit for all spending.",
+  budgetPlannedMore: (planned, limit) => `Your category limits add up to ${planned}, more than your ${limit} for all spending. That is fine, just good to know.`,
+  budgetPlannedLine: (amount) => `Category limits add up to ${amount}`,
+  budgetAlreadySet: "Already set · tap to change",
+  budgetChooseFirst: "Choose what it is for. Tap one that is already set to change it.",
+  tabType: "Type",
+  whenLabel: "When",
+  dateYesterday: "Yesterday",
+  dateChoose: "Pick a day",
+  moreCategories: "More",
+  saveAnother: "Log it and add another",
+  pastePlaceholder: "Paste a message or bank alert here",
+  budgetBadge: (today, days) => `${today} · ${days} ${days === 1 ? "day" : "days"} to go`,
+  budgetNoneThisPeriod: (period) => (period === "WEEK" ? "No weekly budgets yet." : "No monthly budgets yet."),
   speakLabel: "Speak",
   speakDone: "Done",
   listening: (elapsed) => `Listening… ${elapsed}. Tap Done when you finish.`,
@@ -424,6 +584,9 @@ const PCM: HomeCopy = {
   safeTitle: "Wetin you fit spend today",
   leftToday: "Wetin remain today",
   spentToday: "Wetin you don spend today",
+  budgetsSubtitle: "Choose how much you fit spend for week or month, and see wetin remain.",
+  budgetAdd: "Add budget",
+  budgetNoSalary: "You no need salary. Choose amount wey sweet you, and you fit change am any time.",
 };
 
 export const homeCopy = (lang: Lang): HomeCopy => (lang === "PCM" ? PCM : EN);

@@ -7,11 +7,8 @@ import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { useApp } from "@/app/app/_components/app-provider";
 import { useCategories } from "@/lib/queries/categories";
-import { friendlyError, kindWords, type FriendlyMessage } from "@/lib/messages/messages";
-import { sendVoice } from "@/lib/queries/capture";
-import { useAiConsent } from "@/app/app/_components/ai-consent";
-import { MicError, useVoiceRecorder, type Recording } from "@/app/app/_lib/use-voice-recorder";
-import { fileNameFor, formatElapsed } from "@/app/app/_lib/voice";
+import { useSpeakCapture } from "@/app/app/_lib/use-speak-capture";
+import { formatElapsed } from "@/app/app/_lib/voice";
 import { appendChip, quickChips } from "@/app/app/_lib/home/quick-chips";
 
 const MAX_CHARS = 500; // the API's limit for one message
@@ -22,11 +19,9 @@ const MAX_CHARS = 500; // the API's limit for one message
  * the bar from your clipboard (a bank alert, a message from a friend); you check it before anything is saved.
  */
 export function PennyBar() {
-  const { copy, lang, diary, openAdd } = useApp();
-  const recorder = useVoiceRecorder();
-  const { ensure: ensureConsent, dialog: consentDialog } = useAiConsent();
-  const [readingVoice, setReadingVoice] = useState(false);
-  const [voiceProblem, setVoiceProblem] = useState<FriendlyMessage | null>(null);
+  const { copy, diary, openAdd } = useApp();
+  // A voice note already read by the API opens the Add sheet straight on its card.
+  const speak = useSpeakCapture((capture) => openAdd({ capture }));
   const { nameOf } = useCategories();
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -49,35 +44,6 @@ export function PennyBar() {
     setText("");
     openAdd(typed || undefined);
   };
-
-  /** A finished recording goes to the API to be turned into the same card typing gives. */
-  async function onRecorded(recording: Recording) {
-    if (recording.tooShort) return setVoiceProblem(kindWords("micTooShort", lang));
-    setReadingVoice(true);
-    try {
-      const capture = await sendVoice(recording.blob, fileNameFor(recording.mimeType));
-      openAdd({ capture });
-    } catch (error) {
-      setVoiceProblem(friendlyError(error, lang));
-    } finally {
-      setReadingVoice(false);
-    }
-  }
-
-  /** Tap once to start, tap again (or wait 20 seconds) to finish. Voice needs a connection and the person's agreement. */
-  async function toggleSpeak() {
-    if (recorder.state === "recording") return recorder.stop();
-    if (recorder.state === "starting" || readingVoice) return;
-    setVoiceProblem(null);
-    if (!diary.online) return setVoiceProblem(friendlyError({ offline: true }, lang));
-    if (!recorder.supported) return setVoiceProblem(kindWords("micUnsupported", lang));
-    if (!(await ensureConsent())) return;
-    try {
-      await recorder.start((recording) => void onRecorded(recording));
-    } catch (error) {
-      setVoiceProblem(kindWords(error instanceof MicError && error.kind === "blocked" ? "micBlocked" : "micUnsupported", lang));
-    }
-  }
 
   async function paste() {
     setPasteProblem(false);
@@ -104,9 +70,9 @@ export function PennyBar() {
             <input id={inputId} ref={inputRef} value={text} onChange={(e) => setText(e.target.value)} maxLength={MAX_CHARS} placeholder={`${copy.pennyLabel} Try "${copy.pennyExamples[example]}"`} autoComplete="off" enterKeyHint="go" className="h-12 min-w-0 flex-1 bg-transparent text-body-lg outline-none placeholder:text-muted-foreground" />
           </div>
           <div className="flex gap-2">
-            <Button type="button" variant="outline" size="app" onClick={() => void toggleSpeak()} loading={readingVoice} aria-pressed={recorder.state === "recording"} className={`h-12 font-semibold ${recorder.state === "recording" ? "border-primary bg-pp-brand-container text-pp-on-brand-container" : "bg-muted"}`}>
-              {recorder.state === "recording" ? <Square aria-hidden size={16} strokeWidth={2} fill="currentColor" /> : <Mic aria-hidden strokeWidth={1.75} />}
-              {recorder.state === "recording" ? copy.speakDone : copy.speakLabel}
+            <Button type="button" variant="outline" size="app" onClick={() => void speak.toggle()} loading={speak.reading} aria-pressed={speak.state === "recording"} className={`h-12 font-semibold ${speak.state === "recording" ? "border-primary bg-pp-brand-container text-pp-on-brand-container" : "bg-muted"}`}>
+              {speak.state === "recording" ? <Square aria-hidden size={16} strokeWidth={2} fill="currentColor" /> : <Mic aria-hidden strokeWidth={1.75} />}
+              {speak.state === "recording" ? copy.speakDone : copy.speakLabel}
             </Button>
             <Button type="button" variant="outline" size="app" onClick={() => void paste()} className="h-12 bg-muted font-semibold">
               <ClipboardPaste aria-hidden strokeWidth={1.75} />
@@ -119,16 +85,16 @@ export function PennyBar() {
           </div>
         </div>
 
-        {(recorder.state === "recording" || readingVoice) && (
+        {(speak.state === "recording" || speak.reading) && (
           <p role="status" aria-live="polite" className="text-body-sm font-semibold text-pp-brand">
-            {readingVoice ? copy.readingVoice : copy.listening(formatElapsed(recorder.seconds))}
+            {speak.reading ? copy.readingVoice : copy.listening(formatElapsed(speak.seconds))}
           </p>
         )}
 
-        {voiceProblem && (
+        {speak.problem && (
           <div role="status" className="rounded-pp-md bg-pp-warning-container p-3 text-body-sm">
-            <p className="text-label-md">{voiceProblem.title}</p>
-            <p>{voiceProblem.body}</p>
+            <p className="text-label-md">{speak.problem.title}</p>
+            <p>{speak.problem.body}</p>
           </div>
         )}
 
@@ -156,7 +122,7 @@ export function PennyBar() {
           ))}
         </div>
       </form>
-      {consentDialog}
+      {speak.dialog}
     </Card>
   );
 }
