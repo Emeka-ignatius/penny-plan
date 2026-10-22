@@ -38,7 +38,7 @@ const GROUPS = [
 const STEPS = 3;
 
 /** How wide the form is on a wide screen, by step. (A phone is always one 440px column.) */
-const WIDTH: Record<number, string> = { 1: "lg:max-w-[420px]", 2: "lg:max-w-[460px]", 3: "lg:max-w-[520px]", 4: "lg:max-w-[960px]" };
+const WIDTH: Record<number, string> = { 1: "lg:max-w-[500px]", 2: "lg:max-w-[520px]", 3: "lg:max-w-[560px]", 4: "lg:max-w-[960px]" };
 const DECOR = ["name", "income", "channels", "first"] as const;
 
 /** The "Step 2 of 3" label above each title: wide screens only (a phone has the progress bar). */
@@ -177,7 +177,7 @@ export function OnboardingFlow() {
           <form onSubmit={(e) => void saveNameAndLanguage(e)} className="flex flex-1 flex-col gap-6 pt-6 lg:pt-0">
             <div>
               <Eyebrow step={step} />
-              <h1 className="font-display text-display-lg lg:text-headline-lg">{copy.nameTitle}</h1>
+              <h1 className="font-display text-display-lg">{copy.nameTitle}</h1>
             </div>
             <div className="space-y-2">
               <Label htmlFor="first-name" className="text-label-md text-white/80">
@@ -215,7 +215,7 @@ export function OnboardingFlow() {
             <div className="space-y-3">
               <div>
                 <Eyebrow step={step} />
-                <h1 className="font-display text-display-lg lg:text-headline-lg">{copy.incomeTitle(first)}</h1>
+                <h1 className="font-display text-display-lg">{copy.incomeTitle(first)}</h1>
               </div>
               <p className="text-body-lg text-white/80">{copy.incomeHint}</p>
             </div>
@@ -246,7 +246,7 @@ export function OnboardingFlow() {
             <div className="space-y-3">
               <div>
                 <Eyebrow step={step} />
-                <h1 className="font-display text-display-lg lg:text-headline-lg">{copy.channelsTitle}</h1>
+                <h1 className="font-display text-display-lg">{copy.channelsTitle}</h1>
               </div>
               <p className="text-body-lg text-white/80">{copy.channelsHint}</p>
             </div>
@@ -318,7 +318,7 @@ export function OnboardingFlow() {
           <div className="flex flex-1 flex-col lg:grid lg:flex-none lg:grid-cols-[minmax(0,540px)_340px] lg:items-center lg:justify-center lg:gap-16">
             <div className="flex flex-1 flex-col gap-6 pt-6 lg:gap-5 lg:pt-6">
               <div className="space-y-3">
-                <h1 className="font-display text-display-lg lg:text-headline-lg">
+                <h1 className="font-display text-display-lg">
                   {copy.firstTitleLead}
                   <span className="lg:text-pp-brand-on-dark">{copy.firstTitleAccent}</span>
                 </h1>
