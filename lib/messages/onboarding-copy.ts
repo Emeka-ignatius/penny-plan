@@ -64,6 +64,8 @@ export const onboardingCopy = {
   needsAmount: "Add an amount, like bus 300.",
   today: "Today",
   trust: "Only you can see your entries. We never hold or move your money.",
+  // the one-line version, for the footer of the wide-screen last step
+  trustShort: "Only you can see your entries.",
 };
 
 export type OnboardingCopy = typeof onboardingCopy;

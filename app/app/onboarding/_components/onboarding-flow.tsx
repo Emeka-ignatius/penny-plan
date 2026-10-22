@@ -164,14 +164,7 @@ export function OnboardingFlow() {
           <div className="lg:hidden">
             <Header step={step} total={STEPS} onBack={step > 1 ? () => router.back() : undefined} />
           </div>
-        ) : (
-          <span className="flex w-fit items-center gap-2 rounded-full border border-white/10 bg-pp-hero py-1.5 pl-1.5 pr-4 text-label-md">
-            <span aria-hidden className="grid size-8 place-items-center rounded-full bg-pp-income text-pp-stage">
-              <Check size={18} strokeWidth={3} />
-            </span>
-            {copy.welcome(first)}
-          </span>
-        )}
+        ) : null}
 
         {step === 1 && (
           <form onSubmit={(e) => void saveNameAndLanguage(e)} className="flex flex-1 flex-col gap-6 pt-6 lg:pt-0">
@@ -315,8 +308,14 @@ export function OnboardingFlow() {
         )}
 
         {step === 4 && (
-          <div className="flex flex-1 flex-col lg:grid lg:flex-none lg:grid-cols-[minmax(0,540px)_340px] lg:items-center lg:justify-center lg:gap-16">
-            <div className="flex flex-1 flex-col gap-6 pt-6 lg:gap-5 lg:pt-6">
+          <div className="flex flex-1 flex-col lg:grid lg:flex-none lg:grid-cols-[minmax(0,540px)_340px] lg:items-start lg:justify-center lg:gap-16">
+            <div className="flex flex-1 flex-col gap-6 pt-6 lg:gap-5 lg:pt-0">
+              <span className="flex w-fit items-center gap-2 rounded-full border border-white/10 bg-pp-hero py-1.5 pl-1.5 pr-4 text-label-md">
+                <span aria-hidden className="grid size-8 place-items-center rounded-full bg-pp-income text-pp-stage">
+                  <Check size={18} strokeWidth={3} />
+                </span>
+                {copy.welcome(first)}
+              </span>
               <div className="space-y-3">
                 <h1 className="font-display text-display-lg">
                   {copy.firstTitleLead}
@@ -328,16 +327,16 @@ export function OnboardingFlow() {
               {/* Only assume an account when there is just one to assume. With several, a guess would record the wrong one. */}
               <FirstSpend preferredAccount={picked.length === 1 ? picked[0].name : null} onPreview={setLanding} className="-mx-4 -mb-6 mt-auto lg:mx-0 lg:mb-0 lg:mt-0" />
               <div className="hidden items-center justify-between gap-4 text-body-sm text-white/60 lg:flex">
-                <button type="button" onClick={() => router.replace("/app")} className={cn("rounded-pp-sm text-label-lg text-white", FOCUS)}>
+                <button type="button" onClick={() => router.replace("/app")} className={cn("shrink-0 whitespace-nowrap rounded-pp-sm text-label-lg text-white", FOCUS)}>
                   {copy.later}
                 </button>
-                <span className="flex items-center gap-2">
+                <span className="flex items-center gap-2 whitespace-nowrap">
                   <ShieldCheck aria-hidden size={16} strokeWidth={1.75} className="shrink-0" />
-                  {copy.trust}
+                  {copy.trustShort}
                 </span>
               </div>
             </div>
-            <HomePreview name={first} entry={landing} lang={language === "PCM" ? "PCM" : "EN"} className="hidden lg:block" />
+            <HomePreview name={first} entry={landing} lang={language === "PCM" ? "PCM" : "EN"} className="hidden lg:block lg:pt-[4.25rem]" />
           </div>
         )}
       </div>

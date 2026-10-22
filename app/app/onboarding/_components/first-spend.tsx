@@ -148,6 +148,17 @@ export function FirstSpend({ preferredAccount, className, onPreview }: { preferr
             {saving ? copy.logging : copy.logIt}
           </Button>
         </div>
+        {/* wide screens: how the words were read, as small chips right under the box (the space is held so nothing jumps) */}
+        <div aria-live="polite" className="hidden min-h-[34px] flex-wrap gap-2 text-label-md lg:flex">
+          {draft && amount?.ok && (
+            <>
+              <span className="rounded-full bg-white px-3 py-1.5 font-bold tabular-nums text-pp-hero">{formatNaira(amount.kobo)}</span>
+              {category && <span className="rounded-full bg-pp-stage px-3 py-1.5">{category}</span>}
+              {account && <span className="rounded-full bg-pp-stage px-3 py-1.5">{account}</span>}
+              <span className="rounded-full bg-pp-stage px-3 py-1.5">{isToday(draft.occurredAt) ? copy.today : new Date(draft.occurredAt).toLocaleDateString("en-NG", { day: "numeric", month: "short" })}</span>
+            </>
+          )}
+        </div>
         {(speak.state === "recording" || speak.reading) && (
           <p role="status" aria-live="polite" className="text-body-sm font-semibold text-pp-brand-on-dark">
             {speak.state === "recording" ? formatElapsed(speak.seconds) : "…"}
@@ -160,15 +171,7 @@ export function FirstSpend({ preferredAccount, className, onPreview }: { preferr
         )}
       </div>
 
-      <div aria-live="polite" className="min-h-[76px] lg:min-h-[36px]">
-        {draft && amount?.ok && (
-          <div className="hidden flex-wrap gap-2 text-label-md lg:flex">
-            <span className="rounded-full bg-white px-3 py-1.5 font-bold tabular-nums text-pp-hero">{formatNaira(amount.kobo)}</span>
-            {category && <span className="rounded-full bg-pp-stage px-3 py-1.5">{category}</span>}
-            {account && <span className="rounded-full bg-pp-stage px-3 py-1.5">{account}</span>}
-            <span className="rounded-full bg-pp-stage px-3 py-1.5">{isToday(draft.occurredAt) ? copy.today : new Date(draft.occurredAt).toLocaleDateString("en-NG", { day: "numeric", month: "short" })}</span>
-          </div>
-        )}
+      <div aria-live="polite" className="min-h-[76px] lg:hidden">
         {draft && amount?.ok && (
           <div className="flex items-center gap-3 rounded-pp-lg border border-white/10 p-3 lg:hidden">
             <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-pp-md bg-pp-stage text-white/70">
