@@ -36,24 +36,25 @@ export function SetupPanel({ step, name, language, income, picked }: Props) {
   return (
     <>
       <Logo />
-      <ol className="mt-12 space-y-6">
+      {/* centred between the logo and the preview, and bigger: this is the one thing to read on this panel */}
+      <ol className="my-auto space-y-8 py-10">
         {firstRunCopy.steps.map((s, i) => {
           const state = stepState(i, step);
           return (
-            <li key={s.title} aria-current={state === "active" ? "step" : undefined} className="flex items-center gap-3">
-              <span aria-hidden className={cn("grid size-8 shrink-0 place-items-center rounded-full text-label-md font-bold", state === "done" && "bg-pp-income text-pp-stage", state === "active" && "bg-pp-brand-on-dark text-pp-hero", state === "pending" && "border border-white/20 text-white/60")}>
-                {state === "done" ? <Check size={16} strokeWidth={3} /> : i + 1}
+            <li key={s.title} aria-current={state === "active" ? "step" : undefined} className="flex items-center gap-4">
+              <span aria-hidden className={cn("grid size-11 shrink-0 place-items-center rounded-full text-label-lg font-bold", state === "done" && "bg-pp-income text-pp-stage", state === "active" && "bg-pp-brand-on-dark text-pp-hero", state === "pending" && "border border-white/20 text-white/60")}>
+                {state === "done" ? <Check size={20} strokeWidth={3} /> : i + 1}
               </span>
               <span className="min-w-0">
-                <span className={cn("block text-label-lg", state === "pending" ? "text-white/70" : "text-white")}>{s.title}</span>
-                <span className={cn("block truncate text-body-sm", state === "active" ? "text-pp-brand-on-dark" : "text-white/55")}>{(state === "done" && summary(i)) || s.hint}</span>
+                <span className={cn("block text-title-md", state === "pending" ? "text-white/70" : "text-white")}>{s.title}</span>
+                <span className={cn("block truncate text-body-md", state === "active" ? "text-pp-brand-on-dark" : "text-white/55")}>{(state === "done" && summary(i)) || s.hint}</span>
               </span>
             </li>
           );
         })}
       </ol>
 
-      <div className="mt-auto rounded-pp-xl border border-white/10 bg-pp-stage p-4" aria-hidden>
+      <div className="rounded-pp-xl border border-white/10 bg-pp-stage p-4" aria-hidden>
         <p className="text-overline uppercase text-white/60">{step === 3 ? firstRunCopy.previewChannelsLabel : firstRunCopy.previewLabel}</p>
 
         {step === 1 && (
