@@ -3,16 +3,17 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { AppFrame } from "@/app/app/_components/app-frame";
 import { AppProvider } from "@/app/app/_components/app-provider";
-import { auth0 } from "@/lib/auth0";
+import { cookies } from "next/headers";
+import { hasSessionCookie, signInPath } from "@/lib/session";
 import { Providers } from "@/app/app/_components/providers";
 import { RegisterServiceWorker } from "@/app/app/_components/register-sw";
 
 export const dynamic = "force-dynamic";
 
-/** Every signed-in screen sits behind this one check. Signed-out visitors go to sign in and come straight back. */
+/** Every signed-in screen sits behind this one check. Visitors with no sign-in cookie go to sign in and come straight back (a cheap check; the API validates the session on every data call). */
 export default async function AppLayout({ children }: { children: ReactNode }) {
-  const session = await auth0.getSession();
-  if (!session) redirect("/auth/login?returnTo=/app");
+  const jar = await cookies();
+  if (!hasSessionCookie((name) => jar.get(name))) redirect(signInPath("/app"));
   return (
     <Providers>
       <RegisterServiceWorker />

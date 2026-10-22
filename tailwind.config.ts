@@ -23,6 +23,7 @@ export default {
   				navy: 'var(--pp-navy)',
   				'on-navy': 'var(--pp-on-navy)',
   				hero: 'var(--pp-hero)',
+  				stage: 'var(--pp-stage)',
   				'on-hero': 'var(--pp-on-hero)',
   				brand: 'var(--pp-brand)',
   				'brand-hover': 'var(--pp-brand-hover)',
@@ -92,6 +93,9 @@ export default {
   				ring: 'hsl(var(--sidebar-ring))'
   			}
   		},
+  		fontFamily: {
+  			display: ['var(--font-display)', 'Inter', 'system-ui', 'sans-serif']
+  		},
   		fontSize: {
   			'display-lg': ['40px', { lineHeight: '1.1', letterSpacing: '-0.03em', fontWeight: '800' }],
   			'amount-hero': ['36px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '700' }],
@@ -129,6 +133,7 @@ export default {
   			'pp-lg': '16px',
   			'pp-xl': '24px',
   			sheet: '28px',
+  			'sheet-lg': '40px',
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'

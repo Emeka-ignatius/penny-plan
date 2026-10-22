@@ -8,9 +8,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { friendlyError } from "@/lib/messages/messages";
+import { Bell, BellOff } from "lucide-react";
 import { useMe } from "@/lib/queries/me";
 import { useNotificationPrefs, useUpdatePref, type NotificationType, type PrefChanges } from "@/lib/queries/notifications";
 import { useApp } from "../../_components/app-provider";
+import { usePush } from "../_lib/use-push";
 import { DEFAULT_QUIET, hasChannel, sharedQuiet, validQuiet, withChannel } from "../_lib/settings";
 import { PageHeader, ReadProblem, SwitchRow, useSettingsCopy } from "./parts";
 
@@ -27,6 +29,7 @@ export function NotificationsScreen() {
   const prefs = useNotificationPrefs();
   const me = useMe();
   const update = useUpdatePref();
+  const push = usePush();
 
   // What the person just tapped shows at once; the server's answer replaces it a moment later.
   const [shown, setShown] = useState<Partial<Record<NotificationType, Partial<Pref>>>>({});
@@ -66,6 +69,23 @@ export function NotificationsScreen() {
     }
   }
 
+  async function turnOnPush() {
+    try {
+      if ((await push.enable()) === "on") toast(t.pushOnToast, { duration: 2500 });
+    } catch (error) {
+      failed(error);
+    }
+  }
+
+  async function turnOffPush() {
+    try {
+      await push.disable();
+      toast(t.pushOffToast, { duration: 2500 });
+    } catch (error) {
+      failed(error);
+    }
+  }
+
   async function saveQuiet(hours: { start: string; end: string } | null) {
     if (hours && !validQuiet(hours)) return setQuietProblem(t.quietBad);
     setQuietProblem(null);
@@ -90,12 +110,46 @@ export function NotificationsScreen() {
       <PageHeader title={t.notifTitle} intro={t.notifIntro} />
       <p className="-mt-2 text-body-sm text-pp-ink-muted">{t.notifNote}</p>
 
+      {push.ready && (
+        <Card className="space-y-3 rounded-pp-lg p-4 shadow-none">
+          <div className="flex items-center gap-3">
+            <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-pp-md bg-pp-sunken text-pp-ink-muted">
+              {push.subscribed ? <Bell size={22} strokeWidth={1.75} /> : <BellOff size={22} strokeWidth={1.75} />}
+            </span>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-body-md font-semibold">{t.pushTitle}</h2>
+              <p role="status" className="text-body-sm text-pp-ink-muted">
+                {push.support === "install-first" ? t.pushInstallFirst : push.support === "unsupported" ? t.pushUnsupported : push.support === "unavailable" ? t.pushUnavailable : push.permission === "denied" ? t.pushBlocked : push.subscribed ? t.pushOn : t.pushOff}
+              </p>
+            </div>
+          </div>
+          {push.support === "ready" && push.permission !== "denied" && (
+            <Button type="button" size="app" block variant={push.subscribed ? "secondary" : "default"} loading={push.busy} onClick={() => void (push.subscribed ? turnOffPush() : turnOnPush())}>
+              {push.subscribed ? t.pushTurnOff : t.pushTurnOn}
+            </Button>
+          )}
+        </Card>
+      )}
+
       {prefs.data.map((base) => {
         const p = { ...base, ...shown[base.type] };
         const info = t.notifTypes[p.type];
         return (
           <Card key={p.type} className="divide-y divide-pp-outline overflow-hidden rounded-pp-lg p-0 shadow-none">
             <SwitchRow id={`n-${p.type}`} title={info.name} hint={info.hint} checked={p.enabled} onChange={(on) => void change(p.type, { enabled: on }, { enabled: on })} />
+            {p.enabled && push.support === "ready" && (
+              <SwitchRow
+                id={`n-${p.type}-phone`}
+                title={t.pushPerKind}
+                checked={push.subscribed && hasChannel(p.channels, "PUSH")}
+                disabled={!push.subscribed}
+                note={push.subscribed ? undefined : t.pushTurnOnFirst}
+                onChange={(on) => {
+                  const channels = withChannel(p.channels, "PUSH", on);
+                  void change(p.type, { channels }, { channels });
+                }}
+              />
+            )}
             {p.enabled && (
               <SwitchRow
                 id={`n-${p.type}-email`}

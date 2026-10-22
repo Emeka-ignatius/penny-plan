@@ -25,6 +25,7 @@ export function ProfileScreen() {
   const me = useMe();
   const update = useUpdateMe();
   const [name, setName] = useState("");
+  const [bankName, setBankName] = useState("");
 
   useEffect(() => {
     if (me.data) setName(me.data.name ?? "");
@@ -50,6 +51,15 @@ export function ProfileScreen() {
     if (next && next !== (me.data?.name ?? "")) void save({ name: next });
   };
 
+  const addBankName = (e: FormEvent) => {
+    e.preventDefault();
+    const next = bankName.trim().replace(/\s+/g, " ");
+    const have = me.data?.bankNames ?? [];
+    if (next.length < 2 || have.length >= 5 || have.some((n) => n.toLowerCase() === next.toLowerCase())) return setBankName("");
+    setBankName("");
+    void save({ bankNames: [...have, next] });
+  };
+
   if (me.isPending) return <Skeleton aria-busy="true" aria-label="Loading" className="h-96 rounded-pp-lg" />;
   if (me.isError || !me.data) return <ReadProblem error={me.error} onRetry={() => void me.refetch()} retrying={me.isFetching} />;
   const data = me.data;
@@ -70,6 +80,36 @@ export function ProfileScreen() {
               {busy ? copy.saving : copy.save}
             </Button>
           </div>
+        </form>
+      </Card>
+
+      <Card className="space-y-3 rounded-pp-lg p-4 shadow-none">
+        <form onSubmit={addBankName} className="space-y-2">
+          <div>
+            <Label htmlFor="profile-bank-name" className="text-label-md">
+              {t.bankNamesLabel}
+            </Label>
+            <p className="text-body-sm text-pp-ink-muted">{t.bankNamesHint}</p>
+          </div>
+          {data.bankNames.length > 0 && (
+            <ul className="flex flex-wrap gap-2">
+              {data.bankNames.map((n) => (
+                <li key={n} className="flex items-center gap-1 rounded-full bg-pp-sunken py-1 pl-3 pr-1 text-body-md">
+                  {n}
+                  <button type="button" aria-label={t.bankNameRemove(n)} disabled={busy} onClick={() => void save({ bankNames: data.bankNames.filter((x) => x !== n) })} className="grid size-8 place-items-center rounded-full text-pp-ink-muted hover:text-pp-ink">
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="flex gap-2">
+            <Input id="profile-bank-name" value={bankName} onChange={(e) => setBankName(e.target.value)} maxLength={100} placeholder={t.bankNamePlaceholder} autoComplete="off" disabled={data.bankNames.length >= 5} className="h-[52px] min-w-0 flex-1 rounded-lg px-[14px] text-base" />
+            <Button type="submit" size="app" loading={busy} disabled={bankName.trim().length < 2 || data.bankNames.length >= 5}>
+              {t.bankNameAdd}
+            </Button>
+          </div>
+          {data.bankNames.length >= 5 && <p className="text-body-sm text-pp-ink-muted">{t.bankNamesFull}</p>}
         </form>
       </Card>
 

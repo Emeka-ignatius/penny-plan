@@ -33,6 +33,7 @@ const SYNONYMS: Record<string, string> = {
   drugs: "health", hospital: "health", health: "health", chop: "food", food: "food", airtime: "airtime_data", data: "airtime_data",
   rent: "rent", school: "school_fees", ajo: "ajo_contributions", gift: "money_given_gifts", gifts: "money_given_gifts",
   family: "money_given_family", stock: "business_stock", salary: "salary_wages", sales: "business_sales",
+  shopping: "shopping", clothes: "shopping", shoes: "shopping", footwear: "shopping",
 };
 
 const normalise = (q: string) => ` ${q.toLowerCase().replace(/[^a-z0-9₦\s]/g, " ").replace(/\s+/g, " ").trim()} `;

@@ -1,31 +1,35 @@
-import { CtaSection } from "@/components/pages/landing/cta-section"
-import { FeaturesSection } from "@/components/pages/landing/features-section"
-import { HeroParallaxDemo } from "@/components/pages/landing/hero-parallex"
-import { HowItWorksSection } from "@/components/pages/landing/how-it-works"
-import { OnboardingVideo } from "@/components/pages/landing/onboarding-video"
-import { TestimonialsSection } from "@/components/pages/landing/testimonial-section"
-import { Metadata } from "next"
+import type { Metadata } from "next";
+import { AppPreview } from "@/components/pages/landing/app-preview";
+import { FinalCta } from "@/components/pages/landing/final-cta";
+import { Hero } from "@/components/pages/landing/hero";
+import { LandingFooter } from "@/components/pages/landing/landing-footer";
+import { OrganisationsSection } from "@/components/pages/landing/organisations-section";
+import { PeaceSection } from "@/components/pages/landing/peace-section";
+import { ProblemSection } from "@/components/pages/landing/problem-section";
+import { SafeToSpendSection } from "@/components/pages/landing/safe-to-spend-section";
+import { TrustSection } from "@/components/pages/landing/trust-section";
+import { WaysSection } from "@/components/pages/landing/ways-section";
 
 export const metadata: Metadata = {
-  title: "Penny Plan - Take Control of Your Finances",
-  description: "Track expenses, create budgets, and achieve your financial goals with PennyPlan.",
-}
+  title: "PennyPlan: the money diary that listens",
+  description: "Type it, say it in Pidgin, or forward your bank alert. Every naira from your bank, wallet, cash and ajo in one simple diary.",
+};
 
-export default async function LandingPage() {
-  
+export default function LandingPage() {
   return (
-    <div className="flex overflow-hidden  flex-col min-h-screen">
-      <main className="flex-grow">
-        <>
-        <HeroParallaxDemo/>
-        <FeaturesSection />
-        <HowItWorksSection />
-        <OnboardingVideo/>
-        <TestimonialsSection />
-        <CtaSection />
-        </>
+    <div className="bg-slate-50 text-slate-900">
+      <Hero />
+      <AppPreview />
+      <main>
+        <ProblemSection />
+        <WaysSection />
+        <SafeToSpendSection />
+        <PeaceSection />
+        <TrustSection />
+        <OrganisationsSection />
+        <FinalCta />
       </main>
+      <LandingFooter />
     </div>
-  )
+  );
 }
-

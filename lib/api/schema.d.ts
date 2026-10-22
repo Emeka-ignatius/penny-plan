@@ -372,6 +372,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/capture/receipt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Turn a photo or PDF of a receipt into a draft entry
+         * @description Send one photo (JPEG, PNG or WebP, at most 3 MB: compress it on the phone first) or one PDF (at most 2 MB) as the `image` field. A photo is read by a vision model; a PDF has its words taken out and read by a cheaper text model, with your own name and long numbers removed first. You get the same DRAFT to confirm as for text and voice: money out, or money in for a credit alert. The file is not stored: only its fingerprint is kept, so the same file is never read twice (unless the reading instructions were improved). Needs the person to have agreed to `AI_PROCESSING`, and there is a daily limit. Errors carry `details.reason`: `CONSENT_REQUIRED`, `QUOTA_REACHED`, `AI_NOT_CONFIGURED`, `AI_UNAVAILABLE`, `RECEIPT_UNREADABLE`, `RECEIPT_PDF_PICTURE` (a PDF with no words in it) or `DUPLICATE_RECEIPT` (with the `entryId` it became).
+         */
+        post: operations["CaptureController_receipt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/capture/{id}": {
         parameters: {
             query?: never;
@@ -593,6 +613,34 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/whatsapp/link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My WhatsApp link
+         * @description Whether logging by WhatsApp is available, whether you agreed to it, and whether a number is linked (masked) or a code is waiting.
+         */
+        get: operations["WhatsAppController_status"];
+        put?: never;
+        /**
+         * Get a code to link my WhatsApp number
+         * @description Needs your consent to WhatsApp messages first. Send "LINK <code>" from the number you want to use; it is linked only then. The code works once and lasts 15 minutes.
+         */
+        post: operations["WhatsAppController_start"];
+        /**
+         * Unlink my WhatsApp number
+         * @description Safe to repeat.
+         */
+        delete: operations["WhatsAppController_unlink"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/health": {
         parameters: {
             query?: never;
@@ -653,6 +701,8 @@ export interface components {
             email: string | null;
             phone: string | null;
             name: string | null;
+            /** @description Names on the person's bank accounts, used to recognise them on transfer receipts */
+            bankNames: string[];
             image: string | null;
             /** @enum {string} */
             role: "USER" | "ORG_ADMIN" | "ADMIN";
@@ -667,6 +717,7 @@ export interface components {
         };
         UpdateMeRequest: {
             name?: string;
+            bankNames?: string[];
             /** @enum {string} */
             language?: "EN" | "PCM" | "YO" | "IG" | "HA";
             /** @enum {string} */
@@ -1324,6 +1375,31 @@ export interface components {
             /** @description false: your sign-in is removed from our login provider as a separate step */
             loginRemoved: boolean;
             note: string;
+        };
+        PendingLinkResponse: {
+            /**
+             * @description Send "LINK" and this code from the WhatsApp number you want to use
+             * @example K7M4QX
+             */
+            code: string;
+            /** Format: date-time */
+            expiresAt: string;
+            /** @description Opens WhatsApp with the message already written */
+            openUrl: string;
+        };
+        WhatsAppLinkResponse: {
+            /** @description False until the WhatsApp number and keys are set up on the server */
+            available: boolean;
+            /** @description Has the person agreed to WhatsApp messages (PUT /v1/me/consents/WHATSAPP_MESSAGING) */
+            consent: boolean;
+            linked: boolean;
+            /**
+             * @description Enough to recognise your own number, not to read it out
+             * @example +234 ••• 5678
+             */
+            phoneMasked: string | null;
+            /** @description A code waiting to be sent from WhatsApp. Null once linked or after it expires */
+            pending?: components["schemas"]["PendingLinkResponse"] | null;
         };
     };
     responses: never;
@@ -2481,6 +2557,85 @@ export interface operations {
             };
         };
     };
+    CaptureController_receipt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    image: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CaptureResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The person has not agreed to AI processing (`details.reason` is CONSENT_REQUIRED) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description This photo was already turned into an entry (`details.reason` is DUPLICATE_RECEIPT) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No total could be read (`details.reason` is RECEIPT_UNREADABLE) */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Today's limit is reached (`details.reason` is QUOTA_REACHED) */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     CaptureController_get: {
         parameters: {
             query?: never;
@@ -2922,6 +3077,115 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                     "text/csv": components["schemas"]["ErrorResponse"];
                 };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    WhatsAppController_status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WhatsAppLinkResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    WhatsAppController_start: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WhatsAppLinkResponse"];
+                };
+            };
+            /** @description You have not agreed to WhatsApp messages yet */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description A number is already linked */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Logging by WhatsApp is not switched on yet */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    WhatsAppController_unlink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Missing, invalid or expired token */
             401: {

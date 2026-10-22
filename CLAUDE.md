@@ -25,7 +25,7 @@ The v1 code (NextAuth shell, server actions, feature screens) has been **removed
 - v1 server logic is ported in the **API** repo, not here.
 
 ## Stack
-Next.js (App Router), React, TypeScript, Tailwind. Target: TanStack Query for server state, Redux Toolkit for local/offline state, Workbox PWA, Dexie/IndexedDB outbox, Auth0 (M1). pnpm 10.
+Next.js (App Router), React, TypeScript, Tailwind. Target: TanStack Query for server state, Redux Toolkit for local/offline state, Workbox PWA, Dexie/IndexedDB outbox, own sign-in (Better Auth, living in the API repo: Google, passkeys, email link). pnpm 10.
 
 ## Commands
 ```bash
@@ -71,11 +71,18 @@ Every detail is part of the product: error wording, button states, empty screens
 - Use its tokens only; never hard-code hex values, font sizes or radii.
 - If a design need isn't covered, propose an addition to DESIGN.md first instead of inventing a value.
 
+## Sign-in (own auth, no Auth0)
+- Sign-in lives in the API (Better Auth). This repo only has the page (`app/sign-in`), `lib/auth-client.ts` (loaded only on that page), `app/sign-out`, and `lib/session.ts`.
+- The browser's session is an httpOnly cookie for THIS site. `/api/proxy` forwards it to the API and, on `/v1/auth/*` only, passes back `Set-Cookie` and in-app redirects. It also sets `x-forwarded-for` and `Origin` itself; the API's sign-in limits and origin check depend on that.
+- `middleware.ts` and `app/app/layout.tsx` only check that a session cookie EXISTS (no network, so pages open offline). The API validates the session on every data call; a 401 shows the calm "Sign in" button and keeps the outbox. Never use the cookie check to decide what data someone may see.
+- Server env: `API_URL`, `APP_BASE_URL`. The old `AUTH0_*` variables are gone and can be deleted. Google keys, `BETTER_AUTH_SECRET` and the email sender are API settings, not set here.
+
 ## Data layer (how the web talks to the API)
 One path, always: **component → `lib/queries/<domain>.ts` → `lib/query/api.ts` → `/api/proxy/v1/...` → the API.**
 - `lib/api` is the generated client only (strict). `lib/query/api.ts` is the one shared `api` instance plus `unwrap()`, which returns the data or throws an `ApiProblem` (a lost connection becomes `offline: true`). `lib/query/keys.ts` holds every query key.
 - Each endpoint is wrapped **once**, in `lib/queries/<domain>.ts` (a hook for reads, a plain function for writes). **Components never call `api.GET/POST` themselves.**
 - Anything computed from entries lives under the `derived` key; after a send, one `invalidateQueries({ queryKey: keys.derived })` refreshes all of it.
+- **Sign-in calls are the one exception.** Passkey list/add/remove go through `lib/queries/passkeys.ts` to the sign-in library (`lib/auth-client`, loaded only when used) at `/api/proxy/v1/auth/*`, because sign-in is not in the OpenAPI contract. Components still never call it directly.
 - `pnpm api:map` prints every API endpoint and the file that calls it (`--md` writes `docs/API_MAP.md`, `--check` fails on a call to an endpoint that does not exist). Run it when adding a screen.
 
 ## UI components
@@ -97,7 +104,7 @@ app/
   api/proxy/[...path]/     route handler: the only way the browser reaches the API
 components/                shared UI: ui/ (shadcn), shared/, category-icons
 lib/                       api/ (generated, strict), query/ + queries/ (data layer), offline-sync/ (strict),
-                           bff/, messages/, money, theme, auth0
+                           bff/, messages/, money, theme, session, auth-client
 hooks/                     shared hooks
 ```
 - Code used by **one route** lives next to it in `_components` / `_lib` (the underscore keeps it out of routing). Code used by **several** routes goes in the nearest shared folder above, then top-level `components/`, `lib/` or `hooks/`.

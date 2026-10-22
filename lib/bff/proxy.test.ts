@@ -4,7 +4,9 @@ import {
   buildClientHeaders,
   buildUpstreamHeaders,
   buildUpstreamUrl,
+  clientIp,
   isAllowedMethod,
+  isAuthRoute,
   isTrustedOrigin,
   isUnsafeMethod,
 } from "./proxy";
@@ -113,46 +115,86 @@ describe("isTrustedOrigin: forged cross-site requests are refused", () => {
 });
 
 describe("headers", () => {
-  it("forwards only what the API needs, and adds the token, never the cookie", () => {
+  const ctx = { clientIp: "102.89.0.7", origin: "https://app.pennyplan.example" };
+
+  it("forwards only what the API needs, plus the sign-in cookie, and never a client-sent Authorization", () => {
     const incoming = new Headers({
-      cookie: "appSession=SEALED",
+      cookie: "better-auth.session_token=SIGNED",
       authorization: "Bearer attacker-supplied",
-      "x-forwarded-for": "1.2.3.4",
+      "x-forwarded-for": "6.6.6.6",
       "x-user-id": "someone-else",
       host: "app.pennyplan.example",
+      origin: "https://evil.example",
+      "content-type": "application/json",
+      accept: "application/json",
+      "idempotency-key": "abc",
+    });
+    const out = buildUpstreamHeaders(incoming, ctx);
+    expect(Object.fromEntries(out.entries())).toEqual({
+      cookie: "better-auth.session_token=SIGNED",
+      "x-forwarded-for": "102.89.0.7", // from what this server saw, not what the page claimed
       origin: "https://app.pennyplan.example",
       "content-type": "application/json",
       accept: "application/json",
       "idempotency-key": "abc",
     });
-    const out = buildUpstreamHeaders(incoming, "REAL-SERVER-TOKEN");
-    expect(Object.fromEntries(out.entries())).toEqual({
-      authorization: "Bearer REAL-SERVER-TOKEN",
-      "content-type": "application/json",
-      accept: "application/json",
-      "idempotency-key": "abc",
-    });
-    expect(out.get("cookie")).toBeNull();
+    expect(out.get("authorization")).toBeNull();
     expect(out.get("x-user-id")).toBeNull();
   });
 
-  it("returns only safe headers, never the API's cookies, and forbids caching", () => {
-    const upstream = new Headers({
-      "set-cookie": "evil=1",
+  it("takes the client address from the host's headers", () => {
+    expect(clientIp(new Headers({ "x-real-ip": "1.1.1.1", "x-forwarded-for": "2.2.2.2" }))).toBe("1.1.1.1");
+    expect(clientIp(new Headers({ "x-forwarded-for": "2.2.2.2, 10.0.0.1" }))).toBe("2.2.2.2");
+    expect(clientIp(new Headers())).toBeNull();
+  });
+
+  const upstream = () => {
+    const h = new Headers({
       "content-type": "application/json",
       "content-disposition": 'attachment; filename="x.csv"',
       "cache-control": "public, max-age=31536000",
       "access-control-allow-origin": "*",
+      location: "/app",
       server: "internal-details",
       "x-powered-by": "express",
     });
-    const out = buildClientHeaders(upstream);
-    expect(out.get("set-cookie")).toBeNull();
+    h.append("set-cookie", "better-auth.session_token=A; Path=/; HttpOnly");
+    h.append("set-cookie", "other=B; Path=/");
+    return h;
+  };
+
+  it("on ordinary routes returns only safe headers: no cookies, no redirect, no caching", () => {
+    const out = buildClientHeaders(upstream());
+    expect(out.getSetCookie()).toEqual([]);
+    expect(out.get("location")).toBeNull();
     expect(out.get("server")).toBeNull();
     expect(out.get("access-control-allow-origin")).toBeNull();
     expect(out.get("content-type")).toBe("application/json");
     expect(out.get("content-disposition")).toContain("attachment");
     expect(out.get("cache-control")).toBe("no-store"); // never the API's "public" caching
     expect(out.get("x-content-type-options")).toBe("nosniff");
+  });
+
+  it("on sign-in routes lets every cookie and an in-app redirect through", () => {
+    const out = buildClientHeaders(upstream(), { auth: true, appOrigin: "https://app.pennyplan.example" });
+    expect(out.getSetCookie()).toHaveLength(2);
+    expect(out.get("location")).toBe("/app");
+    expect(out.get("cache-control")).toBe("no-store");
+  });
+
+  it("never follows a redirect to another site, even on sign-in routes", () => {
+    for (const location of ["https://evil.example/x", "//evil.example", "/\\evil.example", "javascript:alert(1)", "https://app.pennyplan.example.evil.example/"]) {
+      const h = new Headers({ location });
+      expect(buildClientHeaders(h, { auth: true, appOrigin: "https://app.pennyplan.example" }).get("location")).toBeNull();
+    }
+    expect(buildClientHeaders(new Headers({ location: "https://app.pennyplan.example/app?x=1" }), { auth: true, appOrigin: "https://app.pennyplan.example" }).get("location")).toBe("/app?x=1");
+  });
+});
+
+describe("isAuthRoute", () => {
+  it("is true only for /v1/auth/...", () => {
+    expect(isAuthRoute(["v1", "auth", "sign-in", "magic-link"])).toBe(true);
+    expect(isAuthRoute(["v1", "entries"])).toBe(false);
+    expect(isAuthRoute(["v1", "me", "auth"])).toBe(false);
   });
 });

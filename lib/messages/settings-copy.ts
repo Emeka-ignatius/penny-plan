@@ -27,6 +27,26 @@ export interface SettingsCopy {
   rowPhone: string;
   rowPhoneHint: string;
   rowAbout: string;
+  rowWhatsApp: string;
+  rowWhatsAppHint: (linked: boolean) => string;
+  whatsappTitle: string;
+  whatsappIntro: string;
+  whatsappOff: string;
+  whatsappAgreeTitle: string;
+  whatsappAgreeHint: string;
+  whatsappLinkButton: string;
+  whatsappCodeTitle: string;
+  whatsappCodeHint: string;
+  whatsappOpen: string;
+  whatsappWaiting: string;
+  whatsappCodeUntil: (time: string) => string;
+  whatsappLinkedLine: (masked: string) => string;
+  whatsappTryTitle: string;
+  whatsappExamples: { say: string; means: string }[];
+  whatsappUndoNote: string;
+  whatsappUnlink: string;
+  whatsappLinkedToast: string;
+  whatsappUnlinkedToast: string;
   signOut: string;
 
   // appearance
@@ -38,6 +58,12 @@ export interface SettingsCopy {
   // profile
   profileTitle: string;
   nameLabel: string;
+  bankNamesLabel: string;
+  bankNamesHint: string;
+  bankNamePlaceholder: string;
+  bankNameAdd: string;
+  bankNameRemove: (name: string) => string;
+  bankNamesFull: string;
   incomeLabel: string;
   incomeOptions: { DAILY: string; WEEKLY: string; MONTHLY: string; IRREGULAR: string };
   languageLabel: string;
@@ -97,6 +123,19 @@ export interface SettingsCopy {
   notifTitle: string;
   notifIntro: string;
   notifNote: string;
+  pushTitle: string;
+  pushOn: string;
+  pushOff: string;
+  pushTurnOn: string;
+  pushTurnOff: string;
+  pushTurnOnFirst: string;
+  pushOnToast: string;
+  pushOffToast: string;
+  pushBlocked: string;
+  pushUnsupported: string;
+  pushInstallFirst: string;
+  pushUnavailable: string;
+  pushPerKind: string;
   notifTypes: { DAILY_REMINDER: { name: string; hint: string }; OVERSPENDING_ALERT: { name: string; hint: string }; WEEKLY_DIGEST: { name: string; hint: string } };
   notifEmail: string;
   notifEmailNeeded: string;
@@ -176,6 +215,33 @@ const EN: SettingsCopy = {
   rowPhone: "On this phone",
   rowPhoneHint: "Saved entries and sending",
   rowAbout: "About PennyPlan",
+  rowWhatsApp: "WhatsApp",
+  rowWhatsAppHint: (linked) => (linked ? "Linked: log by sending a message" : "Log by sending a message"),
+  whatsappTitle: "WhatsApp",
+  whatsappIntro: "Log what you spend by sending a message, the same way you type it in the app.",
+  whatsappOff: "Logging by WhatsApp is not switched on yet.",
+  whatsappAgreeTitle: "Use WhatsApp with PennyPlan",
+  whatsappAgreeHint: "We read the messages you send to our number, to log them and reply. We never message you first unless you choose WhatsApp for reminders.",
+  whatsappLinkButton: "Link my number",
+  whatsappCodeTitle: "Send this code from WhatsApp",
+  whatsappCodeHint: "Use the number you want to link. It links when we see the message.",
+  whatsappOpen: "Open WhatsApp",
+  whatsappWaiting: "Waiting for your message…",
+  whatsappCodeUntil: (time) => `The code works until ${time}.`,
+  whatsappLinkedLine: (masked) => `Linked to ${masked}`,
+  whatsappTryTitle: "Try sending",
+  whatsappExamples: [
+    { say: "rice 4500", means: "logs a spend" },
+    { say: "received 20k from Ada", means: "logs money in" },
+    { say: "TODAY", means: "what you spent today" },
+    { say: "THIS WEEK", means: "your week so far" },
+    { say: "SAFE", means: "what is safe to spend today" },
+    { say: "UNDO", means: "removes the last one, within 10 minutes" },
+  ],
+  whatsappUndoNote: "Every message you log gets a reply, so you can see it was saved.",
+  whatsappUnlink: "Unlink this number",
+  whatsappLinkedToast: "WhatsApp is linked",
+  whatsappUnlinkedToast: "Number unlinked",
   signOut: "Sign out",
 
   appearanceTitle: "Appearance",
@@ -185,6 +251,12 @@ const EN: SettingsCopy = {
 
   profileTitle: "Profile",
   nameLabel: "Your name",
+  bankNamesLabel: "Name on your bank account",
+  bankNamesHint: "So a receipt knows which side is you. Add the name your bank shows, and any other if you have more than one.",
+  bankNamePlaceholder: "As your bank shows it",
+  bankNameAdd: "Add",
+  bankNameRemove: (name) => `Remove ${name}`,
+  bankNamesFull: "That is the most you can add. Remove one to add another.",
   incomeLabel: "How does money come in?",
   incomeOptions: { DAILY: "Daily", WEEKLY: "Weekly", MONTHLY: "Monthly", IRREGULAR: "It varies" },
   languageLabel: "Language",
@@ -240,7 +312,20 @@ const EN: SettingsCopy = {
 
   notifTitle: "Reminders and alerts",
   notifIntro: "Choose what we remind you about, and when to leave you alone.",
-  notifNote: "For now these reach you by email.",
+  notifNote: "These reach you on this phone and by email, the way you choose below.",
+  pushTitle: "On this phone",
+  pushOn: "Notifications are on for this phone.",
+  pushOff: "Notifications are off for this phone.",
+  pushTurnOn: "Turn on notifications",
+  pushTurnOff: "Turn off",
+  pushTurnOnFirst: "Turn on notifications for this phone first.",
+  pushOnToast: "Notifications are on",
+  pushOffToast: "Notifications are off",
+  pushBlocked: "Notifications are blocked for PennyPlan on this phone. Allow them in your phone's settings for this site, then come back.",
+  pushUnsupported: "This browser cannot show notifications.",
+  pushInstallFirst: "On iPhone, add PennyPlan to your home screen first: tap Share, then Add to Home Screen.",
+  pushUnavailable: "Notifications work in the installed app. Open PennyPlan from your home screen to turn them on.",
+  pushPerKind: "On this phone",
   notifTypes: {
     DAILY_REMINDER: { name: "Daily reminder", hint: "A nudge to log, only if you have not logged today." },
     OVERSPENDING_ALERT: { name: "Budget alert", hint: "When a budget is nearly or fully used." },
@@ -260,7 +345,7 @@ const EN: SettingsCopy = {
   privacyTitle: "Privacy and your data",
   choicesTitle: "Your choices",
   aiLabel: "Let Penny use AI",
-  aiHint: "For voice notes and questions. Names and numbers are removed first, and your entries are never sent.",
+  aiHint: "For voice notes, receipt photos and questions. Recordings and photos are read and not kept. Names and numbers are removed from questions, and your entries are never sent.",
   marketingLabel: "News and tips from PennyPlan",
   marketingHint: "Now and then. Switch it off any time.",
   agreedTerms: (when) => `You agreed to the terms on ${when}`,

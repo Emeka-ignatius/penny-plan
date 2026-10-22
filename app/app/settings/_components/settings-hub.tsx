@@ -1,6 +1,6 @@
 "use client";
 
-import { BellRing, CircleUserRound, Info, LogOut, Shapes, ShieldCheck, SunMoon, TabletSmartphone, Wallet } from "lucide-react";
+import { BellRing, CircleUserRound, Fingerprint, Info, LogOut, MessageCircle, Shapes, ShieldCheck, SunMoon, TabletSmartphone, Wallet } from "lucide-react";
 import { useTheme } from "next-themes";
 import { SegmentedControl } from "@/components/segmented-control";
 import { buttonVariants } from "@/components/ui/button";
@@ -9,7 +9,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useAccounts } from "@/lib/queries/accounts";
 import { useMe } from "@/lib/queries/me";
 import { useNotificationPrefs } from "@/lib/queries/notifications";
+import { useWhatsAppLink } from "@/lib/queries/whatsapp";
 import { cn } from "@/lib/utils";
+import { passkeyCopy } from "@/lib/messages/passkey-copy";
 import { useApp } from "../../_components/app-provider";
 import { initials } from "../_lib/settings";
 import { LinkRow, Section, useSettingsCopy } from "./parts";
@@ -26,6 +28,7 @@ export function SettingsHub() {
   const me = useMe();
   const accounts = useAccounts();
   const prefs = useNotificationPrefs();
+  const whatsapp = useWhatsAppLink();
   const { theme, setTheme } = useTheme();
 
   const name = me.data?.name ?? savedName;
@@ -55,6 +58,9 @@ export function SettingsHub() {
 
       <Section title={t.sectionYou} id="you">
         <LinkRow href="/app/settings/profile" icon={CircleUserRound} title={t.rowProfile} hint={name ?? undefined} />
+        {/* hidden until the server has WhatsApp set up: a row that leads to "not switched on" helps no one */}
+        {whatsapp.data?.available && <LinkRow href="/app/settings/whatsapp" icon={MessageCircle} title={t.rowWhatsApp} hint={t.rowWhatsAppHint(whatsapp.data.linked)} />}
+        <LinkRow href="/app/settings/passkeys" icon={Fingerprint} title={passkeyCopy.rowTitle} hint={passkeyCopy.rowHint} />
         <LinkRow href="/app/settings/notifications" icon={BellRing} title={t.rowNotifications} hint={reminders ? t.rowNotificationsHint(reminders.on, reminders.of) : undefined} />
       </Section>
 
@@ -85,7 +91,7 @@ export function SettingsHub() {
         </div>
       </Card>
 
-      <a href="/auth/logout" className={cn(buttonVariants({ variant: "outline", size: "app", block: true }), "gap-2")}>
+      <a href="/sign-out" className={cn(buttonVariants({ variant: "outline", size: "app", block: true }), "gap-2")}>
         <LogOut aria-hidden strokeWidth={1.75} />
         {t.signOut}
       </a>

@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { EntryCard, EntryRow } from "@/app/app/_components/entry-row";
 import { useApp } from "@/app/app/_components/app-provider";
@@ -11,6 +12,9 @@ import { NeedsALook } from "./needs-a-look";
 import { QuickLogs } from "./quick-logs";
 import { SafeToSpendCard } from "./safe-to-spend-card";
 import { SpendingPaceCard } from "./spending-pace-card";
+
+// Loaded on its own so the sign-in library stays out of Home's first load.
+const PasskeyPrompt = dynamic(() => import("./passkey-prompt").then((m) => m.PasskeyPrompt), { ssr: false });
 
 const isToday = (iso: string) => new Date(iso).toDateString() === new Date().toDateString();
 
@@ -29,9 +33,10 @@ export function HomeScreen() {
         <PennyBar />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-6">
         <div className="space-y-5">
           <SafeToSpendCard />
+          <PasskeyPrompt />
           <div className="lg:hidden">
             <PennyBar />
           </div>

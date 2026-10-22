@@ -40,6 +40,7 @@ colors:
   dark-on-surface-muted: "#94A3B8"
   dark-outline: "#1E2A3D"
   dark-secondary: "#FB923C"
+  stage: "#111C2E"
   cat-food: "#C2410C"
   cat-transport: "#1D4ED8"
   cat-airtime-data: "#7C3AED"
@@ -130,6 +131,7 @@ rounded:
   lg: 16px
   xl: 24px
   sheet: 28px
+  sheet-lg: 40px
   full: 9999px
 spacing:
   base: 4px
@@ -338,6 +340,8 @@ Source of truth for the PennyPlan v2 web app/PWA and, later, the Expo (React Nat
 
 ## Colors
 
+**Stage (#111C2E):** the backdrop of the first-run screens (sign-in, email confirm, setup). It is deliberately deeper and cooler than Deep Blue so people settle into the screen instead of being shouted at. **Deep Blue (#1A2B3D) sits on it** as the highlight surface: inputs, choice tiles, chips and cards. The same on light and dark themes. One bright object per screen at most (the white Safe-to-Spend card on sign-in, the orange primary button).
+
 The palette is the live brand, made systematic and checked for WCAG contrast.
 
 - **Navy — Primary (#0F172A):** ink. Headlines, body text, secondary buttons, the desktop side rail, toasts. Means trust and permanence.
@@ -406,7 +410,7 @@ Mostly flat, tonal layering. Depth comes from white cards on the Cloud backgroun
 
 ## Shapes
 
-Friendly, soft, consistent. Interactive controls 12px radius; cards 16px; the hero card 24px; bottom sheets 28px top corners only; chips, FAB and avatars fully round. Never mix sharp and rounded corners in one view. Category icons sit in 40px rounded-square tiles (12px radius) tinted at 12% of the category colour.
+Friendly, soft, consistent. Interactive controls 12px radius; cards 16px; the hero card 24px; bottom sheets 28px top corners only (the first-run "log your first spend" sheet is a bolder 40px on the top-left corner only, so it reads as a sheet pulled up over the page); chips, FAB and avatars fully round. Never mix sharp and rounded corners in one view. Category icons sit in 40px rounded-square tiles (12px radius) tinted at 12% of the category colour.
 
 ## Components
 
@@ -531,7 +535,7 @@ Then land on Home with the Penny Bar focused and a coach-mark: "Log your first s
 - Custom set on a 24px grid, 1.75px stroke, rounded caps and joins, 2px corner radius, outline style; filled variant only for the active nav item.
 - Category icons are drawn for Nigerian life: Food (pot), Transport (danfo bus, keke, okada, ride-hail car variants), Airtime & Data (phone with signal), Money given (hand passing a note), Bills & rent (house with bolt), Ajo (circle of three people), Shopping (market basket), Bank/POS charges (POS terminal), School fees, Church/Mosque giving (neutral "giving" heart-hand, no religious symbols by default), Business stock (crate), Health, Other.
 - **Approved icon map (lucide-react, the stand-in until the custom set is drawn).** One icon per meaning; no icon is ever used for two things (`components/pp/category-icons.test.ts` enforces it). The web maps by category key, never by the API's generic `icon` string.
-  - Food `CookingPot` · Transport `Route` · Bus `BusFront` · Keke `CarTaxiFront` · Okada `Bike` · Ride-hailing `MapPinned` · Airtime & data `SmartphoneCharging` · Money given `HandCoins` · Family support `UsersRound` · Gifts `Gift` · Church / mosque giving `HandHeart` · POS & bank charges `BadgePercent` · Ajo & contributions `Handshake` (not a piggy bank: PennyPlan never holds savings) · Rent `KeyRound` · School fees `Backpack` · Business stock `Boxes` · Light, water & gas `PlugZap` · Health `Pill` · Other `CircleEllipsis`.
+  - Food `CookingPot` · Transport `Route` · Bus `BusFront` · Keke `CarTaxiFront` · Okada `Bike` · Ride-hailing `MapPinned` · Airtime & data `SmartphoneCharging` · Money given `HandCoins` · Family support `UsersRound` · Gifts `Gift` · Church / mosque giving `HandHeart` · POS & bank charges `BadgePercent` · Ajo & contributions `Handshake` (not a piggy bank: PennyPlan never holds savings) · Rent `KeyRound` · School fees `Backpack` · Business stock `Boxes` · Shopping `ShoppingBasket` · Light, water & gas `PlugZap` · Health `Pill` · Other `CircleEllipsis`.
   - Income: Salary / wages `Briefcase` · Business sales `Store` · Money received `HeartHandshake` · Other income `CirclePlus`.
   - App: Penny Bar and AI-assisted marker `Sparkle` · Voice `Mic` · Paste alert `ClipboardPaste` · Streak `Coins` · Safe to spend `Gauge` · Tip `Lightbulb` · Ask Penny `MessageCircleQuestion` · Nav `House`, `NotebookPen`, `ChartNoAxesColumn`, `Target` · Add `Plus` · Offline `WifiOff` · Waiting to send `CloudOff` · Sending `RefreshCw` · All saved `CircleCheckBig` · Check this `TriangleAlert` · Settings `SlidersHorizontal` · Profile `CircleUserRound` · Language `Languages` · Appearance `SunMoon` · Notifications `BellRing` · Privacy `ShieldCheck` · Export `FileDown` · Delete `Trash2` · Help `LifeBuoy` · WhatsApp `MessageCircle` · Cash `Banknote` · Bank `Landmark` · Wallet app `Smartphone` · Undo `Undo2` · Edit `Pencil` · Filter `ListFilter` · Search `Search` · Close `X` · Date `CalendarDays`.
 - **Dark-mode values for tokens this file does not spell out** (income, warning, error, info, brand containers, navy buttons) are marked "derived" in `app/globals.css`; review and confirm them here.

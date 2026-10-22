@@ -59,6 +59,11 @@ const EN: Catalogue = {
   heardNothing: { title: "We didn't hear anything", body: "Try again, a little closer to the phone.", next: "retry", tone: "info" },
   micBlocked: { title: "The microphone is blocked", body: "Allow the microphone for PennyPlan in your browser settings, or type instead.", next: "none", tone: "info" },
   micUnsupported: { title: "Voice isn't available here", body: "This browser can't record. You can type or paste instead.", next: "none", tone: "info" },
+  receiptUnreadable: { title: "We couldn't read that receipt", body: "Try again in good light with the total in view, or type it instead.", next: "retry", tone: "info" },
+  receiptDuplicate: { title: "You already logged this receipt", body: "It is in your Activity.", next: "none", tone: "info" },
+  receiptPdfPicture: { title: "We can't read the words in that PDF", body: "It is a picture of a page. Take a photo or a screenshot of it instead.", next: "fix", tone: "info" },
+  photoNotAPhoto: { title: "That isn't a photo we can read", body: "Take a photo of the receipt, or choose one from your phone.", next: "fix", tone: "info" },
+  photoTooBig: { title: "That photo is too big", body: "Try taking it from a little further back, or choose a smaller one.", next: "retry", tone: "info" },
   micTooShort: { title: "That was very short", body: "Try again, and speak a little longer before you stop.", next: "retry", tone: "info" },
   serverTrouble: {
     title: "We're having trouble",
@@ -275,6 +280,12 @@ export function friendlyError(error: ErrorLike | unknown, lang: Lang = "EN"): Fr
       return pick("aiBusy", lang);
     case "NOTHING_HEARD":
       return pick("heardNothing", lang);
+    case "RECEIPT_UNREADABLE":
+      return pick("receiptUnreadable", lang);
+    case "RECEIPT_PDF_PICTURE":
+      return pick("receiptPdfPicture", lang);
+    case "DUPLICATE_RECEIPT":
+      return pick("receiptDuplicate", lang);
   }
 
   switch (e.code) {
@@ -312,4 +323,4 @@ export function friendlyError(error: ErrorLike | unknown, lang: Lang = "EN"): Fr
 export const allMessages = (lang: Lang): FriendlyMessage[] => Object.values(CATALOGUES[lang]);
 
 /** A catalogue message by its key, for problems the screen itself detects (a blocked microphone) rather than the API. */
-export const kindWords = (key: "micBlocked" | "micUnsupported" | "micTooShort" | "aiConsent", lang: Lang = "EN"): FriendlyMessage => pick(key, lang);
+export const kindWords = (key: "micBlocked" | "micUnsupported" | "micTooShort" | "aiConsent" | "photoNotAPhoto" | "photoTooBig", lang: Lang = "EN"): FriendlyMessage => pick(key, lang);

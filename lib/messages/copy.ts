@@ -43,12 +43,14 @@ export interface HomeCopy {
   otherPersonBody: (unsent: number) => string;
   otherPersonSignOut: string;
   otherPersonClear: string;
+  otherPersonHelp: string;
   navHome: string;
   navActivity: string;
   navInsights: string;
   navBudgets: string;
   navAdd: string;
   navSettings: string;
+  navSignOut: string;
   navMain: string;
   safeOverline: string;
   setLimit: string;
@@ -240,6 +242,12 @@ export interface HomeCopy {
   budgetRemainingOf: string;
   budgetBadge: (today: string, days: number) => string;
   tabType: string;
+  tabReceipt: string;
+  receiptTake: string;
+  receiptChoose: string;
+  receiptReading: string;
+  receiptHint: string;
+  receiptAlt: string;
   whenLabel: string;
   dateYesterday: string;
   dateChoose: string;
@@ -315,6 +323,7 @@ const EN: HomeCopy = {
       ? `This phone still holds ${n} ${plural(n, "entry", "entries")} from another account that ${plural(n, "hasn't", "haven't")} been sent. Sign out to keep ${plural(n, "it", "them")} safe, or clear them to start fresh.`
       : "This phone holds entries from another account. Sign out, or clear them to start fresh.",
   otherPersonSignOut: "Sign out",
+  otherPersonHelp: "Signing out keeps those entries on this phone, safe for their owner. Clearing them removes them for good.",
   otherPersonClear: "Clear and start fresh",
   navHome: "Home",
   navActivity: "Activity",
@@ -322,6 +331,7 @@ const EN: HomeCopy = {
   navBudgets: "Budgets",
   navAdd: "Add",
   navSettings: "Settings",
+  navSignOut: "Sign out",
   navMain: "Main",
   safeOverline: "Safe to spend today",
   setLimit: "Set a weekly limit",
@@ -535,6 +545,12 @@ const EN: HomeCopy = {
   budgetAlreadySet: "Already set · tap to change",
   budgetChooseFirst: "Choose what it is for. Tap one that is already set to change it.",
   tabType: "Type",
+  tabReceipt: "Receipt",
+  receiptTake: "Take a photo",
+  receiptChoose: "Choose a photo or PDF",
+  receiptReading: "Reading your receipt…",
+  receiptHint: "Lay it flat, in good light, with the total in view.",
+  receiptAlt: "Your receipt",
   whenLabel: "When",
   dateYesterday: "Yesterday",
   dateChoose: "Pick a day",
@@ -550,7 +566,7 @@ const EN: HomeCopy = {
   heardLabel: "We heard:",
   heardNoAmount: (text) => `We heard “${text}”, but couldn't find an amount. Add one, like "bus 300".`,
   consentTitle: "Let Penny use AI?",
-  consentBody: "For voice, we send your recording to a speech service to turn it into text, and we don't keep it. For questions, we send your question with names and numbers removed. Your entries are never sent. You can change this in settings.",
+  consentBody: "For voice and receipts, we send your recording or photo to a service that reads it, and we don't keep it. For questions, we send your question with names and numbers removed. Your entries are never sent. You can change this in settings.",
   consentAllow: "Allow",
   consentNotNow: "Not now",
   askThinking: "Thinking…",

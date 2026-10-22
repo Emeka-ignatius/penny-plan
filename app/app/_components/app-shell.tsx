@@ -1,6 +1,6 @@
 "use client";
 
-import { ChartNoAxesColumn, CircleCheckBig, CircleUserRound, CloudOff, House, NotebookPen, Plus, RefreshCw, Target, WifiOff, type LucideIcon } from "lucide-react";
+import { ChartNoAxesColumn, CircleCheckBig, CircleUserRound, CloudOff, House, LogOut, NotebookPen, Plus, RefreshCw, Target, WifiOff, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -55,7 +55,7 @@ function SyncMark() {
 function TopBar() {
   const { copy } = useApp();
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-pp-outline bg-pp-surface px-4 shadow-pp-2 lg:hidden">
+    <header className="sticky top-0 z-30 flex h-14 w-full items-center justify-between border-b border-pp-outline bg-pp-surface px-4 shadow-pp-2 lg:hidden">
       <Link href="/app" className="flex items-center" aria-label="PennyPlan">
         <Image width={100} height={100} src="/assets/penny-plan-trans.png" alt="" className="h-7 w-auto" />
       </Link>
@@ -126,6 +126,11 @@ function SideRail() {
           );
         })}
       </nav>
+      {/* A plain link, not next/link: a prefetch of /sign-out would sign the person out without a tap. */}
+      <a href="/sign-out" className="flex h-12 items-center gap-3 rounded-pp-md px-3 text-label-lg text-pp-on-hero/80 hover:bg-pp-navy/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand-on-dark">
+        <LogOut aria-hidden size={24} strokeWidth={1.75} />
+        {copy.navSignOut}
+      </a>
       <div className="flex items-center gap-2 px-3 text-body-sm text-pp-on-hero/80">
         <SyncMark />
       </div>

@@ -28,6 +28,7 @@ const KEYWORD: Record<string, string> = {
   money_given_gifts: "gift",
   money_given_family: "family",
   business_stock: "stock",
+  shopping: "shopping",
 };
 const STARTERS = ["food", "transport", "airtime_data"];
 

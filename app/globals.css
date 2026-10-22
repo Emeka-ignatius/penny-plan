@@ -96,6 +96,16 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Headlines and the big money figures use the display face; body text stays in Inter. */
+  h1,
+  h2,
+  h3,
+  .text-display-lg,
+  .text-amount-hero,
+  .text-headline-lg,
+  .text-headline-md {
+    font-family: var(--font-display), Inter, system-ui, sans-serif;
+  }
 }
 
 .animate-in {
@@ -132,6 +142,7 @@
     --pp-on-navy: #FFFFFF;
     --pp-hero: #1A2B3D;
     --pp-on-hero: #FFFFFF;
+    --pp-stage: #111C2E; /* the deep, cool backdrop of the first-run screens (sign-in, setup); --pp-hero sits on it for inputs and cards */
     --pp-brand: #C2410C;
     --pp-brand-hover: #9A3412;
     --pp-brand-pressed: #7C2D12;

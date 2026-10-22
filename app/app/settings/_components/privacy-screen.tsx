@@ -75,7 +75,7 @@ export function PrivacyScreen() {
       await deleteMyAccount(DELETE_PHRASE);
       await clearLocalData(diary.db); // nothing of theirs stays on this phone either
       toast(t.deleteDone);
-      window.location.assign("/auth/logout");
+      window.location.assign("/sign-out");
     } catch (error) {
       failed(error);
       setDeleteBusy(false);

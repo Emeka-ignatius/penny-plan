@@ -24,7 +24,7 @@ export function PennyBar() {
   const speak = useSpeakCapture((capture) => openAdd({ capture }));
   const { nameOf } = useCategories();
   const inputId = useId();
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const [text, setText] = useState("");
   const [example, setExample] = useState(0);
   const [pasteProblem, setPasteProblem] = useState(false);
@@ -67,18 +67,18 @@ export function PennyBar() {
             <Label htmlFor={inputId} className="sr-only">
               {copy.pennyLabel}
             </Label>
-            <input id={inputId} ref={inputRef} value={text} onChange={(e) => setText(e.target.value)} maxLength={MAX_CHARS} placeholder={`${copy.pennyLabel} Try "${copy.pennyExamples[example]}"`} autoComplete="off" enterKeyHint="go" className="h-12 min-w-0 flex-1 bg-transparent text-body-lg outline-none placeholder:text-muted-foreground" />
+            <textarea id={inputId} ref={inputRef} rows={2} value={text} onChange={(e) => setText(e.target.value.replace(/\s*[\r\n]+\s*/g, " "))} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} maxLength={MAX_CHARS} placeholder={`${copy.pennyLabel} Try "${copy.pennyExamples[example]}"`} autoComplete="off" enterKeyHint="go" className="min-h-12 min-w-0 flex-1 resize-none bg-transparent py-1.5 text-body-lg leading-snug outline-none placeholder:text-muted-foreground sm:h-12 sm:py-3" />
           </div>
-          <div className="flex gap-2">
-            <Button type="button" variant="outline" size="app" onClick={() => void speak.toggle()} loading={speak.reading} aria-pressed={speak.state === "recording"} className={`h-12 font-semibold ${speak.state === "recording" ? "border-primary bg-pp-brand-container text-pp-on-brand-container" : "bg-muted"}`}>
+          <div className="flex min-w-0 gap-2">
+            <Button type="button" variant="outline" size="app" onClick={() => void speak.toggle()} loading={speak.reading} aria-pressed={speak.state === "recording"} className={`h-12 min-w-0 px-3 font-semibold sm:px-5 ${speak.state === "recording" ? "border-primary bg-pp-brand-container text-pp-on-brand-container" : "bg-muted"}`}>
               {speak.state === "recording" ? <Square aria-hidden size={16} strokeWidth={2} fill="currentColor" /> : <Mic aria-hidden strokeWidth={1.75} />}
               {speak.state === "recording" ? copy.speakDone : copy.speakLabel}
             </Button>
-            <Button type="button" variant="outline" size="app" onClick={() => void paste()} className="h-12 bg-muted font-semibold">
+            <Button type="button" variant="outline" size="app" onClick={() => void paste()} className="h-12 min-w-0 bg-muted px-3 font-semibold sm:px-5">
               <ClipboardPaste aria-hidden strokeWidth={1.75} />
               {copy.pasteLabel}
             </Button>
-            <Button type="submit" size="app" className="h-12 flex-1 sm:flex-none sm:px-6">
+            <Button type="submit" size="app" className="h-12 min-w-0 flex-1 px-3 sm:flex-none sm:px-6">
               {copy.logIt}
               <ArrowRight aria-hidden strokeWidth={2} />
             </Button>

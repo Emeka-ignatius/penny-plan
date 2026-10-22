@@ -35,7 +35,7 @@ export function SyncBanner() {
           <p className="text-label-md">{message.title}</p>
           <p className="text-body-sm">{message.body}</p>
           {message.signIn && (
-            <a href="/auth/login?returnTo=/app" className={buttonVariants({ size: "app" }) + " mt-2"}>
+            <a href="/sign-in?next=%2Fapp" className={buttonVariants({ size: "app" }) + " mt-2"}>
               {copy.signInAgain}
             </a>
           )}

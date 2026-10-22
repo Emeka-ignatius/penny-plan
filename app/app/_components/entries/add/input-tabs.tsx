@@ -1,9 +1,11 @@
 "use client";
 
-import { ClipboardPaste, Mic, Sparkle, Square } from "lucide-react";
+import { Camera, ClipboardPaste, Image as ImageIcon, Mic, Sparkle, Square } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 import { SegmentedControl } from "@/components/segmented-control";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { useReceiptCapture } from "../../../_lib/use-receipt-capture";
 import { useSpeakCapture } from "../../../_lib/use-speak-capture";
 import { formatElapsed } from "../../../_lib/voice";
 import type { CaptureResponse } from "../../../_lib/draft";
@@ -11,7 +13,7 @@ import { useApp } from "../../app-provider";
 
 const MAX_CHARS = 500; // the API's limit for one message
 
-type Tab = "type" | "speak" | "paste";
+type Tab = "type" | "speak" | "paste" | "receipt";
 
 interface Props {
   text: string;
@@ -32,6 +34,7 @@ export function InputTabs({ text, onText, onRead, onCapture, reading }: Props) {
   const [tab, setTab] = useState<Tab>("type");
   const [pasteBlocked, setPasteBlocked] = useState(false);
   const speak = useSpeakCapture(onCapture);
+  const receipt = useReceiptCapture(onCapture);
   const area = useRef<HTMLTextAreaElement>(null);
 
   const submit = (e: FormEvent) => {
@@ -56,7 +59,7 @@ export function InputTabs({ text, onText, onRead, onCapture, reading }: Props) {
 
   return (
     <section aria-label={copy.addTitle} className="space-y-3">
-      <SegmentedControl label={copy.addTitle} value={tab} onChange={(t: Tab) => setTab(t)} className="w-full [&>*]:flex-1" options={[["type", copy.tabType], ["speak", copy.speakLabel], ["paste", copy.pasteLabel]]} />
+      <SegmentedControl label={copy.addTitle} value={tab} onChange={(t: Tab) => setTab(t)} className="w-full [&>*]:flex-1" options={[["type", copy.tabType], ["speak", copy.speakLabel], ["paste", copy.pasteLabel], ["receipt", copy.tabReceipt]]} />
 
       {tab === "type" && (
         <form onSubmit={submit} className="space-y-3">
@@ -113,6 +116,38 @@ export function InputTabs({ text, onText, onRead, onCapture, reading }: Props) {
             </Button>
           </div>
         </form>
+      )}
+
+      {tab === "receipt" && (
+        <div className="space-y-3">
+          <p className="text-center text-body-sm text-pp-ink-muted">{copy.receiptHint}</p>
+          {receipt.preview && (
+            // eslint-disable-next-line @next/next/no-img-element -- a local, temporary picture of the person's own receipt
+            <img src={receipt.preview} alt={copy.receiptAlt} className="mx-auto max-h-40 rounded-pp-md border border-pp-outline object-contain" />
+          )}
+          <p role="status" aria-live="polite" className="min-h-6 text-center text-body-md font-semibold text-pp-brand">
+            {receipt.reading ? copy.receiptReading : ""}
+          </p>
+          {receipt.problem && (
+            <div role="status" className="rounded-pp-md bg-pp-warning-container p-3 text-body-sm">
+              <p className="text-label-md">{receipt.problem.title}</p>
+              <p>{receipt.problem.body}</p>
+            </div>
+          )}
+          <div className="grid grid-cols-2 gap-2">
+            <label className={cn(buttonVariants({ size: "app" }), "h-auto min-h-[52px] min-w-0 cursor-pointer gap-2 whitespace-normal px-3 py-2 text-center leading-tight", receipt.reading && "pointer-events-none opacity-60")}>
+              <Camera aria-hidden strokeWidth={1.75} />
+              {copy.receiptTake}
+              <input type="file" accept="image/*" capture="environment" disabled={receipt.reading} className="sr-only" onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file) void receipt.pick(file); }} />
+            </label>
+            <label className={cn(buttonVariants({ size: "app", variant: "secondary" }), "h-auto min-h-[52px] min-w-0 cursor-pointer gap-2 whitespace-normal px-3 py-2 text-center leading-tight", receipt.reading && "pointer-events-none opacity-60")}>
+              <ImageIcon aria-hidden strokeWidth={1.75} />
+              {copy.receiptChoose}
+              <input type="file" accept="image/*,application/pdf" disabled={receipt.reading} className="sr-only" onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file) void receipt.pick(file); }} />
+            </label>
+          </div>
+          {receipt.dialog}
+        </div>
       )}
     </section>
   );

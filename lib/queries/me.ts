@@ -12,7 +12,7 @@ export const useMe = () =>
     retry: 1,
   });
 
-export type MeChanges = { name?: string; language?: "EN" | "PCM" | "YO" | "IG" | "HA"; incomePattern?: "DAILY" | "WEEKLY" | "MONTHLY" | "IRREGULAR"; timezone?: string };
+export type MeChanges = { name?: string; bankNames?: string[]; language?: "EN" | "PCM" | "YO" | "IG" | "HA"; incomePattern?: "DAILY" | "WEEKLY" | "MONTHLY" | "IRREGULAR"; timezone?: string };
 
 /** PATCH /v1/me: change the name, language, how money comes in, or time zone. Anything else is refused by the API. */
 export const useUpdateMe = () => {

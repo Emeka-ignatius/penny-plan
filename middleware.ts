@@ -1,17 +1,18 @@
-import type { NextRequest } from "next/server";
-import { auth0 } from "./lib/auth0";
+import { NextResponse, type NextRequest } from "next/server";
+import { hasSessionCookie, signInPath } from "./lib/session";
 
 /**
- * Runs Auth0's session handling on every page request (it mounts /auth/* and keeps the session cookie fresh).
- * Pages that need a signed-in user check the session themselves; the API proxy always does.
+ * Sends someone with no sign-in cookie from /app to the sign-in page (and back afterwards). A cheap check with no network
+ * call; the API still validates the session on every data call (see lib/session.ts).
  */
-export async function middleware(request: NextRequest) {
-  return auth0.middleware(request);
+export function middleware(request: NextRequest) {
+  if (!hasSessionCookie((name) => request.cookies.get(name))) {
+    const { pathname, search } = request.nextUrl;
+    return NextResponse.redirect(new URL(signInPath(pathname + search), request.url));
+  }
+  return NextResponse.next();
 }
 
 export const config = {
-  matcher: [
-    // everything except static files and metadata, which have no session to maintain
-    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|manifest.webmanifest|opengraph-image.png|assets|icons|sw.js).*)",
-  ],
+  matcher: ["/app/:path*"],
 };

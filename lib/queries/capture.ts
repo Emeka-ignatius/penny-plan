@@ -16,3 +16,13 @@ export const sendVoice = (audio: Blob, filename = "note.webm") => {
   form.append("audio", audio, filename);
   return apiUpload<components["schemas"]["CaptureResponse"]>("/v1/capture/voice", form);
 };
+
+/**
+ * POST /v1/capture/receipt: a photo of a receipt (already shrunk on the phone) becomes the same draft typed text gives.
+ * Needs the person's agreement to AI processing; the photo is not kept, and the same photo is never read twice.
+ */
+export const sendReceipt = (photo: Blob, filename = "receipt.jpg") => {
+  const form = new FormData();
+  form.append("image", photo, filename);
+  return apiUpload<components["schemas"]["CaptureResponse"]>("/v1/capture/receipt", form);
+};

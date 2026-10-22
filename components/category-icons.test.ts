@@ -5,7 +5,7 @@ import { CATEGORY_VISUALS, categoryKeyFromId, visualFor } from "./category-icons
 const API_KEYS = [
   "airtime_data", "transport", "transport_bus", "transport_keke", "transport_okada", "transport_ride_hailing", "food",
   "money_given", "money_given_family", "money_given_gifts", "pos_bank_charges", "ajo_contributions", "rent", "school_fees",
-  "religious_giving", "business_stock", "utilities", "health", "other_expense", "salary_wages", "business_sales", "gifts_received", "other_income",
+  "religious_giving", "business_stock", "utilities", "health", "shopping", "other_expense", "salary_wages", "business_sales", "gifts_received", "other_income",
 ];
 
 describe("category icons", () => {

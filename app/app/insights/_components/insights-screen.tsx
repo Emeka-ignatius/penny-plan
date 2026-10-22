@@ -132,7 +132,7 @@ export function InsightsScreen() {
             })()}
           </Card>
 
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
             <Card className="rounded-pp-lg p-4 shadow-none">
               <h2 className="text-overline uppercase text-muted-foreground">{copy.byDayTitle}</h2>
               <p className="mt-1 text-body-md">

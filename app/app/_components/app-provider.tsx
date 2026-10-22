@@ -12,6 +12,7 @@ import { rejectedItems } from "@/lib/offline-sync/outbox";
 import { saveProfile, savedProfile, type SavedProfile } from "@/lib/offline-sync/owner";
 import type { SyncOutcome } from "@/lib/offline-sync/sync";
 import { useDiary } from "@/app/app/_lib/use-diary";
+import { needsOnboarding } from "@/app/app/_lib/onboarding";
 import type { CaptureResponse } from "../_lib/draft";
 
 type Diary = ReturnType<typeof useDiary>;
@@ -21,6 +22,8 @@ interface AppState {
   copy: HomeCopy;
   name: string | null;
   signedIn: boolean;
+  /** signed in, but has not yet finished first-run setup */
+  needsOnboarding: boolean;
   diary: Diary;
   rejected: OutboxItem[];
   syncAndRefresh: () => Promise<SyncOutcome | undefined>;
@@ -110,7 +113,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [router, pathname]);
 
   const value: AppState = {
-    lang, copy, name, signedIn: !!(me.data || saved?.ownerId), diary, rejected, syncAndRefresh,
+    lang, copy, name, signedIn: !!(me.data || saved?.ownerId), needsOnboarding: needsOnboarding(me.data), diary, rejected, syncAndRefresh,
     addOpen, addSeed, addCapture, openAdd, entryId, openEntry, closeSheet,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

@@ -168,7 +168,7 @@ export function BudgetsScreen() {
             <p className="rounded-pp-lg border border-dashed border-pp-outline-strong p-5 text-center text-body-md text-pp-ink-muted">{copy.budgetNoneThisPeriod(period)}</p>
           )}
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
             {overall[0] && <HistoryPanel period={period} />}
             <IncomePanel />
           </div>

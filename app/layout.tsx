@@ -1,10 +1,9 @@
 import { ThemeProvider } from "@/components/ui/theme-provider";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono, Inter } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import { Analytics } from "@vercel/analytics/react"
 import "./globals.css";
-import { InstallPrompt } from "@/components/shared/install-prompt";
 
 
 const geistSans = Geist({
@@ -20,6 +19,9 @@ const geistMono = Geist_Mono({
 
 const inter = Inter({ subsets: ["latin"] })
 
+/** Headlines, big numbers and the logo. Everything else stays in Inter. */
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" })
+
 export const metadata: Metadata = {
   title: "Penny Plan",
   description: "Track and manage your expenses easily",
@@ -32,9 +34,9 @@ export default function RootLayout({
 }) {
 
   return (
-      <html lang="en">
+      <html lang="en" suppressHydrationWarning>
         <body
-          className={`${inter.className} ${geistSans.variable} ${geistMono.variable} antialiased`}
+          className={`${inter.className} ${display.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
         >
           <ThemeProvider
             attribute="class"
@@ -45,7 +47,6 @@ export default function RootLayout({
             <div className="relative  flex min-h-screen flex-col">
               <NextTopLoader color="var(--pp-brand)" showSpinner={false} />
               <Analytics />
-              <InstallPrompt />
               {children}
             </div>
           </ThemeProvider>

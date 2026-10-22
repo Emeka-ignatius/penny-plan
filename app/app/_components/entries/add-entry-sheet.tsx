@@ -95,7 +95,10 @@ export function AddEntrySheet() {
   const fillFromCapture = (capture: CaptureResponse) => {
     const heard = draftFromCapture(capture);
     if (heard) {
-      setForm(formFromDraft(heard));
+      // no bank on the slip (a credit alert has none): keep the channel they used last rather than leave it empty
+      const last = lastAccount();
+      const fromDraft = formFromDraft(heard);
+      setForm(!fromDraft.accountId && last && accounts.some((a) => a.id === last) ? { ...fromDraft, accountId: last } : fromDraft);
       setAmountProblem(null);
       setProblem(null);
     } else {
@@ -189,7 +192,7 @@ export function AddEntrySheet() {
               <p className="text-label-md">{problem.title}</p>
               <p>{problem.body}</p>
               {problem.next === "sign-in" && (
-                <a href="/auth/login?returnTo=/app" className="mt-2 inline-flex h-12 items-center rounded-pp-md bg-pp-brand px-4 text-label-lg text-pp-on-brand">
+                <a href="/sign-in?next=%2Fapp" className="mt-2 inline-flex h-12 items-center rounded-pp-md bg-pp-brand px-4 text-label-lg text-pp-on-brand">
                   {copy.signInAgain}
                 </a>
               )}
