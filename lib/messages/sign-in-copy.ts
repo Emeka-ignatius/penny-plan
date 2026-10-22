@@ -5,6 +5,8 @@
 export const signInCopy = {
   headline: "Let's find out where your money goes.",
   lead: "Sign in with Google, your fingerprint or an email link. No password to remember.",
+  // for someone with no fingerprint or face sign-in saved on this phone yet: it can only be added once they are in
+  leadNoPasskey: "Sign in with Google or an email link. No password to remember. Once you're in, you can add your fingerprint or face for next time.",
   google: "Continue with Google",
   passkey: "Use fingerprint or face",
   or: "or",

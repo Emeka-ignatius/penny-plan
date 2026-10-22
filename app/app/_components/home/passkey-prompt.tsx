@@ -4,6 +4,7 @@ import { CircleCheckBig, Fingerprint } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { passkeyCopy as copy } from "@/lib/messages/passkey-copy";
+import { rememberPasskey } from "@/lib/passkey-known";
 import { finishPrompt, promptHidden, snoozePrompt } from "../../_lib/passkey-prompt";
 
 type State = "checking" | "offer" | "busy" | "done" | "hidden";
@@ -53,6 +54,7 @@ export function PasskeyPrompt() {
         return setState("offer");
       }
       finishPrompt(localStorage);
+      rememberPasskey(localStorage); // the sign-in page can now offer the fingerprint button on this phone
       setState("done");
     } catch {
       setProblem(copy.couldNotSave);
