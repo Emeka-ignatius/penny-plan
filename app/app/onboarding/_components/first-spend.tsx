@@ -18,6 +18,7 @@ import { useAnnounceSaved } from "../../_components/entries/use-announce-saved";
 import { draftFromCapture, offlineDraft, type Draft } from "../../_lib/draft";
 import { useSpeakCapture } from "../../_lib/use-speak-capture";
 import { formatElapsed } from "../../_lib/voice";
+import { LandingEntry } from "./home-preview";
 import { Problem } from "./parts";
 
 const MAX_CHARS = 500; // the API's limit for one message
@@ -28,7 +29,8 @@ const isToday = (iso: string) => new Date(iso).toDateString() === new Date().toD
  * The last step: log one real spend, straight away. Type it or say it; a card shows how we read it, and "Log it" saves
  * it on the phone (so this works with no signal too). The goal is a first entry within a minute of signing up.
  */
-export function FirstSpend({ preferredAccount, className }: { preferredAccount: string | null; className?: string }) {
+/** `onPreview` is told what is about to be logged, so a wide screen can show it landing on a picture of Home. */
+export function FirstSpend({ preferredAccount, className, onPreview }: { preferredAccount: string | null; className?: string; onPreview?: (entry: LandingEntry | null) => void }) {
   const router = useRouter();
   const { lang, diary } = useApp();
   const announceSaved = useAnnounceSaved();
@@ -112,16 +114,22 @@ export function FirstSpend({ preferredAccount, className }: { preferredAccount: 
   const amount = draft ? parseNairaInput(draft.amountText.replace(/\.$/, "")) : null;
   const category = draft ? (draft.categoryName ?? nameOf(draft.categoryId)) : null;
   const account = draft ? accountName(draft.accountId ?? defaultAccountId) : null;
+  const kobo = amount?.ok ? amount.kobo : null;
+  const categoryId = draft?.categoryId ?? null;
+
+  useEffect(() => {
+    onPreview?.(kobo !== null ? { kobo, category, categoryId, account } : null);
+  }, [onPreview, kobo, category, categoryId, account]);
 
   return (
     <form
       onSubmit={(e) => void log(e)}
       aria-label={copy.firstLabel}
       // A sheet coming up from the bottom edge (the design's signature for this step): it settles in once, then stays put.
-      className={cn("pp-motion relative flex min-h-[68dvh] flex-col gap-4 rounded-tl-sheet-lg bg-pp-hero px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 text-pp-on-hero shadow-pp-3 duration-500 ease-pp animate-in fade-in slide-in-from-bottom-24", className)}
+      className={cn("pp-motion relative flex min-h-[68dvh] flex-col gap-4 rounded-tl-sheet-lg bg-pp-hero px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 text-pp-on-hero shadow-pp-3 duration-500 ease-pp animate-in fade-in slide-in-from-bottom-24 lg:min-h-0 lg:animate-none lg:rounded-pp-xl lg:px-5 lg:pb-5 lg:pt-5 lg:shadow-none", className)}
     >
       {/* one bold curve, top left only: it reads as a sheet pulled up over the page */}
-      <span aria-hidden className="mx-auto mb-1 block h-1.5 w-10 rounded-full bg-white/30" />
+      <span aria-hidden className="mx-auto mb-1 block h-1.5 w-10 rounded-full bg-white/30 lg:hidden" />
       <div className="space-y-2">
         <Label htmlFor="first-spend" className="text-label-md text-white/70">
           {copy.firstLabel}
@@ -129,9 +137,16 @@ export function FirstSpend({ preferredAccount, className }: { preferredAccount: 
         <div className="flex items-center gap-2 rounded-pp-lg border-2 border-pp-brand-on-dark bg-pp-stage p-1 pl-3 focus-within:ring-2 focus-within:ring-pp-brand-on-dark focus-within:ring-offset-2 focus-within:ring-offset-pp-hero">
           <Sparkle aria-hidden size={22} strokeWidth={1.75} className="shrink-0 text-pp-brand-on-dark" fill="currentColor" fillOpacity={0.2} />
           <input id="first-spend" value={text} onChange={(e) => setText(e.target.value.replace(/\s*[\r\n]+\s*/g, " ").slice(0, MAX_CHARS))} placeholder={copy.firstPlaceholder} autoComplete="off" enterKeyHint="go" className="h-12 min-w-0 flex-1 bg-transparent text-body-lg outline-none placeholder:text-white/50" />
-          <button type="button" onClick={() => void speak.toggle()} aria-label={copy.speak} aria-pressed={speak.state === "recording"} disabled={speak.reading} className="grid size-12 shrink-0 place-items-center rounded-full bg-pp-hero text-pp-brand-on-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand-on-dark disabled:opacity-60">
+          <button type="button" onClick={() => void speak.toggle()} aria-label={copy.speak} aria-pressed={speak.state === "recording"} disabled={speak.reading} className="grid size-12 shrink-0 place-items-center rounded-full bg-pp-hero text-pp-brand-on-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand-on-dark disabled:opacity-60 lg:hidden">
             {speak.state === "recording" ? <Square aria-hidden size={18} fill="currentColor" /> : <Mic aria-hidden size={20} strokeWidth={1.75} />}
           </button>
+          <button type="button" onClick={() => void speak.toggle()} aria-pressed={speak.state === "recording"} disabled={speak.reading} className="hidden h-12 shrink-0 items-center gap-2 rounded-pp-md bg-pp-hero px-4 text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand-on-dark disabled:opacity-60 lg:inline-flex">
+            {speak.state === "recording" ? <Square aria-hidden size={16} fill="currentColor" /> : <Mic aria-hidden size={18} strokeWidth={1.75} />}
+            {copy.speak}
+          </button>
+          <Button type="submit" size="app" loading={saving} className="hidden shrink-0 lg:inline-flex">
+            {saving ? copy.logging : copy.logIt}
+          </Button>
         </div>
         {(speak.state === "recording" || speak.reading) && (
           <p role="status" aria-live="polite" className="text-body-sm font-semibold text-pp-brand-on-dark">
@@ -145,9 +160,17 @@ export function FirstSpend({ preferredAccount, className }: { preferredAccount: 
         )}
       </div>
 
-      <div aria-live="polite" className="min-h-[76px]">
+      <div aria-live="polite" className="min-h-[76px] lg:min-h-[36px]">
         {draft && amount?.ok && (
-          <div className="flex items-center gap-3 rounded-pp-lg border border-white/10 p-3">
+          <div className="hidden flex-wrap gap-2 text-label-md lg:flex">
+            <span className="rounded-full bg-white px-3 py-1.5 font-bold tabular-nums text-pp-hero">{formatNaira(amount.kobo)}</span>
+            {category && <span className="rounded-full bg-pp-stage px-3 py-1.5">{category}</span>}
+            {account && <span className="rounded-full bg-pp-stage px-3 py-1.5">{account}</span>}
+            <span className="rounded-full bg-pp-stage px-3 py-1.5">{isToday(draft.occurredAt) ? copy.today : new Date(draft.occurredAt).toLocaleDateString("en-NG", { day: "numeric", month: "short" })}</span>
+          </div>
+        )}
+        {draft && amount?.ok && (
+          <div className="flex items-center gap-3 rounded-pp-lg border border-white/10 p-3 lg:hidden">
             <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-pp-md bg-pp-stage text-white/70">
               <Smartphone size={22} strokeWidth={1.75} />
             </span>
@@ -180,7 +203,7 @@ export function FirstSpend({ preferredAccount, className }: { preferredAccount: 
       </div>
 
       {/* pinned to the foot of the sheet however tall it is */}
-      <div className="mt-auto space-y-3 pt-4">
+      <div className="mt-auto space-y-3 pt-4 lg:hidden">
         <div className="grid gap-1">
           <Button size="app" block type="submit" loading={saving}>
             {saving ? copy.logging : copy.logIt}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHANNELS, channelsToCreate, customChannel, isCustom, isPicked, needsOnboarding, withChannel, withoutChannel } from "./onboarding";
+import { CHANNELS, channelsToCreate, customChannel, isCustom, isPicked, needsOnboarding, stepState, withChannel, withoutChannel } from "./onboarding";
 
 const opay = CHANNELS.find((c) => c.name === "OPay")!;
 const cash = CHANNELS.find((c) => c.name === "Cash")!;
@@ -72,5 +72,13 @@ describe("needsOnboarding", () => {
     expect(needsOnboarding(null)).toBe(false);
     expect(needsOnboarding({ incomePattern: null })).toBe(true);
     expect(needsOnboarding({ incomePattern: "DAILY" })).toBe(false);
+  });
+});
+
+describe("stepState", () => {
+  it("marks the steps before the current one done, the current one active, the rest pending", () => {
+    expect([0, 1, 2, 3].map((i) => stepState(i, 1))).toEqual(["active", "pending", "pending", "pending"]);
+    expect([0, 1, 2, 3].map((i) => stepState(i, 3))).toEqual(["done", "done", "active", "pending"]);
+    expect([0, 1, 2, 3].map((i) => stepState(i, 4))).toEqual(["done", "done", "done", "active"]);
   });
 });

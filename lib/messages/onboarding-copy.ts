@@ -49,6 +49,9 @@ export const onboardingCopy = {
 
   welcome: (name: string | null) => (name ? `You're in, ${name}` : "You're in"),
   firstTitle: "Now log your first spend.",
+  // the same headline in two parts, so a wide screen can colour the last words
+  firstTitleLead: "Now log your ",
+  firstTitleAccent: "first spend.",
   firstHint: "Anything you paid for today. Type it or just say it.",
   firstLabel: "What did you spend on?",
   firstPlaceholder: "airtime 500",
