@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SESSION_COOKIE_NAMES } from "@/lib/session";
+import { clearedSessionCookies } from "@/lib/session";
 
 /**
  * Signs the person out: ends the session at the API, clears the cookie here, and goes home. A plain link works from
@@ -30,7 +30,7 @@ export async function GET(request: NextRequest) {
       // The API could not be reached: the cookie is still cleared below, so this phone is signed out.
     }
   }
-  for (const name of SESSION_COOKIE_NAMES) response.cookies.set(name, "", { maxAge: 0, path: "/" });
+  for (const cookie of clearedSessionCookies()) response.cookies.set(cookie);
   response.headers.set("cache-control", "no-store");
   return response;
 }
