@@ -7,6 +7,14 @@
  */
 export const SESSION_COOKIE_NAMES = ["better-auth.session_token", "__Secure-better-auth.session_token"] as const;
 
+/**
+ * How to delete the sign-in cookie so a browser accepts it. A cookie whose name starts with `__Secure-` (what https
+ * uses) is only accepted, and only deleted, when the change itself says `Secure`: leave that off and the browser quietly
+ * keeps the old cookie, so the person looks signed in after signing out. The plain name (http, localhost) cannot say it.
+ */
+export const clearedSessionCookies = () =>
+  SESSION_COOKIE_NAMES.map((name) => ({ name, value: "", maxAge: 0, path: "/", httpOnly: true, sameSite: "lax" as const, secure: name.startsWith("__Secure-") }));
+
 export const hasSessionCookie = (get: (name: string) => { value: string } | undefined): boolean => SESSION_COOKIE_NAMES.some((name) => !!get(name)?.value);
 
 /** Where to send someone who is not signed in, and bring them back after. Only plain in-app paths are kept (no open redirect). */
