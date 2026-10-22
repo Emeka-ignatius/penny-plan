@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
+import { knowsPasskey, rememberPasskey } from "@/lib/passkey-known";
 import { signInCopy as copy } from "@/lib/messages/sign-in-copy";
 import { FloatingCards } from "./floating-cards";
 
@@ -22,6 +23,9 @@ export function SignInScreen({ next, notice }: { next: string; notice: "link" | 
   const [busy, setBusy] = useState<"email" | "google" | "passkey" | null>(null);
   const [problem, setProblem] = useState<Problem | null>(notice === "link" ? "linkExpired" : notice === "google" ? "googleNotOpened" : null);
   const [wait, setWait] = useState(0);
+  // Only offer "Use fingerprint or face" where one is saved: with none, the phone would show a confusing picker (USB keys, "another device").
+  const [hasPasskey, setHasPasskey] = useState(false);
+  useEffect(() => setHasPasskey(knowsPasskey(localStorage)), []);
 
   const done = () => window.location.assign(next);
   const errorPage = (why: string) => `/sign-in?error=${why}&next=${encodeURIComponent(next)}`;
@@ -30,7 +34,11 @@ export function SignInScreen({ next, notice }: { next: string; notice: "link" | 
   useEffect(() => {
     if (typeof PublicKeyCredential === "undefined" || !PublicKeyCredential.isConditionalMediationAvailable) return;
     void PublicKeyCredential.isConditionalMediationAvailable().then((available) => {
-      if (available) void authClient.signIn.passkey({ autoFill: true }).then((result) => !result?.error && done());
+      if (available) void authClient.signIn.passkey({ autoFill: true }).then((result) => {
+        if (result?.error) return;
+        rememberPasskey(localStorage);
+        done();
+      });
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -76,7 +84,10 @@ export function SignInScreen({ next, notice }: { next: string; notice: "link" | 
     try {
       const result = await authClient.signIn.passkey();
       if (result?.error) setProblem(result.error.status === 400 || result.error.status === 404 ? "passkeyNone" : "passkeyStopped");
-      else done();
+      else {
+        rememberPasskey(localStorage);
+        done();
+      }
     } catch {
       setProblem("passkeyStopped");
     } finally {
@@ -112,7 +123,7 @@ export function SignInScreen({ next, notice }: { next: string; notice: "link" | 
             <FloatingCards />
             <div className="space-y-3">
               <h1 className="font-display text-display-lg">{copy.headline}</h1>
-              <p className="text-body-lg text-white/80">{copy.lead}</p>
+              <p className="text-body-lg text-white/80">{hasPasskey ? copy.lead : copy.leadNoPasskey}</p>
             </div>
 
             <div className="grid gap-3">
@@ -120,10 +131,12 @@ export function SignInScreen({ next, notice }: { next: string; notice: "link" | 
                 <GoogleMark />
                 {copy.google}
               </Button>
-              <Button size="app" block variant="outline" loading={busy === "passkey"} onClick={() => void passkey()} className="border-white/10 bg-pp-hero text-pp-on-hero hover:bg-white/10">
-                <Fingerprint aria-hidden strokeWidth={1.75} />
-                {copy.passkey}
-              </Button>
+              {hasPasskey && (
+                <Button size="app" block variant="outline" loading={busy === "passkey"} onClick={() => void passkey()} className="border-white/10 bg-pp-hero text-pp-on-hero hover:bg-white/10">
+                  <Fingerprint aria-hidden strokeWidth={1.75} />
+                  {copy.passkey}
+                </Button>
+              )}
             </div>
 
             <div className="flex items-center gap-3 text-body-sm text-white/70" aria-hidden>

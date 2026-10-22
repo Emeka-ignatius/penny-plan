@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { friendlyError } from "@/lib/messages/messages";
 import { passkeyCopy as copy } from "@/lib/messages/passkey-copy";
+import { forgetPasskey, rememberPasskey } from "@/lib/passkey-known";
 import { usePasskeyActions, usePasskeys } from "@/lib/queries/passkeys";
 import { useApp } from "../../_components/app-provider";
 import { describePasskey } from "../_lib/passkeys";
@@ -47,6 +48,7 @@ export function PasskeysScreen() {
   async function save() {
     try {
       const outcome = await add.mutateAsync();
+      if (outcome === "saved" || outcome === "already") rememberPasskey(localStorage);
       toast(outcome === "saved" ? copy.added : outcome === "already" ? copy.alreadySaved : copy.stopped, { duration: outcome === "saved" ? 5000 : 3500 });
     } catch (error) {
       say(error);
@@ -56,6 +58,7 @@ export function PasskeysScreen() {
   async function takeOut(id: string) {
     try {
       await remove.mutateAsync(id);
+      if (list.data && list.data.length <= 1) forgetPasskey(localStorage); // none left: stop offering the button
       setAsking(null);
       toast(copy.removed, { duration: 4000 });
     } catch (error) {
