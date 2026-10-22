@@ -37,8 +37,8 @@ const GROUPS = [
 ] as const;
 const STEPS = 3;
 
-/** How wide the form is on a wide screen, by step. (A phone is always one 440px column.) */
-const WIDTH: Record<number, string> = { 1: "lg:max-w-[500px]", 2: "lg:max-w-[520px]", 3: "lg:max-w-[560px]", 4: "lg:max-w-[960px]" };
+/** How wide the form is on a wide screen, by step: steps 1 to 3 share one width so everything lines up as you move through. (A phone is always one 440px column.) */
+const WIDTH: Record<number, string> = { 1: "lg:max-w-[800px]", 2: "lg:max-w-[800px]", 3: "lg:max-w-[800px]", 4: "lg:max-w-[960px]" };
 const DECOR = ["name", "income", "channels", "first"] as const;
 
 /** The "Step 2 of 3" label above each title: wide screens only (a phone has the progress bar). */
@@ -183,7 +183,7 @@ export function OnboardingFlow() {
               <Label htmlFor="first-name" className="text-label-md text-white/80">
                 {copy.nameLabel}
               </Label>
-              <Input id="first-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="given-name" autoFocus placeholder={copy.namePlaceholder} className="h-[52px] rounded-pp-md border-2 border-pp-brand-on-dark bg-pp-hero px-4 text-body-lg text-pp-on-hero placeholder:text-white/50" />
+              <Input id="first-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="given-name" autoFocus placeholder={copy.namePlaceholder} className="h-[52px] rounded-pp-md border-2 border-pp-brand-on-dark bg-pp-hero px-4 text-body-lg text-pp-on-hero placeholder:text-white/50 lg:max-w-[420px]" />
             </div>
 
             <fieldset className="space-y-3">
@@ -219,9 +219,9 @@ export function OnboardingFlow() {
               </div>
               <p className="text-body-lg text-white/80">{copy.incomeHint}</p>
             </div>
-            <div role="group" aria-label={copy.incomeTitle(first)} className="grid gap-3 lg:grid-cols-2">
+            <div role="group" aria-label={copy.incomeTitle(first)} className="grid gap-3 lg:grid-cols-2 lg:gap-4">
               {INCOME.map(({ value, icon: Icon }) => (
-                <Tile key={value} selected={income === value} onClick={() => setIncome(value)} className="flex items-center gap-4 pr-12 lg:flex-col lg:items-start lg:gap-3 lg:pr-4 lg:pt-4">
+                <Tile key={value} selected={income === value} onClick={() => setIncome(value)} className="flex items-center gap-4 pr-12 lg:flex-col lg:items-start lg:gap-4 lg:p-6 lg:pr-6">
                   <span aria-hidden className={cn("grid size-12 shrink-0 place-items-center rounded-pp-md", income === value ? "bg-pp-brand text-pp-on-brand" : "bg-pp-stage text-pp-brand-on-dark")}>
                     <Icon size={22} strokeWidth={1.75} />
                   </span>
@@ -252,20 +252,20 @@ export function OnboardingFlow() {
             </div>
 
             {/* three columns on a wide screen: wallets, banks, off the app */}
-            <div className="flex flex-col gap-6 lg:grid lg:grid-cols-3 lg:items-start lg:gap-4">
+            <div className="flex flex-col gap-6 lg:grid lg:grid-cols-3 lg:items-stretch lg:gap-6">
               {GROUPS.map(({ group, title }) => (
-                <section key={group} aria-label={title} className="space-y-3 lg:rounded-pp-xl lg:border lg:border-white/10 lg:bg-pp-hero lg:p-4">
-                  <h2 className="text-overline uppercase text-white/60">{title}</h2>
-                  <div className="flex flex-wrap gap-2 lg:flex-col lg:flex-nowrap">
+                <section key={group} aria-label={title} className="space-y-3 lg:space-y-5 lg:rounded-pp-xl lg:border lg:border-white/10 lg:bg-pp-hero lg:p-7">
+                  <h2 className="text-overline uppercase text-white/60 lg:text-label-md">{title}</h2>
+                  <div className="flex flex-wrap gap-2 lg:flex-col lg:flex-nowrap lg:gap-3">
                     {CHANNELS.filter((c) => c.group === group).map((channel) => (
-                      <Pill key={channel.name} selected={isPicked(picked, channel.name)} onClick={() => toggle(channel)}>
+                      <Pill key={channel.name} selected={isPicked(picked, channel.name)} onClick={() => toggle(channel)} className="lg:h-14 lg:px-6 lg:text-title-md">
                         {channel.label}
                       </Pill>
                     ))}
                     {picked
                       .filter((c) => isCustom(c) && c.group === group)
                       .map((channel) => (
-                        <Pill key={channel.name} selected onClick={() => toggle(channel)}>
+                        <Pill key={channel.name} selected onClick={() => toggle(channel)} className="lg:h-14 lg:px-6 lg:text-title-md">
                           {channel.label}
                         </Pill>
                       ))}
@@ -278,7 +278,7 @@ export function OnboardingFlow() {
                           setAdding(group);
                         }}
                         aria-label={`${copy.addAnother}: ${title}`}
-                        className={cn("flex h-12 items-center gap-2 rounded-full border border-dashed border-white/30 px-5 text-label-lg text-white/80", FOCUS)}>
+                        className={cn("flex h-12 items-center gap-2 rounded-full border border-dashed border-white/30 px-5 text-label-lg text-white/80 lg:h-14 lg:px-6", FOCUS)}>
                         <Plus aria-hidden size={18} strokeWidth={2} />
                         {copy.addAnother}
                       </button>
