@@ -1,6 +1,6 @@
 "use client";
 
-import { ChartNoAxesColumn, CircleCheckBig, CircleUserRound, CloudOff, House, LogOut, NotebookPen, Plus, RefreshCw, Target, WifiOff, type LucideIcon } from "lucide-react";
+import { ChartLine, ChartPie, CircleCheckBig, CircleUserRound, CloudOff, LayoutDashboard, LogOut, Plus, ReceiptText, RefreshCw, SlidersHorizontal, WifiOff, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,10 +19,10 @@ interface NavItem {
 function useNav(): NavItem[] {
   const { copy } = useApp();
   return [
-    { href: "/app", label: copy.navHome, icon: House },
-    { href: "/app/activity", label: copy.navActivity, icon: NotebookPen },
-    { href: "/app/insights", label: copy.navInsights, icon: ChartNoAxesColumn },
-    { href: "/app/budgets", label: copy.navBudgets, icon: Target },
+    { href: "/app", label: copy.navHome, icon: LayoutDashboard },
+    { href: "/app/activity", label: copy.navActivity, icon: ReceiptText },
+    { href: "/app/insights", label: copy.navInsights, icon: ChartLine },
+    { href: "/app/budgets", label: copy.navBudgets, icon: ChartPie },
   ];
 }
 
@@ -115,7 +115,7 @@ function SideRail() {
         {copy.addTitle}
       </button>
       <nav aria-label={copy.navMain} className="mt-2 flex flex-1 flex-col gap-1">
-        {[...items, { href: "/app/settings", label: copy.navSettings, icon: CircleUserRound }].map((item) => {
+        {[...items, { href: "/app/settings", label: copy.navSettings, icon: SlidersHorizontal }].map((item) => {
           const active = isActive(pathname, item.href);
           const Icon = item.icon;
           return (

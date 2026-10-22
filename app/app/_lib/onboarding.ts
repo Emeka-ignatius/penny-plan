@@ -59,3 +59,8 @@ export const channelsToCreate = (picked: Channel[], existing: { name: string }[]
 
 /** Someone who has not yet said how money comes in has not finished setting up. */
 export const needsOnboarding = (me: { incomePattern: string | null } | null | undefined): boolean => !!me && me.incomePattern === null;
+
+export type StepState = "done" | "active" | "pending";
+
+/** Where one entry of the step list stands, given the step the person is on (both counted from 1 on the screen). */
+export const stepState = (index: number, step: number): StepState => (index + 1 < step ? "done" : index + 1 === step ? "active" : "pending");

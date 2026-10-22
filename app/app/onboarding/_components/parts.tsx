@@ -43,9 +43,9 @@ export function Tile({ selected, onClick, children, className }: { selected: boo
 }
 
 /** A rounded choice the person can switch on and off (a wallet, a bank). */
-export function Pill({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: ReactNode }) {
+export function Pill({ selected, onClick, children, className }: { selected: boolean; onClick: () => void; children: ReactNode; className?: string }) {
   return (
-    <button type="button" aria-pressed={selected} onClick={onClick} className={cn("pp-motion flex h-12 items-center gap-2 rounded-full border px-5 text-label-lg transition duration-150 active:scale-95", FOCUS, selected ? "border-transparent bg-pp-brand-on-dark text-pp-hero" : "border-white/10 bg-pp-hero text-white")}>
+    <button type="button" aria-pressed={selected} onClick={onClick} className={cn("pp-motion flex h-12 items-center gap-2 rounded-full border px-5 text-label-lg transition duration-150 active:scale-95", FOCUS, selected ? "border-transparent bg-pp-brand-on-dark text-pp-hero" : "border-white/10 bg-pp-hero text-white", className)}>
       {selected && <Check aria-hidden size={18} strokeWidth={2.5} />}
       {children}
     </button>

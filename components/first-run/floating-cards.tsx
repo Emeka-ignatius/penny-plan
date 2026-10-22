@@ -15,16 +15,23 @@ function SpendCard({ label, amount, className, delay }: { label: string; amount:
  * The three cards from the design: two spends and the "safe to spend today" number, tilted and overlapping, so the page
  * shows what PennyPlan does before anyone reads a word. They settle in once and then stay still (no looping animation).
  */
-export function FloatingCards() {
+export function FloatingCards({ large }: { large?: boolean }) {
   const [bus, airtime] = copy.previewSpends;
-  return (
-    <div aria-hidden className="relative mt-6 h-[188px] select-none">
+  const stack = (
+    <div aria-hidden className={cn("relative h-[188px] select-none", !large && "mt-6")}>
       <SpendCard label={bus.label} amount={bus.amount} delay={0} className="left-0 top-7 w-[54%] -rotate-[4deg]" />
       <SpendCard label={airtime.label} amount={airtime.amount} delay={120} className="right-0 top-0 w-[52%] rotate-[3deg]" />
       <div style={{ animationDelay: "240ms" }} className="pp-motion absolute left-[14%] top-[92px] w-[64%] -rotate-[2deg] rounded-pp-xl bg-white px-5 py-4 shadow-pp-3 duration-500 animate-in fade-in slide-in-from-bottom-3 fill-mode-both">
         <p className="text-overline uppercase text-pp-brand">{copy.previewSafeLabel}</p>
         <p className="font-display text-amount-hero tabular-nums text-pp-hero">{copy.previewSafeAmount}</p>
       </div>
+    </div>
+  );
+  if (!large) return stack;
+  // Bigger, as one piece: the whole picture is drawn at its usual size and scaled up, so the tilt and overlap stay exactly as designed.
+  return (
+    <div aria-hidden className="h-[272px] w-full">
+      <div className="w-[69%] origin-top-left scale-[1.45]">{stack}</div>
     </div>
   );
 }

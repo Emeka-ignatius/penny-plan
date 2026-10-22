@@ -1,8 +1,6 @@
 "use client";
 
 import { Fingerprint, MailCheck } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,7 +8,9 @@ import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
 import { knowsPasskey, rememberPasskey } from "@/lib/passkey-known";
 import { signInCopy as copy } from "@/lib/messages/sign-in-copy";
-import { FloatingCards } from "./floating-cards";
+import { FloatingCards } from "@/components/first-run/floating-cards";
+import { SignInPanel } from "@/components/first-run/sign-in-panel";
+import { FirstRunShell, Logo } from "@/components/first-run/shell";
 
 const RESEND_SECONDS = 30;
 
@@ -96,14 +96,14 @@ export function SignInScreen({ next, notice }: { next: string; notice: "link" | 
   }
 
   return (
-    <main className="pp-app flex min-h-dvh flex-col bg-pp-stage px-4 pb-8 pt-8 text-pp-on-hero">
-      <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col">
-        <Link href="/" aria-label={copy.back} className="flex w-fit">
-          <Image width={150} height={44} src="/assets/penny-plan-trans.png" alt="PennyPlan" priority className="h-9 w-auto" />
-        </Link>
+    <FirstRunShell decor="signIn" left={<SignInPanel />}>
+    {/* a phone gets one column; from a wide screen the brand panel is on the left and this is the form beside it */}
+    <main className="flex min-h-dvh flex-col px-4 pb-8 pt-8 lg:min-h-0 lg:w-full lg:max-w-[420px] lg:px-0 lg:py-0">
+      <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col lg:max-w-none">
+        <Logo className="lg:hidden" />
 
         {sentTo ? (
-          <section aria-live="polite" className="mt-16 space-y-4">
+          <section aria-live="polite" className="mt-16 space-y-4 lg:mt-0">
             <MailCheck aria-hidden size={40} strokeWidth={1.75} className="text-pp-brand-on-dark" />
             <h1 className="font-display text-headline-lg">{copy.sentTitle}</h1>
             <p className="text-body-lg text-white/80">{copy.sentBody(sentTo)}</p>
@@ -119,8 +119,10 @@ export function SignInScreen({ next, notice }: { next: string; notice: "link" | 
             </div>
           </section>
         ) : (
-          <section className="mt-4 space-y-6">
-            <FloatingCards />
+          <section className="mt-4 space-y-6 lg:mt-0">
+            <div className="lg:hidden">
+              <FloatingCards />
+            </div>
             <div className="space-y-3">
               <h1 className="font-display text-display-lg">{copy.headline}</h1>
               <p className="text-body-lg text-white/80">{hasPasskey ? copy.lead : copy.leadNoPasskey}</p>
@@ -165,9 +167,10 @@ export function SignInScreen({ next, notice }: { next: string; notice: "link" | 
           </section>
         )}
 
-        <p className="mt-auto pt-10 text-center text-body-sm text-white/70">{copy.trust}</p>
+        <p className="mt-auto pt-10 text-center text-body-sm text-white/70 lg:hidden">{copy.trust}</p>
       </div>
     </main>
+    </FirstRunShell>
   );
 }
 
