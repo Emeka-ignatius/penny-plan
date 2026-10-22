@@ -10,7 +10,7 @@ export default function MaxWidthWrapper({
     children,
 }: IMaxWidthWrapper) {
   return (
-    <div className={cn('max-w-7xl mx-auto px-0 md:px-0', className)}>
+    <div className={cn('max-w-full mx-auto px-4  md:max-w-screen-md lg:max-w-7xl', className)}>
         {children}
     </div>
   )

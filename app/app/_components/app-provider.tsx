@@ -1,0 +1,120 @@
+"use client";
+
+import { useQueryClient } from "@tanstack/react-query";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useMe } from "@/lib/queries/me";
+import { keys } from "@/lib/query/keys";
+import { homeCopy, type HomeCopy } from "@/lib/messages/copy";
+import type { Lang } from "@/lib/messages/messages";
+import { getDb, type OutboxItem } from "@/lib/offline-sync/db";
+import { rejectedItems } from "@/lib/offline-sync/outbox";
+import { saveProfile, savedProfile, type SavedProfile } from "@/lib/offline-sync/owner";
+import type { SyncOutcome } from "@/lib/offline-sync/sync";
+import { useDiary } from "@/app/app/_lib/use-diary";
+import { needsOnboarding } from "@/app/app/_lib/onboarding";
+import type { CaptureResponse } from "../_lib/draft";
+
+type Diary = ReturnType<typeof useDiary>;
+
+interface AppState {
+  lang: Lang;
+  copy: HomeCopy;
+  name: string | null;
+  signedIn: boolean;
+  /** signed in, but has not yet finished first-run setup */
+  needsOnboarding: boolean;
+  diary: Diary;
+  rejected: OutboxItem[];
+  syncAndRefresh: () => Promise<SyncOutcome | undefined>;
+  addOpen: boolean;
+  addSeed: string;
+  /** a voice note already read by the API: the Add sheet opens straight on its card */
+  addCapture: CaptureResponse | null;
+  openAdd: (seed?: string | { capture: CaptureResponse }) => void;
+  entryId: string | null;
+  openEntry: (id: string) => void;
+  closeSheet: () => void;
+}
+
+const Ctx = createContext<AppState | null>(null);
+export const useApp = () => {
+  const value = useContext(Ctx);
+  if (!value) throw new Error("useApp must be used inside <AppProvider>");
+  return value;
+};
+
+/**
+ * Everything the signed-in screens share: who this is, their language, the diary on the phone, and which sheet is open.
+ * Sheets live in the URL (?sheet=add, ?entry=<id>) so the phone's Back button closes them instead of leaving the app.
+ */
+export function AppProvider({ children }: { children: ReactNode }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+
+  const me = useMe();
+  const queryClient = useQueryClient();
+
+  // With no signal the profile call fails, so fall back to what this phone remembers.
+  const [saved, setSaved] = useState<SavedProfile | null>(null);
+  useEffect(() => {
+    void savedProfile(getDb()).then(setSaved);
+  }, []);
+  useEffect(() => {
+    if (me.data) void saveProfile(getDb(), { id: me.data.id, name: me.data.name, lang: me.data.language === "PCM" ? "PCM" : "EN" });
+  }, [me.data]);
+
+  const lang: Lang = me.data ? (me.data.language === "PCM" ? "PCM" : "EN") : (saved?.lang ?? "EN");
+  const name = me.data ? me.data.name : (saved?.name ?? null);
+  const copy = useMemo(() => homeCopy(lang), [lang]);
+  const diary = useDiary(me.data?.id ?? saved?.ownerId ?? undefined);
+
+  const [rejected, setRejected] = useState<OutboxItem[]>([]);
+  useEffect(() => {
+    if (diary.owner === "ok") void rejectedItems(diary.db).then(setRejected);
+  }, [diary.db, diary.owner, diary.counts, diary.entries]);
+
+  const syncAndRefresh = useCallback(async () => {
+    const result = await diary.runSync();
+    // Anything computed from the person's entries (today's allowance, the week, the streak) is now out of date.
+    void queryClient.invalidateQueries({ queryKey: keys.derived });
+    return result;
+  }, [diary, queryClient]);
+
+  const addOpen = params.get("sheet") === "add";
+  const entryId = params.get("entry");
+  const [addSeed, setAddSeed] = useState("");
+  const [addCapture, setAddCapture] = useState<CaptureResponse | null>(null);
+  const pushed = useRef(false);
+
+  const go = useCallback(
+    (query: string) => {
+      pushed.current = true;
+      router.push(`${pathname}?${query}`, { scroll: false });
+    },
+    [router, pathname],
+  );
+  const openAdd = useCallback(
+    (seed: string | { capture: CaptureResponse } = "") => {
+      setAddSeed(typeof seed === "string" ? seed : "");
+      setAddCapture(typeof seed === "string" ? null : seed.capture);
+      go("sheet=add");
+    },
+    [go],
+  );
+  const openEntry = useCallback((id: string) => go(`entry=${encodeURIComponent(id)}`), [go]);
+  const closeSheet = useCallback(() => {
+    // Opened from inside the app: go Back so history stays tidy. Opened from a link or reload: just drop the query.
+    if (pushed.current) {
+      pushed.current = false;
+      router.back();
+    } else router.replace(pathname, { scroll: false });
+  }, [router, pathname]);
+
+  const value: AppState = {
+    lang, copy, name, signedIn: !!(me.data || saved?.ownerId), needsOnboarding: needsOnboarding(me.data), diary, rejected, syncAndRefresh,
+    addOpen, addSeed, addCapture, openAdd, entryId, openEntry, closeSheet,
+  };
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}

@@ -6,10 +6,42 @@ export default {
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./lib/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
   	extend: {
   		colors: {
+  			pp: {
+  				canvas: 'var(--pp-canvas)',
+  				surface: 'var(--pp-surface)',
+  				sunken: 'var(--pp-sunken)',
+  				ink: 'var(--pp-ink)',
+  				'ink-muted': 'var(--pp-ink-muted)',
+  				'ink-subtle': 'var(--pp-ink-subtle)',
+  				outline: 'var(--pp-outline)',
+  				'outline-strong': 'var(--pp-outline-strong)',
+  				navy: 'var(--pp-navy)',
+  				'on-navy': 'var(--pp-on-navy)',
+  				hero: 'var(--pp-hero)',
+  				stage: 'var(--pp-stage)',
+  				'on-hero': 'var(--pp-on-hero)',
+  				brand: 'var(--pp-brand)',
+  				'brand-hover': 'var(--pp-brand-hover)',
+  				'brand-pressed': 'var(--pp-brand-pressed)',
+  				'on-brand': 'var(--pp-on-brand)',
+  				'brand-container': 'var(--pp-brand-container)',
+  				'on-brand-container': 'var(--pp-on-brand-container)',
+  				'brand-on-dark': 'var(--pp-brand-on-dark)',
+  				income: 'var(--pp-income)',
+  				'income-container': 'var(--pp-income-container)',
+  				warning: 'var(--pp-warning)',
+  				'warning-container': 'var(--pp-warning-container)',
+  				error: 'var(--pp-error)',
+  				'error-container': 'var(--pp-error-container)',
+  				info: 'var(--pp-info)',
+  				'info-container': 'var(--pp-info-container)',
+  				scrim: 'var(--pp-scrim)'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
@@ -61,7 +93,47 @@ export default {
   				ring: 'hsl(var(--sidebar-ring))'
   			}
   		},
+  		fontFamily: {
+  			display: ['var(--font-display)', 'Inter', 'system-ui', 'sans-serif']
+  		},
+  		fontSize: {
+  			'display-lg': ['40px', { lineHeight: '1.1', letterSpacing: '-0.03em', fontWeight: '800' }],
+  			'amount-hero': ['36px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '700' }],
+  			'headline-lg': ['28px', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '700' }],
+  			'headline-md': ['22px', { lineHeight: '1.25', letterSpacing: '-0.01em', fontWeight: '700' }],
+  			'title-md': ['18px', { lineHeight: '1.3', fontWeight: '600' }],
+  			'amount-md': ['17px', { lineHeight: '1.3', fontWeight: '600' }],
+  			'body-lg': ['17px', { lineHeight: '1.5', fontWeight: '400' }],
+  			'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+  			'body-sm': ['14px', { lineHeight: '1.45', fontWeight: '400' }],
+  			'label-lg': ['16px', { lineHeight: '1.25', fontWeight: '600' }],
+  			'label-md': ['14px', { lineHeight: '1.25', fontWeight: '600' }],
+  			'label-sm': ['12px', { lineHeight: '1.2', letterSpacing: '0.02em', fontWeight: '600' }],
+  			overline: ['12px', { lineHeight: '1.2', letterSpacing: '0.08em', fontWeight: '700' }]
+  		},
+  		spacing: {
+  			touch: '48px',
+  			nav: '64px',
+  			rail: '248px'
+  		},
+  		maxWidth: {
+  			content: '1120px',
+  			reading: '680px'
+  		},
+  		boxShadow: {
+  			'pp-2': '0 2px 8px rgba(15,23,42,0.08)',
+  			'pp-3': '0 -8px 32px rgba(15,23,42,0.16)'
+  		},
+  		transitionTimingFunction: {
+  			pp: 'cubic-bezier(0.2, 0, 0, 1)'
+  		},
   		borderRadius: {
+  			'pp-sm': '8px',
+  			'pp-md': '12px',
+  			'pp-lg': '16px',
+  			'pp-xl': '24px',
+  			sheet: '28px',
+  			'sheet-lg': '40px',
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'

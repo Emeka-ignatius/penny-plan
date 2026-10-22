@@ -1,0 +1,176 @@
+"use client";
+
+import { Fingerprint, MailCheck } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { authClient } from "@/lib/auth-client";
+import { signInCopy as copy } from "@/lib/messages/sign-in-copy";
+import { FloatingCards } from "./floating-cards";
+
+const RESEND_SECONDS = 30;
+
+type Problem = keyof Pick<typeof copy, "needEmail" | "linkNotSent" | "linkTooMany" | "googleNotOpened" | "passkeyNone" | "passkeyStopped" | "linkExpired">;
+
+/** The sign-in page: Google, fingerprint or face, or a one-time link by email. Same page for new and returning people. */
+export function SignInScreen({ next, notice }: { next: string; notice: "link" | "google" | null }) {
+  const [email, setEmail] = useState("");
+  const [sentTo, setSentTo] = useState<string | null>(null);
+  const [busy, setBusy] = useState<"email" | "google" | "passkey" | null>(null);
+  const [problem, setProblem] = useState<Problem | null>(notice === "link" ? "linkExpired" : notice === "google" ? "googleNotOpened" : null);
+  const [wait, setWait] = useState(0);
+
+  const done = () => window.location.assign(next);
+  const errorPage = (why: string) => `/sign-in?error=${why}&next=${encodeURIComponent(next)}`;
+
+  // Phones that already hold a passkey for PennyPlan offer it on the email box itself (no tap needed on the button).
+  useEffect(() => {
+    if (typeof PublicKeyCredential === "undefined" || !PublicKeyCredential.isConditionalMediationAvailable) return;
+    void PublicKeyCredential.isConditionalMediationAvailable().then((available) => {
+      if (available) void authClient.signIn.passkey({ autoFill: true }).then((result) => !result?.error && done());
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (wait <= 0) return;
+    const timer = setTimeout(() => setWait((s) => s - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [wait]);
+
+  async function sendLink(address: string) {
+    setProblem(null);
+    if (!/^\S+@\S+\.\S+$/.test(address)) return setProblem("needEmail");
+    setBusy("email");
+    try {
+      const { error } = await authClient.signIn.magicLink({ email: address, callbackURL: next, errorCallbackURL: errorPage("link") });
+      if (error) return setProblem(error.status === 429 ? "linkTooMany" : "linkNotSent");
+      setSentTo(address);
+      setWait(RESEND_SECONDS);
+    } catch {
+      setProblem("linkNotSent"); // no signal: what they typed stays in the box
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function google() {
+    setProblem(null);
+    setBusy("google");
+    try {
+      const { error } = await authClient.signIn.social({ provider: "google", callbackURL: next, errorCallbackURL: errorPage("google") });
+      if (error) setProblem("googleNotOpened");
+    } catch {
+      setProblem("googleNotOpened");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function passkey() {
+    setProblem(null);
+    setBusy("passkey");
+    try {
+      const result = await authClient.signIn.passkey();
+      if (result?.error) setProblem(result.error.status === 400 || result.error.status === 404 ? "passkeyNone" : "passkeyStopped");
+      else done();
+    } catch {
+      setProblem("passkeyStopped");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  return (
+    <main className="pp-app flex min-h-dvh flex-col bg-pp-stage px-4 pb-8 pt-8 text-pp-on-hero">
+      <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col">
+        <Link href="/" aria-label={copy.back} className="flex w-fit">
+          <Image width={150} height={44} src="/assets/penny-plan-trans.png" alt="PennyPlan" priority className="h-9 w-auto" />
+        </Link>
+
+        {sentTo ? (
+          <section aria-live="polite" className="mt-16 space-y-4">
+            <MailCheck aria-hidden size={40} strokeWidth={1.75} className="text-pp-brand-on-dark" />
+            <h1 className="font-display text-headline-lg">{copy.sentTitle}</h1>
+            <p className="text-body-lg text-white/80">{copy.sentBody(sentTo)}</p>
+            <p className="text-body-sm text-white/70">{copy.sentTip}</p>
+            {problem && <Problem text={copy[problem]} />}
+            <div className="grid gap-2 pt-2">
+              <Button size="app" block variant="secondary" disabled={wait > 0} loading={busy === "email"} onClick={() => void sendLink(sentTo)}>
+                {wait > 0 ? copy.sendAgainIn(wait) : copy.sendAgain}
+              </Button>
+              <Button size="app" block variant="ghost" className="text-pp-on-hero hover:bg-white/10" onClick={() => { setSentTo(null); setProblem(null); }}>
+                {copy.useAnotherEmail}
+              </Button>
+            </div>
+          </section>
+        ) : (
+          <section className="mt-4 space-y-6">
+            <FloatingCards />
+            <div className="space-y-3">
+              <h1 className="font-display text-display-lg">{copy.headline}</h1>
+              <p className="text-body-lg text-white/80">{copy.lead}</p>
+            </div>
+
+            <div className="grid gap-3">
+              <Button size="app" block variant="outline" loading={busy === "google"} onClick={() => void google()} className="border-white/10 bg-pp-hero text-pp-on-hero hover:bg-white/10">
+                <GoogleMark />
+                {copy.google}
+              </Button>
+              <Button size="app" block variant="outline" loading={busy === "passkey"} onClick={() => void passkey()} className="border-white/10 bg-pp-hero text-pp-on-hero hover:bg-white/10">
+                <Fingerprint aria-hidden strokeWidth={1.75} />
+                {copy.passkey}
+              </Button>
+            </div>
+
+            <div className="flex items-center gap-3 text-body-sm text-white/70" aria-hidden>
+              <span className="h-px flex-1 bg-white/15" />
+              {copy.or}
+              <span className="h-px flex-1 bg-white/15" />
+            </div>
+
+            <form
+              noValidate
+              onSubmit={(e: FormEvent) => {
+                e.preventDefault();
+                void sendLink(email.trim());
+              }}
+              className="space-y-3"
+            >
+              <Label htmlFor="email" className="text-label-md">
+                {copy.emailLabel}
+              </Label>
+              <Input id="email" name="email" type="email" inputMode="email" autoComplete="username webauthn" placeholder={copy.emailPlaceholder} value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={problem === "needEmail"} className="h-[52px] rounded-pp-md border-white/10 bg-pp-hero px-4 text-body-lg text-pp-on-hero placeholder:text-white/50 focus-visible:ring-pp-brand-on-dark" />
+              {problem && <Problem text={copy[problem]} />}
+              <Button size="app" block type="submit" loading={busy === "email"}>
+                {busy === "email" ? copy.sending : copy.sendLink}
+              </Button>
+            </form>
+          </section>
+        )}
+
+        <p className="mt-auto pt-10 text-center text-body-sm text-white/70">{copy.trust}</p>
+      </div>
+    </main>
+  );
+}
+
+function Problem({ text }: { text: string }) {
+  return (
+    <p role="status" className="rounded-pp-md bg-pp-warning-container p-3 text-body-sm text-pp-ink">
+      {text}
+    </p>
+  );
+}
+
+/** Google's "G", drawn here so the page loads nothing from another site. */
+function GoogleMark() {
+  return (
+    <svg aria-hidden width="20" height="20" viewBox="0 0 24 24">
+      <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.4-1.66 4.1-5.5 4.1-3.3 0-6-2.74-6-6.1s2.7-6.1 6-6.1c1.88 0 3.14.8 3.86 1.5l2.64-2.54C16.8 3.5 14.64 2.5 12 2.5 6.76 2.5 2.5 6.76 2.5 12S6.76 21.5 12 21.5c5.5 0 9.14-3.86 9.14-9.3 0-.62-.06-1.1-.16-1.6H12z" />
+    </svg>
+  );
+}

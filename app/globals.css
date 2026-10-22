@@ -1,7 +1,6 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
- 
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -97,6 +96,16 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Headlines and the big money figures use the display face; body text stays in Inter. */
+  h1,
+  h2,
+  h3,
+  .text-display-lg,
+  .text-amount-hero,
+  .text-headline-lg,
+  .text-headline-md {
+    font-family: var(--font-display), Inter, system-ui, sans-serif;
+  }
 }
 
 .animate-in {
@@ -114,3 +123,138 @@
   }
 }
 
+/*
+ * PennyPlan design tokens. Source of truth: DESIGN.md. Never hard-code these values in components; use the
+ * Tailwind names (bg-pp-surface, text-pp-ink-muted, ...). Dark values for the tokens DESIGN.md does not spell out
+ * (marked "derived") are proposals awaiting review in DESIGN.md.
+ */
+@layer base {
+  :root {
+    --pp-canvas: #F8FAFC;
+    --pp-surface: #FFFFFF;
+    --pp-sunken: #F1F5F9;
+    --pp-ink: #0F172A;
+    --pp-ink-muted: #475569;
+    --pp-ink-subtle: #64748B;
+    --pp-outline: #E2E8F0;
+    --pp-outline-strong: #CBD5E1;
+    --pp-navy: #0F172A;
+    --pp-on-navy: #FFFFFF;
+    --pp-hero: #1A2B3D;
+    --pp-on-hero: #FFFFFF;
+    --pp-stage: #111C2E; /* the deep, cool backdrop of the first-run screens (sign-in, setup); --pp-hero sits on it for inputs and cards */
+    --pp-brand: #C2410C;
+    --pp-brand-hover: #9A3412;
+    --pp-brand-pressed: #7C2D12;
+    --pp-on-brand: #FFFFFF;
+    --pp-brand-container: #FFEDD5;
+    --pp-on-brand-container: #7C2D12;
+    --pp-brand-on-dark: #FDBA74;
+    --pp-income: #15803D;
+    --pp-income-container: #DCFCE7;
+    --pp-warning: #B45309;
+    --pp-warning-container: #FEF3C7;
+    --pp-error: #B91C1C;
+    --pp-error-container: #FEE2E2;
+    --pp-info: #1D4ED8;
+    --pp-info-container: #DBEAFE;
+    --pp-scrim: #0F172A99;
+    --pp-cat-food: #C2410C;
+    --pp-cat-transport: #1D4ED8;
+    --pp-cat-airtime: #7C3AED;
+    --pp-cat-given: #BE185D;
+    --pp-cat-bills: #0F766E;
+    --pp-cat-ajo: #B45309;
+    --pp-cat-shopping: #4338CA;
+    --pp-cat-charges: #475569;
+  }
+
+  .dark {
+    --pp-canvas: #0B1220;
+    --pp-surface: #111C2E;
+    --pp-sunken: #070D18;
+    --pp-ink: #F1F5F9;
+    --pp-ink-muted: #94A3B8;
+    --pp-ink-subtle: #94A3B8;
+    --pp-outline: #1E2A3D;
+    --pp-outline-strong: #1E2A3D;
+    --pp-navy: #1A2B3D; /* derived: navy buttons lift to the hero blue so they stay visible on dark */
+    --pp-on-navy: #F1F5F9;
+    --pp-brand: #FB923C;
+    --pp-brand-hover: #FDBA74;
+    --pp-brand-pressed: #FB923C;
+    --pp-on-brand: #0F172A;
+    --pp-brand-container: #7C2D12; /* derived */
+    --pp-on-brand-container: #FFEDD5; /* derived */
+    --pp-income: #4ADE80; /* derived: #15803D fails contrast on dark */
+    --pp-income-container: #052E16; /* derived */
+    --pp-warning: #FBBF24; /* derived */
+    --pp-warning-container: #422006; /* derived */
+    --pp-error: #F87171; /* derived */
+    --pp-error-container: #450A0A; /* derived */
+    --pp-info: #60A5FA; /* derived */
+    --pp-info-container: #172554; /* derived */
+  }
+
+  /* Money and numbers: tabular figures so amounts line up (DESIGN.md, Typography). */
+  .pp-num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pp-motion { animation: none !important; transition: none !important; }
+  }
+}
+
+/*
+ * shadcn/ui themed by the PennyPlan tokens. Inside the signed-in app (.pp-app) every shadcn component (Button, Sheet,
+ * Drawer, Card, Input...) takes its colours from DESIGN.md automatically. The values below are the HSL form of the
+ * --pp-* tokens named in each comment; lib/theme/tokens.test.ts fails if they drift apart.
+ */
+@layer base {
+  .pp-app {
+    --radius: 0.75rem;
+    --background: 210 40% 98%; /* pp-canvas */
+    --foreground: 222.2 47.4% 11.2%; /* pp-ink */
+    --card: 0 0% 100%; /* pp-surface */
+    --card-foreground: 222.2 47.4% 11.2%; /* pp-ink */
+    --popover: 0 0% 100%; /* pp-surface */
+    --popover-foreground: 222.2 47.4% 11.2%; /* pp-ink */
+    --primary: 17.5 88.3% 40.4%; /* pp-brand */
+    --primary-foreground: 0 0% 100%; /* pp-on-brand */
+    --secondary: 222.2 47.4% 11.2%; /* pp-navy */
+    --secondary-foreground: 0 0% 100%; /* pp-on-navy */
+    --muted: 210 40% 96.1%; /* pp-sunken */
+    --muted-foreground: 215.3 19.3% 34.5%; /* pp-ink-muted */
+    --accent: 210 40% 96.1%; /* pp-sunken */
+    --accent-foreground: 222.2 47.4% 11.2%; /* pp-ink */
+    --destructive: 0 73.7% 41.8%; /* pp-error */
+    --destructive-foreground: 0 0% 100%; /* pp-on-brand */
+    --border: 214.3 31.8% 91.4%; /* pp-outline */
+    --input: 212.7 26.8% 83.9%; /* pp-outline-strong */
+    --ring: 17.5 88.3% 40.4%; /* pp-brand */
+  }
+  .dark .pp-app,
+  .dark.pp-app {
+--background: 220 48.8% 8.4%; /* pp-canvas */
+    --foreground: 210 40% 96.1%; /* pp-ink */
+    --card: 217.2 46% 12.4%; /* pp-surface */
+    --card-foreground: 210 40% 96.1%; /* pp-ink */
+    --popover: 217.2 46% 12.4%; /* pp-surface */
+    --popover-foreground: 210 40% 96.1%; /* pp-ink */
+    --primary: 27 96% 61%; /* pp-brand */
+    --primary-foreground: 222.2 47.4% 11.2%; /* pp-on-brand */
+    --secondary: 210.9 40.2% 17.1%; /* pp-navy */
+    --secondary-foreground: 210 40% 96.1%; /* pp-on-navy */
+    --muted: 218.8 54.8% 6.1%; /* pp-sunken */
+    --muted-foreground: 215 20.2% 65.1%; /* pp-ink-muted */
+    --accent: 218.8 54.8% 6.1%; /* pp-sunken */
+    --accent-foreground: 210 40% 96.1%; /* pp-ink */
+    --destructive: 0 90.6% 70.8%; /* pp-error */
+    --destructive-foreground: 222.2 47.4% 11.2%; /* pp-on-brand */
+    --border: 216.8 34.1% 17.8%; /* pp-outline */
+    --input: 216.8 34.1% 17.8%; /* pp-outline-strong */
+    --ring: 27 96% 61%; /* pp-brand */
+  }
+}

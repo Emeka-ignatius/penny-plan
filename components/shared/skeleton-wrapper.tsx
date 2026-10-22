@@ -1,5 +1,5 @@
 import React from 'react'
-import { Skeleton } from '../ui/skeleton';
+import { Skeleton } from '@/components/ui/skeleton';
 
 
 interface IWithSkeletonProps {
@@ -14,7 +14,7 @@ export default function SkeletonWrapper({
 }: IWithSkeletonProps ) {
     if(isLoading)
     {
-  return <Skeleton className='h-full w-full'/>
+  return <Skeleton className='h-10 w-full'/>
   }
   return<>{children}</>
 }
