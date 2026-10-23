@@ -1,20 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+PennyPlan web app (PWA), part of the v2 rebuild. See `CLAUDE.md` for how this repo relates to the API, and the git tag `v1-final` for the old v1 code.
+
+Originally bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
 
-First, run the development server.
+This project uses **pnpm**. The version is pinned in `package.json` via the
+`packageManager` field, so pnpm will use the right version automatically.
+
+If you don't have pnpm yet:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install -g pnpm
+# or, with Corepack (bundled with Node)
+corepack enable pnpm
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Install dependencies and start the dev server:
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Open [http://localhost:3987](http://localhost:3987) with your browser to see the result.
+
+> Note: `pnpm` blocks dependency build scripts by default. The packages that need
+> theirs (Prisma, sharp, esbuild, tesseract.js, unrs-resolver) are allowlisted in
+> `pnpm-workspace.yaml` under `onlyBuiltDependencies`. If you add a dependency with a
+> postinstall step, run `pnpm approve-builds` and commit the updated allowlist.
+
+### Scheduled scripts
+
+The notification and maintenance jobs in `scripts/` run on GitHub Actions
+(`.github/workflows/schedule.yml`) and can be run locally too:
+
+```bash
+pnpm run send-push-notifications
+pnpm run notify-fast-spending
+pnpm run check-completed-budgets
+```
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

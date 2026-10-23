@@ -1,0 +1,110 @@
+"use client";
+
+import { useEffect, useState, type FormEvent } from "react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { ResponsiveSheet } from "@/components/shared/responsive-sheet";
+import { useApp } from "@/app/app/_components/app-provider";
+import { useCategories } from "@/lib/queries/categories";
+import type { LocalEntry } from "@/lib/offline-sync/db";
+import { editEntry } from "@/lib/offline-sync/outbox";
+import { parseNairaInput } from "@/lib/money";
+import { CategoryGrid } from "./category-grid";
+import { AmountField, CategoryChip, NoteField, TypeToggle } from "./entry-fields";
+import { useRemoveEntry } from "./use-remove-entry";
+
+type Step = "edit" | "category";
+
+/** `?entry=<id>`: change or delete one entry. A delete can be undone for ten seconds. */
+export function EntrySheet() {
+  const { copy, diary, entryId, closeSheet, syncAndRefresh } = useApp();
+  const removeWithUndo = useRemoveEntry();
+  const { list, nameOf } = useCategories();
+  const [entry, setEntry] = useState<LocalEntry | null>(null);
+  const [step, setStep] = useState<Step>("edit");
+  const [amountText, setAmountText] = useState("");
+  const [type, setType] = useState<"EXPENSE" | "INCOME">("EXPENSE");
+  const [categoryId, setCategoryId] = useState<string | null>(null);
+  const [note, setNote] = useState("");
+  const [amountProblem, setAmountProblem] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    setStep("edit");
+    setAmountProblem(null);
+    if (!entryId) return setEntry(null);
+    void diary.db.entries.get(entryId).then((e) => {
+      if (!e || e.deleted) return setEntry(null);
+      setEntry(e);
+      setAmountText(String(e.amountKobo / 100));
+      setType(e.type);
+      setCategoryId(e.categoryId);
+      setNote(e.note ?? "");
+    });
+  }, [entryId, diary.db]);
+
+  const changeType = (t: "EXPENSE" | "INCOME") => {
+    setType(t);
+    // A category belongs to one kind of entry; keep it only if it still fits.
+    if (list.find((c) => c.id === categoryId)?.kind !== t) setCategoryId(null);
+  };
+
+  async function save(e: FormEvent) {
+    e.preventDefault();
+    if (!entry || saving) return;
+    const parsed = parseNairaInput(amountText);
+    if (!parsed.ok) return setAmountProblem({ empty: copy.noAmount, unreadable: copy.amountUnreadable, zero: copy.amountZero, "too-big": copy.amountTooBig }[parsed.reason]);
+    setSaving(true);
+    try {
+      await editEntry(diary.db, entry.id, { type, amountKobo: parsed.kobo, categoryId, note });
+      toast(copy.savedOnPhone, { duration: 4000 });
+      closeSheet();
+      await diary.refresh();
+      void syncAndRefresh();
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function remove() {
+    if (!entry) return;
+    closeSheet();
+    await removeWithUndo(entry.id);
+  }
+
+  return (
+    <ResponsiveSheet open={!!entryId && !!entry} onClose={closeSheet} title={step === "category" ? copy.chooseCategory : copy.editTitle}>
+      {entry && step === "edit" && (
+        <form onSubmit={save} className="space-y-4 pt-2">
+          <TypeToggle value={type} onChange={changeType} />
+          <AmountField value={amountText} onChange={setAmountText} problem={amountProblem} />
+          <CategoryChip categoryId={categoryId} name={nameOf(categoryId)} type={type} onClick={() => setStep("category")} />
+          <NoteField value={note} onChange={setNote} />
+          <div className="grid gap-2">
+            <Button size="app" type="submit" block loading={saving}>
+              {saving ? copy.saving : copy.save}
+            </Button>
+            <Button size="app" type="button" variant="ghost" block onClick={() => void remove()} disabled={saving}>
+              {copy.delete}
+            </Button>
+          </div>
+        </form>
+      )}
+      {entry && step === "category" && (
+        <div className="space-y-3 pt-2">
+          <CategoryGrid
+            type={type}
+            selectedId={categoryId}
+            onPick={(id) => {
+              setCategoryId(id);
+              setStep("edit");
+            }}
+          />
+          <Button size="app" type="button" variant="ghost" block onClick={() => setStep("edit")}>
+            {copy.back}
+          </Button>
+        </div>
+      )}
+    </ResponsiveSheet>
+  );
+}
