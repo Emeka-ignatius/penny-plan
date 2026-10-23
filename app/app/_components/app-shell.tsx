@@ -86,11 +86,11 @@ function BottomNav() {
     );
   };
   return (
-    <nav aria-label={copy.navMain} className="fixed inset-x-0 bottom-0 z-30 flex h-[calc(theme(spacing.nav)+env(safe-area-inset-bottom))] items-stretch border-t border-pp-outline bg-pp-surface pb-[env(safe-area-inset-bottom)] shadow-pp-2 lg:hidden">
+    <nav data-tour="nav" aria-label={copy.navMain} className="fixed inset-x-0 bottom-0 z-30 flex h-[calc(theme(spacing.nav)+env(safe-area-inset-bottom))] items-stretch border-t border-pp-outline bg-pp-surface pb-[env(safe-area-inset-bottom)] shadow-pp-2 lg:hidden">
       {link(home)}
       {link(activity)}
       <div className="relative flex flex-1 items-start justify-center">
-        <button type="button" onClick={() => openAdd()} aria-label={copy.addTitle} className="pp-motion -mt-3 flex h-[60px] w-[60px] flex-col items-center justify-center rounded-full bg-pp-brand text-pp-on-brand shadow-pp-2 transition duration-150 ease-pp hover:bg-pp-brand-hover active:scale-95 active:bg-pp-brand-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand focus-visible:ring-offset-2 focus-visible:ring-offset-pp-surface">
+        <button type="button" data-tour="add" onClick={() => openAdd()} aria-label={copy.addTitle} className="pp-motion -mt-3 flex h-[60px] w-[60px] flex-col items-center justify-center rounded-full bg-pp-brand text-pp-on-brand shadow-pp-2 transition duration-150 ease-pp hover:bg-pp-brand-hover active:scale-95 active:bg-pp-brand-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand focus-visible:ring-offset-2 focus-visible:ring-offset-pp-surface">
           <Plus aria-hidden size={28} strokeWidth={2} />
         </button>
         <span className="pointer-events-none absolute bottom-2 text-label-sm text-pp-ink-muted">{copy.navAdd}</span>
@@ -110,11 +110,11 @@ function SideRail() {
       <Link href="/app" className="mb-2 flex items-center px-2 py-3" aria-label="PennyPlan">
         <Image width={120} height={120} src="/assets/penny-plan-trans.png" alt="" className="h-8 w-auto brightness-0 invert" />
       </Link>
-      <button type="button" onClick={() => openAdd()} className={cn(buttonVariants({ size: "app", block: true }), "bg-pp-brand text-pp-on-brand")}>
+      <button type="button" data-tour="add" onClick={() => openAdd()} className={cn(buttonVariants({ size: "app", block: true }), "bg-pp-brand text-pp-on-brand")}>
         <Plus aria-hidden size={22} strokeWidth={2} />
         {copy.addTitle}
       </button>
-      <nav aria-label={copy.navMain} className="mt-2 flex flex-1 flex-col gap-1">
+      <nav data-tour="nav" aria-label={copy.navMain} className="mt-2 flex flex-1 flex-col gap-1">
         {[...items, { href: "/app/settings", label: copy.navSettings, icon: SlidersHorizontal }].map((item) => {
           const active = isActive(pathname, item.href);
           const Icon = item.icon;

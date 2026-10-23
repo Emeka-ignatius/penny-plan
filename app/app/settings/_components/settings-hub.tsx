@@ -1,6 +1,6 @@
 "use client";
 
-import { BellRing, CircleUserRound, Fingerprint, Info, LogOut, MessageCircle, Shapes, ShieldCheck, SunMoon, TabletSmartphone, Wallet } from "lucide-react";
+import { BellRing, CircleUserRound, Compass, Fingerprint, Info, LogOut, MessageCircle, Shapes, ShieldCheck, SunMoon, TabletSmartphone, Wallet } from "lucide-react";
 import { useTheme } from "next-themes";
 import { SegmentedControl } from "@/components/segmented-control";
 import { buttonVariants } from "@/components/ui/button";
@@ -12,9 +12,12 @@ import { useNotificationPrefs } from "@/lib/queries/notifications";
 import { useWhatsAppLink } from "@/lib/queries/whatsapp";
 import { cn } from "@/lib/utils";
 import { passkeyCopy } from "@/lib/messages/passkey-copy";
+import { tourCopy } from "@/lib/messages/tour-copy";
+import { toast } from "sonner";
+import { useRestartTours } from "../../_lib/use-restart-tours";
 import { useApp } from "../../_components/app-provider";
 import { initials } from "../_lib/settings";
-import { LinkRow, Section, useSettingsCopy } from "./parts";
+import { ActionRow, LinkRow, Section, useSettingsCopy } from "./parts";
 
 type Theme = "system" | "light" | "dark";
 
@@ -30,6 +33,7 @@ export function SettingsHub() {
   const prefs = useNotificationPrefs();
   const whatsapp = useWhatsAppLink();
   const { theme, setTheme } = useTheme();
+  const tours = useRestartTours();
 
   const name = me.data?.name ?? savedName;
   const contact = me.data?.email ?? me.data?.phone ?? null;
@@ -80,6 +84,18 @@ export function SettingsHub() {
           <SegmentedControl label={t.appearanceTitle} value={(theme as Theme) ?? "system"} onChange={(v: Theme) => setTheme(v)} className="w-full [&>*]:flex-1" options={[["system", t.themeSystem], ["light", t.themeLight], ["dark", t.themeDark]]} />
         </div>
         <LinkRow href="/app/settings/phone" icon={TabletSmartphone} title={t.rowPhone} hint={t.rowPhoneHint} />
+        <ActionRow
+          icon={Compass}
+          title={tourCopy.replayTitle}
+          hint={tourCopy.replayHint}
+          busy={tours.busy}
+          onClick={() =>
+            void tours.restart().then(
+              () => toast(tourCopy.replayDone, { duration: 2500 }),
+              () => toast(tourCopy.replayFailed),
+            )
+          }
+        />
         <LinkRow href="/app/settings/privacy" icon={ShieldCheck} title={t.rowPrivacy} hint={t.rowPrivacyHint} />
       </Section>
 

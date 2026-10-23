@@ -26,7 +26,7 @@ export interface paths {
         head?: never;
         /**
          * Update my profile
-         * @description Only name, language, incomePattern and timezone can be changed. Any other field (role, email, id) is rejected.
+         * @description Only name, bankNames, toursSeen, language, incomePattern and timezone can be changed. Any other field (role, email, id) is rejected.
          */
         patch: operations["UsersController_update"];
         trace?: never;
@@ -703,6 +703,8 @@ export interface components {
             name: string | null;
             /** @description Names on the person's bank accounts, used to recognise them on transfer receipts */
             bankNames: string[];
+            /** @description The first-visit guided tours this person has finished or skipped, so each shows once per person */
+            toursSeen: string[];
             image: string | null;
             /** @enum {string} */
             role: "USER" | "ORG_ADMIN" | "ADMIN";
@@ -718,6 +720,8 @@ export interface components {
         UpdateMeRequest: {
             name?: string;
             bankNames?: string[];
+            /** @description Replaces the list of guided tours already seen */
+            toursSeen?: string[];
             /** @enum {string} */
             language?: "EN" | "PCM" | "YO" | "IG" | "HA";
             /** @enum {string} */

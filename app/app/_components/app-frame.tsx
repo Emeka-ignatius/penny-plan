@@ -7,6 +7,7 @@ import { AppShell } from "@/app/app/_components/app-shell";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
 import { SyncBanner } from "@/app/app/_components/sync-banner";
+import { TourHost } from "@/app/app/_components/tour/tour-host";
 import { AddEntrySheet } from "@/app/app/_components/entries/add-entry-sheet";
 import { EntrySheet } from "@/app/app/_components/entries/entry-sheet";
 import { useApp } from "./app-provider";
@@ -77,6 +78,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
       <AppShell banner={<SyncBanner />}>{children}</AppShell>
       <AddEntrySheet />
       <EntrySheet />
+      <TourHost />
       <Toaster
         position="bottom-center"
         visibleToasts={1}
