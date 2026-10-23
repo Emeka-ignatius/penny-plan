@@ -18,8 +18,8 @@ describe("can this phone show notifications", () => {
     expect(pushSupport({ ...ok, hasServiceWorker: false })).toBe("unsupported");
   });
 
-  it("says unavailable (not the person's fault) when this copy has no key or no helper running", () => {
-    expect(pushSupport({ ...ok, hasKey: false })).toBe("unavailable");
+  it("says not-configured when this copy was built with no push key, and unavailable when the helper is not running (neither is the person's fault)", () => {
+    expect(pushSupport({ ...ok, hasKey: false })).toBe("not-configured");
     expect(pushSupport({ ...ok, workerRegistered: false })).toBe("unavailable");
   });
 });
