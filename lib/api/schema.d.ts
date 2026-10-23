@@ -553,6 +553,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/notifications/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send myself a test notification
+         * @description Sends one test push to each of the signed-in person's phones and one test email, right now, and says for each whether it worked. For checking a setup; it never counts as a reminder.
+         */
+        post: operations["NotificationTestController_send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/consents": {
         parameters: {
             query?: never;
@@ -1346,6 +1366,17 @@ export interface components {
         };
         PushUnsubscribeRequest: {
             endpoint: string;
+        };
+        NotificationTestResponse: {
+            /**
+             * @description sent: it was handed to the phone. no_phone: no phone has notifications switched on. not_set_up: push is not switched on at our end. gone: the phone has forgotten us. failed: the push service did not accept it.
+             * @enum {string}
+             */
+            push: "sent" | "no_phone" | "not_set_up" | "gone" | "failed";
+            /** @enum {string} */
+            email: "sent" | "no_email" | "not_set_up" | "failed";
+            /** @description How many phones have notifications switched on */
+            phones: number;
         };
         ConsentResponse: {
             /** @enum {string} */
@@ -2976,6 +3007,34 @@ export interface operations {
             };
             /** @description Missing, invalid or expired token */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    NotificationTestController_send: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationTestResponse"];
+                };
+            };
+            /** @description A test was sent a moment ago */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

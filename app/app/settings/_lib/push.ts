@@ -9,7 +9,9 @@ export type PushSupport =
   | "install-first"
   /** this browser cannot do it at all */
   | "unsupported"
-  /** this copy of the app has no push key, or its offline helper is not running (a development copy) */
+  /** this copy of the app was built with no push key: a setup problem on our side, not something to do on the phone */
+  | "not-configured"
+  /** the offline helper is not running (a development copy) */
   | "unavailable";
 
 export interface Facts {
@@ -28,7 +30,8 @@ export function pushSupport(f: Facts): PushSupport {
   // iPhones: the browser tab has no push at all until the app is added to the home screen, so say that, not "unsupported".
   if (f.isIOS && !f.standalone) return "install-first";
   if (!f.hasServiceWorker || !f.hasPushManager || !f.hasNotification) return "unsupported";
-  if (!f.hasKey || !f.workerRegistered) return "unavailable";
+  if (!f.hasKey) return "not-configured";
+  if (!f.workerRegistered) return "unavailable";
   return "ready";
 }
 
