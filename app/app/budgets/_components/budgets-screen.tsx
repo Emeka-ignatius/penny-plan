@@ -83,7 +83,7 @@ export function BudgetsScreen() {
   }
 
   const add = (
-    <Button type="button" size="app" className="shrink-0 gap-2" onClick={() => sheet.open("new")}>
+    <Button type="button" size="app" data-tour="budgets-add" className="shrink-0 gap-2" onClick={() => sheet.open("new")}>
       <Plus aria-hidden strokeWidth={2} />
       {copy.budgetAdd}
     </Button>
@@ -108,7 +108,7 @@ export function BudgetsScreen() {
       ) : budgets.isError ? (
         <Problem error={budgets.error} lang={lang} onRetry={() => void budgets.refetch()} retrying={budgets.isFetching} />
       ) : all.length === 0 ? (
-        <div className="space-y-3 rounded-pp-lg border border-dashed border-pp-outline-strong p-6 text-center">
+        <div data-tour="budgets-main" className="space-y-3 rounded-pp-lg border border-dashed border-pp-outline-strong p-6 text-center">
           <p className="text-title-md">{copy.budgetsEmptyTitle}</p>
           <p className="text-body-md text-pp-ink-muted">{copy.budgetsEmptyBody}</p>
           <p className="text-body-sm text-pp-ink-muted">{copy.budgetNoSalary}</p>
@@ -119,9 +119,11 @@ export function BudgetsScreen() {
           <SegmentedControl label="Period" value={period} onChange={(p: BudgetPeriod) => { setChosen(p); setFilter("ALL"); }} options={[["WEEK", copy.periodWeek], ["MONTH", copy.periodMonth]]} />
 
           {overall[0] ? (
-            <BudgetSummary budget={overall[0]} onAdjust={sheet.open} onQuickRaise={(b, amount) => void quickRaise(b, amount)} busy={quickBusy} />
+            <div data-tour="budgets-main">
+              <BudgetSummary budget={overall[0]} onAdjust={sheet.open} onQuickRaise={(b, amount) => void quickRaise(b, amount)} busy={quickBusy} />
+            </div>
           ) : (
-            <div className="space-y-2 rounded-pp-lg border border-dashed border-pp-outline-strong p-5">
+            <div data-tour="budgets-main" className="space-y-2 rounded-pp-lg border border-dashed border-pp-outline-strong p-5">
               <p className="text-title-md">{copy.budgetSetOverall(period)}</p>
               <p className="text-body-md text-pp-ink-muted">{copy.budgetSetOverallBody}</p>
               <Button type="button" size="app" variant="tonal" onClick={() => sheet.open("new")}>

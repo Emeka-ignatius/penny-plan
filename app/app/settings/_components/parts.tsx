@@ -59,6 +59,21 @@ export function LinkRow({ href, icon: Icon, title, hint }: { href: string; icon:
   );
 }
 
+/** A row that does something right here instead of opening another page: icon, title and a line of what it does. */
+export function ActionRow({ icon: Icon, title, hint, onClick, busy }: { icon: LucideIcon; title: string; hint?: string; onClick: () => void; busy?: boolean }) {
+  return (
+    <button type="button" onClick={onClick} disabled={busy} aria-busy={busy || undefined} className="flex min-h-[64px] w-full items-center gap-3 px-4 py-3 text-left hover:bg-pp-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-pp-brand disabled:opacity-60">
+      <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-pp-md bg-pp-sunken text-pp-ink-muted">
+        <Icon size={22} strokeWidth={1.75} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-body-md font-semibold">{title}</span>
+        {hint && <span className="block truncate text-body-sm text-pp-ink-muted">{hint}</span>}
+      </span>
+    </button>
+  );
+}
+
 /** A row with an on/off switch. The whole row is the tap target, and a note can say why it cannot be changed. */
 export function SwitchRow({ id, title, hint, checked, onChange, disabled, note }: { id: string; title: string; hint?: string; checked: boolean; onChange: (on: boolean) => void; disabled?: boolean; note?: string }) {
   return (

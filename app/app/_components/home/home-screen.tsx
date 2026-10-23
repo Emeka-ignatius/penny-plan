@@ -29,15 +29,17 @@ export function HomeScreen() {
       <h1 className="text-headline-lg">{copy.hello(name)}</h1>
 
       {/* Wide screens: the Penny Bar is pinned across the top. On a phone it sits under the hero card, in thumb reach. */}
-      <div className="hidden lg:block">
+      <div className="hidden lg:block" data-tour="penny-bar">
         <PennyBar />
       </div>
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-6">
         <div className="space-y-5">
-          <SafeToSpendCard />
+          <div data-tour="safe-to-spend">
+            <SafeToSpendCard />
+          </div>
           <PasskeyPrompt />
-          <div className="lg:hidden">
+          <div className="lg:hidden" data-tour="penny-bar">
             <PennyBar />
           </div>
           <QuickLogs />

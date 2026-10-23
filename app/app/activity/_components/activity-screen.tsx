@@ -154,6 +154,7 @@ export function ActivityScreen() {
         <Button
           type="button"
           variant="outline"
+          data-tour="activity-export"
           className="h-11 shrink-0 gap-2"
           loading={exporting}
           onClick={() => void exportCsv()}>
@@ -162,7 +163,7 @@ export function ActivityScreen() {
         </Button>
       </div>
 
-      <Card className="space-y-4 rounded-pp-lg p-4 shadow-none">
+      <Card data-tour="activity-filters" className="space-y-4 rounded-pp-lg p-4 shadow-none">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <div className="relative min-w-0 flex-1">
             <Label htmlFor="activity-search" className="sr-only">
