@@ -10,6 +10,7 @@ import { SyncBanner } from "@/app/app/_components/sync-banner";
 import { TourHost } from "@/app/app/_components/tour/tour-host";
 import { AddEntrySheet } from "@/app/app/_components/entries/add-entry-sheet";
 import { EntrySheet } from "@/app/app/_components/entries/entry-sheet";
+import { AppPrimers } from "@/app/app/_components/primer/app-primers";
 import { useApp } from "./app-provider";
 
 /** The frame around every signed-in screen, plus the sheets that can open over any of them. */
@@ -79,6 +80,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
       <AddEntrySheet />
       <EntrySheet />
       <TourHost />
+      <AppPrimers />
       <Toaster
         position="bottom-center"
         visibleToasts={1}

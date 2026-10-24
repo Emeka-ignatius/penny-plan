@@ -85,6 +85,8 @@ self.addEventListener("push", (event) => {
       icon: "/android-chrome-192x192.png",
       badge: "/favicon-32x32.png",
       tag: typeof message.tag === "string" ? message.tag : "pennyplan",
+      renotify: true, // a newer notice of the same kind replaces the old one and alerts again
+      vibrate: [120, 60, 120], // a short buzz: phones that allow "pop on screen" use it to show the notice at the top
       data: { url: safeAppPath(message.url) },
     }),
   );

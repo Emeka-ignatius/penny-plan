@@ -35,6 +35,9 @@ interface AppState {
   entryId: string | null;
   openEntry: (id: string) => void;
   closeSheet: () => void;
+  /** a full-screen ask is open: the guided tours wait. Call it from an effect; the returned function lets go. */
+  overlayOpen: boolean;
+  holdOverlay: () => () => void;
 }
 
 const Ctx = createContext<AppState | null>(null);
@@ -112,9 +115,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     } else router.replace(pathname, { scroll: false });
   }, [router, pathname]);
 
+  const [overlays, setOverlays] = useState(0);
+  const holdOverlay = useCallback(() => {
+    setOverlays((n) => n + 1);
+    return () => setOverlays((n) => n - 1);
+  }, []);
+
   const value: AppState = {
     lang, copy, name, signedIn: !!(me.data || saved?.ownerId), needsOnboarding: needsOnboarding(me.data), diary, rejected, syncAndRefresh,
-    addOpen, addSeed, addCapture, openAdd, entryId, openEntry, closeSheet,
+    addOpen, addSeed, addCapture, openAdd, entryId, openEntry, closeSheet, overlayOpen: overlays > 0, holdOverlay,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
