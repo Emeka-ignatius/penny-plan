@@ -164,6 +164,11 @@ export function SignInScreen({ next, notice }: { next: string; notice: "link" | 
                 {busy === "email" ? copy.sending : copy.sendLink}
               </Button>
             </form>
+            <p className="text-center text-body-sm text-white/70">
+              {copy.agreeLead}{" "}
+              <a href="/terms" className="inline-flex min-h-touch items-center underline underline-offset-2">{copy.terms}</a> {copy.agreeAnd}{" "}
+              <a href="/privacy" className="inline-flex min-h-touch items-center underline underline-offset-2">{copy.privacy}</a>.
+            </p>
           </section>
         )}
 
