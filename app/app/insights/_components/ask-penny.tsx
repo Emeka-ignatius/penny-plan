@@ -37,24 +37,22 @@ function hrefFor(link: NonNullable<Answer["link"]>): string {
 }
 
 /**
- * Ask Penny: plain questions, answered from the person's own entries by rules (see _lib/ask.ts). It says when it did
- * not understand and offers questions it can answer. Each answer says where it came from and links to those entries.
+ * The conversation behind Ask Penny: plain questions, answered from the person's own entries by rules (see _lib/ask.ts).
+ * It says when it did not understand and offers questions it can answer. The Insights card and the button that floats
+ * over every screen both use it; whoever holds it keeps the conversation.
  */
-export function AskPenny() {
-  const { copy, lang, diary } = useApp();
+export function useAskPenny() {
+  const { lang, copy, diary } = useApp();
   const { ensure: ensureConsent, dialog: consentDialog } = useAiConsent();
   const { list: categories } = useCategories();
   const context = useBudgetsSafe();
-  const inputId = useId();
   const [turns, setTurns] = useState<Turn[]>([]);
-  const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function ask(raw: string) {
     const question = raw.trim().slice(0, 200);
     if (!question || busy) return;
     setBusy(true);
-    setText("");
     try {
       const intent = understand(question, categories);
       // The answer reads this phone's entries, so first make sure the phone holds that whole period.
@@ -79,24 +77,28 @@ export function AskPenny() {
     }
   }
 
+  return { turns, busy, ask, consentDialog };
+}
+
+/** The conversation, the quick questions and the box to type in. `onNavigate` lets a sheet close when an answer's link is followed. */
+export function AskPennyChat({ ask, onNavigate }: { ask: ReturnType<typeof useAskPenny>; onNavigate?: () => void }) {
+  const { copy } = useApp();
+  const inputId = useId();
+  const [text, setText] = useState("");
+  const { turns, busy } = ask;
+
+  const send = (question: string) => {
+    setText("");
+    void ask.ask(question);
+  };
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    void ask(text);
+    send(text);
   };
 
   return (
-    <Card className="rounded-pp-lg p-4 shadow-none">
-      <div className="flex items-center gap-3">
-        <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-pp-md bg-pp-brand-container text-pp-on-brand-container">
-          <Sparkle size={22} strokeWidth={1.75} fill="currentColor" fillOpacity={0.25} />
-        </span>
-        <div>
-          <h2 className="text-title-md">{copy.askTitle}</h2>
-          <p className="text-body-sm text-muted-foreground">{copy.askSubtitle}</p>
-        </div>
-      </div>
-
-      <div aria-live="polite" className="mt-4 space-y-3">
+    <>
+      <div aria-live="polite" className="space-y-3">
         {turns.map((t) => (
           <div key={t.id} className="space-y-2">
             <p className="ml-auto w-fit max-w-[85%] rounded-pp-lg bg-secondary px-3 py-2 text-body-md text-secondary-foreground">{t.question}</p>
@@ -104,7 +106,7 @@ export function AskPenny() {
               <p className="pp-num text-body-md">{t.answer.text}</p>
               {t.ai && <p className="mt-1 text-label-sm text-muted-foreground">{copy.askAiFrom}</p>}
               {t.answer.link && (
-                <Link href={hrefFor(t.answer.link)} className="mt-1 inline-flex min-h-touch items-center text-label-md text-primary">
+                <Link href={hrefFor(t.answer.link)} onClick={onNavigate} className="mt-1 inline-flex min-h-touch items-center text-label-md text-primary">
                   {copy.askFrom}
                 </Link>
               )}
@@ -122,7 +124,7 @@ export function AskPenny() {
       <div role="group" aria-label={copy.askQuickLabel} className="mt-4 flex flex-wrap items-center gap-2">
         <span className="text-label-sm text-muted-foreground">{copy.askQuickLabel}</span>
         {copy.askQuick.map((q) => (
-          <Button key={q} type="button" variant="ghost" disabled={busy} onClick={() => void ask(q)} className="h-auto min-h-9 rounded-full bg-muted px-3 py-1.5 text-left text-label-md font-semibold">
+          <Button key={q} type="button" variant="ghost" disabled={busy} onClick={() => send(q)} className="h-auto min-h-9 rounded-full bg-muted px-3 py-1.5 text-left text-label-md font-semibold">
             {q}
           </Button>
         ))}
@@ -137,7 +139,28 @@ export function AskPenny() {
           <ArrowUp aria-hidden strokeWidth={2} />
         </Button>
       </form>
-      {consentDialog}
+      {ask.consentDialog}
+    </>
+  );
+}
+
+/** Ask Penny as a card on the Insights page. */
+export function AskPenny() {
+  const { copy } = useApp();
+  const ask = useAskPenny();
+
+  return (
+    <Card className="rounded-pp-lg p-4 shadow-none">
+      <div className="mb-4 flex items-center gap-3">
+        <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-pp-md bg-pp-brand-container text-pp-on-brand-container">
+          <Sparkle size={22} strokeWidth={1.75} fill="currentColor" fillOpacity={0.25} />
+        </span>
+        <div>
+          <h2 className="text-title-md">{copy.askTitle}</h2>
+          <p className="text-body-sm text-muted-foreground">{copy.askSubtitle}</p>
+        </div>
+      </div>
+      <AskPennyChat ask={ask} />
     </Card>
   );
 }

@@ -10,6 +10,7 @@ import { SyncBanner } from "@/app/app/_components/sync-banner";
 import { TourHost } from "@/app/app/_components/tour/tour-host";
 import { AddEntrySheet } from "@/app/app/_components/entries/add-entry-sheet";
 import { EntrySheet } from "@/app/app/_components/entries/entry-sheet";
+import { AskPennyWidget } from "@/app/app/_components/ask-penny-widget";
 import { AppPrimers } from "@/app/app/_components/primer/app-primers";
 import { useApp } from "./app-provider";
 
@@ -79,6 +80,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
       <AppShell banner={<SyncBanner />}>{children}</AppShell>
       <AddEntrySheet />
       <EntrySheet />
+      <AskPennyWidget />
       <TourHost />
       <AppPrimers />
       <Toaster
