@@ -31,6 +31,3 @@ export function useUpdatePref() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: keys.notificationPrefs }),
   });
 }
-
-/** POST /v1/notifications/test: send a test push and email to the signed-in person right now, and learn what worked. */
-export const useSendTestNotification = () => useMutation({ mutationFn: () => unwrap(api.POST("/v1/notifications/test")) });

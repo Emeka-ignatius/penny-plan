@@ -18,7 +18,7 @@ const TourOverlay = dynamic(() => import("./tour-overlay").then((m) => m.TourOve
  */
 export function TourHost() {
   const pathname = usePathname();
-  const { addOpen, entryId, needsOnboarding, diary } = useApp();
+  const { addOpen, entryId, needsOnboarding, diary, overlayOpen } = useApp();
   const me = useMe();
   const save = useSaveToursSeen();
   const userId = me.data?.id;
@@ -42,7 +42,7 @@ export function TourHost() {
     save.mutate(next, { onError: () => (sent.current = "") });
   }, [userId, device, account, diary.online, save]);
 
-  const blocked = addOpen || !!entryId || needsOnboarding || diary.owner !== "ok";
+  const blocked = addOpen || !!entryId || needsOnboarding || overlayOpen || diary.owner !== "ok";
   const eligible = !!id && !!userId && device !== null && !isTourSeen(id, account, device) && !blocked;
 
   useEffect(() => {

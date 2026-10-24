@@ -20,13 +20,14 @@ export function useInstall() {
     return () => window.removeEventListener("pp-install-ready", sync);
   }, []);
 
-  const prompt = useCallback(async () => {
+  const prompt = useCallback(async (): Promise<"accepted" | "dismissed" | null> => {
     const offer = window.__ppInstall;
-    if (!offer) return;
+    if (!offer) return null;
     await offer.prompt();
-    await offer.userChoice;
+    const { outcome } = await offer.userChoice;
     window.__ppInstall = null;
     setCanPrompt(false);
+    return outcome;
   }, []);
 
   return { canPrompt, installed, isIOS, prompt };
