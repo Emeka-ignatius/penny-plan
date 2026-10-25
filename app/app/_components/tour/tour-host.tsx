@@ -39,7 +39,7 @@ export function TourHost() {
     const key = next.join(",");
     if (sent.current === key) return;
     sent.current = key;
-    save.mutate(next, { onError: () => (sent.current = "") });
+    save.mutate(next); // a failed save is not retried in a loop: this phone still remembers, and the next visit tries again
   }, [userId, device, account, diary.online, save]);
 
   const blocked = addOpen || !!entryId || needsOnboarding || overlayOpen || diary.owner !== "ok";
@@ -65,7 +65,7 @@ export function TourHost() {
       setActive(null);
       if (diary.online) {
         sent.current = next.join(",");
-        save.mutate(next, { onError: () => (sent.current = "") });
+        save.mutate(next); // a failed save is not retried in a loop: this phone still remembers, and the next visit tries again
       }
     },
     [userId, account, device, diary.online, save],

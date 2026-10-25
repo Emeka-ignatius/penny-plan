@@ -15,6 +15,7 @@ import { useNotificationPrefs, useUpdatePref, type NotificationType, type PrefCh
 import { useApp } from "../../_components/app-provider";
 import { isAndroid } from "../../_lib/notifications-prompt";
 import { usePush } from "../_lib/use-push";
+import { emailsAll, planEmail } from "../../_lib/primer";
 import { DEFAULT_QUIET, hasChannel, sharedQuiet, validQuiet, withChannel } from "../_lib/settings";
 import { PageHeader, ReadProblem, SwitchRow, useSettingsCopy } from "./parts";
 
@@ -36,6 +37,7 @@ export function NotificationsScreen() {
   // What the person just tapped shows at once; the server's answer replaces it a moment later.
   const [shown, setShown] = useState<Partial<Record<NotificationType, Partial<Pref>>>>({});
 
+  const [emailShown, setEmailShown] = useState<boolean | null>(null);
   const [quietOn, setQuietOn] = useState(false);
   const [start, setStart] = useState<string>(DEFAULT_QUIET.start);
   const [end, setEnd] = useState<string>(DEFAULT_QUIET.end);
@@ -68,6 +70,18 @@ export function NotificationsScreen() {
         const { [type]: _gone, ...rest } = s;
         return rest;
       });
+    }
+  }
+
+  async function emailAll(on: boolean) {
+    setEmailShown(on);
+    try {
+      for (const change of planEmail(on, prefs.data ?? [])) await update.mutateAsync(change);
+      if (on) toast(t.emailAllToast, { duration: 2500 });
+    } catch (error) {
+      failed(error);
+    } finally {
+      setEmailShown(null);
     }
   }
 
@@ -133,6 +147,10 @@ export function NotificationsScreen() {
           )}
         </Card>
       )}
+
+      <Card className="overflow-hidden rounded-pp-lg p-0 shadow-none">
+        <SwitchRow id="email-all" title={t.emailAllTitle} hint={me.data?.email ? t.emailAllHint(me.data.email) : undefined} checked={emailShown ?? emailsAll(prefs.data)} disabled={!hasEmail || !prefs.data.some((p) => p.enabled)} note={hasEmail ? undefined : t.notifEmailNeeded} onChange={(on) => void emailAll(on)} />
+      </Card>
 
       {prefs.data.map((base) => {
         const p = { ...base, ...shown[base.type] };

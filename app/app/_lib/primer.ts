@@ -60,3 +60,23 @@ export function planChoice(choice: NotifyChoice, kinds: readonly Kind[]): { type
   }
   return out;
 }
+
+/**
+ * The changes that send every reminder that is switched ON to the person’s email as well (or stop sending them there).
+ * A kind they switched off is left alone, and so is every other channel.
+ */
+export function planEmail(on: boolean, kinds: readonly Kind[]): { type: NotificationType; changes: PrefChanges }[] {
+  const out: { type: NotificationType; changes: PrefChanges }[] = [];
+  for (const kind of kinds) {
+    if (!kind.enabled) continue;
+    const channels = withChannel(kind.channels, "EMAIL", on);
+    if (!sameChannels(channels, kind.channels)) out.push({ type: kind.type, changes: { channels } });
+  }
+  return out;
+}
+
+/** Are all the reminders that are on also going to the email? (False when none is on: there is nothing to say yes to.) */
+export const emailsAll = (kinds: readonly Kind[]): boolean => {
+  const on = kinds.filter((k) => k.enabled);
+  return on.length > 0 && on.every((k) => k.channels.includes("EMAIL"));
+};

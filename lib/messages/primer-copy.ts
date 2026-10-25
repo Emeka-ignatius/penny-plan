@@ -20,6 +20,8 @@ export const primerCopy = {
     doneTitle: "Notifications are on",
     doneAll: "We'll remind you in the evening, around the time you usually log, and warn you about your budgets. Change what you get anytime in Settings.",
     doneImportant: "We'll warn you when a budget is nearly used up. Change what you get anytime in Settings.",
+    emailAlso: "Also email them to me",
+    emailDone: "Done. They will reach your email too.",
     done: "Done",
     gotIt: "Got it",
   },

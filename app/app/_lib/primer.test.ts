@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { IMPORTANT_KIND, installOffer, installPromptHidden, planChoice, snoozeInstallPrompt } from "./primer";
+import { IMPORTANT_KIND, installOffer, installPromptHidden, planChoice, snoozeInstallPrompt, emailsAll, planEmail } from "./primer";
 
 describe("installOffer", () => {
   const base = { installed: false, canPrompt: false, isIOS: false, hidden: false };
@@ -74,5 +74,27 @@ describe("planChoice", () => {
 
   it("makes no change at all when there is nothing to change", () => {
     expect(planChoice("important", [{ type: "OVERSPENDING_ALERT", enabled: true, channels: ["PUSH"] }, { type: "DAILY_REMINDER", enabled: false, channels: ["PUSH"] }])).toEqual([]);
+  });
+});
+
+describe("planEmail", () => {
+  const kinds = [
+    { type: "DAILY_REMINDER", enabled: true, channels: ["PUSH", "IN_APP"] },
+    { type: "OVERSPENDING_ALERT", enabled: true, channels: ["PUSH", "EMAIL"] },
+    { type: "WEEKLY_DIGEST", enabled: false, channels: ["PUSH"] },
+  ] as const;
+
+  it("adds email to each reminder that is on and lacks it, and leaves a switched-off one alone", () => {
+    expect(planEmail(true, kinds)).toEqual([{ type: "DAILY_REMINDER", changes: { channels: ["PUSH", "IN_APP", "EMAIL"] } }]);
+  });
+
+  it("takes email off the reminders that have it, and keeps the other channels", () => {
+    expect(planEmail(false, kinds)).toEqual([{ type: "OVERSPENDING_ALERT", changes: { channels: ["PUSH"] } }]);
+  });
+
+  it("knows when every reminder that is on already goes to the email", () => {
+    expect(emailsAll(kinds)).toBe(false);
+    expect(emailsAll([{ type: "DAILY_REMINDER", enabled: true, channels: ["EMAIL"] }, { type: "WEEKLY_DIGEST", enabled: false, channels: [] }])).toBe(true);
+    expect(emailsAll([{ type: "WEEKLY_DIGEST", enabled: false, channels: [] }])).toBe(false);
   });
 });
