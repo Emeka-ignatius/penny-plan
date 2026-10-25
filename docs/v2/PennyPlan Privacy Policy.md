@@ -6,7 +6,7 @@ PennyPlan is a money diary. You tell us what you spent or received, and we help 
 
 ## 1. Who we are and our promise
 
-PennyPlan is run by **Penny Plan Technologies** ("PennyPlan", "we", "us"), in Nigeria. We are responsible for the personal data described in this policy. You can reach us at [support@pennyplan.com.ng](mailto:support@pennyplan.com.ng).
+PennyPlan is run by **Penny Plan Technologies** (RC 9963067) ("PennyPlan", "we", "us"), a business registered in Nigeria. We are responsible for the personal data described in this policy. You can reach us at [support@pennyplan.com.ng](mailto:support@pennyplan.com.ng).
 
 We handle your data under the **Nigeria Data Protection Act 2023 (NDPA)**.
 
@@ -125,7 +125,7 @@ When we make an important change we will tell you in the app or by email before 
 
 ## 12. Contact us
 
-**Penny Plan Technologies**
+**Penny Plan Technologies** (RC 9963067)
 Email: [support@pennyplan.com.ng](mailto:support@pennyplan.com.ng)
 
 If you are not happy with our answer, you can complain to the **Nigeria Data Protection Commission** at ndpc.gov.ng.

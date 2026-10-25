@@ -8,7 +8,7 @@ const lines = (): string[] => {
   const i = primerCopy.install;
   return [
     primerCopy.close,
-    n.title, n.body, n.all, n.important, n.importantHint, n.turningOn, n.doneTitle, n.doneAll, n.doneImportant, n.done, n.gotIt,
+    n.title, n.body, n.all, n.important, n.importantHint, n.turningOn, n.doneTitle, n.doneAll, n.doneImportant, n.emailAlso, n.emailDone, n.done, n.gotIt,
     ...n.samples.flatMap((s) => [s.title, s.body, s.when]),
     i.title, i.body, i.install, i.installing, i.later, i.iosDone, ...i.iosSteps,
     ...Object.values(notifyCopy),

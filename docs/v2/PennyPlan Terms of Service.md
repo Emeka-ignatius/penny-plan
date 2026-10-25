@@ -2,7 +2,7 @@
 
 **Effective date:** 24 October 2026
 
-These terms are the agreement between you and **Penny Plan Technologies** ("PennyPlan", "we", "us"), in Nigeria. They cover the PennyPlan website and app (the "Service"). By creating an account or using the Service, you agree to these terms and to our [Privacy Policy](/privacy). If you do not agree, please do not use PennyPlan.
+These terms are the agreement between you and **Penny Plan Technologies** (RC 9963067) ("PennyPlan", "we", "us"), a business registered in Nigeria. They cover the PennyPlan website and app (the "Service"). By creating an account or using the Service, you agree to these terms and to our [Privacy Policy](/privacy). If you do not agree, please do not use PennyPlan.
 
 We have written these in plain language. Key points are in **bold**.
 
@@ -102,5 +102,5 @@ These terms and our Privacy Policy are the whole agreement between us about the 
 
 ## 17. Contact
 
-**Penny Plan Technologies**
+**Penny Plan Technologies** (RC 9963067)
 Email: [support@pennyplan.com.ng](mailto:support@pennyplan.com.ng)

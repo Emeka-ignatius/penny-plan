@@ -5,9 +5,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { friendlyError } from "@/lib/messages/messages";
 import { notifyCopy } from "@/lib/messages/notify-copy";
 import { primerCopy } from "@/lib/messages/primer-copy";
+import { useMe } from "@/lib/queries/me";
 import { useNotificationPrefs, useUpdatePref } from "@/lib/queries/notifications";
 import { finishNotifyPrompt, isAndroid, notificationOffer, notifyPromptHidden, snoozeNotifyPrompt } from "../../_lib/notifications-prompt";
-import { installOffer, installPromptHidden, planChoice, snoozeInstallPrompt, type InstallOffer, type NotifyChoice } from "../../_lib/primer";
+import { installOffer, installPromptHidden, planChoice, planEmail, snoozeInstallPrompt, type InstallOffer, type NotifyChoice } from "../../_lib/primer";
 import { useInstall } from "../../_lib/use-install";
 import { usePush } from "../../settings/_lib/use-push";
 import { useApp } from "../app-provider";
@@ -33,6 +34,9 @@ export function AppPrimers() {
   const install = useInstall();
   const prefs = useNotificationPrefs();
   const update = useUpdatePref();
+  const me = useMe();
+  const [emailed, setEmailed] = useState(false);
+  const [emailBusy, setEmailBusy] = useState(false);
 
   const [queue, setQueue] = useState<Ask[] | null>(null);
   const [phase, setPhase] = useState<NotifyPhase>("ask");
@@ -87,6 +91,20 @@ export function AppPrimers() {
   }
   const [chosen, setChosen] = useState<NotifyChoice>("all");
 
+  async function emailToo() {
+    setEmailBusy(true);
+    try {
+      const kinds = prefs.data ?? (await prefs.refetch()).data ?? [];
+      for (const change of planEmail(true, kinds)) await update.mutateAsync(change);
+      setEmailed(true);
+    } catch (error) {
+      const message = friendlyError(error, lang);
+      setProblem(`${message.title}. ${message.body}`);
+    } finally {
+      setEmailBusy(false);
+    }
+  }
+
   const closeNotify = () => {
     if (phase === "busy") return;
     if (phase === "ask" || phase === "blocked") snoozeNotifyPrompt(localStorage);
@@ -116,7 +134,7 @@ export function AppPrimers() {
     const n = primerCopy.notify;
     if (phase === "done") {
       return (
-        <PrimerScreen art={<NotificationArt />} title={n.doneTitle} primary={{ label: n.done, onClick: next }} onClose={next}>
+        <PrimerScreen art={<NotificationArt />} title={n.doneTitle} primary={{ label: n.done, onClick: next }} secondary={me.data?.email && !emailed ? { label: n.emailAlso, onClick: () => void emailToo(), busy: emailBusy } : undefined} hint={emailed ? n.emailDone : (problem ?? undefined)} onClose={next}>
           <p>{chosen === "all" ? n.doneAll : n.doneImportant}</p>
           {typeof navigator !== "undefined" && isAndroid(navigator.userAgent) && <p className="mt-3 text-body-md text-white/65">{notifyCopy.androidTip}</p>}
         </PrimerScreen>
