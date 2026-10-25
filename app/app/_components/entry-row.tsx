@@ -1,13 +1,16 @@
 "use client";
 
-import { CloudOff, EllipsisVertical, Pencil, Trash2 } from "lucide-react";
+import { CloudOff } from "lucide-react";
+import dynamic from "next/dynamic";
 import { CategoryTile, categoryKeyFromId } from "@/components/category-icons";
 import { Card } from "@/components/ui/card";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { formatNaira } from "@/lib/money";
 import type { LocalEntry } from "@/lib/offline-sync/db";
 import { cn } from "@/lib/utils";
-import { useApp } from "./app-provider";
+
+// The Edit / Delete menu (and the pop-up library behind it) is fetched only on a wide screen, so a phone never pays for it.
+const RowMenu = dynamic(() => import("./row-menu"), { ssr: false });
 
 const time = (iso: string) => new Date(iso).toLocaleTimeString("en-NG", { hour: "numeric", minute: "2-digit" });
 
@@ -27,7 +30,7 @@ interface Props {
  * would say nothing, so then your own words lead and the category follows.
  */
 export function EntryRow({ entry, categoryName, onOpen, onDelete }: Props) {
-  const { copy } = useApp();
+  const wide = useMediaQuery("(min-width: 768px)");
   const key = categoryKeyFromId(entry.categoryId);
   const generic = !categoryName || key === "other_expense" || key === "other_income";
   const fallback = entry.type === "INCOME" ? "Money in" : "Spent";
@@ -52,25 +55,7 @@ export function EntryRow({ entry, categoryName, onOpen, onDelete }: Props) {
           {amount}
         </span>
       </button>
-      {onDelete ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button type="button" aria-label={`${copy.moreActions}: ${title}`} className="mr-2 hidden h-touch w-touch shrink-0 items-center justify-center rounded-lg text-pp-ink-muted hover:bg-pp-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand md:flex md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 md:data-[state=open]:opacity-100">
-              <EllipsisVertical aria-hidden size={20} strokeWidth={1.75} />
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="min-w-40">
-            <DropdownMenuItem onSelect={() => onOpen(entry.id)} className="h-11 gap-2 text-body-md">
-              <Pencil aria-hidden size={18} strokeWidth={1.75} />
-              {copy.edit}
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => onDelete(entry.id)} className="h-11 gap-2 text-body-md text-pp-error focus:text-pp-error">
-              <Trash2 aria-hidden size={18} strokeWidth={1.75} />
-              {copy.delete}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ) : null}
+      {onDelete && wide ? <RowMenu title={title} onEdit={() => onOpen(entry.id)} onDelete={() => onDelete(entry.id)} /> : null}
     </li>
   );
 }

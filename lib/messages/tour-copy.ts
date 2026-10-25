@@ -29,6 +29,7 @@ export const tourCopy = {
       { target: "safe-to-spend", title: "Your number for today", body: "This is what's safe to spend today. It goes down as you log what you spend." },
       { target: "penny-bar", title: "Log in a few words", body: "Type or say it, like “bus 300” or “rice 4500”. You check it before it saves." },
       { target: "add", title: "Or use the Add button", body: "Open the full form here, record your voice, or paste a bank alert." },
+      { target: "ask-penny", title: "Ask Penny anytime", body: "Tap here on any screen to ask things like “How much did I spend this week?”. Answers come from your own entries." },
       { target: "nav", title: "Find your way around", body: "Activity shows everything you logged. Insights explains it. Budgets keeps your limits." },
     ],
     activity: [

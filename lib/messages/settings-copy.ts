@@ -139,6 +139,9 @@ export interface SettingsCopy {
   notifTypes: { DAILY_REMINDER: { name: string; hint: string }; OVERSPENDING_ALERT: { name: string; hint: string }; WEEKLY_DIGEST: { name: string; hint: string } };
   notifEmail: string;
   notifEmailNeeded: string;
+  emailAllTitle: string;
+  emailAllHint: (email: string) => string;
+  emailAllToast: string;
   quietTitle: string;
   quietHint: string;
   quietSwitch: string;
@@ -333,6 +336,9 @@ const EN: SettingsCopy = {
   },
   notifEmail: "Send to my email",
   notifEmailNeeded: "There is no email on your sign-in yet, so these cannot be sent.",
+  emailAllTitle: "Email me my reminders too",
+  emailAllHint: (email) => `Everything below that is on will also be sent to ${email}.`,
+  emailAllToast: "Saved. Your reminders will reach your email too.",
   quietTitle: "Quiet hours",
   quietHint: "Nothing is sent to you in this window.",
   quietSwitch: "Keep quiet at night",

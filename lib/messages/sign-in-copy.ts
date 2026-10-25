@@ -15,6 +15,10 @@ export const signInCopy = {
   sendLink: "Email me a sign-in link",
   sending: "Sending…",
   trust: "We never hold or move your money.",
+  agreeLead: "By continuing, you agree to our",
+  terms: "Terms",
+  agreeAnd: "and",
+  privacy: "Privacy Policy",
   // The picture at the top of the page: examples of what PennyPlan shows, not real figures.
   previewSpends: [
     { label: "Bus fare · Cash", amount: "₦300" },

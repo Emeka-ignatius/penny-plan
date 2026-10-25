@@ -2,7 +2,8 @@
 
 import { Lightbulb, Plus } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { SegmentedControl } from "@/components/segmented-control";
 import { Button } from "@/components/ui/button";
@@ -17,10 +18,12 @@ import { useApp } from "../../_components/app-provider";
 import { activityById, countFilters, groupBudgets, matchesFilter, perDayKobo, plannedInCategories, tipFor, usualOn, weekdayNumber, type Budget, type BudgetFilter, type BudgetPeriod } from "../_lib/budgets";
 import { useBudgetSheet } from "../_lib/use-budget-sheet";
 import { BudgetCard } from "./budget-card";
-import { BudgetSheet } from "./budget-sheet";
 import { BudgetSummary } from "./budget-summary";
 import { HistoryPanel } from "./history-panel";
 import { IncomePanel } from "./income-panel";
+
+// The sheet (and the pop-up library behind it) is fetched the first time it is wanted.
+const BudgetSheet = dynamic(() => import("./budget-sheet").then((m) => m.BudgetSheet), { ssr: false });
 
 /**
  * The limits a person has set, and how much of each is left. Budgets are worked out by the API from the entries, so
@@ -30,6 +33,11 @@ export function BudgetsScreen() {
   const { copy, lang } = useApp();
   const budgets = useBudgets();
   const sheet = useBudgetSheet();
+  // The sheet is fetched the first time it is wanted; once wanted it stays, so closing it still animates.
+  const [sheetWanted, setSheetWanted] = useState(false);
+  useEffect(() => {
+    if (sheet.value) setSheetWanted(true);
+  }, [sheet.value]);
   const [chosen, setChosen] = useState<BudgetPeriod | null>(null);
   const [filter, setFilter] = useState<BudgetFilter>("ALL");
   const all = useMemo(() => budgets.data ?? [], [budgets.data]);
@@ -179,7 +187,7 @@ export function BudgetsScreen() {
         </>
       )}
 
-      <BudgetSheet target={sheet.value} budgets={all} onClose={sheet.close} onSwitch={sheet.switchTo} />
+      {(sheetWanted || sheet.value) && <BudgetSheet target={sheet.value} budgets={all} onClose={sheet.close} onSwitch={sheet.switchTo} />}
     </main>
   );
 }

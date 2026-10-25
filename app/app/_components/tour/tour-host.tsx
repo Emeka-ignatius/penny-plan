@@ -18,7 +18,7 @@ const TourOverlay = dynamic(() => import("./tour-overlay").then((m) => m.TourOve
  */
 export function TourHost() {
   const pathname = usePathname();
-  const { addOpen, entryId, needsOnboarding, diary } = useApp();
+  const { addOpen, entryId, needsOnboarding, diary, overlayOpen } = useApp();
   const me = useMe();
   const save = useSaveToursSeen();
   const userId = me.data?.id;
@@ -39,10 +39,10 @@ export function TourHost() {
     const key = next.join(",");
     if (sent.current === key) return;
     sent.current = key;
-    save.mutate(next, { onError: () => (sent.current = "") });
+    save.mutate(next); // a failed save is not retried in a loop: this phone still remembers, and the next visit tries again
   }, [userId, device, account, diary.online, save]);
 
-  const blocked = addOpen || !!entryId || needsOnboarding || diary.owner !== "ok";
+  const blocked = addOpen || !!entryId || needsOnboarding || overlayOpen || diary.owner !== "ok";
   const eligible = !!id && !!userId && device !== null && !isTourSeen(id, account, device) && !blocked;
 
   useEffect(() => {
@@ -65,7 +65,7 @@ export function TourHost() {
       setActive(null);
       if (diary.online) {
         sent.current = next.join(",");
-        save.mutate(next, { onError: () => (sent.current = "") });
+        save.mutate(next); // a failed save is not retried in a loop: this phone still remembers, and the next visit tries again
       }
     },
     [userId, account, device, diary.online, save],

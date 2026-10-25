@@ -452,7 +452,7 @@ const EN: HomeCopy = {
   askSubtitle: "Answers come from your own entries.",
   askPlaceholder: 'Try "how much on food this month?"',
   askButton: "Ask",
-  askQuick: ["How much on food this month?", "What are my total POS charges?", "Am I on track today?"],
+  askQuick: ["How much did I spend this week?", "What did I spend the most on this month?", "Am I on track today?"],
   askQuickLabel: "Quick questions",
   askFrom: "From your entries",
   askUnknown: "I can tell you what you spent or received, on what, and when. Try one of the questions below.",

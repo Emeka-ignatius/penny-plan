@@ -8,13 +8,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { friendlyError } from "@/lib/messages/messages";
-import { Bell, BellOff, CircleCheckBig, Send, TriangleAlert } from "lucide-react";
-import { notifyTestCopy } from "@/lib/messages/notify-test-copy";
+import { Bell, BellOff } from "lucide-react";
+import { notifyCopy } from "@/lib/messages/notify-copy";
 import { useMe } from "@/lib/queries/me";
-import { useNotificationPrefs, useSendTestNotification, useUpdatePref, type NotificationType, type PrefChanges } from "@/lib/queries/notifications";
+import { useNotificationPrefs, useUpdatePref, type NotificationType, type PrefChanges } from "@/lib/queries/notifications";
 import { useApp } from "../../_components/app-provider";
-import { describeTest } from "../_lib/notify-test";
+import { isAndroid } from "../../_lib/notifications-prompt";
 import { usePush } from "../_lib/use-push";
+import { emailsAll, planEmail } from "../../_lib/primer";
 import { DEFAULT_QUIET, hasChannel, sharedQuiet, validQuiet, withChannel } from "../_lib/settings";
 import { PageHeader, ReadProblem, SwitchRow, useSettingsCopy } from "./parts";
 
@@ -32,11 +33,11 @@ export function NotificationsScreen() {
   const me = useMe();
   const update = useUpdatePref();
   const push = usePush();
-  const test = useSendTestNotification();
 
   // What the person just tapped shows at once; the server's answer replaces it a moment later.
   const [shown, setShown] = useState<Partial<Record<NotificationType, Partial<Pref>>>>({});
 
+  const [emailShown, setEmailShown] = useState<boolean | null>(null);
   const [quietOn, setQuietOn] = useState(false);
   const [start, setStart] = useState<string>(DEFAULT_QUIET.start);
   const [end, setEnd] = useState<string>(DEFAULT_QUIET.end);
@@ -72,17 +73,21 @@ export function NotificationsScreen() {
     }
   }
 
-  async function turnOnPush() {
+  async function emailAll(on: boolean) {
+    setEmailShown(on);
     try {
-      if ((await push.enable()) === "on") toast(t.pushOnToast, { duration: 2500 });
+      for (const change of planEmail(on, prefs.data ?? [])) await update.mutateAsync(change);
+      if (on) toast(t.emailAllToast, { duration: 2500 });
     } catch (error) {
       failed(error);
+    } finally {
+      setEmailShown(null);
     }
   }
 
-  async function sendTest() {
+  async function turnOnPush() {
     try {
-      await test.mutateAsync();
+      if ((await push.enable()) === "on") toast(t.pushOnToast, { duration: 2500 });
     } catch (error) {
       failed(error);
     }
@@ -130,10 +135,11 @@ export function NotificationsScreen() {
             <div className="min-w-0 flex-1">
               <h2 className="text-body-md font-semibold">{t.pushTitle}</h2>
               <p role="status" className="text-body-sm text-pp-ink-muted">
-                {push.support === "install-first" ? t.pushInstallFirst : push.support === "unsupported" ? t.pushUnsupported : push.support === "not-configured" ? notifyTestCopy.pushNotConfigured : push.support === "unavailable" ? t.pushUnavailable : push.permission === "denied" ? t.pushBlocked : push.subscribed ? t.pushOn : t.pushOff}
+                {push.support === "install-first" ? t.pushInstallFirst : push.support === "unsupported" ? t.pushUnsupported : push.support === "not-configured" ? notifyCopy.notConfigured : push.support === "unavailable" ? t.pushUnavailable : push.permission === "denied" ? t.pushBlocked : push.subscribed ? t.pushOn : t.pushOff}
               </p>
             </div>
           </div>
+          {push.subscribed && typeof navigator !== "undefined" && isAndroid(navigator.userAgent) && <p className="text-body-sm text-pp-ink-muted">{notifyCopy.androidTip}</p>}
           {push.support === "ready" && push.permission !== "denied" && (
             <Button type="button" size="app" block variant={push.subscribed ? "secondary" : "default"} loading={push.busy} onClick={() => void (push.subscribed ? turnOffPush() : turnOnPush())}>
               {push.subscribed ? t.pushTurnOff : t.pushTurnOn}
@@ -142,30 +148,8 @@ export function NotificationsScreen() {
         </Card>
       )}
 
-      <Card className="space-y-3 rounded-pp-lg p-4 shadow-none">
-        <div className="flex items-center gap-3">
-          <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-pp-md bg-pp-sunken text-pp-ink-muted">
-            <Send size={22} strokeWidth={1.75} />
-          </span>
-          <div className="min-w-0 flex-1">
-            <h2 className="text-body-md font-semibold">{notifyTestCopy.title}</h2>
-            <p className="text-body-sm text-pp-ink-muted">{notifyTestCopy.hint}</p>
-          </div>
-        </div>
-        <Button type="button" size="app" block variant="secondary" loading={test.isPending} onClick={() => void sendTest()}>
-          {test.isPending ? notifyTestCopy.sending : notifyTestCopy.send}
-        </Button>
-        {test.data && (
-          <ul role="status" aria-live="polite" className="space-y-2">
-            {describeTest(test.data, me.data?.email ?? null).map((row) => (
-              <li key={row.channel} className="flex items-start gap-2 text-body-md">
-                {row.ok ? <CircleCheckBig aria-hidden size={20} strokeWidth={1.75} className="mt-0.5 shrink-0 text-pp-income" /> : <TriangleAlert aria-hidden size={20} strokeWidth={1.75} className="mt-0.5 shrink-0 text-pp-warning" />}
-                {row.text}
-              </li>
-            ))}
-          </ul>
-        )}
-        <p className="text-body-sm text-pp-ink-subtle">{notifyTestCopy.when}</p>
+      <Card className="overflow-hidden rounded-pp-lg p-0 shadow-none">
+        <SwitchRow id="email-all" title={t.emailAllTitle} hint={me.data?.email ? t.emailAllHint(me.data.email) : undefined} checked={emailShown ?? emailsAll(prefs.data)} disabled={!hasEmail || !prefs.data.some((p) => p.enabled)} note={hasEmail ? undefined : t.notifEmailNeeded} onChange={(on) => void emailAll(on)} />
       </Card>
 
       {prefs.data.map((base) => {

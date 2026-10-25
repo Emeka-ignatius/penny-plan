@@ -1,20 +1,34 @@
 "use client";
 
 import { UsersRound } from "lucide-react";
+import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AppShell } from "@/app/app/_components/app-shell";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
 import { SyncBanner } from "@/app/app/_components/sync-banner";
 import { TourHost } from "@/app/app/_components/tour/tour-host";
-import { AddEntrySheet } from "@/app/app/_components/entries/add-entry-sheet";
-import { EntrySheet } from "@/app/app/_components/entries/entry-sheet";
+import { AskPennyWidget } from "@/app/app/_components/ask-penny-widget";
+import { AppPrimers } from "@/app/app/_components/primer/app-primers";
 import { useApp } from "./app-provider";
+
+// The two sheets (and the pickers inside them) are loaded the first time one opens, so every screen starts lighter.
+const AddEntrySheet = dynamic(() => import("@/app/app/_components/entries/add-entry-sheet").then((m) => m.AddEntrySheet), { ssr: false });
+const EntrySheet = dynamic(() => import("@/app/app/_components/entries/entry-sheet").then((m) => m.EntrySheet), { ssr: false });
 
 /** The frame around every signed-in screen, plus the sheets that can open over any of them. */
 export function AppFrame({ children }: { children: ReactNode }) {
-  const { copy, diary, needsOnboarding } = useApp();
+  const { copy, diary, needsOnboarding, addOpen, entryId } = useApp();
+  // Once a sheet has been wanted it stays mounted, so closing it animates and reopening is instant.
+  const [addWanted, setAddWanted] = useState(false);
+  const [entryWanted, setEntryWanted] = useState(false);
+  useEffect(() => {
+    if (addOpen) setAddWanted(true);
+  }, [addOpen]);
+  useEffect(() => {
+    if (entryId) setEntryWanted(true);
+  }, [entryId]);
   const router = useRouter();
   const onboarding = usePathname().startsWith("/app/onboarding");
 
@@ -76,9 +90,11 @@ export function AppFrame({ children }: { children: ReactNode }) {
   return (
     <>
       <AppShell banner={<SyncBanner />}>{children}</AppShell>
-      <AddEntrySheet />
-      <EntrySheet />
+      {(addWanted || addOpen) && <AddEntrySheet />}
+      {(entryWanted || !!entryId) && <EntrySheet />}
+      <AskPennyWidget />
       <TourHost />
+      <AppPrimers />
       <Toaster
         position="bottom-center"
         visibleToasts={1}
