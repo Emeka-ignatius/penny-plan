@@ -3,7 +3,8 @@
 import { CircleCheckBig, Fingerprint } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { passkeyCopy as copy } from "@/lib/messages/passkey-copy";
+import { useCopy } from "@/app/app/_lib/use-t";
+import { passkeyArea } from "@/lib/i18n/areas/passkey";
 import { rememberPasskey } from "@/lib/passkey-known";
 import { finishPrompt, promptHidden, snoozePrompt } from "../../_lib/passkey-prompt";
 
@@ -16,6 +17,7 @@ type State = "checking" | "offer" | "busy" | "done" | "hidden";
  * the sign-in library is not part of Home's first load.
  */
 export function PasskeyPrompt() {
+  const copy = useCopy(passkeyArea);
   const [state, setState] = useState<State>("checking");
   const [problem, setProblem] = useState<string | null>(null);
 

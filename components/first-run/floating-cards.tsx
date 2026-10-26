@@ -1,4 +1,7 @@
-import { signInCopy as copy } from "@/lib/messages/sign-in-copy";
+"use client";
+
+import { useCopy } from "@/app/app/_lib/use-t";
+import { signInArea } from "@/lib/i18n/areas/sign-in";
 import { cn } from "@/lib/utils";
 
 /** A small tilted card: the kind of line PennyPlan shows after you log something. Purely a picture, so hidden from screen readers. */
@@ -16,6 +19,7 @@ function SpendCard({ label, amount, className, delay }: { label: string; amount:
  * shows what PennyPlan does before anyone reads a word. They settle in once and then stay still (no looping animation).
  */
 export function FloatingCards({ large }: { large?: boolean }) {
+  const copy = useCopy(signInArea);
   const [bus, airtime] = copy.previewSpends;
   const stack = (
     <div aria-hidden className={cn("relative h-[188px] select-none", !large && "mt-6")}>

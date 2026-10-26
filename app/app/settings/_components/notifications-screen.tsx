@@ -9,11 +9,11 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { friendlyError } from "@/lib/messages/messages";
 import { Bell, BellOff } from "lucide-react";
-import { notifyCopy } from "@/lib/messages/notify-copy";
 import { useMe } from "@/lib/queries/me";
 import { useNotificationPrefs, useUpdatePref, type NotificationType, type PrefChanges } from "@/lib/queries/notifications";
 import { useApp } from "../../_components/app-provider";
 import { isAndroid } from "../../_lib/notifications-prompt";
+import { useT } from "../../_lib/use-t";
 import { usePush } from "../_lib/use-push";
 import { emailsAll, planEmail } from "../../_lib/primer";
 import { DEFAULT_QUIET, hasChannel, sharedQuiet, validQuiet, withChannel } from "../_lib/settings";
@@ -28,6 +28,7 @@ type Pref = NonNullable<ReturnType<typeof useNotificationPrefs>["data"]>[number]
  */
 export function NotificationsScreen() {
   const t = useSettingsCopy();
+  const tt = useT();
   const { lang, copy } = useApp();
   const prefs = useNotificationPrefs();
   const me = useMe();
@@ -135,11 +136,11 @@ export function NotificationsScreen() {
             <div className="min-w-0 flex-1">
               <h2 className="text-body-md font-semibold">{t.pushTitle}</h2>
               <p role="status" className="text-body-sm text-pp-ink-muted">
-                {push.support === "install-first" ? t.pushInstallFirst : push.support === "unsupported" ? t.pushUnsupported : push.support === "not-configured" ? notifyCopy.notConfigured : push.support === "unavailable" ? t.pushUnavailable : push.permission === "denied" ? t.pushBlocked : push.subscribed ? t.pushOn : t.pushOff}
+                {push.support === "install-first" ? t.pushInstallFirst : push.support === "unsupported" ? t.pushUnsupported : push.support === "not-configured" ? tt("notify.notConfigured") : push.support === "unavailable" ? t.pushUnavailable : push.permission === "denied" ? t.pushBlocked : push.subscribed ? t.pushOn : t.pushOff}
               </p>
             </div>
           </div>
-          {push.subscribed && typeof navigator !== "undefined" && isAndroid(navigator.userAgent) && <p className="text-body-sm text-pp-ink-muted">{notifyCopy.androidTip}</p>}
+          {push.subscribed && typeof navigator !== "undefined" && isAndroid(navigator.userAgent) && <p className="text-body-sm text-pp-ink-muted">{tt("notify.androidTip")}</p>}
           {push.support === "ready" && push.permission !== "denied" && (
             <Button type="button" size="app" block variant={push.subscribed ? "secondary" : "default"} loading={push.busy} onClick={() => void (push.subscribed ? turnOffPush() : turnOnPush())}>
               {push.subscribed ? t.pushTurnOff : t.pushTurnOn}

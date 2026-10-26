@@ -5,10 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { signInCopy as copy } from "@/lib/messages/sign-in-copy";
+import { useCopy } from "@/app/app/_lib/use-t";
+import { signInArea } from "@/lib/i18n/areas/sign-in";
 
 /** One button. Tapping it opens the sign-in link, which signs this phone in and goes on to `next`. */
 export function ConfirmScreen({ token, next }: { token: string | null; next: string }) {
+  const copy = useCopy(signInArea);
   const [opening, setOpening] = useState(false);
 
   const go = () => {

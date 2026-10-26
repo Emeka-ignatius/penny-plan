@@ -7,9 +7,11 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
+import { pickableLanguages } from "@/lib/i18n/languages";
 import { friendlyError } from "@/lib/messages/messages";
 import { useMe, useUpdateMe, type MeChanges } from "@/lib/queries/me";
 import { useApp } from "../../_components/app-provider";
+import { useT } from "../../_lib/use-t";
 import { allZones, deviceZone, zoneChoices, zoneName } from "../_lib/settings";
 import { ChoiceTile, PageHeader, ReadProblem, selectClass, useSettingsCopy } from "./parts";
 
@@ -21,6 +23,7 @@ const INCOME = ["DAILY", "WEEKLY", "MONTHLY", "IRREGULAR"] as const;
  */
 export function ProfileScreen() {
   const t = useSettingsCopy();
+  const tt = useT();
   const { lang, copy } = useApp();
   const me = useMe();
   const update = useUpdateMe();
@@ -127,12 +130,13 @@ export function ProfileScreen() {
       <Card className="space-y-3 rounded-pp-lg p-4 shadow-none">
         <h2 className="text-label-md">{t.languageLabel}</h2>
         <div role="group" aria-label={t.languageLabel} className="grid grid-cols-2 gap-2">
-          {(["EN", "PCM"] as const).map((value) => (
-            <ChoiceTile key={value} selected={data.language === value} disabled={busy} onClick={() => data.language !== value && void save({ language: value })}>
-              {value === "EN" ? t.languageEN : t.languagePCM}
+          {pickableLanguages().map((language) => (
+            <ChoiceTile key={language.code} selected={data.language === language.code} disabled={busy} onClick={() => data.language !== language.code && void save({ language: language.code })}>
+              {language.nativeName}
             </ChoiceTile>
           ))}
         </div>
+        {pickableLanguages().some((l) => l.status === "beta" && l.code === data.language) && <p className="text-body-sm text-pp-ink-muted">{tt("language.betaNote")}</p>}
       </Card>
 
       <Card className="space-y-3 rounded-pp-lg p-4 shadow-none">

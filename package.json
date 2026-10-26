@@ -16,7 +16,9 @@
     "typecheck": "tsc --noEmit",
     "api:map": "node scripts/endpoint-map.mjs",
     "api:generate": "node scripts/generate-api-client.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "i18n:status": "tsx scripts/i18n.ts",
+    "i18n:extract": "tsx scripts/i18n-extract.ts"
   },
   "dependencies": {
     "@better-auth/passkey": "^1.7.12",
@@ -71,6 +73,7 @@
     "openapi-typescript": "^7.13.0",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
+    "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^3.2.7"
   }

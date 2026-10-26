@@ -7,9 +7,10 @@ import { FirstRunShell } from "@/components/first-run/shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { firstRunCopy } from "@/lib/messages/first-run-copy";
+import { useCopy } from "@/app/app/_lib/use-t";
+import { firstRunArea } from "@/lib/i18n/areas/first-run";
+import { onboardingArea } from "@/lib/i18n/areas/onboarding";
 import { friendlyError } from "@/lib/messages/messages";
-import { onboardingCopy as copy } from "@/lib/messages/onboarding-copy";
 import { useAccountActions, useAccounts } from "@/lib/queries/accounts";
 import { useMe, useUpdateMe, type MeChanges } from "@/lib/queries/me";
 import { cn } from "@/lib/utils";
@@ -31,9 +32,9 @@ const INCOME: { value: Income; icon: LucideIcon }[] = [
   { value: "IRREGULAR", icon: TrendingUp },
 ];
 const GROUPS = [
-  { group: "WALLET", title: copy.groupWallets },
-  { group: "BANK", title: copy.groupBanks },
-  { group: "OFF", title: copy.groupOff },
+  { group: "WALLET", title: "groupWallets" },
+  { group: "BANK", title: "groupBanks" },
+  { group: "OFF", title: "groupOff" },
 ] as const;
 const STEPS = 3;
 
@@ -42,7 +43,10 @@ const WIDTH: Record<number, string> = { 1: "lg:max-w-[800px]", 2: "lg:max-w-[800
 const DECOR = ["name", "income", "channels", "first"] as const;
 
 /** The "Step 2 of 3" label above each title: wide screens only (a phone has the progress bar). */
-const Eyebrow = ({ step }: { step: number }) => <p className="hidden text-label-md text-pp-brand-on-dark lg:mb-2 lg:block">{firstRunCopy.stepEyebrow(step, STEPS)}</p>;
+function Eyebrow({ step }: { step: number }) {
+  const firstRunCopy = useCopy(firstRunArea);
+  return <p className="hidden text-label-md text-pp-brand-on-dark lg:mb-2 lg:block">{firstRunCopy.stepEyebrow(step, STEPS)}</p>;
+}
 
 /**
  * First-run setup, four short screens (DESIGN.md: never more than four): name and language, how money comes in,
@@ -54,6 +58,8 @@ const Eyebrow = ({ step }: { step: number }) => <p className="hidden text-label-
  * live preview, the form on the right, and a Home picture beside the last step.
  */
 export function OnboardingFlow() {
+  const copy = useCopy(onboardingArea);
+  const firstRunCopy = useCopy(firstRunArea);
   const router = useRouter();
   const params = useSearchParams();
   const step = Math.min(4, Math.max(1, Number(params.get("step")) || 1));
@@ -246,7 +252,9 @@ export function OnboardingFlow() {
 
             {/* three columns on a wide screen: wallets, banks, off the app */}
             <div className="flex flex-col gap-6 lg:grid lg:grid-cols-3 lg:items-stretch lg:gap-6">
-              {GROUPS.map(({ group, title }) => (
+              {GROUPS.map(({ group, title: titleKey }) => {
+                const title = copy[titleKey];
+                return (
                 <section key={group} aria-label={title} className="space-y-3 lg:space-y-5 lg:rounded-pp-xl lg:border lg:border-white/10 lg:bg-pp-hero lg:p-7">
                   <h2 className="text-overline uppercase text-white/60 lg:text-label-md">{title}</h2>
                   <div className="flex flex-wrap gap-2 lg:flex-col lg:flex-nowrap lg:gap-3">
@@ -286,7 +294,8 @@ export function OnboardingFlow() {
                     </form>
                   )}
                 </section>
-              ))}
+                );
+              })}
             </div>
 
             <div className="mt-auto space-y-3 pt-4 lg:mt-2 lg:space-y-4 lg:pt-0">

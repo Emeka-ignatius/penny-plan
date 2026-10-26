@@ -11,8 +11,9 @@ import { useMe } from "@/lib/queries/me";
 import { useNotificationPrefs } from "@/lib/queries/notifications";
 import { useWhatsAppLink } from "@/lib/queries/whatsapp";
 import { cn } from "@/lib/utils";
-import { passkeyCopy } from "@/lib/messages/passkey-copy";
-import { tourCopy } from "@/lib/messages/tour-copy";
+import { useCopy } from "@/app/app/_lib/use-t";
+import { passkeyArea } from "@/lib/i18n/areas/passkey";
+import { tourArea } from "@/lib/i18n/areas/tour";
 import { toast } from "sonner";
 import { useRestartTours } from "../../_lib/use-restart-tours";
 import { useApp } from "../../_components/app-provider";
@@ -26,6 +27,8 @@ type Theme = "system" | "light" | "dark";
  * you do not have to open it to know. Everything here is backed by something real; nothing is a switch that does nothing.
  */
 export function SettingsHub() {
+  const passkeyCopy = useCopy(passkeyArea);
+  const tourCopy = useCopy(tourArea);
   const { copy, name: savedName } = useApp();
   const t = useSettingsCopy();
   const me = useMe();
