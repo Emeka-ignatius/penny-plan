@@ -3,13 +3,12 @@
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { friendlyError } from "@/lib/messages/messages";
-import { notifyCopy } from "@/lib/messages/notify-copy";
-import { primerCopy } from "@/lib/messages/primer-copy";
 import { useMe } from "@/lib/queries/me";
 import { useNotificationPrefs, useUpdatePref } from "@/lib/queries/notifications";
 import { finishNotifyPrompt, isAndroid, notificationOffer, notifyPromptHidden, snoozeNotifyPrompt } from "../../_lib/notifications-prompt";
 import { installOffer, installPromptHidden, planChoice, planEmail, snoozeInstallPrompt, type InstallOffer, type NotifyChoice } from "../../_lib/primer";
 import { useInstall } from "../../_lib/use-install";
+import { useT } from "../../_lib/use-t";
 import { usePush } from "../../settings/_lib/use-push";
 import { useApp } from "../app-provider";
 import { InstallArt, NotificationArt } from "./primer-art";
@@ -35,6 +34,7 @@ export function AppPrimers() {
   const prefs = useNotificationPrefs();
   const update = useUpdatePref();
   const me = useMe();
+  const t = useT();
   const [emailed, setEmailed] = useState(false);
   const [emailBusy, setEmailBusy] = useState(false);
 
@@ -131,19 +131,18 @@ export function AppPrimers() {
   };
 
   if (current === "notify") {
-    const n = primerCopy.notify;
     if (phase === "done") {
       return (
-        <PrimerScreen art={<NotificationArt />} title={n.doneTitle} primary={{ label: n.done, onClick: next }} secondary={me.data?.email && !emailed ? { label: n.emailAlso, onClick: () => void emailToo(), busy: emailBusy } : undefined} hint={emailed ? n.emailDone : (problem ?? undefined)} onClose={next}>
-          <p>{chosen === "all" ? n.doneAll : n.doneImportant}</p>
-          {typeof navigator !== "undefined" && isAndroid(navigator.userAgent) && <p className="mt-3 text-body-md text-white/65">{notifyCopy.androidTip}</p>}
+        <PrimerScreen art={<NotificationArt />} title={t("primer.notify.doneTitle")} primary={{ label: t("primer.notify.done"), onClick: next }} secondary={me.data?.email && !emailed ? { label: t("primer.notify.emailAlso"), onClick: () => void emailToo(), busy: emailBusy } : undefined} hint={emailed ? t("primer.notify.emailDone") : (problem ?? undefined)} onClose={next}>
+          <p>{chosen === "all" ? t("primer.notify.doneAll") : t("primer.notify.doneImportant")}</p>
+          {typeof navigator !== "undefined" && isAndroid(navigator.userAgent) && <p className="mt-3 text-body-md text-white/65">{t("notify.androidTip")}</p>}
         </PrimerScreen>
       );
     }
     if (phase === "blocked") {
       return (
-        <PrimerScreen art={<NotificationArt />} title={n.title} primary={{ label: n.gotIt, onClick: closeNotify }} onClose={closeNotify}>
-          <p>{notifyCopy.blocked}</p>
+        <PrimerScreen art={<NotificationArt />} title={t("primer.notify.title")} primary={{ label: t("primer.notify.gotIt"), onClick: closeNotify }} onClose={closeNotify}>
+          <p>{t("notify.blocked")}</p>
         </PrimerScreen>
       );
     }
@@ -151,33 +150,32 @@ export function AppPrimers() {
     return (
       <PrimerScreen
         art={<NotificationArt />}
-        title={n.title}
-        primary={{ label: busy ? n.turningOn : n.all, onClick: () => void choose("all"), busy }}
-        secondary={{ label: n.important, onClick: () => void choose("important") }}
-        hint={problem ?? n.importantHint}
+        title={t("primer.notify.title")}
+        primary={{ label: busy ? t("primer.notify.turningOn") : t("primer.notify.all"), onClick: () => void choose("all"), busy }}
+        secondary={{ label: t("primer.notify.important"), onClick: () => void choose("important") }}
+        hint={problem ?? t("primer.notify.importantHint")}
         onClose={closeNotify}
       >
-        <p>{n.body}</p>
+        <p>{t("primer.notify.body")}</p>
       </PrimerScreen>
     );
   }
 
   if (current === "install" && offer) {
-    const i = primerCopy.install;
     if (offer === "ios") {
       return (
-        <PrimerScreen art={<InstallArt />} title={i.title} primary={{ label: i.iosDone, onClick: closeInstall }} onClose={closeInstall}>
+        <PrimerScreen art={<InstallArt />} title={t("primer.install.title")} primary={{ label: t("primer.install.iosDone"), onClick: closeInstall }} onClose={closeInstall}>
           <ol className="mx-auto max-w-[340px] list-decimal space-y-2 pl-5 text-left">
-            {i.iosSteps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
+            <li>{t("primer.install.iosStep1")}</li>
+            <li>{t("primer.install.iosStep2")}</li>
+            <li>{t("primer.install.iosStep3")}</li>
           </ol>
         </PrimerScreen>
       );
     }
     return (
-      <PrimerScreen art={<InstallArt />} title={i.title} primary={{ label: installing ? i.installing : i.install, onClick: () => void installNow(), busy: installing }} secondary={{ label: i.later, onClick: closeInstall }} onClose={closeInstall}>
-        <p>{i.body}</p>
+      <PrimerScreen art={<InstallArt />} title={t("primer.install.title")} primary={{ label: installing ? t("primer.install.installing") : t("primer.install.install"), onClick: () => void installNow(), busy: installing }} secondary={{ label: t("primer.install.later"), onClick: closeInstall }} onClose={closeInstall}>
+        <p>{t("primer.install.body")}</p>
       </PrimerScreen>
     );
   }

@@ -1,0 +1,104 @@
+{
+  "primer.close": {
+    "v": "Not now"
+  },
+  "primer.notify.title": {
+    "v": "Stay on top of your money"
+  },
+  "primer.notify.body": {
+    "v": "PennyPlan can remind you to log what you spend, and warn you before a budget runs out. Choose what you'd like."
+  },
+  "primer.notify.all": {
+    "v": "Enable notifications"
+  },
+  "primer.notify.important": {
+    "v": "Only important ones"
+  },
+  "primer.notify.importantHint": {
+    "v": "Important ones are the warnings that a budget is nearly used up."
+  },
+  "primer.notify.turningOn": {
+    "v": "Turning on…"
+  },
+  "primer.notify.sample1.title": {
+    "v": "Time to log today"
+  },
+  "primer.notify.sample1.body": {
+    "v": "You haven't logged anything yet. It takes five seconds."
+  },
+  "primer.notify.sample1.when": {
+    "v": "now"
+  },
+  "primer.notify.sample2.title": {
+    "v": "Your Food budget is nearly used up"
+  },
+  "primer.notify.sample2.body": {
+    "v": "You've used 90% of it this week."
+  },
+  "primer.notify.sample2.when": {
+    "v": "1h ago"
+  },
+  "primer.notify.doneTitle": {
+    "v": "Notifications are on"
+  },
+  "primer.notify.doneAll": {
+    "v": "We'll remind you in the evening, around the time you usually log, and warn you about your budgets. Change what you get anytime in Settings."
+  },
+  "primer.notify.doneImportant": {
+    "v": "We'll warn you when a budget is nearly used up. Change what you get anytime in Settings."
+  },
+  "primer.notify.emailAlso": {
+    "v": "Also email them to me"
+  },
+  "primer.notify.emailDone": {
+    "v": "Done. They will reach your email too."
+  },
+  "primer.notify.done": {
+    "v": "Done"
+  },
+  "primer.notify.gotIt": {
+    "v": "Got it"
+  },
+  "primer.install.title": {
+    "v": "Put PennyPlan on your home screen"
+  },
+  "primer.install.body": {
+    "v": "Open it in one tap, use it even with no signal, and get your reminders. It takes a few seconds and uses almost no space."
+  },
+  "primer.install.install": {
+    "v": "Install PennyPlan"
+  },
+  "primer.install.installing": {
+    "v": "Installing…"
+  },
+  "primer.install.later": {
+    "v": "Maybe later"
+  },
+  "primer.install.iosStep1": {
+    "v": "Tap the Share button in Safari."
+  },
+  "primer.install.iosStep2": {
+    "v": "Choose “Add to Home Screen”."
+  },
+  "primer.install.iosStep3": {
+    "v": "Tap Add, then open PennyPlan from your home screen."
+  },
+  "primer.install.iosDone": {
+    "v": "Got it"
+  },
+  "notify.blocked": {
+    "v": "This phone is set to block notifications from PennyPlan. Open your phone's settings for PennyPlan or this site to allow them."
+  },
+  "notify.couldNotTurnOn": {
+    "v": "We couldn't turn them on just now. Check your connection and try again."
+  },
+  "notify.androidTip": {
+    "v": "Want them to pop up at the top of your screen? Open your phone's Settings, find PennyPlan, then Notifications, and choose “Pop on screen”."
+  },
+  "notify.notConfigured": {
+    "v": "Notifications are not switched on for this copy of PennyPlan yet."
+  },
+  "language.betaNote": {
+    "v": "Still being improved. Some lines are in English."
+  }
+}

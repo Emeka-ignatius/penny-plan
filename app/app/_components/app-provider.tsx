@@ -6,6 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { useMe } from "@/lib/queries/me";
 import { keys } from "@/lib/query/keys";
 import { homeCopy, type HomeCopy } from "@/lib/messages/copy";
+import { isLanguageCode, type LanguageCode } from "@/lib/i18n/languages";
 import type { Lang } from "@/lib/messages/messages";
 import { getDb, type OutboxItem } from "@/lib/offline-sync/db";
 import { rejectedItems } from "@/lib/offline-sync/outbox";
@@ -19,6 +20,8 @@ type Diary = ReturnType<typeof useDiary>;
 
 interface AppState {
   lang: Lang;
+  /** the language the person chose, whichever of the five (`lang` is only the two the older screens know) */
+  language: LanguageCode;
   copy: HomeCopy;
   name: string | null;
   signedIn: boolean;
@@ -70,6 +73,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const lang: Lang = me.data ? (me.data.language === "PCM" ? "PCM" : "EN") : (saved?.lang ?? "EN");
   const name = me.data ? me.data.name : (saved?.name ?? null);
+  const language: LanguageCode = me.data ? (isLanguageCode(me.data.language) ? me.data.language : "EN") : (saved?.lang ?? "EN");
   const copy = useMemo(() => homeCopy(lang), [lang]);
   const diary = useDiary(me.data?.id ?? saved?.ownerId ?? undefined);
 
@@ -122,7 +126,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value: AppState = {
-    lang, copy, name, signedIn: !!(me.data || saved?.ownerId), needsOnboarding: needsOnboarding(me.data), diary, rejected, syncAndRefresh,
+    lang, language, copy, name, signedIn: !!(me.data || saved?.ownerId), needsOnboarding: needsOnboarding(me.data), diary, rejected, syncAndRefresh,
     addOpen, addSeed, addCapture, openAdd, entryId, openEntry, closeSheet, overlayOpen: overlays > 0, holdOverlay,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
