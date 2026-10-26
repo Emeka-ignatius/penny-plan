@@ -6,7 +6,8 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { friendlyError } from "@/lib/messages/messages";
-import { onboardingCopy as copy } from "@/lib/messages/onboarding-copy";
+import { useCopy } from "@/app/app/_lib/use-t";
+import { onboardingArea } from "@/lib/i18n/areas/onboarding";
 import { formatNaira, parseNairaInput } from "@/lib/money";
 import { createEntry } from "@/lib/offline-sync/outbox";
 import { cn } from "@/lib/utils";
@@ -31,6 +32,7 @@ const isToday = (iso: string) => new Date(iso).toDateString() === new Date().toD
  */
 /** `onPreview` is told what is about to be logged, so a wide screen can show it landing on a picture of Home. */
 export function FirstSpend({ preferredAccount, className, onPreview }: { preferredAccount: string | null; className?: string; onPreview?: (entry: LandingEntry | null) => void }) {
+  const copy = useCopy(onboardingArea);
   const router = useRouter();
   const { lang, diary } = useApp();
   const announceSaved = useAnnounceSaved();

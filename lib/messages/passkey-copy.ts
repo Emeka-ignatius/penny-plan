@@ -32,3 +32,5 @@ export const passkeyCopy = {
   added: "Saved. Next time, tap \"Use fingerprint or face\" on the sign-in page.",
   alreadySaved: "This phone is already saved.",
 };
+
+export type PasskeyCopy = typeof passkeyCopy;

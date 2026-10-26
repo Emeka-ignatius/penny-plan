@@ -3,7 +3,8 @@
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { tourCopy } from "@/lib/messages/tour-copy";
+import { useCopy } from "../../_lib/use-t";
+import { tourArea } from "@/lib/i18n/areas/tour";
 import { useMe, useSaveToursSeen } from "@/lib/queries/me";
 import { isTourSeen, needsSync, readDeviceSeen, rememberSeenOnDevice, tourForPath, unionSeen, type TourId } from "@/lib/tour/tour-logic";
 import { useApp } from "../app-provider";
@@ -17,6 +18,7 @@ const TourOverlay = dynamic(() => import("./tour-overlay").then((m) => m.TourOve
  * switching phones does not repeat it, and on this phone, so it is right even with no signal.
  */
 export function TourHost() {
+  const tourCopy = useCopy(tourArea);
   const pathname = usePathname();
   const { addOpen, entryId, needsOnboarding, diary, overlayOpen } = useApp();
   const me = useMe();

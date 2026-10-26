@@ -1,5 +1,8 @@
+"use client";
+
 import { Eye, Lock, ShieldCheck, type LucideIcon } from "lucide-react";
-import { firstRunCopy } from "@/lib/messages/first-run-copy";
+import { useCopy } from "@/app/app/_lib/use-t";
+import { firstRunArea } from "@/lib/i18n/areas/first-run";
 import { FloatingCards } from "./floating-cards";
 import { Logo } from "./shell";
 
@@ -7,6 +10,7 @@ const POINT_ICONS: LucideIcon[] = [ShieldCheck, Lock, Eye];
 
 /** The left panel of the desktop sign-in page: the brand, a picture of what PennyPlan does, and the three promises. */
 export function SignInPanel() {
+  const firstRunCopy = useCopy(firstRunArea);
   return (
     <>
       <Logo />

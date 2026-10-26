@@ -2,13 +2,15 @@
 
 import { Check, ChevronLeft } from "lucide-react";
 import type { ReactNode } from "react";
-import { onboardingCopy as copy } from "@/lib/messages/onboarding-copy";
+import { useCopy } from "@/app/app/_lib/use-t";
+import { onboardingArea } from "@/lib/i18n/areas/onboarding";
 import { cn } from "@/lib/utils";
 
 export const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand-on-dark";
 
 /** The top of each setup screen: a back button and "2 of 3" with a thin bar. The last screen has neither. */
 export function Header({ step, total, onBack }: { step: number; total: number; onBack?: () => void }) {
+  const copy = useCopy(onboardingArea);
   return (
     <div className="flex h-12 items-center gap-3">
       {onBack ? (

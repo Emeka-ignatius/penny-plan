@@ -4,6 +4,8 @@ Status: agreed 25 Oct 2026 (decisions in section 14 settled: seed drafts yes, 3 
 
 **Phase 1 built (25 Oct 2026):** `lib/i18n` (language config, `t()` with per-line fallback, the automatic checks, glossary, critical rules), one file per language in `lib/i18n/locales/`, `useT()` in the app, a config-driven language picker in Settings, and `pnpm i18n:status`. The two full-screen asks and the notification notes are the first area moved over (34 English lines; Pidgin drafts waiting for the owner's review). Language codes in the config are the API's own (`PCM`, `YO`, `IG`, `HA`); the files are their lowercase names. The rest of the app's copy still lives in `lib/messages/` and moves over one area at a time (phase 2).
 
+**Phase 2, slice 1 built (25 Oct 2026):** sign-in, setup (onboarding), the desktop setup panels, the fingerprint card and screen, and the guided tours (179 lines) now read from the language system through `useCopy(area)` (`lib/i18n/copy.ts`, `lib/i18n/areas/`). The English copy files in `lib/messages/` stay the place English is edited; `pnpm i18n:extract` copies them into `locales/en.json`, and a test fails if the two disagree. Sample phrases that are deliberately in several languages, example amounts, and the names the tours use to find parts of the screen are skipped on purpose. All 213 Pidgin lines exist as drafts and pass the checks; none is shown until reviewed. Still to move: Home (`copy.ts`), Settings (`settings-copy.ts`) and the error messages (`messages.ts`), which need their plurals and choices rewritten by hand.
+
 ## 1. What this is for
 
 PennyPlan is for people whose money life happens in Pidgin, Yoruba, Igbo and Hausa as much as in English. The words on the screen

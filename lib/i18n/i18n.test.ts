@@ -131,8 +131,9 @@ describe("the language files", () => {
 
   it("writes every English line in plain words: no technical terms, no blame, nothing about holding money", () => {
     for (const [key, line] of Object.entries(en)) {
-      expect(line.v, key).not.toMatch(JARGON);
-      expect(line.v, key).not.toMatch(BLAME);
+      const words = line.v.replace(/₦?\d[\d,.]*/g, ""); // an amount is not a word (the 500 in "airtime 500" is not an error code)
+      expect(words, key).not.toMatch(JARGON);
+      expect(words, key).not.toMatch(BLAME);
       expect(line.v, key).not.toMatch(/\b(deposit|withdraw|send money|fund your|balance in pennyplan)\b/i);
     }
   });

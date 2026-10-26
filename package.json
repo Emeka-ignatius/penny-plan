@@ -17,7 +17,8 @@
     "api:map": "node scripts/endpoint-map.mjs",
     "api:generate": "node scripts/generate-api-client.mjs",
     "test": "vitest run",
-    "i18n:status": "tsx scripts/i18n.ts"
+    "i18n:status": "tsx scripts/i18n.ts",
+    "i18n:extract": "tsx scripts/i18n-extract.ts"
   },
   "dependencies": {
     "@better-auth/passkey": "^1.7.12",

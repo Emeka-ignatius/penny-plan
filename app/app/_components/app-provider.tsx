@@ -2,8 +2,9 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useMe } from "@/lib/queries/me";
+import { AppContext } from "./app-context";
 import { keys } from "@/lib/query/keys";
 import { homeCopy, type HomeCopy } from "@/lib/messages/copy";
 import { isLanguageCode, type LanguageCode } from "@/lib/i18n/languages";
@@ -18,7 +19,7 @@ import type { CaptureResponse } from "../_lib/draft";
 
 type Diary = ReturnType<typeof useDiary>;
 
-interface AppState {
+export interface AppState {
   lang: Lang;
   /** the language the person chose, whichever of the five (`lang` is only the two the older screens know) */
   language: LanguageCode;
@@ -43,9 +44,8 @@ interface AppState {
   holdOverlay: () => () => void;
 }
 
-const Ctx = createContext<AppState | null>(null);
 export const useApp = () => {
-  const value = useContext(Ctx);
+  const value = useContext(AppContext);
   if (!value) throw new Error("useApp must be used inside <AppProvider>");
   return value;
 };
@@ -129,5 +129,5 @@ export function AppProvider({ children }: { children: ReactNode }) {
     lang, language, copy, name, signedIn: !!(me.data || saved?.ownerId), needsOnboarding: needsOnboarding(me.data), diary, rejected, syncAndRefresh,
     addOpen, addSeed, addCapture, openAdd, entryId, openEntry, closeSheet, overlayOpen: overlays > 0, holdOverlay,
   };
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

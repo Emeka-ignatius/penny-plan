@@ -1,8 +1,9 @@
 import { Check, Sparkle } from "lucide-react";
 import { Logo } from "@/components/first-run/shell";
 import { homeCopy } from "@/lib/messages/copy";
-import { firstRunCopy } from "@/lib/messages/first-run-copy";
-import { onboardingCopy as copy } from "@/lib/messages/onboarding-copy";
+import { useCopy } from "@/app/app/_lib/use-t";
+import { firstRunArea } from "@/lib/i18n/areas/first-run";
+import { onboardingArea } from "@/lib/i18n/areas/onboarding";
 import type { MeChanges } from "@/lib/queries/me";
 import { cn } from "@/lib/utils";
 import { stepState, type Channel } from "../../_lib/onboarding";
@@ -23,6 +24,8 @@ interface Props {
  * live picture of what those answers do to the app. Nothing here can be tapped: it only reflects what is on the right.
  */
 export function SetupPanel({ step, name, language, income, picked }: Props) {
+  const copy = useCopy(onboardingArea);
+  const firstRunCopy = useCopy(firstRunArea);
   const home = homeCopy(language === "PCM" ? "PCM" : "EN");
   const first = name.trim();
 
