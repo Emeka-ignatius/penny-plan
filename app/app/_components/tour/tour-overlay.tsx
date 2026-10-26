@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
-import { tourCopy, type TourStep } from "@/lib/messages/tour-copy";
+import type { TourStep } from "@/lib/messages/tour-copy";
+import { tourArea } from "@/lib/i18n/areas/tour";
+import { useCopy } from "../../_lib/use-t";
 import { padBox, placeCard, type Box, type TourId } from "@/lib/tour/tour-logic";
 
 /** The element a stop points at. A page can hold two (phone and desktop versions): the one actually on screen wins. */
@@ -22,6 +24,7 @@ const CARD_WIDTH = 320;
  * app's size budget, and loaded only when a tour is about to start.
  */
 export function TourOverlay({ tourId, steps: all, onFinish, onGiveUp }: { tourId: TourId; steps: TourStep[]; onFinish: (id: TourId) => void; onGiveUp: () => void }) {
+  const tourCopy = useCopy(tourArea);
   const [steps, setSteps] = useState<TourStep[] | null>(null);
   const [index, setIndex] = useState(0);
   const [box, setBox] = useState<Box | null>(null);

@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
-import { primerCopy } from "@/lib/messages/primer-copy";
+import { useT } from "../../_lib/use-t";
 import { useApp } from "../app-provider";
 
 export interface PrimerAction {
@@ -21,6 +21,7 @@ export interface PrimerAction {
  */
 export function PrimerScreen({ art, title, children, primary, secondary, hint, onClose }: { art: ReactNode; title: string; children: ReactNode; primary: PrimerAction; secondary?: PrimerAction; hint?: string; onClose: () => void }) {
   const { holdOverlay } = useApp();
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => holdOverlay(), [holdOverlay]);
@@ -62,7 +63,7 @@ export function PrimerScreen({ art, title, children, primary, secondary, hint, o
   return createPortal(
     <div ref={ref} role="dialog" aria-modal="true" aria-labelledby="primer-title" className="pp-app pp-motion fixed inset-0 z-[80] flex flex-col overflow-y-auto bg-pp-stage text-pp-on-hero duration-200 animate-in fade-in">
       <div className="flex shrink-0 justify-end px-3 pt-3">
-        <button type="button" onClick={onClose} aria-label={primerCopy.close} className="grid size-12 place-items-center rounded-full text-white/55 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand-on-dark">
+        <button type="button" onClick={onClose} aria-label={t("primer.close")} className="grid size-12 place-items-center rounded-full text-white/55 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand-on-dark">
           <X aria-hidden size={22} strokeWidth={1.75} />
         </button>
       </div>

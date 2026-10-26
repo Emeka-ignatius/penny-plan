@@ -1,6 +1,7 @@
 import { CategoryTile } from "@/components/category-icons";
 import { homeCopy } from "@/lib/messages/copy";
-import { firstRunCopy } from "@/lib/messages/first-run-copy";
+import { useCopy } from "@/app/app/_lib/use-t";
+import { firstRunArea } from "@/lib/i18n/areas/first-run";
 import { formatNaira } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +21,7 @@ const SAMPLE_DAY_KOBO = 320_000;
  * the spend they are about to log appears on it and the safe-to-spend number drops by that much. Illustration, not data.
  */
 export function HomePreview({ name, entry, lang, className }: { name: string | null; entry: LandingEntry | null; lang: "EN" | "PCM"; className?: string }) {
+  const firstRunCopy = useCopy(firstRunArea);
   const home = homeCopy(lang);
   const left = Math.max(0, SAMPLE_DAY_KOBO - (entry?.kobo ?? 0));
   return (

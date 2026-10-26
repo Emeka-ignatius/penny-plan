@@ -7,17 +7,20 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
 import { knowsPasskey, rememberPasskey } from "@/lib/passkey-known";
-import { signInCopy as copy } from "@/lib/messages/sign-in-copy";
+import { useCopy } from "@/app/app/_lib/use-t";
+import { signInArea } from "@/lib/i18n/areas/sign-in";
+import type { SignInCopy } from "@/lib/messages/sign-in-copy";
 import { FloatingCards } from "@/components/first-run/floating-cards";
 import { SignInPanel } from "@/components/first-run/sign-in-panel";
 import { FirstRunShell, Logo } from "@/components/first-run/shell";
 
 const RESEND_SECONDS = 30;
 
-type Problem = keyof Pick<typeof copy, "needEmail" | "linkNotSent" | "linkTooMany" | "googleNotOpened" | "passkeyNone" | "passkeyStopped" | "linkExpired">;
+type Problem = keyof Pick<SignInCopy, "needEmail" | "linkNotSent" | "linkTooMany" | "googleNotOpened" | "passkeyNone" | "passkeyStopped" | "linkExpired">;
 
 /** The sign-in page: Google, fingerprint or face, or a one-time link by email. Same page for new and returning people. */
 export function SignInScreen({ next, notice }: { next: string; notice: "link" | "google" | null }) {
+  const copy = useCopy(signInArea);
   const [email, setEmail] = useState("");
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [busy, setBusy] = useState<"email" | "google" | "passkey" | null>(null);

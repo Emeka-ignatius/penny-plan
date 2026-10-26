@@ -1,0 +1,1067 @@
+{
+  "primer.close": {
+    "v": "Later",
+    "s": "reviewed",
+    "src": "2c3d6fce"
+  },
+  "primer.notify.title": {
+    "v": "Make you dey on top your money",
+    "s": "reviewed",
+    "src": "9bdd021e"
+  },
+  "primer.notify.body": {
+    "v": "PennyPlan fit remind you to write wetin you spend, and warn you before your budget finish. Choose wetin you want.",
+    "s": "reviewed",
+    "src": "1d9db175"
+  },
+  "primer.notify.all": {
+    "v": "You go like turn on notifications",
+    "s": "reviewed",
+    "src": "456c745e"
+  },
+  "primer.notify.important": {
+    "v": "Only di important ones",
+    "s": "reviewed",
+    "src": "2db3f12a"
+  },
+  "primer.notify.importantHint": {
+    "v": "Di important ones na warning say your budget don almost finish.",
+    "s": "reviewed",
+    "src": "5c135efe"
+  },
+  "primer.notify.turningOn": {
+    "v": "Dey turn on…",
+    "s": "reviewed",
+    "src": "585b4777"
+  },
+  "primer.notify.sample1.title": {
+    "v": "Time don reach to write",
+    "s": "reviewed",
+    "src": "5dd7ab26"
+  },
+  "primer.notify.sample1.body": {
+    "v": "You never write anything today. E no go even take five seconds.",
+    "s": "reviewed",
+    "src": "6829fa5b"
+  },
+  "primer.notify.sample1.when": {
+    "v": "now",
+    "s": "reviewed",
+    "src": "28b19af7"
+  },
+  "primer.notify.sample2.title": {
+    "v": "Your Food budget don almost finish",
+    "s": "reviewed",
+    "src": "057f534c"
+  },
+  "primer.notify.sample2.body": {
+    "v": "You don use 90% of am this week.",
+    "s": "reviewed",
+    "src": "c70e5a47"
+  },
+  "primer.notify.sample2.when": {
+    "v": "1h ago",
+    "s": "reviewed",
+    "src": "2088d1f5"
+  },
+  "primer.notify.doneTitle": {
+    "v": "Notifications don on",
+    "s": "reviewed",
+    "src": "59a6ebea"
+  },
+  "primer.notify.doneAll": {
+    "v": "We go remind you for evening, around di time wey you dey usually write, and warn you about your budgets. You fit change wetin you dey get anytime for Settings.",
+    "s": "reviewed",
+    "src": "5482e2ad"
+  },
+  "primer.notify.doneImportant": {
+    "v": "We go warn you when budget don almost finish. You fit change wetin you dey get anytime for Settings.",
+    "s": "reviewed",
+    "src": "1f7b3e10"
+  },
+  "primer.notify.emailAlso": {
+    "v": "Send dem go my email too",
+    "s": "reviewed",
+    "src": "3d1790b5"
+  },
+  "primer.notify.emailDone": {
+    "v": "Done. Dem go reach your email too.",
+    "s": "reviewed",
+    "src": "05422c91"
+  },
+  "primer.notify.done": {
+    "v": "Done",
+    "s": "reviewed",
+    "src": "8dd31791"
+  },
+  "primer.notify.gotIt": {
+    "v": "I don hear",
+    "s": "reviewed",
+    "src": "4c891c6a"
+  },
+  "primer.install.title": {
+    "v": "Put PennyPlan for your home screen",
+    "s": "reviewed",
+    "src": "c3650d26"
+  },
+  "primer.install.body": {
+    "v": "Open am with one tap, use am even if network no dey, and get your reminders. E no go take time and e no dey chop space.",
+    "s": "reviewed",
+    "src": "f171aa37"
+  },
+  "primer.install.install": {
+    "v": "Install PennyPlan",
+    "s": "reviewed",
+    "src": "912b0ca1"
+  },
+  "primer.install.installing": {
+    "v": "E Dey install…",
+    "s": "reviewed",
+    "src": "735b4aaa"
+  },
+  "primer.install.later": {
+    "v": "Later",
+    "s": "reviewed",
+    "src": "7bfa4a05"
+  },
+  "primer.install.iosStep1": {
+    "v": "Tap di Share button for Safari.",
+    "s": "reviewed",
+    "src": "1d106a3f"
+  },
+  "primer.install.iosStep2": {
+    "v": "Choose “Add to Home Screen”.",
+    "s": "reviewed",
+    "src": "c53d9c6a"
+  },
+  "primer.install.iosStep3": {
+    "v": "Tap Add, then open PennyPlan from your home screen.",
+    "s": "reviewed",
+    "src": "4253499d"
+  },
+  "primer.install.iosDone": {
+    "v": "I don hear",
+    "s": "reviewed",
+    "src": "4c891c6a"
+  },
+  "notify.blocked": {
+    "v": "Dis phone block notifications from PennyPlan. Open your phone settings for PennyPlan or dis site make you allow dem.",
+    "s": "reviewed",
+    "src": "c7b7bd4e"
+  },
+  "notify.couldNotTurnOn": {
+    "v": "We no fit turn dem on just now. Check your network and try am again.",
+    "s": "reviewed",
+    "src": "a6d6ca68"
+  },
+  "notify.androidTip": {
+    "v": "Shey You want make dem pop up for top of your screen? Open your phone Settings, find PennyPlan, go Notifications, then choose “Pop on screen”.",
+    "s": "reviewed",
+    "src": "3645c5f8"
+  },
+  "notify.notConfigured": {
+    "v": "Notifications never dey on for dis copy of PennyPlan yet.",
+    "s": "reviewed",
+    "src": "29f0c8a4"
+  },
+  "language.betaNote": {
+    "v": "We still dey improve am. Some lines still dey English.",
+    "s": "reviewed",
+    "src": "ba0e2aee"
+  },
+  "signIn.headline": {
+    "v": "Make we find where your money dey go.",
+    "s": "reviewed",
+    "src": "f363beeb"
+  },
+  "signIn.lead": {
+    "v": "Sign in with Google, your fingerprint or email link. No password to remember.",
+    "s": "reviewed",
+    "src": "4eaa6435"
+  },
+  "signIn.leadNoPasskey": {
+    "v": "Sign in with Google or email link. No password to remember. Once you don enter, you fit add your fingerprint or face for next time.",
+    "s": "reviewed",
+    "src": "5c9955db"
+  },
+  "signIn.google": {
+    "v": "Continue with Google",
+    "s": "reviewed",
+    "src": "1ef2c91b"
+  },
+  "signIn.passkey": {
+    "v": "Use fingerprint or face",
+    "s": "reviewed",
+    "src": "65ba5086"
+  },
+  "signIn.or": {
+    "v": "or",
+    "s": "reviewed",
+    "src": "5d342984"
+  },
+  "signIn.emailLabel": {
+    "v": "Your email",
+    "s": "reviewed",
+    "src": "006804aa"
+  },
+  "signIn.sendLink": {
+    "v": "Email me sign-in link",
+    "s": "reviewed",
+    "src": "80bd44d9"
+  },
+  "signIn.sending": {
+    "v": "E dey send…",
+    "s": "reviewed",
+    "src": "967aa5dd"
+  },
+  "signIn.trust": {
+    "v": "We no dey hold or move your money.",
+    "s": "reviewed",
+    "src": "b4ee38a1"
+  },
+  "signIn.agreeLead": {
+    "v": "If you continue, you don agree to our",
+    "s": "reviewed",
+    "src": "130ced74"
+  },
+  "signIn.terms": {
+    "v": "Terms",
+    "s": "reviewed",
+    "src": "9435adcc"
+  },
+  "signIn.agreeAnd": {
+    "v": "and",
+    "s": "reviewed",
+    "src": "0f29c2a6"
+  },
+  "signIn.privacy": {
+    "v": "Privacy Policy",
+    "s": "reviewed",
+    "src": "2526541f"
+  },
+  "signIn.previewSpends.0.label": {
+    "v": "Bus fare · Cash",
+    "s": "reviewed",
+    "src": "f5c262ed"
+  },
+  "signIn.previewSpends.1.label": {
+    "v": "Airtime · GTBank",
+    "s": "reviewed",
+    "src": "41d65648"
+  },
+  "signIn.previewSafeLabel": {
+    "v": "Wetin you fit spend today",
+    "s": "reviewed",
+    "src": "35f48658"
+  },
+  "signIn.sentTitle": {
+    "v": "Check your email",
+    "s": "reviewed",
+    "src": "26eb828a"
+  },
+  "signIn.sentBody": {
+    "v": "We don send sign-in link go {email}. Tap am for dis phone and you don enter. E go work for 10 minutes.",
+    "s": "reviewed",
+    "src": "cced367c"
+  },
+  "signIn.sentTip": {
+    "v": "You no see anything? Check spam, or try send am again.",
+    "s": "reviewed",
+    "src": "588769ec"
+  },
+  "signIn.sendAgain": {
+    "v": "Send am again",
+    "s": "reviewed",
+    "src": "ef7d1944"
+  },
+  "signIn.sendAgainIn": {
+    "v": "Send am again in {seconds}s",
+    "s": "reviewed",
+    "src": "2180731b"
+  },
+  "signIn.useAnotherEmail": {
+    "v": "Use another email",
+    "s": "reviewed",
+    "src": "5ccaecf2"
+  },
+  "signIn.confirmTitle": {
+    "v": "E don nearlyvhj reach",
+    "s": "reviewed",
+    "src": "f2f3a3d5"
+  },
+  "signIn.confirmBody": {
+    "v": "Tap di button make you finish sign in for dis phone.",
+    "s": "reviewed",
+    "src": "62fb19f2"
+  },
+  "signIn.confirmButton": {
+    "v": "Continue to PennyPlan",
+    "s": "reviewed",
+    "src": "812660f0"
+  },
+  "signIn.confirmOpening": {
+    "v": "Dey sign you in…",
+    "s": "reviewed",
+    "src": "8c7247a0"
+  },
+  "signIn.confirmIncomplete": {
+    "v": "Dis link no complete. Ask for new one and we go email am again.",
+    "s": "reviewed",
+    "src": "3da6ef51"
+  },
+  "signIn.confirmNewLink": {
+    "v": "Get new link",
+    "s": "reviewed",
+    "src": "6f31ac4e"
+  },
+  "signIn.needEmail": {
+    "v": "Put your email, like ada@example.com",
+    "s": "reviewed",
+    "src": "f9aa3741"
+  },
+  "signIn.linkNotSent": {
+    "v": "We no fit send am just now. Check your network and try again.",
+    "s": "reviewed",
+    "src": "f1fdeee7"
+  },
+  "signIn.linkTooMany": {
+    "v": "You don try plenty times. Wait small, then try again.",
+    "s": "reviewed",
+    "src": "ae216c2e"
+  },
+  "signIn.googleNotOpened": {
+    "v": "Google sign-in no open. Try again, or use di email link.",
+    "s": "reviewed",
+    "src": "cc863715"
+  },
+  "signIn.passkeyNone": {
+    "v": "Dis phone never get saved fingerprint or face sign-in. Use Google or di email link first, then add am.",
+    "s": "reviewed",
+    "src": "2d569e05"
+  },
+  "signIn.passkeyStopped": {
+    "v": "We no change anything. You fit try again anytime.",
+    "s": "reviewed",
+    "src": "c9ae2a5d"
+  },
+  "signIn.linkExpired": {
+    "v": "Dat link don stop to work. Ask for new one for below.",
+    "s": "reviewed",
+    "src": "6faf2600"
+  },
+  "signIn.back": {
+    "v": "Go back home",
+    "s": "reviewed",
+    "src": "ec2cf262"
+  },
+  "onboarding.stepOf": {
+    "v": "{n} of {total}",
+    "s": "reviewed",
+    "src": "4a099ba8"
+  },
+  "onboarding.back": {
+    "v": "Back",
+    "s": "reviewed",
+    "src": "c2954bc2"
+  },
+  "onboarding.continue": {
+    "v": "Continue",
+    "s": "reviewed",
+    "src": "ab43d664"
+  },
+  "onboarding.saving": {
+    "v": "E dey save…",
+    "s": "reviewed",
+    "src": "74119e7f"
+  },
+  "onboarding.couldNotSave": {
+    "v": "We no fit save am just now. Wetin you choose still dey here. Check your network and try again.",
+    "s": "reviewed",
+    "src": "4f6243b3"
+  },
+  "onboarding.nameTitle": {
+    "v": "Wetin we go dey call you?",
+    "s": "reviewed",
+    "src": "81789dea"
+  },
+  "onboarding.nameLabel": {
+    "v": "Your first name",
+    "s": "reviewed",
+    "src": "a4c4c16f"
+  },
+  "onboarding.namePlaceholder": {
+    "v": "Ada",
+    "s": "reviewed",
+    "src": "9ac3a55b"
+  },
+  "onboarding.nameNeeded": {
+    "v": "Put your first name make we fit greet you.",
+    "s": "reviewed",
+    "src": "ba505498"
+  },
+  "onboarding.languageTitle": {
+    "v": "Which language you like pass?",
+    "s": "reviewed",
+    "src": "35e5e51d"
+  },
+  "onboarding.languageHint": {
+    "v": "You fit talk to PennyPlan with am. You fit change am anytime.",
+    "s": "reviewed",
+    "src": "41526142"
+  },
+  "onboarding.incomeTitle": {
+    "v": "How money dey enter, {name}?",
+    "s": "reviewed",
+    "src": "cc24bc31"
+  },
+  "onboarding.incomeTitleNoName": {
+    "v": "How money dey enter?",
+    "s": "reviewed",
+    "src": "c277718a"
+  },
+  "onboarding.incomeHint": {
+    "v": "Dis one dey help us work out wetin you fit spend. Pick di one wey near. You fit change am later.",
+    "s": "reviewed",
+    "src": "0efe57a3"
+  },
+  "onboarding.income.DAILY.label": {
+    "v": "Every day",
+    "s": "reviewed",
+    "src": "9b1b9086"
+  },
+  "onboarding.income.DAILY.hint": {
+    "v": "Business, okada, daily work",
+    "s": "reviewed",
+    "src": "842b9768"
+  },
+  "onboarding.income.WEEKLY.label": {
+    "v": "Every week",
+    "s": "reviewed",
+    "src": "bcb1a2a0"
+  },
+  "onboarding.income.WEEKLY.hint": {
+    "v": "Weekly pay or contract work",
+    "s": "reviewed",
+    "src": "e27ce1aa"
+  },
+  "onboarding.income.MONTHLY.label": {
+    "v": "Every month",
+    "s": "reviewed",
+    "src": "cb5eaf92"
+  },
+  "onboarding.income.MONTHLY.hint": {
+    "v": "Monthly salary",
+    "s": "reviewed",
+    "src": "2495ac41"
+  },
+  "onboarding.income.IRREGULAR.label": {
+    "v": "E dey change",
+    "s": "reviewed",
+    "src": "2a42d7bc"
+  },
+  "onboarding.income.IRREGULAR.hint": {
+    "v": "Side gigs, allowance, mix",
+    "s": "reviewed",
+    "src": "cbe8ac97"
+  },
+  "onboarding.channelsTitle": {
+    "v": "Where your money dey stay?",
+    "s": "reviewed",
+    "src": "67dcc53f"
+  },
+  "onboarding.channelsHint": {
+    "v": "Pick all wey fit. We no go connect to dem, e just dey help you tag every spend.",
+    "s": "reviewed",
+    "src": "bce4fa81"
+  },
+  "onboarding.groupWallets": {
+    "v": "Wallets",
+    "s": "reviewed",
+    "src": "1f1884ad"
+  },
+  "onboarding.groupBanks": {
+    "v": "Banks",
+    "s": "reviewed",
+    "src": "81d3538c"
+  },
+  "onboarding.groupOff": {
+    "v": "Outside di app",
+    "s": "reviewed",
+    "src": "556c628a"
+  },
+  "onboarding.addAnother": {
+    "v": "Add anoda one",
+    "s": "reviewed",
+    "src": "06719d97"
+  },
+  "onboarding.addPlaceholder.WALLET": {
+    "v": "Give am name, like Paga",
+    "s": "reviewed",
+    "src": "28d4a89f"
+  },
+  "onboarding.addPlaceholder.BANK": {
+    "v": "Give am name, like Globus Bank",
+    "s": "reviewed",
+    "src": "2263fbd0"
+  },
+  "onboarding.addPlaceholder.OFF": {
+    "v": "Give am name, like thrift group",
+    "s": "reviewed",
+    "src": "7cea9035"
+  },
+  "onboarding.addButton": {
+    "v": "Add",
+    "s": "reviewed",
+    "src": "9dc3aa14"
+  },
+  "onboarding.addNeedsName": {
+    "v": "Give am name wey get at least 2 letters.",
+    "s": "reviewed",
+    "src": "87d33dac"
+  },
+  "onboarding.pickedNone": {
+    "v": "You never pick anything. You fit add dem later.",
+    "s": "reviewed",
+    "src": "f5678519"
+  },
+  "onboarding.pickedSome": {
+    "v": "{count} don pick · {names}",
+    "s": "reviewed",
+    "src": "2af64607"
+  },
+  "onboarding.finish": {
+    "v": "Finish setup",
+    "s": "reviewed",
+    "src": "902e10a3"
+  },
+  "onboarding.finishing": {
+    "v": "E dey set up…",
+    "s": "reviewed",
+    "src": "a44b8e16"
+  },
+  "onboarding.welcome": {
+    "v": "You don enter, {name}",
+    "s": "reviewed",
+    "src": "7a49ddd6"
+  },
+  "onboarding.welcomeNoName": {
+    "v": "You don enter",
+    "s": "reviewed",
+    "src": "4907a763"
+  },
+  "onboarding.firstTitle": {
+    "v": "Now write your first spend.",
+    "s": "reviewed",
+    "src": "61546c18"
+  },
+  "onboarding.firstTitleLead": {
+    "v": "Now write your ",
+    "s": "reviewed",
+    "src": "5b14de90"
+  },
+  "onboarding.firstTitleAccent": {
+    "v": "first spend.",
+    "s": "reviewed",
+    "src": "be9873e1"
+  },
+  "onboarding.firstHint": {
+    "v": "Anything wey you pay for today. Type am or just use di mic talk am.",
+    "s": "reviewed",
+    "src": "8da7d0d0"
+  },
+  "onboarding.firstLabel": {
+    "v": "Wetin you spend for?",
+    "s": "reviewed",
+    "src": "0cc0e0db"
+  },
+  "onboarding.speak": {
+    "v": "Talk am",
+    "s": "reviewed",
+    "src": "8854938d"
+  },
+  "onboarding.tryOne": {
+    "v": "Or try one of this ",
+    "s": "reviewed",
+    "src": "366f8c55"
+  },
+  "onboarding.logIt": {
+    "v": "Write am",
+    "s": "reviewed",
+    "src": "3c3b579e"
+  },
+  "onboarding.logging": {
+    "v": "Dey write…",
+    "s": "reviewed",
+    "src": "6149aec8"
+  },
+  "onboarding.later": {
+    "v": "I go do am later",
+    "s": "reviewed",
+    "src": "727c2701"
+  },
+  "onboarding.needsAmount": {
+    "v": "Add amount, like bus 300.",
+    "s": "reviewed",
+    "src": "718a289d"
+  },
+  "onboarding.today": {
+    "v": "Today",
+    "s": "reviewed",
+    "src": "e7c0775e"
+  },
+  "onboarding.trust": {
+    "v": "Na only you fit see your entries. We no dey hold or move your money.",
+    "s": "reviewed",
+    "src": "6a7794ec"
+  },
+  "onboarding.trustShort": {
+    "v": "Na only you fit see your entries.",
+    "s": "reviewed",
+    "src": "2d4caaf6"
+  },
+  "firstRun.tagline": {
+    "v": "Type am, talk am, or forward am. Every naira go enter one diary.",
+    "s": "reviewed",
+    "src": "f99ef525"
+  },
+  "firstRun.points.0": {
+    "v": "We no dey hold or move your money",
+    "s": "reviewed",
+    "src": "aa630d55"
+  },
+  "firstRun.points.1": {
+    "v": "No bank login, no PIN, no password",
+    "s": "reviewed",
+    "src": "8ceb5fdb"
+  },
+  "firstRun.points.2": {
+    "v": "Na only you fit see your entries",
+    "s": "reviewed",
+    "src": "e6bcdadc"
+  },
+  "firstRun.steps.0.title": {
+    "v": "About you",
+    "s": "reviewed",
+    "src": "c0106a95"
+  },
+  "firstRun.steps.0.hint": {
+    "v": "Name and language",
+    "s": "reviewed",
+    "src": "e6c100df"
+  },
+  "firstRun.steps.1.title": {
+    "v": "Money in",
+    "s": "reviewed",
+    "src": "2aa515b6"
+  },
+  "firstRun.steps.1.hint": {
+    "v": "How you dey collect pay",
+    "s": "reviewed",
+    "src": "19137bf4"
+  },
+  "firstRun.steps.2.title": {
+    "v": "Money channels",
+    "s": "reviewed",
+    "src": "988d360d"
+  },
+  "firstRun.steps.2.hint": {
+    "v": "Where your money dey stay",
+    "s": "reviewed",
+    "src": "a10f0f20"
+  },
+  "firstRun.steps.3.title": {
+    "v": "First log",
+    "s": "reviewed",
+    "src": "b391ce93"
+  },
+  "firstRun.steps.3.hint": {
+    "v": "E no reach one minute",
+    "s": "reviewed",
+    "src": "c3a45432"
+  },
+  "firstRun.stepEyebrow": {
+    "v": "Step {n} of {total}",
+    "s": "reviewed",
+    "src": "5e4b1200"
+  },
+  "firstRun.channelsNone": {
+    "v": "None add yet",
+    "s": "reviewed",
+    "src": "91b75f17"
+  },
+  "firstRun.channelsAdded": {
+    "v": "{n} don add",
+    "s": "reviewed",
+    "src": "8aa7d8f1"
+  },
+  "firstRun.previewLabel": {
+    "v": "Preview",
+    "s": "reviewed",
+    "src": "fdda4cf7"
+  },
+  "firstRun.previewGreeting": {
+    "v": "Good morning",
+    "s": "reviewed",
+    "src": "e9461a30"
+  },
+  "firstRun.previewChannelsLabel": {
+    "v": "Preview · All your money, one diary",
+    "s": "reviewed",
+    "src": "4596771f"
+  },
+  "firstRun.previewChannelsHint": {
+    "v": "You go tag every spend with one of dese. We no dey connect to dem.",
+    "s": "reviewed",
+    "src": "2754abdb"
+  },
+  "firstRun.previewChannelsEmpty": {
+    "v": "Pick di places wey you dey keep money and dem go show here.",
+    "s": "reviewed",
+    "src": "c5c47e42"
+  },
+  "firstRun.previewIncome.DAILY": {
+    "v": "E dey reset every morning, based on wetin enter",
+    "s": "reviewed",
+    "src": "ea475ac1"
+  },
+  "firstRun.previewIncome.WEEKLY": {
+    "v": "E dey reset every week, based on wetin enter",
+    "s": "reviewed",
+    "src": "1c1d1ced"
+  },
+  "firstRun.previewIncome.MONTHLY": {
+    "v": "E dey reset every month, based on wetin enter",
+    "s": "reviewed",
+    "src": "0a7629e3"
+  },
+  "firstRun.previewIncome.IRREGULAR": {
+    "v": "E dey change as money dey enter",
+    "s": "reviewed",
+    "src": "314a1367"
+  },
+  "firstRun.previewIncomeIdle": {
+    "v": "E dey reset based on wetin enter",
+    "s": "reviewed",
+    "src": "1650c77e"
+  },
+  "firstRun.pickedCountNone": {
+    "v": "You never pick anything",
+    "s": "reviewed",
+    "src": "e9dae9a0"
+  },
+  "firstRun.pickedCountSome": {
+    "v": "{n} don pick",
+    "s": "reviewed",
+    "src": "13f71f1d"
+  },
+  "firstRun.safeLabel": {
+    "v": "Wetin you fit spend today",
+    "s": "reviewed",
+    "src": "35f48658"
+  },
+  "firstRun.landsLabel": {
+    "v": "Na here e dey land",
+    "s": "reviewed",
+    "src": "24bc8d33"
+  },
+  "firstRun.updatedNow": {
+    "v": "Just update",
+    "s": "reviewed",
+    "src": "3a23b342"
+  },
+  "firstRun.justNow": {
+    "v": "Just now",
+    "s": "reviewed",
+    "src": "8440e32f"
+  },
+  "firstRun.todayTotal": {
+    "v": "Today · {amount}",
+    "s": "reviewed",
+    "src": "e2024181"
+  },
+  "firstRun.nextSpend": {
+    "v": "Your next spend go show here",
+    "s": "reviewed",
+    "src": "ed1d4978"
+  },
+  "passkey.title": {
+    "v": "Sign in quick next time",
+    "s": "reviewed",
+    "src": "a8b20e2a"
+  },
+  "passkey.body": {
+    "v": "Use your fingerprint or face instead of to wait for email. E dey stay for dis phone.",
+    "s": "reviewed",
+    "src": "2f67bd71"
+  },
+  "passkey.setUp": {
+    "v": "Set am up",
+    "s": "reviewed",
+    "src": "cc7373e9"
+  },
+  "passkey.settingUp": {
+    "v": "Dey set up…",
+    "s": "reviewed",
+    "src": "a44b8e16"
+  },
+  "passkey.notNow": {
+    "v": "Later",
+    "s": "reviewed",
+    "src": "2c3d6fce"
+  },
+  "passkey.doneTitle": {
+    "v": "E don set",
+    "s": "reviewed",
+    "src": "fff49704"
+  },
+  "passkey.doneBody": {
+    "v": "Next time, tap \"Use fingerprint or face\" for di sign-in page.",
+    "s": "reviewed",
+    "src": "b85cb999"
+  },
+  "passkey.stopped": {
+    "v": "We no change anything. You fit try again anytime.",
+    "s": "reviewed",
+    "src": "c9ae2a5d"
+  },
+  "passkey.couldNotSave": {
+    "v": "We no fit save am just now. Check your network and try again.",
+    "s": "reviewed",
+    "src": "2e5ecc8c"
+  },
+  "passkey.deviceName": {
+    "v": "Dis phone",
+    "s": "reviewed",
+    "src": "3902f681"
+  },
+  "passkey.rowTitle": {
+    "v": "Fingerprint or face sign-in",
+    "s": "reviewed",
+    "src": "e047a9f2"
+  },
+  "passkey.rowHint": {
+    "v": "Sign in without to wait for email",
+    "s": "reviewed",
+    "src": "ed5c03de"
+  },
+  "passkey.manageIntro": {
+    "v": "Sign in with your fingerprint or face instead of to wait for email. E dey stay for di device wey you save am for.",
+    "s": "reviewed",
+    "src": "4ac7fd75"
+  },
+  "passkey.otherWays": {
+    "v": "Google and di email link go still dey work.",
+    "s": "reviewed",
+    "src": "9b2b2e2a"
+  },
+  "passkey.unsupported": {
+    "v": "Dis phone no fit use fingerprint or face sign-in. Google and di email link still dey work.",
+    "s": "reviewed",
+    "src": "553c603c"
+  },
+  "passkey.emptyTitle": {
+    "v": "Nothing save yet",
+    "s": "reviewed",
+    "src": "193034eb"
+  },
+  "passkey.emptyBody": {
+    "v": "Save dis phone, and next time you fit sign in with one touch.",
+    "s": "reviewed",
+    "src": "172eb7f9"
+  },
+  "passkey.addThisPhone": {
+    "v": "Save dis phone",
+    "s": "reviewed",
+    "src": "bd254d20"
+  },
+  "passkey.working": {
+    "v": "Dey set up…",
+    "s": "reviewed",
+    "src": "a44b8e16"
+  },
+  "passkey.defaultName": {
+    "v": "Fingerprint or face",
+    "s": "reviewed",
+    "src": "9fc0d339"
+  },
+  "passkey.addedOn": {
+    "v": "Dem add am {date}",
+    "s": "reviewed",
+    "src": "b77b252f"
+  },
+  "passkey.worksElsewhere": {
+    "v": "E dey work for your oda devices too",
+    "s": "reviewed",
+    "src": "4c0958c1"
+  },
+  "passkey.remove": {
+    "v": "Remove",
+    "s": "reviewed",
+    "src": "21a5901d"
+  },
+  "passkey.removeAsk": {
+    "v": "Remove dis sign-in?",
+    "s": "reviewed",
+    "src": "b8a1cfe5"
+  },
+  "passkey.removeYes": {
+    "v": "Yes, remove am",
+    "s": "reviewed",
+    "src": "6c7d89b9"
+  },
+  "passkey.removeKeep": {
+    "v": "Keep am",
+    "s": "reviewed",
+    "src": "a987c2f5"
+  },
+  "passkey.removed": {
+    "v": "Dem don remove am. You fit save dis phone again anytime.",
+    "s": "reviewed",
+    "src": "bfdaa1b4"
+  },
+  "passkey.added": {
+    "v": "Dem don save am. Next time, tap \"Use fingerprint or face\" for di sign-in page.",
+    "s": "reviewed",
+    "src": "e2bf70e4"
+  },
+  "passkey.alreadySaved": {
+    "v": "Dis phone don already save.",
+    "s": "reviewed",
+    "src": "b0fe780e"
+  },
+  "tour.next": {
+    "v": "Next",
+    "s": "reviewed",
+    "src": "dce2da08"
+  },
+  "tour.done": {
+    "v": "I don hear",
+    "s": "reviewed",
+    "src": "4c891c6a"
+  },
+  "tour.skip": {
+    "v": "Skip tour",
+    "s": "reviewed",
+    "src": "3c19ef28"
+  },
+  "tour.stepOf": {
+    "v": "{n} of {total}",
+    "s": "reviewed",
+    "src": "4a099ba8"
+  },
+  "tour.dialogLabel": {
+    "v": "Quick tour",
+    "s": "reviewed",
+    "src": "88f62f27"
+  },
+  "tour.replayTitle": {
+    "v": "Take di tour again",
+    "s": "reviewed",
+    "src": "63c71761"
+  },
+  "tour.replayHint": {
+    "v": "Quick walk through di main screens",
+    "s": "reviewed",
+    "src": "cf196686"
+  },
+  "tour.replayDone": {
+    "v": "Dey start di tour again.",
+    "s": "reviewed",
+    "src": "88f28d9a"
+  },
+  "tour.replayFailed": {
+    "v": "We no fit start am again just now. Check your network and try again.",
+    "s": "reviewed",
+    "src": "4c4a918b"
+  },
+  "tour.tours.home.0.title": {
+    "v": "Your number for today",
+    "s": "reviewed",
+    "src": "0bc0890d"
+  },
+  "tour.tours.home.0.body": {
+    "v": "Dis na wetin you fit spend today. E dey go down as you dey write wetin you spend.",
+    "s": "reviewed",
+    "src": "8790e1a5"
+  },
+  "tour.tours.home.1.title": {
+    "v": "Write am in few words",
+    "s": "reviewed",
+    "src": "1deac528"
+  },
+  "tour.tours.home.1.body": {
+    "v": "Type or talk am, like “bus 300” or “rice 4500”. You go check am before e save.",
+    "s": "reviewed",
+    "src": "bbfd5837"
+  },
+  "tour.tours.home.2.title": {
+    "v": "Or use di Add button",
+    "s": "reviewed",
+    "src": "9f546d49"
+  },
+  "tour.tours.home.2.body": {
+    "v": "Open di full form here, record your voice, or paste bank alert.",
+    "s": "reviewed",
+    "src": "8030a0b4"
+  },
+  "tour.tours.home.3.title": {
+    "v": "Ask Penny anytime",
+    "s": "reviewed",
+    "src": "78526347"
+  },
+  "tour.tours.home.3.body": {
+    "v": "Tap here for any screen to ask things like “How much I spend dis week?”. Di answers dey come from your own entries.",
+    "s": "reviewed",
+    "src": "7f0589b0"
+  },
+  "tour.tours.home.4.title": {
+    "v": "Find your way",
+    "s": "reviewed",
+    "src": "77fe7a9b"
+  },
+  "tour.tours.home.4.body": {
+    "v": "Activity dey show everything wey you write. Insights dey explain am. Budgets dey keep your limits.",
+    "s": "reviewed",
+    "src": "1ee0d877"
+  },
+  "tour.tours.activity.0.title": {
+    "v": "Find anything",
+    "s": "reviewed",
+    "src": "f1c6d3ec"
+  },
+  "tour.tours.activity.0.body": {
+    "v": "Search, or narrow am by period, type or category.",
+    "s": "reviewed",
+    "src": "ce87fcf1"
+  },
+  "tour.tours.activity.1.title": {
+    "v": "Keep copy",
+    "s": "reviewed",
+    "src": "899deb88"
+  },
+  "tour.tours.activity.1.body": {
+    "v": "Download everything as spreadsheet anytime you want.",
+    "s": "reviewed",
+    "src": "e0acd071"
+  },
+  "tour.tours.budgets.0.title": {
+    "v": "Set limit wey fit you",
+    "s": "reviewed",
+    "src": "d8aeab17"
+  },
+  "tour.tours.budgets.0.body": {
+    "v": "Pick weekly or monthly limit. Di safe-to-spend number for Home dey come from am.",
+    "s": "reviewed",
+    "src": "3408b696"
+  },
+  "tour.tours.budgets.1.title": {
+    "v": "Add more limits",
+    "s": "reviewed",
+    "src": "a462d41b"
+  },
+  "tour.tours.budgets.1.body": {
+    "v": "Give category em own limit, like food or transport.",
+    "s": "reviewed",
+    "src": "50ea761b"
+  }
+}

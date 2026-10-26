@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { friendlyError } from "@/lib/messages/messages";
-import { passkeyCopy as copy } from "@/lib/messages/passkey-copy";
+import { useCopy } from "@/app/app/_lib/use-t";
+import { passkeyArea } from "@/lib/i18n/areas/passkey";
 import { forgetPasskey, rememberPasskey } from "@/lib/passkey-known";
 import { usePasskeyActions, usePasskeys } from "@/lib/queries/passkeys";
 import { useApp } from "../../_components/app-provider";
@@ -34,6 +35,7 @@ function useCanSavePhone(): boolean | null {
  * Google and the email link always work, and nothing about the diary changes. Removing asks once, in place.
  */
 export function PasskeysScreen() {
+  const copy = useCopy(passkeyArea);
   const { lang } = useApp();
   const list = usePasskeys();
   const { add, remove } = usePasskeyActions();
@@ -87,7 +89,7 @@ export function PasskeysScreen() {
         <Card className="divide-y divide-pp-outline overflow-hidden rounded-pp-lg p-0 shadow-none">
           <ul>
             {items.map((p) => {
-              const { title, detail } = describePasskey(p);
+              const { title, detail } = describePasskey(p, copy);
               const confirming = asking === p.id;
               return (
                 <li key={p.id} className="space-y-3 px-4 py-3">

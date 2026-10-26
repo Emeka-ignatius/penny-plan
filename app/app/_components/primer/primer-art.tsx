@@ -1,12 +1,17 @@
-import { primerCopy } from "@/lib/messages/primer-copy";
+import { useT } from "../../_lib/use-t";
 
 /** What a notification from PennyPlan looks like, in two cards on the edge of a phone: the picture on the "turn on notifications" screen. */
 export function NotificationArt() {
+  const t = useT();
+  const samples = [
+    { key: 1, title: t("primer.notify.sample1.title"), body: t("primer.notify.sample1.body"), when: t("primer.notify.sample1.when") },
+    { key: 2, title: t("primer.notify.sample2.title"), body: t("primer.notify.sample2.body"), when: t("primer.notify.sample2.when") },
+  ];
   return (
     <div aria-hidden className="mx-auto h-[250px] w-full max-w-[400px] overflow-hidden rounded-t-[40px] border border-b-0 border-white/10 px-4 pt-8">
       <div className="space-y-3">
-        {primerCopy.notify.samples.map((sample) => (
-          <div key={sample.title} className="flex items-start gap-3 rounded-pp-xl border border-white/10 bg-pp-hero px-4 py-3 text-left shadow-pp-2">
+        {samples.map((sample) => (
+          <div key={sample.key} className="flex items-start gap-3 rounded-pp-xl border border-white/10 bg-pp-hero px-4 py-3 text-left shadow-pp-2">
             {/* eslint-disable-next-line @next/next/no-img-element -- a 40px app icon already on this site; no need for the image optimiser */}
             <img src="/icons/android-chrome-192x192.png" alt="" width={40} height={40} className="size-10 shrink-0 rounded-full" />
             <div className="min-w-0 flex-1">
