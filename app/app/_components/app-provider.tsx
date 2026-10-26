@@ -6,7 +6,8 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState, type Rea
 import { useMe } from "@/lib/queries/me";
 import { AppContext } from "./app-context";
 import { keys } from "@/lib/query/keys";
-import { homeCopy, type HomeCopy } from "@/lib/messages/copy";
+import { homeArea } from "@/lib/i18n/areas/home";
+import type { HomeCopy } from "@/lib/messages/copy";
 import { isLanguageCode, type LanguageCode } from "@/lib/i18n/languages";
 import type { Lang } from "@/lib/messages/messages";
 import { getDb, type OutboxItem } from "@/lib/offline-sync/db";
@@ -15,6 +16,7 @@ import { saveProfile, savedProfile, type SavedProfile } from "@/lib/offline-sync
 import type { SyncOutcome } from "@/lib/offline-sync/sync";
 import { useDiary } from "@/app/app/_lib/use-diary";
 import { needsOnboarding } from "@/app/app/_lib/onboarding";
+import { useCopy } from "@/app/app/_lib/use-t";
 import type { CaptureResponse } from "../_lib/draft";
 
 type Diary = ReturnType<typeof useDiary>;
@@ -74,7 +76,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const lang: Lang = me.data ? (me.data.language === "PCM" ? "PCM" : "EN") : (saved?.lang ?? "EN");
   const name = me.data ? me.data.name : (saved?.name ?? null);
   const language: LanguageCode = me.data ? (isLanguageCode(me.data.language) ? me.data.language : "EN") : (saved?.lang ?? "EN");
-  const copy = useMemo(() => homeCopy(lang), [lang]);
+  const copy = useCopy(homeArea, language);
   const diary = useDiary(me.data?.id ?? saved?.ownerId ?? undefined);
 
   const [rejected, setRejected] = useState<OutboxItem[]>([]);

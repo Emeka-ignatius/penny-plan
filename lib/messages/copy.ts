@@ -605,4 +605,7 @@ const PCM: HomeCopy = {
   budgetNoSalary: "You no need salary. Choose amount wey sweet you, and you fit change am any time.",
 };
 
+/** The English words, for the language system to read (see lib/i18n/areas/home.ts). */
+export const homeCopyEnglish: HomeCopy = EN;
+
 export const homeCopy = (lang: Lang): HomeCopy => (lang === "PCM" ? PCM : EN);

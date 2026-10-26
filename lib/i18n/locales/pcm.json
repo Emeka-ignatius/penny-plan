@@ -1063,5 +1063,140 @@
     "v": "Give category em own limit, like food or transport.",
     "s": "reviewed",
     "src": "50ea761b"
+  },
+  "home.hello": {
+    "v": "How far, {name}",
+    "s": "reviewed",
+    "src": "1e4a22ee"
+  },
+  "home.helloNoName": {
+    "v": "How far",
+    "s": "reviewed",
+    "src": "f55c314b"
+  },
+  "home.quickLabel": {
+    "v": "Wetin you spend or collect?",
+    "s": "reviewed",
+    "src": "537f922c"
+  },
+  "home.quickPlaceholder": {
+    "v": "Type am as you dey talk am, like \"bus 300\"",
+    "s": "reviewed",
+    "src": "4faa2619"
+  },
+  "home.quickButton": {
+    "v": "Check am",
+    "s": "reviewed",
+    "src": "0fbb9a90"
+  },
+  "home.quickBusy": {
+    "v": "I dey read am…",
+    "s": "reviewed",
+    "src": "22c41287"
+  },
+  "home.checkTitle": {
+    "v": "E correct?",
+    "s": "reviewed",
+    "src": "87187336"
+  },
+  "home.spent": {
+    "v": "I spend",
+    "s": "reviewed",
+    "src": "1c5ed083"
+  },
+  "home.received": {
+    "v": "I collect",
+    "s": "reviewed",
+    "src": "5cf817d2"
+  },
+  "home.save": {
+    "v": "Save am",
+    "s": "reviewed",
+    "src": "4d2d5d68"
+  },
+  "home.saving": {
+    "v": "I dey save am…",
+    "s": "reviewed",
+    "src": "74119e7f"
+  },
+  "home.saved": {
+    "v": "E don save",
+    "s": "reviewed",
+    "src": "8a6979e4"
+  },
+  "home.savedOnPhone": {
+    "v": "E don save for your phone",
+    "s": "reviewed",
+    "src": "4082bcd0"
+  },
+  "home.recentTitle": {
+    "v": "Wetin you do recently",
+    "s": "reviewed",
+    "src": "50e888fe"
+  },
+  "home.emptyList": {
+    "v": "You never log anything. Your first one go show here.",
+    "s": "reviewed",
+    "src": "7f9863c0"
+  },
+  "home.allSaved": {
+    "v": "Everything don save",
+    "s": "reviewed",
+    "src": "5128c263"
+  },
+  "home.safeTitle": {
+    "v": "Wetin you fit spend today",
+    "s": "reviewed",
+    "src": "35f48658"
+  },
+  "home.leftToday": {
+    "v": "Wetin remain today",
+    "s": "reviewed",
+    "src": "e755d3d1"
+  },
+  "home.spentToday": {
+    "v": "Wetin you don spend today",
+    "s": "reviewed",
+    "src": "6e786f52"
+  },
+  "home.pennyLabel": {
+    "v": "Wetin you spend money on?",
+    "s": "reviewed",
+    "src": "0cc0e0db"
+  },
+  "home.addHint": {
+    "v": "Type am as you dey talk am.",
+    "s": "reviewed",
+    "src": "5cf5dd17"
+  },
+  "home.logIt": {
+    "v": "Log am",
+    "s": "reviewed",
+    "src": "3c3b579e"
+  },
+  "home.activitySubtitle": {
+    "v": "Everything wey you don log, newest first.",
+    "s": "reviewed",
+    "src": "b18f0755"
+  },
+  "home.noMatchTitle": {
+    "v": "Nothing match that one",
+    "s": "reviewed",
+    "src": "2aef98c4"
+  },
+  "home.budgetsSubtitle": {
+    "v": "Choose how much you fit spend for a week or month, and see wetin remain.",
+    "s": "reviewed",
+    "src": "093c4b7e"
+  },
+  "home.budgetAdd": {
+    "v": "Add budget",
+    "s": "reviewed",
+    "src": "6bc200a8"
+  },
+  "home.budgetNoSalary": {
+    "v": "You no need salary. Choose amount wey sweet you, and you fit change am any time.",
+    "s": "reviewed",
+    "src": "01c1fd96"
   }
 }

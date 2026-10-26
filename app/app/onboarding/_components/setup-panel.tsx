@@ -1,6 +1,6 @@
 import { Check, Sparkle } from "lucide-react";
 import { Logo } from "@/components/first-run/shell";
-import { homeCopy } from "@/lib/messages/copy";
+import { homeArea } from "@/lib/i18n/areas/home";
 import { useCopy } from "@/app/app/_lib/use-t";
 import { firstRunArea } from "@/lib/i18n/areas/first-run";
 import { onboardingArea } from "@/lib/i18n/areas/onboarding";
@@ -26,7 +26,7 @@ interface Props {
 export function SetupPanel({ step, name, language, income, picked }: Props) {
   const copy = useCopy(onboardingArea);
   const firstRunCopy = useCopy(firstRunArea);
-  const home = homeCopy(language === "PCM" ? "PCM" : "EN");
+  const home = useCopy(homeArea);
   const first = name.trim();
 
   const summary = (i: number): string | null => {

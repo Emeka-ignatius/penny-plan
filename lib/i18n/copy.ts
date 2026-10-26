@@ -64,6 +64,8 @@ function fillsBlanksOnly(fn: (...args: never[]) => unknown): boolean {
   const call = fn as (...args: unknown[]) => unknown;
   const template = call(...names.map((n) => `{${n}}`));
   if (typeof template !== "string") return false;
+  // An argument that never shows up in the words was used to CHOOSE them (period === "WEEK" ? ... : ...): that is a hand-written entry.
+  if (!names.every((n) => template.includes(`{${n}}`))) return false;
   for (const probe of ["X", 0, 1, 2, null]) {
     try {
       if (call(...names.map(() => probe)) !== template.replace(/\{[\w$]+\}/g, String(probe))) return false;
@@ -77,6 +79,7 @@ function fillsBlanksOnly(fn: (...args: never[]) => unknown): boolean {
 /** Every line an area contributes, keyed `${area}.${path}`. Throws for a function that needs a hand-written entry. */
 export function extract(area: Area): Record<string, ExtractedLine> {
   const out: Record<string, ExtractedLine> = {};
+  const needsManual: string[] = [];
   const visit = (value: unknown, path: string) => {
     if (isSkipped(path, area.skip)) return;
     if (typeof value === "string") {
@@ -88,7 +91,7 @@ export function extract(area: Area): Record<string, ExtractedLine> {
         return;
       }
       const fn = value as (...args: string[]) => unknown;
-      if (!fillsBlanksOnly(fn)) throw new Error(`${area.name}.${path} chooses between wordings: add it to \`manual\`.`);
+      if (!fillsBlanksOnly(fn)) return void needsManual.push(path);
       const names = paramNames(fn);
       const result = fn(...names.map((n) => `{${n}}`));
       if (typeof result !== "string") throw new Error(`${area.name}.${path} did not return a string.`);
@@ -100,6 +103,7 @@ export function extract(area: Area): Record<string, ExtractedLine> {
     }
   };
   visit(area.source, "");
+  if (needsManual.length > 0) throw new Error(`${area.name}: these choose between wordings; add them to manual: ${needsManual.join(", ")}`);
   return out;
 }
 
