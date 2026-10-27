@@ -8,7 +8,7 @@ import { checkLine } from "./checks";
 import { CRITICAL } from "./index";
 import { createText, type Locale } from "./text";
 
-const enFile: Record<string, ExtractedLine> = JSON.parse(readFileSync(path.join(__dirname, "locales", "en.json"), "utf8"));
+const enFile: Record<string, ExtractedLine> = JSON.parse(readFileSync(path.join(__dirname, "locales", "en.areas.json"), "utf8"));
 
 const PROBES: unknown[][] = [["X"], [null], [0], [1], [2], [5], [[]], [["a", "b"]], [["a", "b", "c", "d", "e", "f"]], ["X", "Y"], [1, 3], [2, 3], ["X", 2], [0, 3]];
 const outcome = (fn: (...a: unknown[]) => unknown, args: unknown[]) => {
@@ -39,11 +39,11 @@ function sameAs(original: unknown, made: unknown, where: string) {
 describe.each(AREAS.map((a) => [a.name, a] as const))("the %s area", (_name, area) => {
   const lines = extract(area);
 
-  it("has its English lines in en.json, exactly (run `pnpm i18n:extract` after editing a copy file)", () => {
+  it("has its English lines in en.areas.json, exactly (run `pnpm i18n:extract` after editing a copy file)", () => {
     for (const [key, line] of Object.entries(lines)) expect(enFile[key], `${key} is missing or out of date`).toEqual(line);
   });
 
-  it("has no English lines in en.json that the area no longer has", () => {
+  it("has no English lines in en.areas.json that the area no longer has", () => {
     const own = Object.keys(enFile).filter((k) => k.startsWith(`${area.name}.`));
     expect(own.sort()).toEqual(Object.keys(lines).sort());
   });

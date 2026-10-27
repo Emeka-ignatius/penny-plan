@@ -15,7 +15,7 @@ import { hashOf, whyNotShown, type Locale } from "../lib/i18n/text";
 
 const dir = path.join(process.cwd(), "lib", "i18n", "locales");
 const read = (file: string): Locale => JSON.parse(readFileSync(path.join(dir, file), "utf8"));
-const en = read("en.json");
+const en: Locale = { ...read("en.json"), ...read("en.areas.json") };
 const keys = Object.keys(en);
 const stamp = process.argv.includes("--stamp");
 

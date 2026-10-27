@@ -1,0 +1,1627 @@
+{
+  "signIn.headline": {
+    "v": "Let's find out where your money goes."
+  },
+  "signIn.lead": {
+    "v": "Sign in with Google, your fingerprint or an email link. No password to remember."
+  },
+  "signIn.leadNoPasskey": {
+    "v": "Sign in with Google or an email link. No password to remember. Once you're in, you can add your fingerprint or face for next time."
+  },
+  "signIn.google": {
+    "v": "Continue with Google"
+  },
+  "signIn.passkey": {
+    "v": "Use fingerprint or face"
+  },
+  "signIn.or": {
+    "v": "or"
+  },
+  "signIn.emailLabel": {
+    "v": "Your email"
+  },
+  "signIn.sendLink": {
+    "v": "Email me a sign-in link"
+  },
+  "signIn.sending": {
+    "v": "Sending…"
+  },
+  "signIn.trust": {
+    "v": "We never hold or move your money."
+  },
+  "signIn.agreeLead": {
+    "v": "By continuing, you agree to our"
+  },
+  "signIn.terms": {
+    "v": "Terms"
+  },
+  "signIn.agreeAnd": {
+    "v": "and"
+  },
+  "signIn.privacy": {
+    "v": "Privacy Policy"
+  },
+  "signIn.previewSpends.0.label": {
+    "v": "Bus fare · Cash"
+  },
+  "signIn.previewSpends.1.label": {
+    "v": "Airtime · GTBank"
+  },
+  "signIn.previewSafeLabel": {
+    "v": "Safe to spend today"
+  },
+  "signIn.sentTitle": {
+    "v": "Check your email"
+  },
+  "signIn.sentBody": {
+    "v": "We sent a sign-in link to {email}. Tap it on this phone and you're in. It works for 10 minutes.",
+    "args": [
+      "email"
+    ]
+  },
+  "signIn.sentTip": {
+    "v": "Nothing there? Look in spam, or send it again."
+  },
+  "signIn.sendAgain": {
+    "v": "Send it again"
+  },
+  "signIn.sendAgainIn": {
+    "v": "Send it again in {seconds}s",
+    "args": [
+      "seconds"
+    ]
+  },
+  "signIn.useAnotherEmail": {
+    "v": "Use a different email"
+  },
+  "signIn.confirmTitle": {
+    "v": "Almost there"
+  },
+  "signIn.confirmBody": {
+    "v": "Tap the button to finish signing in on this phone."
+  },
+  "signIn.confirmButton": {
+    "v": "Continue to PennyPlan"
+  },
+  "signIn.confirmOpening": {
+    "v": "Signing you in…"
+  },
+  "signIn.confirmIncomplete": {
+    "v": "This link is incomplete. Ask for a new one and we'll email it again."
+  },
+  "signIn.confirmNewLink": {
+    "v": "Get a new link"
+  },
+  "signIn.needEmail": {
+    "v": "Add your email, like ada@example.com"
+  },
+  "signIn.linkNotSent": {
+    "v": "We couldn't send that just now. Check your connection and try again."
+  },
+  "signIn.linkTooMany": {
+    "v": "That's a few tries in a row. Wait a minute, then try again."
+  },
+  "signIn.googleNotOpened": {
+    "v": "Google sign-in didn't open. Try again, or use the email link."
+  },
+  "signIn.passkeyNone": {
+    "v": "This phone has no saved fingerprint or face sign-in yet. Use Google or the email link first, then add it."
+  },
+  "signIn.passkeyStopped": {
+    "v": "Nothing was changed. You can try again whenever you like."
+  },
+  "signIn.linkExpired": {
+    "v": "That link has stopped working. Ask for a new one below."
+  },
+  "signIn.back": {
+    "v": "Back to home"
+  },
+  "onboarding.stepOf": {
+    "v": "{n} of {total}",
+    "args": [
+      "n",
+      "total"
+    ]
+  },
+  "onboarding.back": {
+    "v": "Back"
+  },
+  "onboarding.continue": {
+    "v": "Continue"
+  },
+  "onboarding.saving": {
+    "v": "Saving…"
+  },
+  "onboarding.couldNotSave": {
+    "v": "We couldn't save that just now. What you chose is still here. Check your connection and try again."
+  },
+  "onboarding.nameTitle": {
+    "v": "What should we call you?"
+  },
+  "onboarding.nameLabel": {
+    "v": "Your first name"
+  },
+  "onboarding.namePlaceholder": {
+    "v": "Ada"
+  },
+  "onboarding.nameNeeded": {
+    "v": "Add your first name so we can greet you."
+  },
+  "onboarding.languageTitle": {
+    "v": "Which language feels most like you?"
+  },
+  "onboarding.languageHint": {
+    "v": "You can talk to PennyPlan in it. Change it anytime."
+  },
+  "onboarding.incomeTitle": {
+    "v": "How does money come in, {name}?"
+  },
+  "onboarding.incomeTitleNoName": {
+    "v": "How does money come in?"
+  },
+  "onboarding.incomeHint": {
+    "v": "This sets how we work out what's safe to spend. Pick what's closest. You can change it later."
+  },
+  "onboarding.income.DAILY.label": {
+    "v": "Every day"
+  },
+  "onboarding.income.DAILY.hint": {
+    "v": "Trading, riding, daily jobs"
+  },
+  "onboarding.income.WEEKLY.label": {
+    "v": "Every week"
+  },
+  "onboarding.income.WEEKLY.hint": {
+    "v": "Weekly pay or contract work"
+  },
+  "onboarding.income.MONTHLY.label": {
+    "v": "Every month"
+  },
+  "onboarding.income.MONTHLY.hint": {
+    "v": "A monthly salary"
+  },
+  "onboarding.income.IRREGULAR.label": {
+    "v": "It varies"
+  },
+  "onboarding.income.IRREGULAR.hint": {
+    "v": "Side gigs, allowance, a mix"
+  },
+  "onboarding.channelsTitle": {
+    "v": "Where does your money live?"
+  },
+  "onboarding.channelsHint": {
+    "v": "Pick all that apply. We won't connect to them, it just helps you tag each spend."
+  },
+  "onboarding.groupWallets": {
+    "v": "Wallets"
+  },
+  "onboarding.groupBanks": {
+    "v": "Banks"
+  },
+  "onboarding.groupOff": {
+    "v": "Off the app"
+  },
+  "onboarding.addAnother": {
+    "v": "Add another"
+  },
+  "onboarding.addPlaceholder.WALLET": {
+    "v": "Name it, like Paga"
+  },
+  "onboarding.addPlaceholder.BANK": {
+    "v": "Name it, like Globus Bank"
+  },
+  "onboarding.addPlaceholder.OFF": {
+    "v": "Name it, like a thrift group"
+  },
+  "onboarding.addButton": {
+    "v": "Add"
+  },
+  "onboarding.addNeedsName": {
+    "v": "Give it a name with at least 2 letters."
+  },
+  "onboarding.pickedNone": {
+    "v": "Nothing picked yet. You can add these later."
+  },
+  "onboarding.pickedSome": {
+    "v": "{count} picked · {names}"
+  },
+  "onboarding.finish": {
+    "v": "Finish setup"
+  },
+  "onboarding.finishing": {
+    "v": "Setting up…"
+  },
+  "onboarding.welcome": {
+    "v": "You're in, {name}"
+  },
+  "onboarding.welcomeNoName": {
+    "v": "You're in"
+  },
+  "onboarding.firstTitle": {
+    "v": "Now log your first spend."
+  },
+  "onboarding.firstTitleLead": {
+    "v": "Now log your "
+  },
+  "onboarding.firstTitleAccent": {
+    "v": "first spend."
+  },
+  "onboarding.firstHint": {
+    "v": "Anything you paid for today. Type it or just say it."
+  },
+  "onboarding.firstLabel": {
+    "v": "What did you spend on?"
+  },
+  "onboarding.speak": {
+    "v": "Say it"
+  },
+  "onboarding.tryOne": {
+    "v": "Or try one of these"
+  },
+  "onboarding.logIt": {
+    "v": "Log it"
+  },
+  "onboarding.logging": {
+    "v": "Logging…"
+  },
+  "onboarding.later": {
+    "v": "I'll do it later"
+  },
+  "onboarding.needsAmount": {
+    "v": "Add an amount, like bus 300."
+  },
+  "onboarding.today": {
+    "v": "Today"
+  },
+  "onboarding.trust": {
+    "v": "Only you can see your entries. We never hold or move your money."
+  },
+  "onboarding.trustShort": {
+    "v": "Only you can see your entries."
+  },
+  "firstRun.tagline": {
+    "v": "Type it, say it, or forward it. Every naira lands in one diary."
+  },
+  "firstRun.points.0": {
+    "v": "We never hold or move your money"
+  },
+  "firstRun.points.1": {
+    "v": "No bank login, no PIN, no password"
+  },
+  "firstRun.points.2": {
+    "v": "Only you can see your entries"
+  },
+  "firstRun.steps.0.title": {
+    "v": "About you"
+  },
+  "firstRun.steps.0.hint": {
+    "v": "Name and language"
+  },
+  "firstRun.steps.1.title": {
+    "v": "Money in"
+  },
+  "firstRun.steps.1.hint": {
+    "v": "How often you get paid"
+  },
+  "firstRun.steps.2.title": {
+    "v": "Money channels"
+  },
+  "firstRun.steps.2.hint": {
+    "v": "Where your money lives"
+  },
+  "firstRun.steps.3.title": {
+    "v": "First log"
+  },
+  "firstRun.steps.3.hint": {
+    "v": "Under a minute"
+  },
+  "firstRun.stepEyebrow": {
+    "v": "Step {n} of {total}",
+    "args": [
+      "n",
+      "total"
+    ]
+  },
+  "firstRun.channelsNone": {
+    "v": "None added yet"
+  },
+  "firstRun.channelsAdded": {
+    "v": "{n} added"
+  },
+  "firstRun.previewLabel": {
+    "v": "Preview"
+  },
+  "firstRun.previewGreeting": {
+    "v": "Good morning"
+  },
+  "firstRun.previewChannelsLabel": {
+    "v": "Preview · All your money, one diary"
+  },
+  "firstRun.previewChannelsHint": {
+    "v": "You'll tag each spend with one of these. We never connect to them."
+  },
+  "firstRun.previewChannelsEmpty": {
+    "v": "Pick the places you keep money and they show up here."
+  },
+  "firstRun.previewIncome.DAILY": {
+    "v": "Resets every morning, based on what came in"
+  },
+  "firstRun.previewIncome.WEEKLY": {
+    "v": "Resets every week, based on what came in"
+  },
+  "firstRun.previewIncome.MONTHLY": {
+    "v": "Resets every month, based on what came in"
+  },
+  "firstRun.previewIncome.IRREGULAR": {
+    "v": "Adjusts as money comes in"
+  },
+  "firstRun.previewIncomeIdle": {
+    "v": "Resets based on what came in"
+  },
+  "firstRun.pickedCountNone": {
+    "v": "Nothing picked yet"
+  },
+  "firstRun.pickedCountSome": {
+    "v": "{n} picked"
+  },
+  "firstRun.safeLabel": {
+    "v": "Safe to spend today"
+  },
+  "firstRun.landsLabel": {
+    "v": "This is where it lands"
+  },
+  "firstRun.updatedNow": {
+    "v": "Updated just now"
+  },
+  "firstRun.justNow": {
+    "v": "Just now"
+  },
+  "firstRun.todayTotal": {
+    "v": "Today · {amount}",
+    "args": [
+      "amount"
+    ]
+  },
+  "firstRun.nextSpend": {
+    "v": "Your next spend shows up here"
+  },
+  "passkey.title": {
+    "v": "Sign in faster next time"
+  },
+  "passkey.body": {
+    "v": "Use your fingerprint or face instead of waiting for an email. It stays on this phone."
+  },
+  "passkey.setUp": {
+    "v": "Set it up"
+  },
+  "passkey.settingUp": {
+    "v": "Setting up…"
+  },
+  "passkey.notNow": {
+    "v": "Not now"
+  },
+  "passkey.doneTitle": {
+    "v": "All set"
+  },
+  "passkey.doneBody": {
+    "v": "Next time, tap \"Use fingerprint or face\" on the sign-in page."
+  },
+  "passkey.stopped": {
+    "v": "Nothing was changed. You can try again whenever you like."
+  },
+  "passkey.couldNotSave": {
+    "v": "We couldn't save that just now. Check your connection and try again."
+  },
+  "passkey.deviceName": {
+    "v": "This phone"
+  },
+  "passkey.rowTitle": {
+    "v": "Fingerprint or face sign-in"
+  },
+  "passkey.rowHint": {
+    "v": "Sign in without waiting for an email"
+  },
+  "passkey.manageIntro": {
+    "v": "Sign in with your fingerprint or face instead of waiting for an email. It stays on the device you save it on."
+  },
+  "passkey.otherWays": {
+    "v": "Google and the email link keep working either way."
+  },
+  "passkey.unsupported": {
+    "v": "This phone can't use fingerprint or face sign-in. Google and the email link still work."
+  },
+  "passkey.emptyTitle": {
+    "v": "Nothing saved yet"
+  },
+  "passkey.emptyBody": {
+    "v": "Save this phone, and next time you can sign in with one touch."
+  },
+  "passkey.addThisPhone": {
+    "v": "Save this phone"
+  },
+  "passkey.working": {
+    "v": "Setting up…"
+  },
+  "passkey.defaultName": {
+    "v": "Fingerprint or face"
+  },
+  "passkey.addedOn": {
+    "v": "Added {date}",
+    "args": [
+      "date"
+    ]
+  },
+  "passkey.worksElsewhere": {
+    "v": "Also works on your other devices"
+  },
+  "passkey.remove": {
+    "v": "Remove"
+  },
+  "passkey.removeAsk": {
+    "v": "Remove this sign-in?"
+  },
+  "passkey.removeYes": {
+    "v": "Yes, remove it"
+  },
+  "passkey.removeKeep": {
+    "v": "Keep it"
+  },
+  "passkey.removed": {
+    "v": "Removed. You can save this phone again anytime."
+  },
+  "passkey.added": {
+    "v": "Saved. Next time, tap \"Use fingerprint or face\" on the sign-in page."
+  },
+  "passkey.alreadySaved": {
+    "v": "This phone is already saved."
+  },
+  "tour.next": {
+    "v": "Next"
+  },
+  "tour.done": {
+    "v": "Got it"
+  },
+  "tour.skip": {
+    "v": "Skip tour"
+  },
+  "tour.stepOf": {
+    "v": "{n} of {total}",
+    "args": [
+      "n",
+      "total"
+    ]
+  },
+  "tour.dialogLabel": {
+    "v": "A quick tour"
+  },
+  "tour.replayTitle": {
+    "v": "Take the tour again"
+  },
+  "tour.replayHint": {
+    "v": "A quick walk through the main screens"
+  },
+  "tour.replayDone": {
+    "v": "Starting the tour again."
+  },
+  "tour.replayFailed": {
+    "v": "We couldn't start it again just now. Check your connection and try again."
+  },
+  "tour.tours.home.0.title": {
+    "v": "Your number for today"
+  },
+  "tour.tours.home.0.body": {
+    "v": "This is what's safe to spend today. It goes down as you log what you spend."
+  },
+  "tour.tours.home.1.title": {
+    "v": "Log in a few words"
+  },
+  "tour.tours.home.1.body": {
+    "v": "Type or say it, like “bus 300” or “rice 4500”. You check it before it saves."
+  },
+  "tour.tours.home.2.title": {
+    "v": "Or use the Add button"
+  },
+  "tour.tours.home.2.body": {
+    "v": "Open the full form here, record your voice, or paste a bank alert."
+  },
+  "tour.tours.home.3.title": {
+    "v": "Ask Penny anytime"
+  },
+  "tour.tours.home.3.body": {
+    "v": "Tap here on any screen to ask things like “How much did I spend this week?”. Answers come from your own entries."
+  },
+  "tour.tours.home.4.title": {
+    "v": "Find your way around"
+  },
+  "tour.tours.home.4.body": {
+    "v": "Activity shows everything you logged. Insights explains it. Budgets keeps your limits."
+  },
+  "tour.tours.activity.0.title": {
+    "v": "Find anything"
+  },
+  "tour.tours.activity.0.body": {
+    "v": "Search, or narrow it down by period, type or category."
+  },
+  "tour.tours.activity.1.title": {
+    "v": "Keep a copy"
+  },
+  "tour.tours.activity.1.body": {
+    "v": "Download everything as a spreadsheet whenever you like."
+  },
+  "tour.tours.budgets.0.title": {
+    "v": "Set a limit that fits you"
+  },
+  "tour.tours.budgets.0.body": {
+    "v": "Pick a weekly or monthly limit. Your safe-to-spend number on Home is worked out from it."
+  },
+  "tour.tours.budgets.1.title": {
+    "v": "Add more limits"
+  },
+  "tour.tours.budgets.1.body": {
+    "v": "Give a category its own limit, like food or transport."
+  },
+  "home.hello": {
+    "v": "Hello, {name}"
+  },
+  "home.helloNoName": {
+    "v": "Hello"
+  },
+  "home.quickLabel": {
+    "v": "What did you spend or receive?"
+  },
+  "home.quickPlaceholder": {
+    "v": "Type it like you say it, e.g. \"bus 300\""
+  },
+  "home.quickButton": {
+    "v": "Check it"
+  },
+  "home.quickBusy": {
+    "v": "Reading…"
+  },
+  "home.checkTitle": {
+    "v": "Is this right?"
+  },
+  "home.amountLabel": {
+    "v": "Amount (₦)"
+  },
+  "home.spent": {
+    "v": "Spent"
+  },
+  "home.received": {
+    "v": "Received"
+  },
+  "home.dateToday": {
+    "v": "Today"
+  },
+  "home.noteLabel": {
+    "v": "Note (optional)"
+  },
+  "home.noCategory": {
+    "v": "No category yet"
+  },
+  "home.save": {
+    "v": "Save"
+  },
+  "home.saving": {
+    "v": "Saving…"
+  },
+  "home.cancel": {
+    "v": "Start again"
+  },
+  "home.noAmount": {
+    "v": "We couldn't find an amount. Try something like \"bus 300\"."
+  },
+  "home.amountUnreadable": {
+    "v": "We couldn't read that amount. Try \"1500\" or \"1.5k\"."
+  },
+  "home.amountZero": {
+    "v": "The amount needs to be more than ₦0."
+  },
+  "home.amountTooBig": {
+    "v": "That amount is too large for us to keep. Please check it."
+  },
+  "home.offlineDraft": {
+    "v": "No connection, so we couldn't read it for you. Check the amount and save. It will send when you're back online."
+  },
+  "home.saved": {
+    "v": "Saved"
+  },
+  "home.savedOnPhone": {
+    "v": "Saved on your phone"
+  },
+  "home.undo": {
+    "v": "Undo"
+  },
+  "home.undone": {
+    "v": "Removed"
+  },
+  "home.recentTitle": {
+    "v": "Recent"
+  },
+  "home.emptyList": {
+    "v": "Nothing logged yet. Your first entry will show here."
+  },
+  "home.waitingToSend": {
+    "v": "{n, one {# entry is} other {# entries are}} saved on your phone, waiting to send"
+  },
+  "home.allSaved": {
+    "v": "Everything is saved"
+  },
+  "home.needLook": {
+    "v": "{n, one {# entry needs} other {# entries need}} a look"
+  },
+  "home.safeTitle": {
+    "v": "Safe to spend today"
+  },
+  "home.leftToday": {
+    "v": "Left today"
+  },
+  "home.spentToday": {
+    "v": "Spent today"
+  },
+  "home.signInAgain": {
+    "v": "Sign in"
+  },
+  "home.tryAgain": {
+    "v": "Try again"
+  },
+  "home.otherPersonTitle": {
+    "v": "Someone else used this phone"
+  },
+  "home.otherPersonBody": {
+    "v": "This phone still holds {n, one {# entry} other {# entries}} from another account that {n, one {hasn't} other {haven't}} been sent. Sign out to keep {n, one {it} other {them}} safe, or clear them to start fresh."
+  },
+  "home.otherPersonBodyNone": {
+    "v": "This phone holds entries from another account. Sign out, or clear them to start fresh."
+  },
+  "home.otherPersonSignOut": {
+    "v": "Sign out"
+  },
+  "home.otherPersonHelp": {
+    "v": "Signing out keeps those entries on this phone, safe for their owner. Clearing them removes them for good."
+  },
+  "home.otherPersonClear": {
+    "v": "Clear and start fresh"
+  },
+  "home.navHome": {
+    "v": "Home"
+  },
+  "home.navActivity": {
+    "v": "Activity"
+  },
+  "home.navInsights": {
+    "v": "Insights"
+  },
+  "home.navBudgets": {
+    "v": "Budgets"
+  },
+  "home.navAdd": {
+    "v": "Add"
+  },
+  "home.navSettings": {
+    "v": "Settings"
+  },
+  "home.navSignOut": {
+    "v": "Sign out"
+  },
+  "home.navMain": {
+    "v": "Main"
+  },
+  "home.safeOverline": {
+    "v": "Safe to spend today"
+  },
+  "home.setLimit": {
+    "v": "Set a weekly limit"
+  },
+  "home.leftForWeek": {
+    "v": "{amount} left for the week · {days, one {# day} other {# days}} to go"
+  },
+  "home.leftForMonth": {
+    "v": "{amount} left for the month · {days, one {# day} other {# days}} to go"
+  },
+  "home.streakStart": {
+    "v": "Log something today to start your streak"
+  },
+  "home.streakDays": {
+    "v": "{days, one {# day} other {# days}} logged in a row"
+  },
+  "home.tipTitle": {
+    "v": "Penny's tip"
+  },
+  "home.pennyLabel": {
+    "v": "What did you spend on?"
+  },
+  "home.seeAll": {
+    "v": "See all"
+  },
+  "home.addTitle": {
+    "v": "Add a spend"
+  },
+  "home.addHint": {
+    "v": "Type it the way you say it."
+  },
+  "home.logIt": {
+    "v": "Log it"
+  },
+  "home.checkThis": {
+    "v": "Check this"
+  },
+  "home.categoryLabel": {
+    "v": "Category"
+  },
+  "home.chooseCategory": {
+    "v": "Choose a category"
+  },
+  "home.changeCategory": {
+    "v": "Change category"
+  },
+  "home.editTitle": {
+    "v": "Edit entry"
+  },
+  "home.delete": {
+    "v": "Delete"
+  },
+  "home.entryRemoved": {
+    "v": "Removed"
+  },
+  "home.dayTotal": {
+    "v": "{label} · {amount}",
+    "args": [
+      "label",
+      "amount"
+    ]
+  },
+  "home.moreOlder": {
+    "v": "Show older entries"
+  },
+  "home.nothingOlder": {
+    "v": "That's everything so far"
+  },
+  "home.back": {
+    "v": "Back"
+  },
+  "home.dailyLimit": {
+    "v": "Daily limit"
+  },
+  "home.leftThisPeriodWeek": {
+    "v": "Left this week"
+  },
+  "home.leftThisPeriodMonth": {
+    "v": "Left this month"
+  },
+  "home.paceOnTrack": {
+    "v": "On track"
+  },
+  "home.paceAhead": {
+    "v": "A bit ahead of pace"
+  },
+  "home.percentLeft": {
+    "v": "{pct}% left",
+    "args": [
+      "pct"
+    ]
+  },
+  "home.viewBreakdown": {
+    "v": "View budget breakdown"
+  },
+  "home.paceTitle": {
+    "v": "Spending pace"
+  },
+  "home.paceSoFar": {
+    "v": "You spent {spent} so far this {period}.",
+    "args": [
+      "spent",
+      "period"
+    ]
+  },
+  "home.paceBefore": {
+    "v": "{label}: {amount}.",
+    "args": [
+      "label",
+      "amount"
+    ]
+  },
+  "home.quickLogsTitle": {
+    "v": "Quick logs"
+  },
+  "home.quickLogged": {
+    "v": "Logged {what} {amount}",
+    "args": [
+      "what",
+      "amount"
+    ]
+  },
+  "home.weekMore": {
+    "v": "{n, one {# more day} other {# more days}} to reach this week's goal"
+  },
+  "home.whatsappPromptTitle": {
+    "v": "Log it on WhatsApp"
+  },
+  "home.whatsappPromptBody": {
+    "v": "Send “bus 300”, a receipt photo or a voice note to PennyPlan on WhatsApp, and it lands in your diary."
+  },
+  "home.whatsappPromptSetUp": {
+    "v": "Set it up"
+  },
+  "home.whatsappPromptNotNow": {
+    "v": "Not now"
+  },
+  "home.trustLine": {
+    "v": "Only you can see your entries. PennyPlan records your spending and never holds your money."
+  },
+  "home.pasteLabel": {
+    "v": "Paste"
+  },
+  "home.pasteBlocked": {
+    "v": "We couldn't reach your clipboard. Press and hold in the box, then choose Paste."
+  },
+  "home.chipsLabel": {
+    "v": "Quick add"
+  },
+  "home.activitySubtitle": {
+    "v": "Everything you've logged, newest first."
+  },
+  "home.searchPlaceholder": {
+    "v": "Search notes, names, categories or amounts"
+  },
+  "home.clearSearch": {
+    "v": "Clear search"
+  },
+  "home.periodAll": {
+    "v": "All time"
+  },
+  "home.periodToday": {
+    "v": "Today"
+  },
+  "home.periodWeek": {
+    "v": "This week"
+  },
+  "home.periodMonth": {
+    "v": "This month"
+  },
+  "home.typeAll": {
+    "v": "All"
+  },
+  "home.categoryAll": {
+    "v": "All categories"
+  },
+  "home.showingAll": {
+    "v": "{shown, one {# entry} other {# entries}}"
+  },
+  "home.showingSome": {
+    "v": "Showing {shown} of {total}"
+  },
+  "home.noMatchTitle": {
+    "v": "Nothing matches that"
+  },
+  "home.noMatchBody": {
+    "v": "Try a different word, or clear the filters."
+  },
+  "home.clearFilters": {
+    "v": "Clear filters"
+  },
+  "home.exportLabel": {
+    "v": "Export"
+  },
+  "home.exportReady": {
+    "v": "Your spreadsheet is ready"
+  },
+  "home.searchingOlder": {
+    "v": "Looking through older entries…"
+  },
+  "home.edit": {
+    "v": "Edit"
+  },
+  "home.moreActions": {
+    "v": "More actions"
+  },
+  "home.entryCount": {
+    "v": "{n, one {# entry} other {# entries}}"
+  },
+  "home.daySpent": {
+    "v": "{amount} spent",
+    "args": [
+      "amount"
+    ]
+  },
+  "home.dayIn": {
+    "v": "+{amount} in",
+    "args": [
+      "amount"
+    ]
+  },
+  "home.searchLabel": {
+    "v": "Search"
+  },
+  "home.insightsSubtitle": {
+    "v": "Where your money went, in plain words."
+  },
+  "home.periodLastWeek": {
+    "v": "Last week"
+  },
+  "home.periodLastMonth": {
+    "v": "Last month"
+  },
+  "home.insightsSpentTitle.week": {
+    "v": "Spent this week"
+  },
+  "home.insightsSpentTitle.last_week": {
+    "v": "Spent last week"
+  },
+  "home.insightsSpentTitle.month": {
+    "v": "Spent this month"
+  },
+  "home.insightsSpentTitle.last_month": {
+    "v": "Spent last month"
+  },
+  "home.insightsTop": {
+    "v": "Most of it went on {name} ({percent}%).",
+    "args": [
+      "name",
+      "percent"
+    ]
+  },
+  "home.insightsLess": {
+    "v": "That is {percent}% less than {before}.",
+    "args": [
+      "percent",
+      "before"
+    ]
+  },
+  "home.insightsMore": {
+    "v": "That is {percent}% more than {before}.",
+    "args": [
+      "percent",
+      "before"
+    ]
+  },
+  "home.insightsSame": {
+    "v": "About the same as {before}.",
+    "args": [
+      "before"
+    ]
+  },
+  "home.insightsBeforeWas": {
+    "v": "{label}: {amount} in total.",
+    "args": [
+      "label",
+      "amount"
+    ]
+  },
+  "home.insightsNoneTitle": {
+    "v": "Nothing spent in this period yet"
+  },
+  "home.insightsNoneBody": {
+    "v": "Log a spend and it will show up here."
+  },
+  "home.insightsOfflineTitle": {
+    "v": "These numbers need a connection"
+  },
+  "home.insightsOfflineBody": {
+    "v": "Your entries are safe on this phone. Reconnect to see this page."
+  },
+  "home.daysLoggedLine": {
+    "v": "You logged on {logged} of {total} days.",
+    "args": [
+      "logged",
+      "total"
+    ]
+  },
+  "home.byDayTitle": {
+    "v": "Day by day"
+  },
+  "home.busiestDay": {
+    "v": "Your busiest day was {day}, with {amount}.",
+    "args": [
+      "day",
+      "amount"
+    ]
+  },
+  "home.byCategoryTitle": {
+    "v": "Where it went"
+  },
+  "home.everythingElse": {
+    "v": "Everything else"
+  },
+  "home.receivedLine": {
+    "v": "You received {amount}.",
+    "args": [
+      "amount"
+    ]
+  },
+  "home.noteTitle": {
+    "v": "Penny's note"
+  },
+  "home.entriesLabel": {
+    "v": "Entries"
+  },
+  "home.daysLoggedLabel": {
+    "v": "Days logged"
+  },
+  "home.kpiLeft": {
+    "v": "Left from what came in"
+  },
+  "home.kpiLeftHint": {
+    "v": "{percent}% of what came in",
+    "args": [
+      "percent"
+    ]
+  },
+  "home.kpiLeftOver": {
+    "v": "More went out than came in"
+  },
+  "home.kpiSafeHint": {
+    "v": "{days, one {# day} other {# days}} left · {perDay} a day"
+  },
+  "home.pacingTitle": {
+    "v": "In a sentence"
+  },
+  "home.pacingLine": {
+    "v": "You spent {spent} across {entries, one {# entry} other {# entries}}. {names} made up {percent}% of it."
+  },
+  "home.spentOnlyLine": {
+    "v": "You spent {spent} across {entries, one {# entry} other {# entries}}."
+  },
+  "home.sameDayLine": {
+    "v": "Today you've spent {thisAmount}. Last {day} it was {lastAmount}.",
+    "args": [
+      "thisAmount",
+      "day",
+      "lastAmount"
+    ]
+  },
+  "home.whenWords.today": {
+    "v": "today"
+  },
+  "home.whenWords.week": {
+    "v": "this week"
+  },
+  "home.whenWords.last_week": {
+    "v": "last week"
+  },
+  "home.whenWords.month": {
+    "v": "this month"
+  },
+  "home.whenWords.last_month": {
+    "v": "last month"
+  },
+  "home.chargesTitle": {
+    "v": "Small costs add up"
+  },
+  "home.chargesLine": {
+    "v": "You paid {amount} in POS and bank charges across {count, one {# entry} other {# entries}} {when}."
+  },
+  "home.shareLabel": {
+    "v": "Share my week"
+  },
+  "home.shareTitle": {
+    "v": "My week on PennyPlan"
+  },
+  "home.shareTextTop": {
+    "v": "{headline}. Most of my spending went on {topCategory}."
+  },
+  "home.shareText": {
+    "v": "{headline}."
+  },
+  "home.shareCopied": {
+    "v": "Copied. Paste it wherever you like."
+  },
+  "home.askTitle": {
+    "v": "Ask Penny"
+  },
+  "home.askSubtitle": {
+    "v": "Answers come from your own entries."
+  },
+  "home.askPlaceholder": {
+    "v": "Try \"how much on food this month?\""
+  },
+  "home.askButton": {
+    "v": "Ask"
+  },
+  "home.askQuick.0": {
+    "v": "How much did I spend this week?"
+  },
+  "home.askQuick.1": {
+    "v": "What did I spend the most on this month?"
+  },
+  "home.askQuick.2": {
+    "v": "Am I on track today?"
+  },
+  "home.askQuickLabel": {
+    "v": "Quick questions"
+  },
+  "home.askFrom": {
+    "v": "From your entries"
+  },
+  "home.askUnknown": {
+    "v": "I can tell you what you spent or received, on what, and when. Try one of the questions below."
+  },
+  "home.askCategoryTotal": {
+    "v": "You spent {amount} on {category} {when}, across {count, one {# entry} other {# entries}}."
+  },
+  "home.askCategoryNone": {
+    "v": "You haven't logged anything on {category} {when}.",
+    "args": [
+      "category",
+      "when"
+    ]
+  },
+  "home.askSpent": {
+    "v": "You spent {amount} {when}, across {count, one {# entry} other {# entries}}."
+  },
+  "home.askReceived": {
+    "v": "You received {amount} {when}.",
+    "args": [
+      "amount",
+      "when"
+    ]
+  },
+  "home.askNothing": {
+    "v": "You haven't logged any spending {when}.",
+    "args": [
+      "when"
+    ]
+  },
+  "home.askNoneReceived": {
+    "v": "You haven't logged any money in {when}.",
+    "args": [
+      "when"
+    ]
+  },
+  "home.askTop": {
+    "v": "Most of your spending {when} went on {category}: {amount} ({percent}%).",
+    "args": [
+      "category",
+      "amount",
+      "percent",
+      "when"
+    ]
+  },
+  "home.askSafeFallback": {
+    "v": "Open Home to see today's safe-to-spend number."
+  },
+  "home.askStreakFallback": {
+    "v": "I couldn't reach your streak right now. Try again when you're online."
+  },
+  "home.habitsTitle": {
+    "v": "Habits worth a look"
+  },
+  "home.habitsCount": {
+    "v": "{n, one {# thing} other {# things}} to look at"
+  },
+  "home.habitsLook": {
+    "v": "See these entries"
+  },
+  "home.chargesAdvice": {
+    "v": "Fewer, larger withdrawals usually mean fewer charges."
+  },
+  "home.habitRepeated": {
+    "v": "You logged {label} {amount} {count} times {when}: {total} in total. Small spends add up.",
+    "args": [
+      "label",
+      "amount",
+      "count",
+      "total",
+      "when"
+    ]
+  },
+  "home.habitLogging": {
+    "v": "You've logged {logged} of {target} days this week. A quick note each day keeps these numbers true.",
+    "args": [
+      "logged",
+      "target"
+    ]
+  },
+  "home.habitAhead": {
+    "v": "You're a bit ahead of pace on your limit. {left} is left for {days, one {# day} other {# days}}."
+  },
+  "home.habitsNone": {
+    "v": "Nothing stands out yet. Keep logging and tips will show up here."
+  },
+  "home.budgetsSubtitle": {
+    "v": "Pick a limit for a week or a month, and see how much is left."
+  },
+  "home.budgetsOverallTitle": {
+    "v": "All your spending"
+  },
+  "home.budgetsCategoryTitle": {
+    "v": "By category"
+  },
+  "home.budgetsEmptyTitle": {
+    "v": "No budgets yet"
+  },
+  "home.budgetsEmptyBody": {
+    "v": "A budget is a limit you pick for the week or month. Start with one for all your spending."
+  },
+  "home.budgetAdd": {
+    "v": "Add a budget"
+  },
+  "home.budgetNewTitle": {
+    "v": "Add a budget"
+  },
+  "home.budgetEditTitle": {
+    "v": "Change budget"
+  },
+  "home.budgetOf": {
+    "v": "{spent} of {limit}",
+    "args": [
+      "spent",
+      "limit"
+    ]
+  },
+  "home.budgetLeftLine": {
+    "v": "{amount} left · {days, one {# day} other {# days}} to go"
+  },
+  "home.budgetOverBy": {
+    "v": "Over by {amount}",
+    "args": [
+      "amount"
+    ]
+  },
+  "home.budgetNear": {
+    "v": "Nearly used up"
+  },
+  "home.budgetAllSpending": {
+    "v": "All spending"
+  },
+  "home.budgetAppliesTo": {
+    "v": "What is it for?"
+  },
+  "home.budgetHowOften": {
+    "v": "How often?"
+  },
+  "home.budgetEveryWeek": {
+    "v": "Every week"
+  },
+  "home.budgetEveryMonth": {
+    "v": "Every month"
+  },
+  "home.budgetLimitLabelWeek": {
+    "v": "Limit for the week (₦)"
+  },
+  "home.budgetLimitLabelMonth": {
+    "v": "Limit for the month (₦)"
+  },
+  "home.budgetNoSalary": {
+    "v": "No salary needed. Pick an amount that feels right, and change it any time."
+  },
+  "home.budgetIncludesSub": {
+    "v": "Includes everything under it, like bus and keke for Transport."
+  },
+  "home.budgetExists": {
+    "v": "You already have a budget for this. Change its amount instead."
+  },
+  "home.budgetSaved": {
+    "v": "Budget saved"
+  },
+  "home.budgetRemoved": {
+    "v": "Budget removed"
+  },
+  "home.budgetRemove": {
+    "v": "Remove budget"
+  },
+  "home.budgetEdit": {
+    "v": "Change {name} budget",
+    "args": [
+      "name"
+    ]
+  },
+  "home.budgetFilterAll": {
+    "v": "All"
+  },
+  "home.budgetFilterOnTrack": {
+    "v": "On track"
+  },
+  "home.budgetFilterLook": {
+    "v": "Needs a look"
+  },
+  "home.budgetUsedPct": {
+    "v": "{pct}% used",
+    "args": [
+      "pct"
+    ]
+  },
+  "home.budgetPerDay": {
+    "v": "About {amount} a day for {days, one {# day} other {# days}}"
+  },
+  "home.budgetAdjust": {
+    "v": "Adjust limit"
+  },
+  "home.budgetStartsAgain": {
+    "v": "Starts again {when}",
+    "args": [
+      "when"
+    ]
+  },
+  "home.budgetSetOverallWeek": {
+    "v": "Set a weekly limit"
+  },
+  "home.budgetSetOverallMonth": {
+    "v": "Set a monthly limit"
+  },
+  "home.budgetSetOverallBody": {
+    "v": "One limit for all your spending is the easiest place to start."
+  },
+  "home.budgetTipNear": {
+    "v": "{name} is {pct}% used with {days, one {# day} other {# days}} to go. About {perDay} a day keeps you inside it."
+  },
+  "home.budgetTipOver": {
+    "v": "{name} is {amount} over this {when}. Want to adjust the limit?",
+    "args": [
+      "name",
+      "amount",
+      "when"
+    ]
+  },
+  "home.budgetTipSteady": {
+    "v": "You're inside every limit so far. Nice and steady."
+  },
+  "home.budgetNothingHere": {
+    "v": "Nothing here right now."
+  },
+  "home.budgetSpentSoFar": {
+    "v": "Spent so far"
+  },
+  "home.budgetQuickLabel": {
+    "v": "Change the limit in one tap"
+  },
+  "home.budgetRaiseTo": {
+    "v": "Raise to {amount}",
+    "args": [
+      "amount"
+    ]
+  },
+  "home.budgetRaisedTo": {
+    "v": "Limit is now {amount}",
+    "args": [
+      "amount"
+    ]
+  },
+  "home.budgetDaysToGo": {
+    "v": "{days, one {# day} other {# days}} to go"
+  },
+  "home.budgetPacingLabel": {
+    "v": "How it is going"
+  },
+  "home.budgetPacingWell": {
+    "v": "Pacing well"
+  },
+  "home.budgetLeftShort": {
+    "v": "{amount} left",
+    "args": [
+      "amount"
+    ]
+  },
+  "home.budgetOnComfortable": {
+    "v": "On comfortable track"
+  },
+  "home.budgetRecordedSpent": {
+    "v": "{amount} logged so far",
+    "args": [
+      "amount"
+    ]
+  },
+  "home.budgetRemainingOf": {
+    "v": "remaining of"
+  },
+  "home.weekdayNames.0": {
+    "v": "Monday"
+  },
+  "home.weekdayNames.1": {
+    "v": "Tuesday"
+  },
+  "home.weekdayNames.2": {
+    "v": "Wednesday"
+  },
+  "home.weekdayNames.3": {
+    "v": "Thursday"
+  },
+  "home.weekdayNames.4": {
+    "v": "Friday"
+  },
+  "home.weekdayNames.5": {
+    "v": "Saturday"
+  },
+  "home.weekdayNames.6": {
+    "v": "Sunday"
+  },
+  "home.budgetHistoryTitleWeek": {
+    "v": "How your last weeks went"
+  },
+  "home.budgetHistoryTitleMonth": {
+    "v": "How your last months went"
+  },
+  "home.budgetHistoryLineWeek": {
+    "v": "You stayed within your limit in {under} of the last {of} weeks."
+  },
+  "home.budgetHistoryLineMonth": {
+    "v": "You stayed within your limit in {under} of the last {of} months."
+  },
+  "home.budgetHistoryAverage": {
+    "v": "{percent}% of your limit used on average",
+    "args": [
+      "percent"
+    ]
+  },
+  "home.budgetHistoryUnspentWeek": {
+    "v": "{amount} was left under your limit across these weeks."
+  },
+  "home.budgetHistoryUnspentMonth": {
+    "v": "{amount} was left under your limit across these months."
+  },
+  "home.budgetHistoryNotExact": {
+    "v": "Some older limits were set before we kept a record of changes, so those bars may be a little off."
+  },
+  "home.budgetHistoryNoLimit": {
+    "v": "No limit then"
+  },
+  "home.budgetHistoryBar": {
+    "v": "{when}: {percent}% of {limit} used"
+  },
+  "home.budgetHistoryBarNone": {
+    "v": "{when}: no limit then"
+  },
+  "home.budgetEntriesCount": {
+    "v": "{n, one {# entry} other {# entries}} logged"
+  },
+  "home.incomeTitle": {
+    "v": "When money usually comes in"
+  },
+  "home.incomeWeek": {
+    "v": "About {amount} in a usual week",
+    "args": [
+      "amount"
+    ]
+  },
+  "home.incomeDay": {
+    "v": "{day}s · about {amount} · {times} of {weeks} weeks",
+    "args": [
+      "day",
+      "amount",
+      "times",
+      "weeks"
+    ]
+  },
+  "home.incomeNote": {
+    "v": "From what you logged in the last {weeks} weeks.",
+    "args": [
+      "weeks"
+    ]
+  },
+  "home.budgetTipWeekday": {
+    "v": "You usually spend about {amount} on {day}s. You have {left} left."
+  },
+  "home.budgetTipWeekdayOn": {
+    "v": "You usually spend about {amount} on {day}s on {name}. You have {left} left."
+  },
+  "home.budgetQuickAdd": {
+    "v": "+{amount}",
+    "args": [
+      "amount"
+    ]
+  },
+  "home.budgetAddQuickLabel": {
+    "v": "Add to the amount"
+  },
+  "home.budgetADay": {
+    "v": "About {amount} a day",
+    "args": [
+      "amount"
+    ]
+  },
+  "home.budgetCountsInTotal": {
+    "v": "Spending here also counts toward your limit for all spending."
+  },
+  "home.budgetPlannedMore": {
+    "v": "Your category limits add up to {planned}, more than your {limit} for all spending. That is fine, just good to know.",
+    "args": [
+      "planned",
+      "limit"
+    ]
+  },
+  "home.budgetPlannedLine": {
+    "v": "Category limits add up to {amount}",
+    "args": [
+      "amount"
+    ]
+  },
+  "home.budgetAlreadySet": {
+    "v": "Already set · tap to change"
+  },
+  "home.budgetChooseFirst": {
+    "v": "Choose what it is for. Tap one that is already set to change it."
+  },
+  "home.tabType": {
+    "v": "Type"
+  },
+  "home.tabReceipt": {
+    "v": "Receipt"
+  },
+  "home.receiptTake": {
+    "v": "Take a photo"
+  },
+  "home.receiptChoose": {
+    "v": "Choose a photo or PDF"
+  },
+  "home.receiptReading": {
+    "v": "Reading your receipt…"
+  },
+  "home.receiptHint": {
+    "v": "Lay it flat, in good light, with the total in view."
+  },
+  "home.receiptAlt": {
+    "v": "Your receipt"
+  },
+  "home.whenLabel": {
+    "v": "When"
+  },
+  "home.dateYesterday": {
+    "v": "Yesterday"
+  },
+  "home.dateChoose": {
+    "v": "Pick a day"
+  },
+  "home.moreCategories": {
+    "v": "More"
+  },
+  "home.saveAnother": {
+    "v": "Log it and add another"
+  },
+  "home.pastePlaceholder": {
+    "v": "Paste a message or bank alert here"
+  },
+  "home.budgetBadge": {
+    "v": "{today} · {days, one {# day} other {# days}} to go"
+  },
+  "home.budgetNoneThisPeriodWeek": {
+    "v": "No weekly budgets yet."
+  },
+  "home.budgetNoneThisPeriodMonth": {
+    "v": "No monthly budgets yet."
+  },
+  "home.speakLabel": {
+    "v": "Speak"
+  },
+  "home.speakDone": {
+    "v": "Done"
+  },
+  "home.listening": {
+    "v": "Listening… {elapsed}. Tap Done when you finish.",
+    "args": [
+      "elapsed"
+    ]
+  },
+  "home.readingVoice": {
+    "v": "Reading what you said…"
+  },
+  "home.heardLabel": {
+    "v": "We heard:"
+  },
+  "home.heardNoAmount": {
+    "v": "We heard “{text}”, but couldn't find an amount. Add one, like \"bus 300\".",
+    "args": [
+      "text"
+    ]
+  },
+  "home.consentTitle": {
+    "v": "Let Penny use AI?"
+  },
+  "home.consentBody": {
+    "v": "For voice and receipts, we send your recording or photo to a service that reads it, and we don't keep it. For questions, we send your question with names and numbers removed. Your entries are never sent. You can change this in settings."
+  },
+  "home.consentAllow": {
+    "v": "Allow"
+  },
+  "home.consentNotNow": {
+    "v": "Not now"
+  },
+  "home.askThinking": {
+    "v": "Thinking…"
+  },
+  "home.askAiFrom": {
+    "v": "Worked out from your own numbers"
+  },
+  "home.andJoin": {
+    "v": "{head} and {last}"
+  }
+}

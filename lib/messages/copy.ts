@@ -87,6 +87,10 @@ export interface HomeCopy {
   quickLogged: (what: string, amount: string) => string;
   weekMore: (n: number) => string;
   trustLine: string;
+  whatsappPromptTitle: string;
+  whatsappPromptBody: string;
+  whatsappPromptSetUp: string;
+  whatsappPromptNotNow: string;
   pasteLabel: string;
   pasteBlocked: string;
   chipsLabel: string;
@@ -373,6 +377,10 @@ const EN: HomeCopy = {
   quickLogged: (what, amount) => `Logged ${what} ${amount}`,
   weekMore: (n) =>
     `${n} more ${n === 1 ? "day" : "days"} to reach this week's goal`,
+  whatsappPromptTitle: "Log it on WhatsApp",
+  whatsappPromptBody: "Send “bus 300”, a receipt photo or a voice note to PennyPlan on WhatsApp, and it lands in your diary.",
+  whatsappPromptSetUp: "Set it up",
+  whatsappPromptNotNow: "Not now",
   trustLine:
     "Only you can see your entries. PennyPlan records your spending and never holds your money.",
   pasteLabel: "Paste",
@@ -604,5 +612,8 @@ const PCM: HomeCopy = {
   budgetAdd: "Add budget",
   budgetNoSalary: "You no need salary. Choose amount wey sweet you, and you fit change am any time.",
 };
+
+/** The English words, for the language system to read (see lib/i18n/areas/home.ts). */
+export const homeCopyEnglish: HomeCopy = EN;
 
 export const homeCopy = (lang: Lang): HomeCopy => (lang === "PCM" ? PCM : EN);

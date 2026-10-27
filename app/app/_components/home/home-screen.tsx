@@ -14,7 +14,7 @@ import { SafeToSpendCard } from "./safe-to-spend-card";
 import { SpendingPaceCard } from "./spending-pace-card";
 
 // Loaded on its own so the sign-in library stays out of Home's first load.
-const PasskeyPrompt = dynamic(() => import("./passkey-prompt").then((m) => m.PasskeyPrompt), { ssr: false });
+const HomePrompts = dynamic(() => import("./home-prompts").then((m) => m.HomePrompts), { ssr: false });
 
 const isToday = (iso: string) => new Date(iso).toDateString() === new Date().toDateString();
 
@@ -38,7 +38,7 @@ export function HomeScreen() {
           <div data-tour="safe-to-spend">
             <SafeToSpendCard />
           </div>
-          <PasskeyPrompt />
+          <HomePrompts />
           <div className="lg:hidden" data-tour="penny-bar">
             <PennyBar />
           </div>

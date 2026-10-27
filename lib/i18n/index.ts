@@ -1,5 +1,6 @@
 import critical from "./critical.json";
 import en from "./locales/en.json";
+import type { ExtractedLine } from "./copy";
 import type { LanguageCode } from "./languages";
 import { createText, type CriticalRules, type Locale } from "./text";
 
@@ -22,6 +23,14 @@ export async function loadLocale(code: LanguageCode): Promise<Locale> {
     default:
       return {};
   }
+}
+
+/**
+ * The English lines taken from the copy files (everything but the few written by hand). English readers never need them
+ * (the screens read the copy objects directly); they are fetched only for someone reading another language.
+ */
+export async function loadAreaLines(): Promise<Record<string, ExtractedLine>> {
+  return (await import("./locales/en.areas.json")).default as unknown as Record<string, ExtractedLine>;
 }
 
 /** `t` for a language whose file is already in hand (used by the hook, and anywhere with no hook, like tests). */

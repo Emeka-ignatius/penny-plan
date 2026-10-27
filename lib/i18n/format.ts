@@ -13,7 +13,7 @@ export function interpolate(template: string, params: Params = {}): string {
   return template
     .replace(PLURAL, (_, name: string, one: string, other: string) => {
       const n = Number(params[name]);
-      return (n === 1 ? one : other).replace(/#/g, String(params[name] ?? ""));
+      return (n === 1 ? one : other).replace(/#/g, name in params ? String(params[name]) : "");
     })
     .replace(BLANK, (whole, name: string) => (name in params ? String(params[name]) : whole));
 }

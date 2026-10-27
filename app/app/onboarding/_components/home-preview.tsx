@@ -1,5 +1,5 @@
 import { CategoryTile } from "@/components/category-icons";
-import { homeCopy } from "@/lib/messages/copy";
+import { homeArea } from "@/lib/i18n/areas/home";
 import { useCopy } from "@/app/app/_lib/use-t";
 import { firstRunArea } from "@/lib/i18n/areas/first-run";
 import { formatNaira } from "@/lib/money";
@@ -22,7 +22,7 @@ const SAMPLE_DAY_KOBO = 320_000;
  */
 export function HomePreview({ name, entry, lang, className }: { name: string | null; entry: LandingEntry | null; lang: "EN" | "PCM"; className?: string }) {
   const firstRunCopy = useCopy(firstRunArea);
-  const home = homeCopy(lang);
+  const home = useCopy(homeArea);
   const left = Math.max(0, SAMPLE_DAY_KOBO - (entry?.kobo ?? 0));
   return (
     <div aria-hidden className={cn("w-full max-w-[340px]", className)}>

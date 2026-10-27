@@ -11,7 +11,8 @@ import { createText, hashOf, isCritical, whyNotShown, type Locale } from "./text
 
 const dir = path.join(__dirname, "locales");
 const read = (file: string): Locale => JSON.parse(readFileSync(path.join(dir, file), "utf8"));
-const en = read("en.json");
+const ENGLISH = ["en.json", "en.areas.json"]; // the hand-written lines, and the lines taken from the copy files
+const en: Locale = { ...read("en.json"), ...read("en.areas.json") };
 
 describe("filling in blanks", () => {
   it("fills named blanks and leaves unknown ones visible rather than dropping them", () => {
@@ -122,7 +123,7 @@ describe("the language files", () => {
   const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
 
   it("has one file per language in the config, and nothing else", () => {
-    expect(files.sort()).toEqual(LANGUAGES.map((l) => localeFile(l.code)).sort());
+    expect(files.filter((f) => f !== "en.areas.json").sort()).toEqual(LANGUAGES.map((l) => localeFile(l.code)).sort());
   });
 
   it("offers only English and Pidgin in the picker for now", () => {
@@ -138,7 +139,7 @@ describe("the language files", () => {
     }
   });
 
-  for (const file of readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "en.json")) {
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".json") && !ENGLISH.includes(f))) {
     describe(file, () => {
       const locale = read(file);
       it("only has lines that exist in English, each with a state", () => {
