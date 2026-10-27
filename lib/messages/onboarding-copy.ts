@@ -65,6 +65,7 @@ export const onboardingCopy = {
   today: "Today",
   trust: "Only you can see your entries. We never hold or move your money.",
   // the one-line version, for the footer of the wide-screen last step
+  whatsappNext: "Next time you can send this on WhatsApp too.",
   trustShort: "Only you can see your entries.",
 };
 

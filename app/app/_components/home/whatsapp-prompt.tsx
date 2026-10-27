@@ -21,7 +21,7 @@ export function WhatsAppPrompt({ linked, onHide }: { linked: boolean; onHide: ()
   }, [linked]);
 
   return (
-    <section aria-labelledby="whatsapp-prompt-title" className="space-y-3 rounded-pp-lg bg-pp-brand-container p-4 text-pp-on-brand-container">
+    <section data-tour="whatsapp" aria-labelledby="whatsapp-prompt-title" className="space-y-3 rounded-pp-lg bg-pp-brand-container p-4 text-pp-on-brand-container">
       <div className="flex items-start gap-3">
         <MessageCircle aria-hidden size={28} strokeWidth={1.75} className="mt-0.5 shrink-0" />
         <div className="space-y-1">

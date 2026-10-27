@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { friendlyError } from "@/lib/messages/messages";
 import { useCopy } from "@/app/app/_lib/use-t";
+import { useWhatsAppLink } from "@/lib/queries/whatsapp";
 import { onboardingArea } from "@/lib/i18n/areas/onboarding";
 import { formatNaira, parseNairaInput } from "@/lib/money";
 import { createEntry } from "@/lib/offline-sync/outbox";
@@ -33,6 +34,7 @@ const isToday = (iso: string) => new Date(iso).toDateString() === new Date().toD
 /** `onPreview` is told what is about to be logged, so a wide screen can show it landing on a picture of Home. */
 export function FirstSpend({ preferredAccount, className, onPreview }: { preferredAccount: string | null; className?: string; onPreview?: (entry: LandingEntry | null) => void }) {
   const copy = useCopy(onboardingArea);
+  const whatsapp = useWhatsAppLink();
   const router = useRouter();
   const { lang, diary } = useApp();
   const announceSaved = useAnnounceSaved();
@@ -221,6 +223,7 @@ export function FirstSpend({ preferredAccount, className, onPreview }: { preferr
           <ShieldCheck aria-hidden size={16} strokeWidth={1.75} className="shrink-0" />
           {copy.trust}
         </p>
+        {whatsapp.data?.available && !whatsapp.data.linked && <p className="text-center text-body-sm text-white/60">{copy.whatsappNext}</p>}
       </div>
       {speak.dialog}
     </form>

@@ -16,10 +16,10 @@ describe("tour wording", () => {
     }
   });
 
-  it("keeps every tour short: at most five stops, each title short and each explanation brief", () => {
+  it("keeps every tour short: at most six stops, each title short and each explanation brief", () => {
     for (const steps of Object.values(tourCopy.tours)) {
       expect(steps.length).toBeGreaterThanOrEqual(1);
-      expect(steps.length).toBeLessThanOrEqual(5);
+      expect(steps.length).toBeLessThanOrEqual(6);
       for (const s of steps) {
         expect(s.title.length).toBeLessThanOrEqual(40);
         expect(s.body.length).toBeLessThanOrEqual(130);

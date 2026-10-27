@@ -91,6 +91,8 @@ export interface HomeCopy {
   whatsappPromptBody: string;
   whatsappPromptSetUp: string;
   whatsappPromptNotNow: string;
+  whatsappHint: string;
+  whatsappHintLink: string;
   pasteLabel: string;
   pasteBlocked: string;
   chipsLabel: string;
@@ -381,6 +383,8 @@ const EN: HomeCopy = {
   whatsappPromptBody: "Send “bus 300”, a receipt photo or a voice note to PennyPlan on WhatsApp, and it lands in your diary.",
   whatsappPromptSetUp: "Set it up",
   whatsappPromptNotNow: "Not now",
+  whatsappHint: "You can also log it by sending a message on WhatsApp.",
+  whatsappHintLink: "Set up WhatsApp",
   trustLine:
     "Only you can see your entries. PennyPlan records your spending and never holds your money.",
   pasteLabel: "Paste",

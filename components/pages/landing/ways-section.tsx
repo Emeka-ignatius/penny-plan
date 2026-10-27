@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { Chip, Eyebrow, Section, SectionTitle } from "./parts";
+import { Chip, Eyebrow, LINKS, Section, SectionTitle } from "./parts";
 
 const WAVE = [10, 22, 14, 26, 12, 20, 8, 18, 24, 10];
 
@@ -52,6 +52,9 @@ export function WaysSection() {
             <div className="max-w-[85%] self-start rounded-[12px_12px_12px_2px] bg-white px-2.5 py-2 text-[13px]">
               Logged ₦5,000 · Money given · GTBank. Reply <b>undo</b> to remove.
             </div>
+            <a href={LINKS.whatsappChat} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center justify-center rounded-full bg-[#25D366] px-4 text-sm font-semibold text-slate-900 hover:brightness-95">
+              Message PennyPlan on WhatsApp
+            </a>
           </div>
         </Way>
       </div>
