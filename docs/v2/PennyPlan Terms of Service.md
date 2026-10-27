@@ -2,7 +2,7 @@
 
 **Effective date:** 24 October 2026
 
-These terms are the agreement between you and **Penny Plan Technologies** (RC 9963067) ("PennyPlan", "we", "us"), a business registered in Nigeria. They cover the PennyPlan website and app (the "Service"). By creating an account or using the Service, you agree to these terms and to our [Privacy Policy](/privacy). If you do not agree, please do not use PennyPlan.
+These terms are the agreement between you and **Penny Plan Technologies** (Business Name Registration No. 9963067) ("PennyPlan", "we", "us"), a business registered in Nigeria. They cover the PennyPlan website and app (the "Service"). By creating an account or using the Service, you agree to these terms and to our [Privacy Policy](/privacy). If you do not agree, please do not use PennyPlan.
 
 We have written these in plain language. Key points are in **bold**.
 
@@ -37,9 +37,11 @@ Only log information you have the right to share. If you record details about ot
 
 PennyPlan uses automated tools and AI to turn your text, voice, receipts and bank alerts into entries. **These tools can make mistakes**, for example reading the wrong amount, date or category. That is why every entry made this way is shown to you to confirm or edit. Please check entries before you rely on them. PennyPlan's totals are only as accurate as what you log.
 
-## 6. Notifications
+## 6. Notifications and WhatsApp
 
 If you turn them on, PennyPlan sends reminders, budget alerts and weekly summaries to your phone, and to your email if you choose that. You can change which ones you get, or stop them, anytime in Settings. Your mobile network may charge for data. PennyPlan does not.
+
+**WhatsApp.** If you link your WhatsApp number, you can log by sending PennyPlan a message, a receipt photo, a PDF or a voice note, and we reply on WhatsApp. Photos, PDFs and voice notes are read with AI only after you allow it. We only reply to your messages; we do not message you first. Send **STOP**, or unlink your number in Settings, to stop at any time. WhatsApp's own terms also apply to your use of it. Do not send us anything that is not yours to share.
 
 ## 7. Acceptable use
 
@@ -62,7 +64,7 @@ PennyPlan's software, design, name, logo, the Penny assistant and content (other
 
 ## 10. Third-party services
 
-PennyPlan works with services run by others, such as Google sign-in, email delivery and AI services. Their own terms apply to your use of them, and we are not responsible for how they operate.
+PennyPlan works with services run by others, such as Google sign-in, WhatsApp, email delivery and AI services. Their own terms apply to your use of them, and we are not responsible for how they operate.
 
 ## 11. Disclaimers
 
@@ -102,5 +104,5 @@ These terms and our Privacy Policy are the whole agreement between us about the 
 
 ## 17. Contact
 
-**Penny Plan Technologies** (RC 9963067)
+**Penny Plan Technologies** (Business Name Registration No. 9963067)
 Email: [support@pennyplan.com.ng](mailto:support@pennyplan.com.ng)

@@ -834,6 +834,18 @@
   "home.weekMore": {
     "v": "{n, one {# more day} other {# more days}} to reach this week's goal"
   },
+  "home.whatsappPromptTitle": {
+    "v": "Log it on WhatsApp"
+  },
+  "home.whatsappPromptBody": {
+    "v": "Send “bus 300”, a receipt photo or a voice note to PennyPlan on WhatsApp, and it lands in your diary."
+  },
+  "home.whatsappPromptSetUp": {
+    "v": "Set it up"
+  },
+  "home.whatsappPromptNotNow": {
+    "v": "Not now"
+  },
   "home.trustLine": {
     "v": "Only you can see your entries. PennyPlan records your spending and never holds your money."
   },
