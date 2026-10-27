@@ -14,6 +14,7 @@ import { SafeToSpendCard } from "./safe-to-spend-card";
 import { SpendingPaceCard } from "./spending-pace-card";
 
 // Loaded on its own so the sign-in library stays out of Home's first load.
+const WhatsAppHint = dynamic(() => import("./whatsapp-hint").then((m) => m.WhatsAppHint), { ssr: false });
 const HomePrompts = dynamic(() => import("./home-prompts").then((m) => m.HomePrompts), { ssr: false });
 
 const isToday = (iso: string) => new Date(iso).toDateString() === new Date().toDateString();
@@ -55,7 +56,10 @@ export function HomeScreen() {
               </Link>
             </div>
             {today.length === 0 ? (
-              <p className="rounded-pp-lg border border-dashed border-pp-outline-strong p-6 text-center text-body-md text-pp-ink-muted">{copy.emptyList}</p>
+              <p className="rounded-pp-lg border border-dashed border-pp-outline-strong p-6 text-center text-body-md text-pp-ink-muted">
+                {copy.emptyList}
+                <WhatsAppHint />
+              </p>
             ) : (
               <EntryCard>
                 {today.slice(0, 6).map((e) => (

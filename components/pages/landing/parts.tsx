@@ -6,6 +6,8 @@ export const LINKS = {
   signUp: "/sign-in",
   signIn: "/sign-in",
   whatsapp: "/app/settings/whatsapp",
+  /** PennyPlan's own WhatsApp number (it is public: it is printed on the business profile). Someone not linked yet is told how to link. */
+  whatsappChat: "https://wa.me/2349118217944?text=Hi",
   contact: "mailto:support@pennyplan.com.ng",
 } as const;
 

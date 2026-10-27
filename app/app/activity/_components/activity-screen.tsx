@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { FileDown, Search, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -37,6 +38,9 @@ import {
   type Period,
   type TypeFilter,
 } from "../_lib/filters";
+
+// Loaded on its own: only people with nothing logged yet ever see it.
+const WhatsAppHint = dynamic(() => import("@/app/app/_components/home/whatsapp-hint").then((m) => m.WhatsAppHint), { ssr: false });
 
 const PAGE = 100;
 const hideScrollbar = "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
@@ -292,6 +296,7 @@ export function ActivityScreen() {
       {all.length === 0 ? (
         <p className="rounded-pp-lg border border-dashed border-pp-outline-strong p-6 text-center text-body-md text-pp-ink-muted">
           {copy.emptyList}
+          <WhatsAppHint />
         </p>
       ) : shown.length === 0 ? (
         <div className="space-y-3 rounded-pp-lg border border-dashed border-pp-outline-strong p-6 text-center">

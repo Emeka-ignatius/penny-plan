@@ -276,6 +276,9 @@
   "onboarding.trust": {
     "v": "Only you can see your entries. We never hold or move your money."
   },
+  "onboarding.whatsappNext": {
+    "v": "Next time you can send this on WhatsApp too."
+  },
   "onboarding.trustShort": {
     "v": "Only you can see your entries."
   },
@@ -525,15 +528,21 @@
     "v": "Open the full form here, record your voice, or paste a bank alert."
   },
   "tour.tours.home.3.title": {
-    "v": "Ask Penny anytime"
+    "v": "Log it on WhatsApp"
   },
   "tour.tours.home.3.body": {
-    "v": "Tap here on any screen to ask things like “How much did I spend this week?”. Answers come from your own entries."
+    "v": "Send “bus 300”, a receipt photo or a voice note to PennyPlan on WhatsApp, and it is logged for you."
   },
   "tour.tours.home.4.title": {
-    "v": "Find your way around"
+    "v": "Ask Penny anytime"
   },
   "tour.tours.home.4.body": {
+    "v": "Tap here on any screen to ask things like “How much did I spend this week?”. Answers come from your own entries."
+  },
+  "tour.tours.home.5.title": {
+    "v": "Find your way around"
+  },
+  "tour.tours.home.5.body": {
     "v": "Activity shows everything you logged. Insights explains it. Budgets keeps your limits."
   },
   "tour.tours.activity.0.title": {
@@ -845,6 +854,12 @@
   },
   "home.whatsappPromptNotNow": {
     "v": "Not now"
+  },
+  "home.whatsappHint": {
+    "v": "You can also log it by sending a message on WhatsApp."
+  },
+  "home.whatsappHintLink": {
+    "v": "Set up WhatsApp"
   },
   "home.trustLine": {
     "v": "Only you can see your entries. PennyPlan records your spending and never holds your money."
