@@ -41,7 +41,7 @@ PennyPlan uses automated tools and AI to turn your text, voice, receipts and ban
 
 If you turn them on, PennyPlan sends reminders, budget alerts and weekly summaries to your phone, and to your email if you choose that. You can change which ones you get, or stop them, anytime in Settings. Your mobile network may charge for data. PennyPlan does not.
 
-**WhatsApp.** If you link your WhatsApp number, you can log by sending PennyPlan a message, a receipt photo, a PDF or a voice note, and we reply on WhatsApp. Photos, PDFs and voice notes are read with AI only after you allow it. We only reply to your messages; we do not message you first. Send **STOP**, or unlink your number in Settings, to stop at any time. WhatsApp's own terms also apply to your use of it. Do not send us anything that is not yours to share.
+**WhatsApp.** If you link your WhatsApp number, you can log by sending PennyPlan a message, a receipt photo, a PDF or a voice note, and we reply on WhatsApp. Photos, PDFs and voice notes are read with AI only after you allow it. We reply to your messages. We message you first only with the reminders you choose to get on WhatsApp (each is switched on by you in Settings, and you can switch it off there or by sending **STOP**). Send **STOP**, or unlink your number in Settings, to stop at any time. WhatsApp's own terms also apply to your use of it. Do not send us anything that is not yours to share.
 
 ## 7. Acceptable use
 

@@ -139,6 +139,9 @@ export interface SettingsCopy {
   notifTypes: { DAILY_REMINDER: { name: string; hint: string }; OVERSPENDING_ALERT: { name: string; hint: string }; WEEKLY_DIGEST: { name: string; hint: string } };
   notifEmail: string;
   notifEmailNeeded: string;
+  notifWhatsApp: string;
+  notifWhatsAppNeeded: string;
+  notifWhatsAppHint: string;
   emailAllTitle: string;
   emailAllHint: (email: string) => string;
   emailAllToast: string;
@@ -336,6 +339,9 @@ const EN: SettingsCopy = {
   },
   notifEmail: "Send to my email",
   notifEmailNeeded: "There is no email on your sign-in yet, so these cannot be sent.",
+  notifWhatsApp: "Send to my WhatsApp",
+  notifWhatsAppNeeded: "Link your WhatsApp first: Settings, then WhatsApp.",
+  notifWhatsAppHint: "Sent from PennyPlan's WhatsApp number. Send STOP there to switch WhatsApp off.",
   emailAllTitle: "Email me my reminders too",
   emailAllHint: (email) => `Everything below that is on will also be sent to ${email}.`,
   emailAllToast: "Saved. Your reminders will reach your email too.",
