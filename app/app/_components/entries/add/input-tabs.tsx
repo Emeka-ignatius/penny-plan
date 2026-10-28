@@ -1,6 +1,6 @@
 "use client";
 
-import { Camera, ClipboardPaste, Image as ImageIcon, Mic, Sparkle, Square } from "lucide-react";
+import { Camera, ClipboardPaste, FileText, Image as ImageIcon, Mic, Sparkle, Square } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 import { SegmentedControl } from "@/components/segmented-control";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -124,6 +124,12 @@ export function InputTabs({ text, onText, onRead, onCapture, reading }: Props) {
           {receipt.preview && (
             // eslint-disable-next-line @next/next/no-img-element -- a local, temporary picture of the person's own receipt
             <img src={receipt.preview} alt={copy.receiptAlt} className="mx-auto max-h-40 rounded-pp-md border border-pp-outline object-contain" />
+          )}
+          {receipt.fileName && (
+            <p className="mx-auto flex max-w-full items-center justify-center gap-2 rounded-pp-md border border-pp-outline px-3 py-2 text-body-sm text-pp-ink-muted">
+              <FileText aria-hidden strokeWidth={1.75} className="size-4 shrink-0" />
+              <span className="truncate">{receipt.fileName}</span>
+            </p>
           )}
           <p role="status" aria-live="polite" className="min-h-6 text-center text-body-md font-semibold text-pp-brand">
             {receipt.reading ? copy.receiptReading : ""}

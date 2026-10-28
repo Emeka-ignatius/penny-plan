@@ -19,12 +19,15 @@ export function useReceiptCapture(onRead: (capture: CaptureResponse) => void) {
   const [reading, setReading] = useState(false);
   const [problem, setProblem] = useState<FriendlyMessage | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
+  // a PDF cannot be drawn as a picture: show its name instead of a broken image
+  const [fileName, setFileName] = useState<string | null>(null);
   const url = useRef<string | null>(null);
 
   const forget = () => {
     if (url.current) URL.revokeObjectURL(url.current);
     url.current = null;
     setPreview(null);
+    setFileName(null);
   };
   useEffect(() => forget, []);
 
@@ -41,8 +44,12 @@ export function useReceiptCapture(onRead: (capture: CaptureResponse) => void) {
       return setProblem(kindWords(error instanceof PhotoError && error.kind === "too-big" ? "photoTooBig" : "photoNotAPhoto", lang));
     }
     forget();
-    url.current = URL.createObjectURL(photo);
-    setPreview(url.current);
+    if (photo.type.startsWith("image/")) {
+      url.current = URL.createObjectURL(photo);
+      setPreview(url.current);
+    } else {
+      setFileName(file.name);
+    }
     setReading(true);
     try {
       onRead(await sendReceipt(photo));
@@ -54,5 +61,5 @@ export function useReceiptCapture(onRead: (capture: CaptureResponse) => void) {
     }
   }
 
-  return { reading, problem, preview, pick, dialog };
+  return { reading, problem, preview, fileName, pick, dialog };
 }

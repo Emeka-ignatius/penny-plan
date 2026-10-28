@@ -382,6 +382,10 @@ API side built: Auth0 token validation, user provisioning, `GET/PATCH /v1/me`, S
 | **Acceptance** | *Median message-to-saved-entry under 5 s; undo works within 10 minutes* (F4) |
 | **Flags** | STRICT `whatsapp`. Blocked on open question: which Business number / Meta account (§10) |
 
+### M7 status (Oct 28, 2026)
+
+Built and **live** on the real business number (Meta business verified Oct 2026): signed webhook, linking by one-time code, logging by text, commands and plain-words questions, receipt photos, PDFs and voice notes (same capture paths and AI limits as the app), UNDO, STOP, a Home card, a tour step and a landing-page link. Reminders over WhatsApp are built (opt-in per reminder; free plain message inside the 24-hour window, three approved UTILITY templates outside it) but **waiting on Meta**: the templates are not yet submitted and the Meta account has no payment method (Meta's payment page was erroring on Oct 28). Until then the reminders reach only people who messaged PennyPlan in the last 24 hours. Legal pages were updated to say PennyPlan messages first only with reminders the person chose.
+
 ### M8 · Voice logging (F5) — 1.5 weeks
 
 | | |
