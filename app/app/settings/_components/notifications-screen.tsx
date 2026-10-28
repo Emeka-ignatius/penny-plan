@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { friendlyError } from "@/lib/messages/messages";
 import { Bell, BellOff } from "lucide-react";
 import { useMe } from "@/lib/queries/me";
+import { useWhatsAppLink } from "@/lib/queries/whatsapp";
 import { useNotificationPrefs, useUpdatePref, type NotificationType, type PrefChanges } from "@/lib/queries/notifications";
 import { useApp } from "../../_components/app-provider";
 import { isAndroid } from "../../_lib/notifications-prompt";
@@ -34,6 +35,7 @@ export function NotificationsScreen() {
   const me = useMe();
   const update = useUpdatePref();
   const push = usePush();
+  const whatsapp = useWhatsAppLink();
 
   // What the person just tapped shows at once; the server's answer replaces it a moment later.
   const [shown, setShown] = useState<Partial<Record<NotificationType, Partial<Pref>>>>({});
@@ -181,6 +183,19 @@ export function NotificationsScreen() {
                 note={hasEmail ? undefined : t.notifEmailNeeded}
                 onChange={(on) => {
                   const channels = withChannel(p.channels, "EMAIL", on);
+                  void change(p.type, { channels }, { channels });
+                }}
+              />
+            )}
+            {p.enabled && whatsapp.data?.available && (
+              <SwitchRow
+                id={`n-${p.type}-whatsapp`}
+                title={t.notifWhatsApp}
+                checked={whatsapp.data.linked && hasChannel(p.channels, "WHATSAPP")}
+                disabled={!whatsapp.data.linked}
+                note={whatsapp.data.linked ? t.notifWhatsAppHint : t.notifWhatsAppNeeded}
+                onChange={(on) => {
+                  const channels = withChannel(p.channels, "WHATSAPP", on);
                   void change(p.type, { channels }, { channels });
                 }}
               />
