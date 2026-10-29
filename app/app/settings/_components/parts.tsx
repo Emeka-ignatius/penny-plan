@@ -7,12 +7,13 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { friendlyError } from "@/lib/messages/messages";
-import { settingsCopy } from "@/lib/messages/settings-copy";
+import { settingsArea } from "@/lib/i18n/areas/settings";
 import { cn } from "@/lib/utils";
 import { useApp } from "../../_components/app-provider";
+import { useCopy } from "../../_lib/use-t";
 
 /** The Settings wording in the person's language. */
-export const useSettingsCopy = () => settingsCopy(useApp().lang);
+export const useSettingsCopy = () => useCopy(settingsArea);
 
 /** The top of every Settings page: a way back, the title, and one plain line about it. */
 export function PageHeader({ title, intro }: { title: string; intro?: string }) {
