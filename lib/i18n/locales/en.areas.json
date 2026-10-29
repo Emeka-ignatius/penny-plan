@@ -1638,5 +1638,651 @@
   },
   "home.andJoin": {
     "v": "{head} and {last}"
+  },
+  "settings.title": {
+    "v": "Settings"
+  },
+  "settings.subtitle": {
+    "v": "Make PennyPlan work the way you do."
+  },
+  "settings.backToSettings": {
+    "v": "Settings"
+  },
+  "settings.settingSaved": {
+    "v": "Saved"
+  },
+  "settings.sectionYou": {
+    "v": "You"
+  },
+  "settings.sectionMoney": {
+    "v": "Your money"
+  },
+  "settings.sectionApp": {
+    "v": "The app"
+  },
+  "settings.rowProfile": {
+    "v": "Profile"
+  },
+  "settings.rowChannels": {
+    "v": "Where your money lives"
+  },
+  "settings.rowChannelsHintNone": {
+    "v": "Add the banks, wallets and cash you use"
+  },
+  "settings.rowChannelsHint": {
+    "v": "{n} added"
+  },
+  "settings.rowCategories": {
+    "v": "Categories"
+  },
+  "settings.rowCategoriesHint": {
+    "v": "Your own ways to sort spending"
+  },
+  "settings.rowNotifications": {
+    "v": "Reminders and alerts"
+  },
+  "settings.rowNotificationsHint": {
+    "v": "{on} of {of} on",
+    "args": [
+      "on",
+      "of"
+    ]
+  },
+  "settings.rowPrivacy": {
+    "v": "Privacy and your data"
+  },
+  "settings.rowPrivacyHint": {
+    "v": "Your choices, a copy of your data, delete"
+  },
+  "settings.rowPhone": {
+    "v": "On this phone"
+  },
+  "settings.rowPhoneHint": {
+    "v": "Saved entries and sending"
+  },
+  "settings.rowAbout": {
+    "v": "About PennyPlan"
+  },
+  "settings.rowWhatsApp": {
+    "v": "WhatsApp"
+  },
+  "settings.rowWhatsAppHintLinked": {
+    "v": "Linked: log by sending a message"
+  },
+  "settings.rowWhatsAppHint": {
+    "v": "Log by sending a message"
+  },
+  "settings.whatsappTitle": {
+    "v": "WhatsApp"
+  },
+  "settings.whatsappIntro": {
+    "v": "Log what you spend by sending a message, the same way you type it in the app."
+  },
+  "settings.whatsappOff": {
+    "v": "Logging by WhatsApp is not switched on yet."
+  },
+  "settings.whatsappAgreeTitle": {
+    "v": "Use WhatsApp with PennyPlan"
+  },
+  "settings.whatsappAgreeHint": {
+    "v": "We read the messages you send to our number, to log them and reply. We never message you first unless you choose WhatsApp for reminders."
+  },
+  "settings.whatsappLinkButton": {
+    "v": "Link my number"
+  },
+  "settings.whatsappCodeTitle": {
+    "v": "Send this code from WhatsApp"
+  },
+  "settings.whatsappCodeHint": {
+    "v": "Use the number you want to link. It links when we see the message."
+  },
+  "settings.whatsappOpen": {
+    "v": "Open WhatsApp"
+  },
+  "settings.whatsappWaiting": {
+    "v": "Waiting for your message…"
+  },
+  "settings.whatsappCodeUntil": {
+    "v": "The code works until {time}.",
+    "args": [
+      "time"
+    ]
+  },
+  "settings.whatsappLinkedLine": {
+    "v": "Linked to {masked}",
+    "args": [
+      "masked"
+    ]
+  },
+  "settings.whatsappTryTitle": {
+    "v": "Try sending"
+  },
+  "settings.whatsappExamples.0.say": {
+    "v": "rice 4500"
+  },
+  "settings.whatsappExamples.0.means": {
+    "v": "logs a spend"
+  },
+  "settings.whatsappExamples.1.say": {
+    "v": "received 20k from Ada"
+  },
+  "settings.whatsappExamples.1.means": {
+    "v": "logs money in"
+  },
+  "settings.whatsappExamples.2.say": {
+    "v": "TODAY"
+  },
+  "settings.whatsappExamples.2.means": {
+    "v": "what you spent today"
+  },
+  "settings.whatsappExamples.3.say": {
+    "v": "THIS WEEK"
+  },
+  "settings.whatsappExamples.3.means": {
+    "v": "your week so far"
+  },
+  "settings.whatsappExamples.4.say": {
+    "v": "SAFE"
+  },
+  "settings.whatsappExamples.4.means": {
+    "v": "what is safe to spend today"
+  },
+  "settings.whatsappExamples.5.say": {
+    "v": "UNDO"
+  },
+  "settings.whatsappExamples.5.means": {
+    "v": "removes the last one, within 10 minutes"
+  },
+  "settings.whatsappUndoNote": {
+    "v": "Every message you log gets a reply, so you can see it was saved."
+  },
+  "settings.whatsappUnlink": {
+    "v": "Unlink this number"
+  },
+  "settings.whatsappLinkedToast": {
+    "v": "WhatsApp is linked"
+  },
+  "settings.whatsappUnlinkedToast": {
+    "v": "Number unlinked"
+  },
+  "settings.signOut": {
+    "v": "Sign out"
+  },
+  "settings.appearanceTitle": {
+    "v": "Appearance"
+  },
+  "settings.themeSystem": {
+    "v": "System"
+  },
+  "settings.themeLight": {
+    "v": "Light"
+  },
+  "settings.themeDark": {
+    "v": "Dark"
+  },
+  "settings.profileTitle": {
+    "v": "Profile"
+  },
+  "settings.nameLabel": {
+    "v": "Your name"
+  },
+  "settings.bankNamesLabel": {
+    "v": "Name on your bank account"
+  },
+  "settings.bankNamesHint": {
+    "v": "So a receipt knows which side is you. Add the name your bank shows, and any other if you have more than one."
+  },
+  "settings.bankNamePlaceholder": {
+    "v": "As your bank shows it"
+  },
+  "settings.bankNameAdd": {
+    "v": "Add"
+  },
+  "settings.bankNameRemove": {
+    "v": "Remove {name}",
+    "args": [
+      "name"
+    ]
+  },
+  "settings.bankNamesFull": {
+    "v": "That is the most you can add. Remove one to add another."
+  },
+  "settings.incomeLabel": {
+    "v": "How does money come in?"
+  },
+  "settings.incomeOptions.DAILY": {
+    "v": "Daily"
+  },
+  "settings.incomeOptions.WEEKLY": {
+    "v": "Weekly"
+  },
+  "settings.incomeOptions.MONTHLY": {
+    "v": "Monthly"
+  },
+  "settings.incomeOptions.IRREGULAR": {
+    "v": "It varies"
+  },
+  "settings.languageLabel": {
+    "v": "Language"
+  },
+  "settings.languageEN": {
+    "v": "English"
+  },
+  "settings.languagePCM": {
+    "v": "Pidgin"
+  },
+  "settings.zoneLabel": {
+    "v": "Your time zone"
+  },
+  "settings.zoneHint": {
+    "v": "Your days, weeks and budgets follow this."
+  },
+  "settings.zoneUsePhone": {
+    "v": "Use {place}, where this phone is",
+    "args": [
+      "place"
+    ]
+  },
+  "settings.signedInAs": {
+    "v": "Signed in as"
+  },
+  "settings.signInNote": {
+    "v": "Your email and phone belong to your sign-in, so they are changed there."
+  },
+  "settings.channelsTitle": {
+    "v": "Where your money lives"
+  },
+  "settings.channelsIntro": {
+    "v": "Label the places your money sits, so each entry can say where it came from or went. PennyPlan never connects to your bank or reads your balance."
+  },
+  "settings.channelsEmpty": {
+    "v": "Nothing added yet"
+  },
+  "settings.channelsQuickLabel": {
+    "v": "Tap to add"
+  },
+  "settings.channelsAddOwn": {
+    "v": "Add another"
+  },
+  "settings.channelsAddTitle": {
+    "v": "Add a place"
+  },
+  "settings.channelsEditTitle": {
+    "v": "Change this place"
+  },
+  "settings.channelNameLabel": {
+    "v": "Name"
+  },
+  "settings.channelNameNeeded": {
+    "v": "Give it a name, like OPay."
+  },
+  "settings.channelNameTaken": {
+    "v": "You already have one with that name."
+  },
+  "settings.channelKindLabel": {
+    "v": "What kind is it?"
+  },
+  "settings.channelKinds.BANK": {
+    "v": "Bank"
+  },
+  "settings.channelKinds.WALLET": {
+    "v": "Wallet app"
+  },
+  "settings.channelKinds.CASH": {
+    "v": "Cash"
+  },
+  "settings.channelKinds.AJO": {
+    "v": "Ajo"
+  },
+  "settings.channelKinds.OTHER": {
+    "v": "Other"
+  },
+  "settings.channelOpeningLabel": {
+    "v": "Money you had when you started (optional)"
+  },
+  "settings.channelOpeningHint": {
+    "v": "You type this yourself. PennyPlan never reads your bank."
+  },
+  "settings.channelAdded": {
+    "v": "{name} added",
+    "args": [
+      "name"
+    ]
+  },
+  "settings.channelRemoveTitle": {
+    "v": "Remove {name}?",
+    "args": [
+      "name"
+    ]
+  },
+  "settings.channelRemoveBody": {
+    "v": "It leaves your list. Entries you already logged keep it."
+  },
+  "settings.channelRemoved": {
+    "v": "{name} removed",
+    "args": [
+      "name"
+    ]
+  },
+  "settings.remove": {
+    "v": "Remove"
+  },
+  "settings.removing": {
+    "v": "Removing…"
+  },
+  "settings.keepIt": {
+    "v": "Keep it"
+  },
+  "settings.categoriesTitle": {
+    "v": "Categories"
+  },
+  "settings.categoriesIntro": {
+    "v": "The built-in ones are always there. Add your own for things only you spend on."
+  },
+  "settings.categoriesYours": {
+    "v": "Yours"
+  },
+  "settings.categoriesBuiltIn": {
+    "v": "Built in"
+  },
+  "settings.categoriesNoneOwn": {
+    "v": "You have not added any yet."
+  },
+  "settings.categoryAdd": {
+    "v": "Add a category"
+  },
+  "settings.categoryEditTitle": {
+    "v": "Change this category"
+  },
+  "settings.categoryNameLabel": {
+    "v": "Category name"
+  },
+  "settings.categoryNameNeeded": {
+    "v": "Give it a name, like Generator fuel."
+  },
+  "settings.categoryNameTaken": {
+    "v": "You already have one with that name."
+  },
+  "settings.categoryKindLabel": {
+    "v": "What is it for?"
+  },
+  "settings.categoryKinds.EXPENSE": {
+    "v": "Spending"
+  },
+  "settings.categoryKinds.INCOME": {
+    "v": "Money in"
+  },
+  "settings.categoryUnderLabel": {
+    "v": "Goes under (optional)"
+  },
+  "settings.categoryUnderNone": {
+    "v": "Nothing, it stands alone"
+  },
+  "settings.categoryAdded": {
+    "v": "{name} added",
+    "args": [
+      "name"
+    ]
+  },
+  "settings.categoryRenamed": {
+    "v": "Name changed"
+  },
+  "settings.categoryRemoveTitle": {
+    "v": "Remove {name}?",
+    "args": [
+      "name"
+    ]
+  },
+  "settings.categoryRemoveBody": {
+    "v": "Entries you already logged keep it. It just stops showing when you add new ones."
+  },
+  "settings.categoryRemoved": {
+    "v": "{name} removed",
+    "args": [
+      "name"
+    ]
+  },
+  "settings.notifTitle": {
+    "v": "Reminders and alerts"
+  },
+  "settings.notifIntro": {
+    "v": "Choose what we remind you about, and when to leave you alone."
+  },
+  "settings.notifNote": {
+    "v": "These reach you on this phone and by email, the way you choose below."
+  },
+  "settings.pushTitle": {
+    "v": "On this phone"
+  },
+  "settings.pushOn": {
+    "v": "Notifications are on for this phone."
+  },
+  "settings.pushOff": {
+    "v": "Notifications are off for this phone."
+  },
+  "settings.pushTurnOn": {
+    "v": "Turn on notifications"
+  },
+  "settings.pushTurnOff": {
+    "v": "Turn off"
+  },
+  "settings.pushTurnOnFirst": {
+    "v": "Turn on notifications for this phone first."
+  },
+  "settings.pushOnToast": {
+    "v": "Notifications are on"
+  },
+  "settings.pushOffToast": {
+    "v": "Notifications are off"
+  },
+  "settings.pushBlocked": {
+    "v": "Notifications are blocked for PennyPlan on this phone. Allow them in your phone's settings for this site, then come back."
+  },
+  "settings.pushUnsupported": {
+    "v": "This browser cannot show notifications."
+  },
+  "settings.pushInstallFirst": {
+    "v": "On iPhone, add PennyPlan to your home screen first: tap Share, then Add to Home Screen."
+  },
+  "settings.pushUnavailable": {
+    "v": "Notifications work in the installed app. Open PennyPlan from your home screen to turn them on."
+  },
+  "settings.pushPerKind": {
+    "v": "On this phone"
+  },
+  "settings.notifTypes.DAILY_REMINDER.name": {
+    "v": "Daily reminder"
+  },
+  "settings.notifTypes.DAILY_REMINDER.hint": {
+    "v": "A nudge to log, only if you have not logged today."
+  },
+  "settings.notifTypes.OVERSPENDING_ALERT.name": {
+    "v": "Budget alert"
+  },
+  "settings.notifTypes.OVERSPENDING_ALERT.hint": {
+    "v": "When a budget is nearly or fully used."
+  },
+  "settings.notifTypes.WEEKLY_DIGEST.name": {
+    "v": "Weekly summary"
+  },
+  "settings.notifTypes.WEEKLY_DIGEST.hint": {
+    "v": "One short look back at your week."
+  },
+  "settings.notifEmail": {
+    "v": "Send to my email"
+  },
+  "settings.notifEmailNeeded": {
+    "v": "There is no email on your sign-in yet, so these cannot be sent."
+  },
+  "settings.notifWhatsApp": {
+    "v": "Send to my WhatsApp"
+  },
+  "settings.notifWhatsAppNeeded": {
+    "v": "Link your WhatsApp first: Settings, then WhatsApp."
+  },
+  "settings.notifWhatsAppHint": {
+    "v": "Sent from PennyPlan's WhatsApp number. Send STOP there to switch WhatsApp off."
+  },
+  "settings.emailAllTitle": {
+    "v": "Email me my reminders too"
+  },
+  "settings.emailAllHint": {
+    "v": "Everything below that is on will also be sent to {email}.",
+    "args": [
+      "email"
+    ]
+  },
+  "settings.emailAllToast": {
+    "v": "Saved. Your reminders will reach your email too."
+  },
+  "settings.quietTitle": {
+    "v": "Quiet hours"
+  },
+  "settings.quietHint": {
+    "v": "Nothing is sent to you in this window."
+  },
+  "settings.quietSwitch": {
+    "v": "Keep quiet at night"
+  },
+  "settings.quietFrom": {
+    "v": "From"
+  },
+  "settings.quietUntil": {
+    "v": "Until"
+  },
+  "settings.quietSave": {
+    "v": "Save quiet hours"
+  },
+  "settings.quietSaved": {
+    "v": "Quiet hours saved"
+  },
+  "settings.quietBad": {
+    "v": "Pick two different times."
+  },
+  "settings.privacyTitle": {
+    "v": "Privacy and your data"
+  },
+  "settings.choicesTitle": {
+    "v": "Your choices"
+  },
+  "settings.aiLabel": {
+    "v": "Let Penny use AI"
+  },
+  "settings.aiHint": {
+    "v": "For voice notes, receipt photos and questions. Recordings and photos are read and not kept. Names and numbers are removed from questions, and your entries are never sent."
+  },
+  "settings.marketingLabel": {
+    "v": "News and tips from PennyPlan"
+  },
+  "settings.marketingHint": {
+    "v": "Now and then. Switch it off any time."
+  },
+  "settings.agreedTerms": {
+    "v": "You agreed to the terms on {when}",
+    "args": [
+      "when"
+    ]
+  },
+  "settings.agreedPrivacy": {
+    "v": "You read the privacy notice on {when}",
+    "args": [
+      "when"
+    ]
+  },
+  "settings.notAgreedYet": {
+    "v": "Not answered yet"
+  },
+  "settings.yourDataTitle": {
+    "v": "Your data"
+  },
+  "settings.downloadEntries": {
+    "v": "Download my entries"
+  },
+  "settings.downloadEntriesHint": {
+    "v": "A spreadsheet you can open in Excel or Sheets."
+  },
+  "settings.downloadAll": {
+    "v": "Download everything"
+  },
+  "settings.downloadAllHint": {
+    "v": "Everything we hold about you, in one file."
+  },
+  "settings.downloadReady": {
+    "v": "Your file is ready"
+  },
+  "settings.deleteTitle": {
+    "v": "Delete my account"
+  },
+  "settings.deleteHint": {
+    "v": "Removes you and everything you logged. This cannot be undone."
+  },
+  "settings.deleteDialogTitle": {
+    "v": "Delete your account?"
+  },
+  "settings.deleteDialogBody": {
+    "v": "Everything you logged will be removed for good, and you will be signed out."
+  },
+  "settings.deleteWaiting": {
+    "v": "{n, one {# entry has} other {# entries have}} not been sent yet and will be removed too."
+  },
+  "settings.deleteTypeLabel": {
+    "v": "Type {phrase} to confirm",
+    "args": [
+      "phrase"
+    ]
+  },
+  "settings.deleteButton": {
+    "v": "Delete everything"
+  },
+  "settings.deleteBusy": {
+    "v": "Deleting…"
+  },
+  "settings.deleteKeep": {
+    "v": "Keep my account"
+  },
+  "settings.deleteDone": {
+    "v": "Your data is gone"
+  },
+  "settings.phoneTitle": {
+    "v": "On this phone"
+  },
+  "settings.phoneIntro": {
+    "v": "Entries are saved here first, so you can log with no signal."
+  },
+  "settings.phoneOnline": {
+    "v": "Connected"
+  },
+  "settings.phoneOffline": {
+    "v": "No signal right now"
+  },
+  "settings.sendNow": {
+    "v": "Send now"
+  },
+  "settings.sendingNow": {
+    "v": "Sending…"
+  },
+  "settings.sentNow": {
+    "v": "Everything is sent"
+  },
+  "settings.installTitle": {
+    "v": "Install PennyPlan"
+  },
+  "settings.installHint": {
+    "v": "Open it from your home screen, like any app."
+  },
+  "settings.installButton": {
+    "v": "Install"
+  },
+  "settings.installedLine": {
+    "v": "Installed on this phone"
+  },
+  "settings.installIOS": {
+    "v": "On iPhone: tap Share, then Add to Home Screen."
+  },
+  "settings.aboutTitle": {
+    "v": "About PennyPlan"
+  },
+  "settings.aboutBody": {
+    "v": "PennyPlan is a diary for your money. It records and explains your spending. It never holds, moves, saves or lends your money."
   }
 }

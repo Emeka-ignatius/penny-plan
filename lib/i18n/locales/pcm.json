@@ -1198,5 +1198,45 @@
     "v": "You no need salary. Choose amount wey sweet you, and you fit change am any time.",
     "s": "reviewed",
     "src": "01c1fd96"
+  },
+  "settings.subtitle": {
+    "v": "Make PennyPlan work the way you want am.",
+    "s": "draft"
+  },
+  "settings.rowChannelsHintNone": {
+    "v": "Add the banks, wallets and cash wey you dey use",
+    "s": "draft"
+  },
+  "settings.rowChannelsHint": {
+    "v": "{n} don add",
+    "s": "draft"
+  },
+  "settings.settingSaved": {
+    "v": "E don save",
+    "s": "draft"
+  },
+  "settings.channelsEmpty": {
+    "v": "You never add anything",
+    "s": "draft"
+  },
+  "settings.categoriesNoneOwn": {
+    "v": "You never add any one yet.",
+    "s": "draft"
+  },
+  "settings.sendNow": {
+    "v": "Send am now",
+    "s": "draft"
+  },
+  "settings.sentNow": {
+    "v": "Everything don go",
+    "s": "draft"
+  },
+  "settings.quietSwitch": {
+    "v": "Make e quiet for night",
+    "s": "draft"
+  },
+  "settings.deleteDone": {
+    "v": "Your data don go",
+    "s": "draft"
   }
 }

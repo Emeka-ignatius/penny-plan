@@ -411,3 +411,6 @@ const PCM: SettingsCopy = {
 };
 
 export const settingsCopy = (lang: Lang): SettingsCopy => (lang === "PCM" ? PCM : EN);
+
+/** The English object itself: the source the language system reads (lib/i18n/areas/settings.ts). */
+export const settingsCopyEnglish: SettingsCopy = EN;
