@@ -1,6 +1,6 @@
 # Spec: WhatsApp-first (sign up by chat, and "typing…")
 
-Status: drafted 29 Oct 2026. Part A (the typing signal) is built. Parts B to F wait for the owner's answers in section 9.
+Status: drafted 29 Oct 2026. **Decision (30 Oct 2026): sign-up by chat is parked.** A new number is instead welcomed and sent to make a free account on the website, then link its number (built, see section 13). Part A (the typing signal) is built. Parts B to F below stay as the design if sign-up by chat is picked up later.
 Related: `SPEC_LANGUAGES.md`, backend `src/modules/whatsapp/CLAUDE.md`, the Privacy Policy and Terms in this folder.
 
 ## 1. The idea
@@ -133,3 +133,12 @@ Account made by chat: `User.email` null, `User.authUserId` null, `User.phone` se
 - Part C: a claim code works once, expires, never attaches to a sign-in that already has an account, and never exposes another person's diary.
 - Part E: DELETE needs a confirmation, removes entries, links and consents, and sends one last message.
 - Language: every new message exists in English and Pidgin and passes the plain-words checks.
+
+## 13. What was built instead (30 Oct 2026): welcome and send to the website
+
+A number nobody has linked (a new person, or someone who unlinked) gets one friendly message for any first words ("Hi", "hello", "bus 300", a photo): what PennyPlan does in one line, the website sign-in address (about a minute), then "tap Set it up on your Home screen" (the Home card opens WhatsApp with the code ready), and the way back for people who already have an account (Settings, then WhatsApp, then Link my number).
+
+- Nothing is saved, read or sent to AI for that number, and no account is made.
+- Sent at most once a minute per number, so Meta's resends and a quick second "hello" do not get two copies.
+- English only, because we do not know their language yet. Once linked, replies follow their app language.
+- Customer-experience checks to make after deploying: send "Hi" from a number that is not linked, follow the steps on a phone, and count the taps. If people drop between the website and the link step, the next fix is a sign-in link that opens straight on the WhatsApp setup screen after setup finishes.
