@@ -1020,14 +1020,35 @@
   "home.wrapWhere": {
     "v": "Where it went"
   },
-  "home.wrapBiggest": {
-    "v": "Your biggest day was {date}: {amount}"
+  "home.wrapSpentEyebrow": {
+    "v": "In {month}"
+  },
+  "home.wrapSpentBody": {
+    "v": "Every naira you logged, added up."
+  },
+  "home.wrapTopEyebrow": {
+    "v": "Top {n}"
+  },
+  "home.wrapBiggestEyebrow": {
+    "v": "Your biggest day"
+  },
+  "home.wrapBiggestBody": {
+    "v": "Big days happen. Knowing which one is the win."
   },
   "home.wrapQuiet": {
     "v": "A quiet stretch: {n} days in a row, {from} to {to}"
   },
-  "home.wrapStreak": {
-    "v": "Your best streak was {n} days in a row"
+  "home.wrapStreakEyebrow": {
+    "v": "Your best streak"
+  },
+  "home.wrapStreakTitle": {
+    "v": "{n} days in a row"
+  },
+  "home.wrapThen": {
+    "v": "Then"
+  },
+  "home.wrapDaysShort": {
+    "v": "{n} days"
   },
   "home.wrapBadges": {
     "v": "Milestones this month"
@@ -1046,6 +1067,45 @@
   },
   "home.wrapStep": {
     "v": "{i} of {n}"
+  },
+  "home.wrapTapContinue": {
+    "v": "Tap to continue"
+  },
+  "home.wrapTipMoreTitle": {
+    "v": "Log a few more days in {month}"
+  },
+  "home.wrapTipMoreBody": {
+    "v": "The more days you log, the more next month's wrap can show you."
+  },
+  "home.wrapTipMoreBox": {
+    "v": "Tip: turn on a daily reminder at your usual time"
+  },
+  "home.wrapTipKeepTitle": {
+    "v": "Keep it going"
+  },
+  "home.wrapTipTopTitle": {
+    "v": "Keep it in view"
+  },
+  "home.wrapFresh": {
+    "v": "A fresh page"
+  },
+  "home.wrapShare": {
+    "v": "Share my wrap"
+  },
+  "home.wrapShareText": {
+    "v": "I showed up on {n} of {days} days in {month} with PennyPlan."
+  },
+  "home.wrapShareCopied": {
+    "v": "Copied. Paste it anywhere."
+  },
+  "home.wrapScreenTitle": {
+    "v": "Your {month} {wrap}"
+  },
+  "home.wrapKeysHint": {
+    "v": "Use ← → keys or click to move"
+  },
+  "home.wrapAgain": {
+    "v": "Watch again"
   },
   "home.whatsappPromptTitle": {
     "v": "Log it on WhatsApp"

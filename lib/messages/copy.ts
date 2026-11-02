@@ -119,15 +119,35 @@ export interface HomeCopy {
   wrapLess: string;
   wrapSame: string;
   wrapWhere: string;
-  wrapBiggest: string;
+  wrapSpentEyebrow: string;
+  wrapSpentBody: string;
+  wrapTopEyebrow: string;
+  wrapBiggestEyebrow: string;
+  wrapBiggestBody: string;
   wrapQuiet: string;
-  wrapStreak: string;
+  wrapStreakEyebrow: string;
+  wrapStreakTitle: string;
+  wrapThen: string;
+  wrapDaysShort: string;
   wrapBadges: string;
   wrapNoBadges: string;
   wrapTipTitle: string;
   wrapCloseTitle: string;
   wrapCloseBody: string;
   wrapStep: string;
+  wrapTapContinue: string;
+  wrapTipMoreTitle: string;
+  wrapTipMoreBody: string;
+  wrapTipMoreBox: string;
+  wrapTipKeepTitle: string;
+  wrapTipTopTitle: string;
+  wrapFresh: string;
+  wrapShare: string;
+  wrapShareText: string;
+  wrapShareCopied: string;
+  wrapScreenTitle: string;
+  wrapKeysHint: string;
+  wrapAgain: string;
   trustLine: string;
   whatsappPromptTitle: string;
   whatsappPromptBody: string;
@@ -468,15 +488,35 @@ const EN: HomeCopy = {
   wrapLess: "{amount} less than the month before",
   wrapSame: "About the same as the month before",
   wrapWhere: "Where it went",
-  wrapBiggest: "Your biggest day was {date}: {amount}",
+  wrapSpentEyebrow: "In {month}",
+  wrapSpentBody: "Every naira you logged, added up.",
+  wrapTopEyebrow: "Top {n}",
+  wrapBiggestEyebrow: "Your biggest day",
+  wrapBiggestBody: "Big days happen. Knowing which one is the win.",
   wrapQuiet: "A quiet stretch: {n} days in a row, {from} to {to}",
-  wrapStreak: "Your best streak was {n} days in a row",
+  wrapStreakEyebrow: "Your best streak",
+  wrapStreakTitle: "{n} days in a row",
+  wrapThen: "Then",
+  wrapDaysShort: "{n} days",
   wrapBadges: "Milestones this month",
   wrapNoBadges: "No new milestones this month. They come as you keep showing up.",
   wrapTipTitle: "One thing to try",
   wrapCloseTitle: "See you next month",
   wrapCloseBody: "Every note you add makes the next wrap truer.",
   wrapStep: "{i} of {n}",
+  wrapTapContinue: "Tap to continue",
+  wrapTipMoreTitle: "Log a few more days in {month}",
+  wrapTipMoreBody: "The more days you log, the more next month's wrap can show you.",
+  wrapTipMoreBox: "Tip: turn on a daily reminder at your usual time",
+  wrapTipKeepTitle: "Keep it going",
+  wrapTipTopTitle: "Keep it in view",
+  wrapFresh: "A fresh page",
+  wrapShare: "Share my wrap",
+  wrapShareText: "I showed up on {n} of {days} days in {month} with PennyPlan.",
+  wrapShareCopied: "Copied. Paste it anywhere.",
+  wrapScreenTitle: "Your {month} {wrap}",
+  wrapKeysHint: "Use ← → keys or click to move",
+  wrapAgain: "Watch again",
   whatsappPromptTitle: "Log it on WhatsApp",
   whatsappPromptBody: "Send “bus 300”, a receipt photo or a voice note to PennyPlan on WhatsApp, and it lands in your diary.",
   whatsappPromptSetUp: "Set it up",
