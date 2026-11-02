@@ -8,7 +8,7 @@ import { useApp } from "@/app/app/_components/app-provider";
 import { Button } from "@/components/ui/button";
 import { formatNaira } from "@/lib/money";
 import { fill } from "@/lib/messages/fill";
-import { useRecap, useRefreshRecap } from "@/lib/queries/recaps";
+import { useRecap, useRefreshRecap, useShareWrap, useStopSharingWrap } from "@/lib/queries/recaps";
 import { BAR_DOTS, SceneBars, SceneBigDay, SceneBulb, SceneCalendar, SceneFresh, SceneSpent, SceneStreak } from "./wrap-art";
 import { dayName, dayOfMonth, monthOf, nextPeriod, nextStreakKeys, shortDay, templateParts, weekdayOf } from "./wrap-format";
 
@@ -59,8 +59,7 @@ function useWide(): boolean {
 }
 
 /** Shares a line with no money in it: the number of days, never the amounts. */
-async function shareLine(text: string, copied: string) {
-  const url = window.location.origin;
+async function shareLine(text: string, url: string, copied: string) {
   try {
     if (navigator.share) {
       await navigator.share({ text, url });
@@ -86,6 +85,9 @@ export function WrapStory({ period }: { period: string }) {
   const { copy } = useApp();
   const recap = useRecap(period);
   const refresh = useRefreshRecap();
+  const shareLink = useShareWrap();
+  const stopLink = useStopSharingWrap();
+  const [shared, setShared] = useState(false);
   const [step, setStep] = useState(0);
   const [startX, setStartX] = useState<number | null>(null);
   const month = monthOf(period);
@@ -123,7 +125,15 @@ export function WrapStory({ period }: { period: string }) {
   const changeLine = change === null ? null : Math.abs(change) / r.previousSpentKobo < 0.05 ? copy.wrapSame : fill(change < 0 ? copy.wrapLess : copy.wrapMore, { amount: formatNaira(Math.abs(change)) });
   const earned = r.badges.filter((k) => copy.badgeInfo[k]);
   const ahead = nextStreakKeys(r.bestStreak).filter((k) => copy.badgeInfo[k]);
-  const share = () => void shareLine(fill(copy.wrapShareText, { n: r.daysLogged, days: r.daysInMonth, month }), copy.wrapShareCopied);
+  const share = () =>
+    shareLink.mutate(period, {
+      onSuccess: ({ token }) => {
+        setShared(true);
+        void shareLine(fill(copy.wrapShareText, { n: r.daysLogged, days: r.daysInMonth, month }), `${window.location.origin}/w/${token}`, copy.wrapShareCopied);
+      },
+      onError: () => toast(copy.wrapShareFailed, { duration: 3000 }),
+    });
+  const stopSharing = () => stopLink.mutate(period, { onSuccess: () => { setShared(false); toast(copy.wrapStopped, { duration: 3000 }); } });
 
   const slides: Slide[] = [
     {
@@ -264,7 +274,7 @@ export function WrapStory({ period }: { period: string }) {
               {copy.wrapHome}
             </Link>
             <div className={wide ? "contents" : "grid grid-cols-2 gap-3"}>
-              <button type="button" onClick={share} className="flex h-14 items-center justify-center gap-2 rounded-2xl border text-base font-semibold" style={{ borderColor: "rgba(255,255,255,0.2)", background: "rgba(255,255,255,0.06)" }}>
+              <button type="button" disabled={shareLink.isPending} onClick={share} className="flex h-14 items-center justify-center gap-2 rounded-2xl border px-6 text-base font-semibold" style={{ borderColor: "rgba(255,255,255,0.2)", background: "rgba(255,255,255,0.06)" }}>
                 <Share aria-hidden size={18} strokeWidth={1.75} style={{ color: "#FB923C" }} />
                 {copy.wrapShare}
               </button>
@@ -279,6 +289,11 @@ export function WrapStory({ period }: { period: string }) {
               </button>
             </div>
             </div>
+            {shared && (
+              <button type="button" disabled={stopLink.isPending} onClick={stopSharing} className="min-h-touch text-sm underline underline-offset-4 disabled:opacity-60" style={{ color: LOOKS.close.muted }}>
+                {copy.wrapStopShare}
+              </button>
+            )}
           </div>
         </>
       ),

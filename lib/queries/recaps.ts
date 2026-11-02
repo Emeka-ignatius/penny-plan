@@ -41,3 +41,9 @@ export function useRefreshRecap() {
     },
   });
 }
+
+/** POST /v1/recaps/{period}/share: the secret part of a link to this wrap (counts only). The same link every time until sharing is stopped. */
+export const useShareWrap = () => useMutation({ mutationFn: (period: string) => unwrap(api.POST("/v1/recaps/{period}/share", { params: { path: { period } } })) });
+
+/** DELETE /v1/recaps/{period}/share: the link stops working for good. */
+export const useStopSharingWrap = () => useMutation({ mutationFn: (period: string) => unwrap(api.DELETE("/v1/recaps/{period}/share", { params: { path: { period } } })) });

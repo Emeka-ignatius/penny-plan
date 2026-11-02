@@ -432,6 +432,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/recaps/{period}/share": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get a link to share this wrap
+         * @description The link shows only counts (days logged, best streak, milestones): never amounts, categories or your name. Asking again returns the same link with fresh counts.
+         */
+        post: operations["RecapController_share"];
+        /**
+         * Stop sharing this wrap
+         * @description The link stops working for good. Sharing again makes a new one. Safe to repeat.
+         */
+        delete: operations["RecapController_stopSharing"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/wraps/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A shared wrap
+         * @description Counts only. The same answer for a link that never existed and one that was stopped.
+         */
+        get: operations["PublicWrapController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/capture/text": {
         parameters: {
             query?: never;
@@ -1330,6 +1374,22 @@ export interface components {
             tipText: string;
             /** @description true once you tapped "Not now" on the Home card */
             dismissed: boolean;
+        };
+        WrapShareResponse: {
+            /**
+             * @description The secret part of the share link: the web app opens it at /w/{token}
+             * @example Zk3l0u2b7X1c9Vq8Hn4T_w
+             */
+            token: string;
+        };
+        SharedWrapResponse: {
+            /** @example 2026-10 */
+            period: string;
+            daysLogged: number;
+            daysInMonth: number;
+            bestStreak: number;
+            /** @description How many milestones were first earned that month */
+            milestones: number;
         };
         CaptureTextRequest: {
             /**
@@ -2832,6 +2892,102 @@ export interface operations {
             };
             /** @description Missing, invalid or expired token */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    RecapController_share: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                period: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WrapShareResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No wrap for that month */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    RecapController_stopSharing: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                period: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PublicWrapController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SharedWrapResponse"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
