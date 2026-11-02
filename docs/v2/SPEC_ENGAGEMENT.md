@@ -1,6 +1,6 @@
 # Spec: Reminders, weekly digest, monthly wrap and gentle rewards
 
-Status: drafted 1 Nov 2026. **All seven decisions in section 12 were answered "yes, as recommended" on 1 Nov 2026.** Built so far (1 Nov 2026): the timing fix (section 3), the new email layout and weekly digest (part C), email on by default with one-tap unsubscribe, the "Remind me at" setting and default quiet hours (part B), and "Nothing spent today", the rest day, the week ring and milestones (part D). and the monthly wrap (part E). Still to build: the streak lines in WhatsApp replies and reminders (part F), the wrap's share image, and budgets inside the wrap. **Deploy order matters: run the four database migrations before the new backend** (section 10).
+Status: drafted 1 Nov 2026. **All seven decisions in section 12 were answered "yes, as recommended" on 1 Nov 2026.** Built so far (1 Nov 2026): the timing fix (section 3), the new email layout and weekly digest (part C), email on by default with one-tap unsubscribe, the "Remind me at" setting and default quiet hours (part B), and "Nothing spent today", the rest day, the week ring and milestones (part D). and the monthly wrap (part E). Wrap sharing built 2 Nov 2026: a secret link to a counts-only public page (see 6.4). Still to build: the streak lines in WhatsApp replies and reminders (part F) and budgets inside the wrap. **Deploy order matters: run the five database migrations before the new backend** (section 10).
 Related: `SPEC_WHATSAPP_FIRST.md`, `SPEC_LANGUAGES.md`, backend `src/modules/notifications/CLAUDE.md`, `src/modules/habits/streak.ts`, PRD F9, DESIGN.md.
 
 ## 1. What the owner asked for
@@ -102,7 +102,8 @@ A short, friendly look back at a finished month, shown two ways:
 - Late entries added for a closed month do not rewrite the stored wrap; a "Refresh" action in Insights rebuilds it.
 
 ### 6.4 Sharing
-- The share image shows **badges and counts only** ("23 days logged, 6-day streak") and **never amounts or categories** unless the person ticks "include amounts" on the share screen. Money is private by default.
+- **Sharing (built 2 Nov 2026):** "Share my wrap" asks the API for a link (`POST /v1/recaps/{period}/share`), which makes `pennyplan.com.ng/w/{22-character token}` and opens the phone's share sheet with it. Anyone with the link, signed in or not, sees a public page (`GET /v1/public/wraps/{token}`, no sign-in) with **counts only**: days logged, best streak, milestone count, from "someone", with a "Start your own" button; WhatsApp, X and others show a matching preview picture. The page reads a copy of the counts taken when the person shared (table `wrap_shares`), never their entries, so it cannot show amounts, categories or a name. One link per wrap; asking again returns the same link with fresh counts; "Stop sharing this wrap" ends it for good (a stopped, mistyped or unknown link all show the same "not valid any more" page); sharing again makes a new link. The link is a secret: anyone it is forwarded to can see the counts. Migration `20261102120000_wrap_shares`.
+- The share image (the original idea) shows **badges and counts only** ("23 days logged, 6-day streak") and **never amounts or categories** unless the person ticks "include amounts" on the share screen. Money is private by default.
 
 ## 7. Principles for the rewards (read before section 8)
 

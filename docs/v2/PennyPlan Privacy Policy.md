@@ -25,6 +25,7 @@ We handle your data under the **Nigeria Data Protection Act 2023 (NDPA)**.
 - **Things you give PennyPlan to read:** text you type, voice recordings, receipt photos, and bank alert messages you paste in.
 - **WhatsApp, if you use it:** your WhatsApp phone number, and the messages, receipt photos, PDFs and voice notes you send to PennyPlan's WhatsApp number, and our replies. We keep your number so we know whose diary a message belongs to.
 - **Notification details:** if you turn on notifications on a phone, the address your phone's browser gives us so we can send to it; and the email address you signed up with, which we use for the reminder and weekly summary emails described below.
+- **Shared wraps:** if you tap "Share my wrap", we make a private link to a page that shows only counts for that month (days logged, best streak, number of milestones). It never shows your name, amounts or categories. Anyone who has the link can open it, so share it only with people you trust. You can stop sharing at any time and the link stops working; deleting your account removes it too.
 - **Device and usage information:** your device type and browser, your IP address, and which pages are visited. We use privacy-friendly usage statistics for this, which do not use cookies and do not follow you from site to site.
 
 ### What we never collect

@@ -145,6 +145,9 @@ export interface HomeCopy {
   wrapShare: string;
   wrapShareText: string;
   wrapShareCopied: string;
+  wrapStopShare: string;
+  wrapShareFailed: string;
+  wrapStopped: string;
   wrapScreenTitle: string;
   wrapKeysHint: string;
   wrapAgain: string;
@@ -514,6 +517,9 @@ const EN: HomeCopy = {
   wrapShare: "Share my wrap",
   wrapShareText: "I showed up on {n} of {days} days in {month} with PennyPlan.",
   wrapShareCopied: "Copied. Paste it anywhere.",
+  wrapStopShare: "Stop sharing this wrap",
+  wrapShareFailed: "We could not make a link just now. Try again.",
+  wrapStopped: "Sharing stopped. The link no longer works.",
   wrapScreenTitle: "Your {month} {wrap}",
   wrapKeysHint: "Use ← → keys or click to move",
   wrapAgain: "Watch again",

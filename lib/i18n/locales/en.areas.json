@@ -1098,6 +1098,15 @@
   "home.wrapShareCopied": {
     "v": "Copied. Paste it anywhere."
   },
+  "home.wrapStopShare": {
+    "v": "Stop sharing this wrap"
+  },
+  "home.wrapShareFailed": {
+    "v": "We could not make a link just now. Try again."
+  },
+  "home.wrapStopped": {
+    "v": "Sharing stopped. The link no longer works."
+  },
   "home.wrapScreenTitle": {
     "v": "Your {month} {wrap}"
   },
