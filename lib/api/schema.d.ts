@@ -332,6 +332,106 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/habits/no-spend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Say "nothing spent today"
+         * @description Counts as a logged day for your streak and your week, so nobody has to invent an entry. Safe to repeat. Returns the same picture as GET /v1/habits.
+         */
+        post: operations["HabitsController_noSpend"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/recaps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My monthly wrap: the month just finished, and past wraps
+         * @description A wrap exists for a finished month in which you logged on at least 5 days. Your own numbers only; never compared with anyone else.
+         */
+        get: operations["RecapController_latest"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/recaps/{period}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One monthly wrap
+         * @description Built the first time it is opened and kept as it was. A month that is not over, or had fewer than 5 logged days, has none.
+         */
+        get: operations["RecapController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/recaps/{period}/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Rebuild a wrap
+         * @description Picks up entries added after the month closed. Your "Not now" is kept.
+         */
+        post: operations["RecapController_refresh"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/recaps/{period}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Not now
+         * @description Hides the Home card for that month. The wrap stays available. Safe to repeat.
+         */
+        post: operations["RecapController_dismiss"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/capture/text": {
         parameters: {
             query?: never;
@@ -498,7 +598,7 @@ export interface paths {
         };
         /**
          * My notification settings
-         * @description One entry per kind of notification, with sensible defaults until you change them. WhatsApp and email are never on by default.
+         * @description One entry per kind of notification, with sensible defaults until you change them: the daily reminder and weekly summary go to your phone and your email; budget alerts to your phone; WhatsApp is never on by default. Quiet hours default to 22:00 to 07:00.
          */
         get: operations["NotificationsController_list"];
         put?: never;
@@ -1103,11 +1203,23 @@ export interface components {
             current: number;
             longest: number;
             loggedToday: boolean;
+            /**
+             * @description Single missed days the streak was carried over: one a week is forgiven
+             * @example [
+             *       "2026-10-14"
+             *     ]
+             */
+            restDays: string[];
         };
         WeekDay: {
             /** @example 2026-10-16 */
             date: string;
+            /** @description You logged something, or said nothing was spent */
             logged: boolean;
+            /** @description A missed day the streak was carried over (shown half-filled) */
+            rest: boolean;
+            /** @description You tapped "Nothing spent today" for this day */
+            checkedIn: boolean;
         };
         WeekResponse: {
             /**
@@ -1138,10 +1250,86 @@ export interface components {
             active: boolean;
             completed: boolean;
         };
+        BadgeResponse: {
+            /** @example STEADY_WEEK */
+            key: string;
+            /** Format: date-time */
+            earnedAt: string;
+        };
         HabitsResponse: {
             streak: components["schemas"]["StreakResponse"];
             thisWeek: components["schemas"]["WeekResponse"];
             starterChallenge: components["schemas"]["StarterResponse"];
+            /** @description true once you logged something today, or said nothing was spent */
+            checkedInToday: boolean;
+            /** @description Milestones earned, oldest first. Never removed */
+            badges: components["schemas"]["BadgeResponse"][];
+        };
+        LatestWrapResponse: {
+            /**
+             * @description The month that just finished
+             * @example 2026-10
+             */
+            period: string;
+            /** @description true when that month has enough logged days (5) to have a wrap */
+            ready: boolean;
+            daysLogged: number;
+            dismissed: boolean;
+        };
+        WrapsResponse: {
+            latest: components["schemas"]["LatestWrapResponse"];
+            /**
+             * @description Months before that which have a wrap, newest first
+             * @example [
+             *       "2026-09"
+             *     ]
+             */
+            past: string[];
+        };
+        WrapCategoryTotal: {
+            name: string;
+            spentKobo: number;
+        };
+        WrapBiggestDay: {
+            /** @example 2026-10-24 */
+            date: string;
+            spentKobo: number;
+        };
+        WrapQuietStretch: {
+            /** @example 2026-10-06 */
+            from: string;
+            /** @example 2026-10-09 */
+            to: string;
+            days: number;
+        };
+        WrapTipResponse: {
+            /** @enum {string} */
+            kind: "TOP_CATEGORY" | "MORE_DAYS" | "KEEP_GOING";
+        };
+        MonthlyWrapResponse: {
+            /** @example 2026-10 */
+            period: string;
+            daysInMonth: number;
+            /** @description Days with an entry or a "nothing spent today" check-in */
+            daysLogged: number;
+            entryCount: number;
+            spentKobo: number;
+            /** @description What the month before came to, for a plain comparison */
+            previousSpentKobo: number;
+            /** @description The three biggest, biggest first */
+            topCategories: components["schemas"]["WrapCategoryTotal"][];
+            biggestDay: components["schemas"]["WrapBiggestDay"] | null;
+            /** @description The longest run of logged days that spent little */
+            quietStretch: components["schemas"]["WrapQuietStretch"] | null;
+            /** @description Your best streak up to the end of that month */
+            bestStreak: number;
+            /** @description Milestones first earned that month */
+            badges: string[];
+            tip: components["schemas"]["WrapTipResponse"];
+            /** @description The tip as a sentence, in your language */
+            tipText: string;
+            /** @description true once you tapped "Not now" on the Home card */
+            dismissed: boolean;
         };
         CaptureTextRequest: {
             /**
@@ -1341,10 +1529,15 @@ export interface components {
         };
         PrefResponse: {
             /** @enum {string} */
-            type: "DAILY_REMINDER" | "OVERSPENDING_ALERT" | "WEEKLY_DIGEST";
+            type: "DAILY_REMINDER" | "OVERSPENDING_ALERT" | "WEEKLY_DIGEST" | "MONTHLY_RECAP";
             enabled: boolean;
             channels: ("PUSH" | "IN_APP" | "EMAIL" | "WHATSAPP")[];
             quietHours: components["schemas"]["QuietHours"] | null;
+            /**
+             * @description Daily reminder only: the time you chose. null while it follows the time you usually log
+             * @example 19:30
+             */
+            reminderTime: string | null;
             /** @description true until you change this one */
             isDefault: boolean;
         };
@@ -1354,6 +1547,11 @@ export interface components {
             channels?: ("PUSH" | "IN_APP" | "EMAIL" | "WHATSAPP")[];
             /** @description null switches quiet hours off. Push and email are held during quiet hours; in-app notices are not */
             quietHours?: components["schemas"]["QuietHours"] | null;
+            /**
+             * @description Daily reminder only, between 08:00 and 21:00. null goes back to your usual logging time
+             * @example 19:30
+             */
+            reminderTime?: string | null;
         };
         PushKeys: {
             p256dh: string;
@@ -2470,6 +2668,167 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HabitsResponse"];
                 };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    HabitsController_noSpend: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HabitsResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    RecapController_latest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WrapsResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    RecapController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                period: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MonthlyWrapResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No wrap for that month */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    RecapController_refresh: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                period: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MonthlyWrapResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    RecapController_dismiss: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                period: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Missing, invalid or expired token */
             401: {

@@ -19,6 +19,7 @@ export const signInCopy = {
   terms: "Terms",
   agreeAnd: "and",
   privacy: "Privacy Policy",
+  emailNote: "We will email you a short reminder and a weekly summary. You can stop them any time.",
   // The picture at the top of the page: examples of what PennyPlan shows, not real figures.
   previewSpends: [
     { label: "Bus fare · Cash", amount: "₦300" },

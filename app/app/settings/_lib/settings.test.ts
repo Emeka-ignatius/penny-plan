@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ACCOUNT_PRESETS, DELETE_PHRASE, initials, nameTaken, phraseMatches, presetsLeft, sharedQuiet, validQuiet, withChannel, zoneChoices, zoneName } from "./settings";
+import { ACCOUNT_PRESETS, DELETE_PHRASE, initials, nameTaken, phraseMatches, presetsLeft, reminderTimeOk, sharedQuiet, validQuiet, withChannel, zoneChoices, zoneName } from "./settings";
 
 describe("money channels", () => {
   it("offers a one-tap list with the right kind for each", () => {
@@ -87,5 +87,12 @@ describe("the round picture", () => {
   it("falls back to the email, then to a question mark", () => {
     expect(initials(null, "tunde@example.com")).toBe("T");
     expect(initials("", null)).toBe("?");
+  });
+});
+
+describe("the daily reminder time", () => {
+  it("is a clock time between 8am and 9pm, the same window the server keeps to", () => {
+    for (const ok of ["08:00", "19:30", "21:00"]) expect(reminderTimeOk(ok)).toBe(true);
+    for (const bad of ["07:59", "21:01", "23:30", "00:15", "7pm", ""]) expect(reminderTimeOk(bad)).toBe(false);
   });
 });

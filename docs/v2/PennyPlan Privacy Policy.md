@@ -1,6 +1,6 @@
 # PennyPlan Privacy Policy
 
-**Effective date:** 24 October 2026
+**Effective date:** 1 November 2026
 
 PennyPlan is a money diary. You tell us what you spent or received, and we help you see where your money goes. This policy explains what personal data we collect, why, who helps us handle it, and the choices you have.
 
@@ -24,7 +24,7 @@ We handle your data under the **Nigeria Data Protection Act 2023 (NDPA)**.
 - **Your diary entries:** amounts, categories, dates, notes, which place the money moved through, and your budgets.
 - **Things you give PennyPlan to read:** text you type, voice recordings, receipt photos, and bank alert messages you paste in.
 - **WhatsApp, if you use it:** your WhatsApp phone number, and the messages, receipt photos, PDFs and voice notes you send to PennyPlan's WhatsApp number, and our replies. We keep your number so we know whose diary a message belongs to.
-- **Notification details:** if you turn on notifications on a phone, the address your phone's browser gives us so we can send to it; and your email address if you choose email reminders.
+- **Notification details:** if you turn on notifications on a phone, the address your phone's browser gives us so we can send to it; and the email address you signed up with, which we use for the reminder and weekly summary emails described below.
 - **Device and usage information:** your device type and browser, your IP address, and which pages are visited. We use privacy-friendly usage statistics for this, which do not use cookies and do not follow you from site to site.
 
 ### What we never collect
@@ -41,7 +41,7 @@ We handle your data under the **Nigeria Data Protection Act 2023 (NDPA)**.
 - **To save, sort and show your entries, budgets and your safe-to-spend figure.** (Contract)
 - **To turn what you type, say, photograph or paste into entries you can check.** (Contract, and your consent for the AI steps below)
 - **To log what you send on WhatsApp, and reply to you there.** Only after you link your number and agree to WhatsApp messages. We reply to your messages. We message you first only with the reminders you choose to get on WhatsApp, and nothing else. (Consent)
-- **To send reminders, budget alerts and weekly summaries.** They are on for your phone once you allow notifications, and email or WhatsApp only if you switch them on. You can change or stop them anytime in Settings. (Consent)
+- **To send reminders, budget alerts and weekly summaries.** The daily reminder and the weekly summary are sent to the email address you signed up with and, once you allow notifications, to your phone. Budget alerts go to your phone. WhatsApp is only used if you switch it on. We keep reminders quiet between 10pm and 7am unless you choose other hours. Every email has a "Stop these emails" link that stops them with one tap, and you can change or stop any of it anytime in Settings. (Consent, which you can withdraw at any time)
 - **To answer your questions in "Ask Penny".** (Contract)
 - **To keep PennyPlan safe, prevent abuse and fix problems.** (Legitimate interests)
 - **To understand, in a combined way, how PennyPlan is used so we can improve it.** (Legitimate interests)
@@ -66,7 +66,7 @@ We share personal data only with trusted companies that do a specific job for Pe
 
 - **Sign-in:** if you choose to sign in with Google, Google confirms who you are.
 - **Hosting and storage:** companies that run our website and servers and store our data securely.
-- **Email:** a company that delivers our sign-in links and any email reminders you choose.
+- **Email:** a company that delivers our sign-in links and the reminder and summary emails we send you.
 - **AI reading:** companies that read voice recordings, receipt photos and some questions, only if you have said yes to AI.
 - **Messaging:** if you use WhatsApp, WhatsApp (Meta) carries the messages between you and PennyPlan, under its own terms and privacy policy.
 - **Notification delivery:** your phone or browser maker’s notification service, which carries a notification from us to your phone and sees its text.

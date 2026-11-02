@@ -41,6 +41,9 @@ export const validQuiet = (q: { start: string; end: string }): boolean => CLOCK.
 
 export const DEFAULT_QUIET = { start: "22:00", end: "06:00" } as const;
 
+/** The daily reminder is only ever sent between 8am and 9pm (the server refuses any other time too). */
+export const reminderTimeOk = (time: string): boolean => CLOCK.test(time) && time >= "08:00" && time <= "21:00";
+
 /**
  * One quiet-hours setting for every kind of notice, since a person thinks of "don't disturb me at night", not of three
  * separate clocks. Returns the shared window; null when all are off or they disagree (so the screen shows it as off and

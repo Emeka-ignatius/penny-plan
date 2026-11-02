@@ -21,4 +21,6 @@ export const keys = {
   weekSummary: ["derived", "summary", "week"] as const,
   habits: ["derived", "habits"] as const,
   weeklyDigest: ["derived", "weekly-digest"] as const,
+  recaps: ["derived", "recaps"] as const,
+  recap: (period: string) => ["derived", "recaps", period] as const,
 };
