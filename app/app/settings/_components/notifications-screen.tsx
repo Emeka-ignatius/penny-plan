@@ -17,10 +17,58 @@ import { isAndroid } from "../../_lib/notifications-prompt";
 import { useT } from "../../_lib/use-t";
 import { usePush } from "../_lib/use-push";
 import { emailsAll, planEmail } from "../../_lib/primer";
-import { DEFAULT_QUIET, hasChannel, sharedQuiet, validQuiet, withChannel } from "../_lib/settings";
+import { DEFAULT_QUIET, hasChannel, reminderTimeOk, sharedQuiet, validQuiet, withChannel } from "../_lib/settings";
 import { PageHeader, ReadProblem, SwitchRow, useSettingsCopy } from "./parts";
 
 type Pref = NonNullable<ReturnType<typeof useNotificationPrefs>["data"]>[number];
+
+/** The daily reminder's time: a clock between 8am and 9pm, or "use my usual time" to let PennyPlan follow when they normally log. */
+function ReminderTime({ current, onSave }: { current: string | null; onSave: (time: string | null) => Promise<void> }) {
+  const t = useSettingsCopy();
+  const { copy } = useApp();
+  const [time, setTime] = useState(current ?? "20:00");
+  const [problem, setProblem] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function save(next: string | null) {
+    if (next !== null && !reminderTimeOk(next)) return setProblem(t.remindAtBad);
+    setProblem(null);
+    setBusy(true);
+    try {
+      await onSave(next);
+      toast(next ? t.remindAtSaved : t.settingSaved, { duration: 2500 });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="space-y-3 px-4 py-3">
+      <div className="space-y-1.5">
+        <Label htmlFor="remind-at" className="text-label-md">
+          {t.remindAtTitle}
+        </Label>
+        <Input id="remind-at" type="time" min="08:00" max="21:00" value={time} onChange={(e) => setTime(e.target.value)} className="pp-num h-[52px] rounded-lg px-[14px] text-base" />
+        <p className="text-body-sm text-pp-ink-muted">{t.remindAtHint}</p>
+      </div>
+      {problem && (
+        <p role="alert" className="text-body-sm text-pp-warning">
+          {problem}
+        </p>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" size="app" loading={busy} onClick={() => void save(time)}>
+          {busy ? copy.saving : t.remindAtSave}
+        </Button>
+        {current && (
+          <Button type="button" size="app" variant="secondary" disabled={busy} onClick={() => void save(null)}>
+            {t.remindAtUsual}
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
 
 /**
  * What PennyPlan reminds you about, where it goes, and when to leave you alone. Each kind can be switched off; email is
@@ -200,6 +248,7 @@ export function NotificationsScreen() {
                 }}
               />
             )}
+            {p.type === "DAILY_REMINDER" && p.enabled && <ReminderTime key={p.reminderTime ?? "usual"} current={p.reminderTime} onSave={(reminderTime) => change(p.type, { reminderTime }, { reminderTime })} />}
           </Card>
         );
       })}

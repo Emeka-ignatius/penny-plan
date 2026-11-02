@@ -41,6 +41,9 @@
   "signIn.privacy": {
     "v": "Privacy Policy"
   },
+  "signIn.emailNote": {
+    "v": "We will email you a short reminder and a weekly summary. You can stop them any time."
+  },
   "signIn.previewSpends.0.label": {
     "v": "Bus fare · Cash"
   },
@@ -842,6 +845,207 @@
   },
   "home.weekMore": {
     "v": "{n, one {# more day} other {# more days}} to reach this week's goal"
+  },
+  "home.noSpendToday": {
+    "v": "Nothing spent today"
+  },
+  "home.noSpendDone": {
+    "v": "Noted. That counts as a logged day."
+  },
+  "home.steadyWeek": {
+    "v": "Steady week: you showed up on 5 days or more."
+  },
+  "home.restDayNote": {
+    "v": "A rest day kept your streak going."
+  },
+  "home.milestoneNew": {
+    "v": "New milestone"
+  },
+  "home.milestoneDismiss": {
+    "v": "Thanks"
+  },
+  "home.milestonesTitle": {
+    "v": "Milestones"
+  },
+  "home.milestonesIntro": {
+    "v": "Small wins for looking after your diary. They are about showing up, never about how much you spend."
+  },
+  "home.milestonesSee": {
+    "v": "See milestones"
+  },
+  "home.milestonesEarned": {
+    "v": "Earned"
+  },
+  "home.milestonesNext": {
+    "v": "Still to come"
+  },
+  "home.milestonesNone": {
+    "v": "Your first one is waiting. Write down anything you spend."
+  },
+  "home.badgeInfo.FIRST_NOTE.name": {
+    "v": "First note"
+  },
+  "home.badgeInfo.FIRST_NOTE.how": {
+    "v": "You wrote down your first entry."
+  },
+  "home.badgeInfo.FIRST_RECEIPT.name": {
+    "v": "First receipt"
+  },
+  "home.badgeInfo.FIRST_RECEIPT.how": {
+    "v": "You added your first receipt."
+  },
+  "home.badgeInfo.STEADY_WEEK.name": {
+    "v": "Steady week"
+  },
+  "home.badgeInfo.STEADY_WEEK.how": {
+    "v": "You logged on 5 days in one week."
+  },
+  "home.badgeInfo.STREAK_3.name": {
+    "v": "3 days in a row"
+  },
+  "home.badgeInfo.STREAK_3.how": {
+    "v": "You logged three days in a row."
+  },
+  "home.badgeInfo.STREAK_7.name": {
+    "v": "7 days in a row"
+  },
+  "home.badgeInfo.STREAK_7.how": {
+    "v": "You logged seven days in a row."
+  },
+  "home.badgeInfo.STREAK_14.name": {
+    "v": "14 days in a row"
+  },
+  "home.badgeInfo.STREAK_14.how": {
+    "v": "You logged fourteen days in a row."
+  },
+  "home.badgeInfo.STREAK_30.name": {
+    "v": "30 days in a row"
+  },
+  "home.badgeInfo.STREAK_30.how": {
+    "v": "You logged thirty days in a row."
+  },
+  "home.badgeInfo.STREAK_60.name": {
+    "v": "60 days in a row"
+  },
+  "home.badgeInfo.STREAK_60.how": {
+    "v": "You logged sixty days in a row."
+  },
+  "home.badgeInfo.STREAK_100.name": {
+    "v": "100 days in a row"
+  },
+  "home.badgeInfo.STREAK_100.how": {
+    "v": "You logged one hundred days in a row."
+  },
+  "home.badgeInfo.STREAK_365.name": {
+    "v": "A whole year"
+  },
+  "home.badgeInfo.STREAK_365.how": {
+    "v": "You logged 365 days in a row."
+  },
+  "home.badgeInfo.FULL_MONTH.name": {
+    "v": "Full month"
+  },
+  "home.badgeInfo.FULL_MONTH.how": {
+    "v": "You logged on 25 days in one month."
+  },
+  "home.badgeInfo.BUDGET_SET.name": {
+    "v": "Budget set"
+  },
+  "home.badgeInfo.BUDGET_SET.how": {
+    "v": "You set your first budget."
+  },
+  "home.badgeInfo.BACK_AGAIN.name": {
+    "v": "Back again"
+  },
+  "home.badgeInfo.BACK_AGAIN.how": {
+    "v": "You came back after a week away. Welcome back."
+  },
+  "home.wrapCardTitle": {
+    "v": "Your {month} wrap is ready"
+  },
+  "home.wrapCardBody": {
+    "v": "See how the month went."
+  },
+  "home.wrapOpen": {
+    "v": "View your wrap"
+  },
+  "home.wrapNotNow": {
+    "v": "Not now"
+  },
+  "home.wrapAllTitle": {
+    "v": "Your wraps"
+  },
+  "home.wrapAllNone": {
+    "v": "Your first wrap appears after a month in which you log on at least 5 days."
+  },
+  "home.wrapNone": {
+    "v": "There is no wrap for that month. A wrap needs at least 5 logged days in a finished month."
+  },
+  "home.wrapBack": {
+    "v": "Back"
+  },
+  "home.wrapNext": {
+    "v": "Next"
+  },
+  "home.wrapHome": {
+    "v": "Back to Home"
+  },
+  "home.wrapUpdate": {
+    "v": "Update this wrap"
+  },
+  "home.wrapUpdated": {
+    "v": "Wrap updated"
+  },
+  "home.wrapOpenTitle": {
+    "v": "You showed up on {n} of {days} days"
+  },
+  "home.wrapOpenBody": {
+    "v": "{month}, in your own numbers."
+  },
+  "home.wrapSpentTitle": {
+    "v": "You spent {amount}"
+  },
+  "home.wrapSpentNone": {
+    "v": "No spending was logged"
+  },
+  "home.wrapMore": {
+    "v": "{amount} more than the month before"
+  },
+  "home.wrapLess": {
+    "v": "{amount} less than the month before"
+  },
+  "home.wrapSame": {
+    "v": "About the same as the month before"
+  },
+  "home.wrapWhere": {
+    "v": "Where it went"
+  },
+  "home.wrapBiggest": {
+    "v": "Your biggest day was {date}: {amount}"
+  },
+  "home.wrapQuiet": {
+    "v": "A quiet stretch: {n} days in a row, {from} to {to}"
+  },
+  "home.wrapStreak": {
+    "v": "Your best streak was {n} days in a row"
+  },
+  "home.wrapBadges": {
+    "v": "Milestones this month"
+  },
+  "home.wrapNoBadges": {
+    "v": "No new milestones this month. They come as you keep showing up."
+  },
+  "home.wrapTipTitle": {
+    "v": "One thing to try"
+  },
+  "home.wrapCloseTitle": {
+    "v": "See you next month"
+  },
+  "home.wrapCloseBody": {
+    "v": "Every note you add makes the next wrap truer."
+  },
+  "home.wrapStep": {
+    "v": "{i} of {n}"
   },
   "home.whatsappPromptTitle": {
     "v": "Log it on WhatsApp"
@@ -2108,6 +2312,12 @@
   "settings.notifTypes.WEEKLY_DIGEST.hint": {
     "v": "One short look back at your week."
   },
+  "settings.notifTypes.MONTHLY_RECAP.name": {
+    "v": "Monthly wrap"
+  },
+  "settings.notifTypes.MONTHLY_RECAP.hint": {
+    "v": "On the 1st, a look back at the month that just ended."
+  },
   "settings.notifEmail": {
     "v": "Send to my email"
   },
@@ -2158,6 +2368,24 @@
   },
   "settings.quietBad": {
     "v": "Pick two different times."
+  },
+  "settings.remindAtTitle": {
+    "v": "Remind me at"
+  },
+  "settings.remindAtHint": {
+    "v": "Pick a time between 8am and 9pm. Until you do, we use the time you usually log."
+  },
+  "settings.remindAtUsual": {
+    "v": "Use my usual time"
+  },
+  "settings.remindAtSave": {
+    "v": "Save time"
+  },
+  "settings.remindAtSaved": {
+    "v": "Reminder time saved"
+  },
+  "settings.remindAtBad": {
+    "v": "Pick a time between 8am and 9pm."
   },
   "settings.privacyTitle": {
     "v": "Privacy and your data"

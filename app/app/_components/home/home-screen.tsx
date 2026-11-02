@@ -6,7 +6,7 @@ import { EntryCard, EntryRow } from "@/app/app/_components/entry-row";
 import { useApp } from "@/app/app/_components/app-provider";
 import { useCategories } from "@/lib/queries/categories";
 import { formatNaira } from "@/lib/money";
-import { StreakCard, TipCard } from "./home-cards";
+import { StreakCard, TipCard, WrapCard } from "./home-cards";
 import { PennyBar } from "./penny-bar";
 import { NeedsALook } from "./needs-a-look";
 import { QuickLogs } from "./quick-logs";
@@ -71,6 +71,7 @@ export function HomeScreen() {
         </div>
 
         <div className="space-y-5">
+          <WrapCard />
           <StreakCard />
           <SpendingPaceCard />
           <TipCard />

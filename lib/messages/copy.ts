@@ -86,6 +86,48 @@ export interface HomeCopy {
   quickLogsTitle: string;
   quickLogged: (what: string, amount: string) => string;
   weekMore: (n: number) => string;
+  noSpendToday: string;
+  noSpendDone: string;
+  steadyWeek: string;
+  restDayNote: string;
+  milestoneNew: string;
+  milestoneDismiss: string;
+  milestonesTitle: string;
+  milestonesIntro: string;
+  milestonesSee: string;
+  milestonesEarned: string;
+  milestonesNext: string;
+  milestonesNone: string;
+  badgeInfo: Record<string, { name: string; how: string }>;
+  wrapCardTitle: string;
+  wrapCardBody: string;
+  wrapOpen: string;
+  wrapNotNow: string;
+  wrapAllTitle: string;
+  wrapAllNone: string;
+  wrapNone: string;
+  wrapBack: string;
+  wrapNext: string;
+  wrapHome: string;
+  wrapUpdate: string;
+  wrapUpdated: string;
+  wrapOpenTitle: string;
+  wrapOpenBody: string;
+  wrapSpentTitle: string;
+  wrapSpentNone: string;
+  wrapMore: string;
+  wrapLess: string;
+  wrapSame: string;
+  wrapWhere: string;
+  wrapBiggest: string;
+  wrapQuiet: string;
+  wrapStreak: string;
+  wrapBadges: string;
+  wrapNoBadges: string;
+  wrapTipTitle: string;
+  wrapCloseTitle: string;
+  wrapCloseBody: string;
+  wrapStep: string;
   trustLine: string;
   whatsappPromptTitle: string;
   whatsappPromptBody: string;
@@ -379,6 +421,62 @@ const EN: HomeCopy = {
   quickLogged: (what, amount) => `Logged ${what} ${amount}`,
   weekMore: (n) =>
     `${n} more ${n === 1 ? "day" : "days"} to reach this week's goal`,
+  noSpendToday: "Nothing spent today",
+  noSpendDone: "Noted. That counts as a logged day.",
+  steadyWeek: "Steady week: you showed up on 5 days or more.",
+  restDayNote: "A rest day kept your streak going.",
+  milestoneNew: "New milestone",
+  milestoneDismiss: "Thanks",
+  milestonesTitle: "Milestones",
+  milestonesIntro: "Small wins for looking after your diary. They are about showing up, never about how much you spend.",
+  milestonesSee: "See milestones",
+  milestonesEarned: "Earned",
+  milestonesNext: "Still to come",
+  milestonesNone: "Your first one is waiting. Write down anything you spend.",
+  badgeInfo: {
+    FIRST_NOTE: { name: "First note", how: "You wrote down your first entry." },
+    FIRST_RECEIPT: { name: "First receipt", how: "You added your first receipt." },
+    STEADY_WEEK: { name: "Steady week", how: "You logged on 5 days in one week." },
+    STREAK_3: { name: "3 days in a row", how: "You logged three days in a row." },
+    STREAK_7: { name: "7 days in a row", how: "You logged seven days in a row." },
+    STREAK_14: { name: "14 days in a row", how: "You logged fourteen days in a row." },
+    STREAK_30: { name: "30 days in a row", how: "You logged thirty days in a row." },
+    STREAK_60: { name: "60 days in a row", how: "You logged sixty days in a row." },
+    STREAK_100: { name: "100 days in a row", how: "You logged one hundred days in a row." },
+    STREAK_365: { name: "A whole year", how: "You logged 365 days in a row." },
+    FULL_MONTH: { name: "Full month", how: "You logged on 25 days in one month." },
+    BUDGET_SET: { name: "Budget set", how: "You set your first budget." },
+    BACK_AGAIN: { name: "Back again", how: "You came back after a week away. Welcome back." },
+  },
+  wrapCardTitle: "Your {month} wrap is ready",
+  wrapCardBody: "See how the month went.",
+  wrapOpen: "View your wrap",
+  wrapNotNow: "Not now",
+  wrapAllTitle: "Your wraps",
+  wrapAllNone: "Your first wrap appears after a month in which you log on at least 5 days.",
+  wrapNone: "There is no wrap for that month. A wrap needs at least 5 logged days in a finished month.",
+  wrapBack: "Back",
+  wrapNext: "Next",
+  wrapHome: "Back to Home",
+  wrapUpdate: "Update this wrap",
+  wrapUpdated: "Wrap updated",
+  wrapOpenTitle: "You showed up on {n} of {days} days",
+  wrapOpenBody: "{month}, in your own numbers.",
+  wrapSpentTitle: "You spent {amount}",
+  wrapSpentNone: "No spending was logged",
+  wrapMore: "{amount} more than the month before",
+  wrapLess: "{amount} less than the month before",
+  wrapSame: "About the same as the month before",
+  wrapWhere: "Where it went",
+  wrapBiggest: "Your biggest day was {date}: {amount}",
+  wrapQuiet: "A quiet stretch: {n} days in a row, {from} to {to}",
+  wrapStreak: "Your best streak was {n} days in a row",
+  wrapBadges: "Milestones this month",
+  wrapNoBadges: "No new milestones this month. They come as you keep showing up.",
+  wrapTipTitle: "One thing to try",
+  wrapCloseTitle: "See you next month",
+  wrapCloseBody: "Every note you add makes the next wrap truer.",
+  wrapStep: "{i} of {n}",
   whatsappPromptTitle: "Log it on WhatsApp",
   whatsappPromptBody: "Send “bus 300”, a receipt photo or a voice note to PennyPlan on WhatsApp, and it lands in your diary.",
   whatsappPromptSetUp: "Set it up",

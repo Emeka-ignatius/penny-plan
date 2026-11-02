@@ -172,6 +172,7 @@ export function SignInScreen({ next, notice }: { next: string; notice: "link" | 
               <a href="/terms" className="inline-flex min-h-touch items-center underline underline-offset-2">{copy.terms}</a> {copy.agreeAnd}{" "}
               <a href="/privacy" className="inline-flex min-h-touch items-center underline underline-offset-2">{copy.privacy}</a>.
             </p>
+            <p className="text-center text-body-sm text-white/70">{copy.emailNote}</p>
           </section>
         )}
 

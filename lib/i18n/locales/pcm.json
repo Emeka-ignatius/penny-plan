@@ -1201,42 +1201,52 @@
   },
   "settings.subtitle": {
     "v": "Make PennyPlan work the way you want am.",
-    "s": "draft"
+    "s": "reviewed",
+    "src": "d48b0dc5"
   },
   "settings.rowChannelsHintNone": {
     "v": "Add the banks, wallets and cash wey you dey use",
-    "s": "draft"
+    "s": "reviewed",
+    "src": "72ac630a"
   },
   "settings.rowChannelsHint": {
     "v": "{n} don add",
-    "s": "draft"
+    "s": "reviewed",
+    "src": "8aa7d8f1"
   },
   "settings.settingSaved": {
     "v": "E don save",
-    "s": "draft"
+    "s": "reviewed",
+    "src": "8a6979e4"
   },
   "settings.channelsEmpty": {
     "v": "You never add anything",
-    "s": "draft"
+    "s": "reviewed",
+    "src": "abb0dc9e"
   },
   "settings.categoriesNoneOwn": {
     "v": "You never add any one yet.",
-    "s": "draft"
+    "s": "reviewed",
+    "src": "8b032805"
   },
   "settings.sendNow": {
     "v": "Send am now",
-    "s": "draft"
+    "s": "reviewed",
+    "src": "24c5991f"
   },
   "settings.sentNow": {
     "v": "Everything don go",
-    "s": "draft"
+    "s": "reviewed",
+    "src": "8e7b7326"
   },
   "settings.quietSwitch": {
     "v": "Make e quiet for night",
-    "s": "draft"
+    "s": "reviewed",
+    "src": "7d3c5737"
   },
   "settings.deleteDone": {
     "v": "Your data don go",
-    "s": "draft"
+    "s": "reviewed",
+    "src": "de84a1f5"
   }
 }

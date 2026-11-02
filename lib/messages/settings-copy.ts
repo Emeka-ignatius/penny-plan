@@ -136,7 +136,7 @@ export interface SettingsCopy {
   pushInstallFirst: string;
   pushUnavailable: string;
   pushPerKind: string;
-  notifTypes: { DAILY_REMINDER: { name: string; hint: string }; OVERSPENDING_ALERT: { name: string; hint: string }; WEEKLY_DIGEST: { name: string; hint: string } };
+  notifTypes: { DAILY_REMINDER: { name: string; hint: string }; OVERSPENDING_ALERT: { name: string; hint: string }; WEEKLY_DIGEST: { name: string; hint: string }; MONTHLY_RECAP: { name: string; hint: string } };
   notifEmail: string;
   notifEmailNeeded: string;
   notifWhatsApp: string;
@@ -153,6 +153,12 @@ export interface SettingsCopy {
   quietSave: string;
   quietSaved: string;
   quietBad: string;
+  remindAtTitle: string;
+  remindAtHint: string;
+  remindAtUsual: string;
+  remindAtSave: string;
+  remindAtSaved: string;
+  remindAtBad: string;
 
   // privacy and data
   privacyTitle: string;
@@ -336,6 +342,7 @@ const EN: SettingsCopy = {
     DAILY_REMINDER: { name: "Daily reminder", hint: "A nudge to log, only if you have not logged today." },
     OVERSPENDING_ALERT: { name: "Budget alert", hint: "When a budget is nearly or fully used." },
     WEEKLY_DIGEST: { name: "Weekly summary", hint: "One short look back at your week." },
+    MONTHLY_RECAP: { name: "Monthly wrap", hint: "On the 1st, a look back at the month that just ended." },
   },
   notifEmail: "Send to my email",
   notifEmailNeeded: "There is no email on your sign-in yet, so these cannot be sent.",
@@ -353,6 +360,12 @@ const EN: SettingsCopy = {
   quietSave: "Save quiet hours",
   quietSaved: "Quiet hours saved",
   quietBad: "Pick two different times.",
+  remindAtTitle: "Remind me at",
+  remindAtHint: "Pick a time between 8am and 9pm. Until you do, we use the time you usually log.",
+  remindAtUsual: "Use my usual time",
+  remindAtSave: "Save time",
+  remindAtSaved: "Reminder time saved",
+  remindAtBad: "Pick a time between 8am and 9pm.",
 
   privacyTitle: "Privacy and your data",
   choicesTitle: "Your choices",
