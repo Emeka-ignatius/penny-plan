@@ -15,7 +15,7 @@
     "src": "1d9db175"
   },
   "primer.notify.all": {
-    "v": "You go like turn on notifications",
+    "v": "Turn on notifications",
     "s": "reviewed",
     "src": "456c745e"
   },
@@ -35,7 +35,7 @@
     "src": "585b4777"
   },
   "primer.notify.sample1.title": {
-    "v": "Time don reach to write",
+    "v": "Time reach to write today own",
     "s": "reviewed",
     "src": "5dd7ab26"
   },
@@ -115,7 +115,7 @@
     "src": "912b0ca1"
   },
   "primer.install.installing": {
-    "v": "E Dey install…",
+    "v": "E dey install…",
     "s": "reviewed",
     "src": "735b4aaa"
   },
@@ -155,7 +155,7 @@
     "src": "a6d6ca68"
   },
   "notify.androidTip": {
-    "v": "Shey You want make dem pop up for top of your screen? Open your phone Settings, find PennyPlan, go Notifications, then choose “Pop on screen”.",
+    "v": "You want make dem pop up for top of your screen? Open your phone Settings, find PennyPlan, go Notifications, then choose “Pop on screen”.",
     "s": "reviewed",
     "src": "3645c5f8"
   },
@@ -285,7 +285,7 @@
     "src": "5ccaecf2"
   },
   "signIn.confirmTitle": {
-    "v": "E don nearlyvhj reach",
+    "v": "You don almost reach",
     "s": "reviewed",
     "src": "f2f3a3d5"
   },
@@ -345,7 +345,7 @@
     "src": "c9ae2a5d"
   },
   "signIn.linkExpired": {
-    "v": "Dat link don stop to work. Ask for new one for below.",
+    "v": "Dat link no dey work again. Ask for new one below.",
     "s": "reviewed",
     "src": "6faf2600"
   },
@@ -525,7 +525,7 @@
     "src": "f5678519"
   },
   "onboarding.pickedSome": {
-    "v": "{count} don pick · {names}",
+    "v": "You don pick {count} · {names}",
     "s": "reviewed",
     "src": "2af64607"
   },
@@ -580,7 +580,7 @@
     "src": "8854938d"
   },
   "onboarding.tryOne": {
-    "v": "Or try one of this ",
+    "v": "Or try one of dese",
     "s": "reviewed",
     "src": "366f8c55"
   },
@@ -685,7 +685,7 @@
     "src": "5e4b1200"
   },
   "firstRun.channelsNone": {
-    "v": "None add yet",
+    "v": "You never add anything",
     "s": "reviewed",
     "src": "91b75f17"
   },
@@ -750,7 +750,7 @@
     "src": "e9dae9a0"
   },
   "firstRun.pickedCountSome": {
-    "v": "{n} don pick",
+    "v": "You don pick {n}",
     "s": "reviewed",
     "src": "13f71f1d"
   },
@@ -765,7 +765,7 @@
     "src": "24bc8d33"
   },
   "firstRun.updatedNow": {
-    "v": "Just update",
+    "v": "E just update",
     "s": "reviewed",
     "src": "3a23b342"
   },
@@ -790,7 +790,7 @@
     "src": "a8b20e2a"
   },
   "passkey.body": {
-    "v": "Use your fingerprint or face instead of to wait for email. E dey stay for dis phone.",
+    "v": "Use your fingerprint or face, no need to wait for email. E dey stay for dis phone.",
     "s": "reviewed",
     "src": "2f67bd71"
   },
@@ -840,12 +840,12 @@
     "src": "e047a9f2"
   },
   "passkey.rowHint": {
-    "v": "Sign in without to wait for email",
+    "v": "Sign in without waiting for email",
     "s": "reviewed",
     "src": "ed5c03de"
   },
   "passkey.manageIntro": {
-    "v": "Sign in with your fingerprint or face instead of to wait for email. E dey stay for di device wey you save am for.",
+    "v": "Sign in with your fingerprint or face, no need to wait for email. E dey stay for di device wey you save am for.",
     "s": "reviewed",
     "src": "4ac7fd75"
   },
@@ -885,7 +885,7 @@
     "src": "9fc0d339"
   },
   "passkey.addedOn": {
-    "v": "Dem add am {date}",
+    "v": "You add am {date}",
     "s": "reviewed",
     "src": "b77b252f"
   },
@@ -915,17 +915,17 @@
     "src": "a987c2f5"
   },
   "passkey.removed": {
-    "v": "Dem don remove am. You fit save dis phone again anytime.",
+    "v": "E don comot. You fit save dis phone again anytime.",
     "s": "reviewed",
     "src": "bfdaa1b4"
   },
   "passkey.added": {
-    "v": "Dem don save am. Next time, tap \"Use fingerprint or face\" for di sign-in page.",
+    "v": "E don save. Next time, tap \"Use fingerprint or face\" for di sign-in page.",
     "s": "reviewed",
     "src": "e2bf70e4"
   },
   "passkey.alreadySaved": {
-    "v": "Dis phone don already save.",
+    "v": "Dis phone don save already.",
     "s": "reviewed",
     "src": "b0fe780e"
   },
@@ -1040,7 +1040,7 @@
     "src": "899deb88"
   },
   "tour.tours.activity.1.body": {
-    "v": "Download everything as spreadsheet anytime you want.",
+    "v": "Download everything as Excel file anytime you want.",
     "s": "reviewed",
     "src": "e0acd071"
   },
@@ -1050,7 +1050,7 @@
     "src": "d8aeab17"
   },
   "tour.tours.budgets.0.body": {
-    "v": "Pick weekly or monthly limit. Di safe-to-spend number for Home dey come from am.",
+    "v": "Pick weekly or monthly limit. Di 'wetin you fit spend today' number for Home dey come from am.",
     "s": "reviewed",
     "src": "3408b696"
   },
@@ -1130,7 +1130,7 @@
     "src": "4082bcd0"
   },
   "home.recentTitle": {
-    "v": "Wetin you do recently",
+    "v": "Recent",
     "s": "reviewed",
     "src": "50e888fe"
   },
@@ -1180,7 +1180,7 @@
     "src": "b18f0755"
   },
   "home.noMatchTitle": {
-    "v": "Nothing match that one",
+    "v": "Nothing match dat one",
     "s": "reviewed",
     "src": "2aef98c4"
   },
@@ -1195,17 +1195,17 @@
     "src": "6bc200a8"
   },
   "home.budgetNoSalary": {
-    "v": "You no need salary. Choose amount wey sweet you, and you fit change am any time.",
+    "v": "You no need salary. Choose amount wey work for you, and you fit change am anytime.",
     "s": "reviewed",
     "src": "01c1fd96"
   },
   "settings.subtitle": {
-    "v": "Make PennyPlan work the way you want am.",
+    "v": "Make PennyPlan work di way you want am.",
     "s": "reviewed",
     "src": "d48b0dc5"
   },
   "settings.rowChannelsHintNone": {
-    "v": "Add the banks, wallets and cash wey you dey use",
+    "v": "Add di banks, wallets and cash wey you dey use",
     "s": "reviewed",
     "src": "72ac630a"
   },
@@ -1248,5 +1248,265 @@
     "v": "Your data don go",
     "s": "reviewed",
     "src": "de84a1f5"
+  },
+  "home.wrapCardTitle": {
+    "v": "Your {month} wrap don ready",
+    "s": "reviewed",
+    "src": "fb5f3abd"
+  },
+  "home.wrapCardBody": {
+    "v": "See how di month go.",
+    "s": "reviewed",
+    "src": "49b2c897"
+  },
+  "home.wrapOpen": {
+    "v": "Look your wrap",
+    "s": "reviewed",
+    "src": "c60a8ca1"
+  },
+  "home.wrapNotNow": {
+    "v": "Later",
+    "s": "reviewed",
+    "src": "2c3d6fce"
+  },
+  "home.wrapAllTitle": {
+    "v": "Your wraps",
+    "s": "reviewed",
+    "src": "752a63eb"
+  },
+  "home.wrapAllNone": {
+    "v": "Your first wrap go show after one month wey you log for at least 5 days.",
+    "s": "reviewed",
+    "src": "e69421c7"
+  },
+  "home.wrapNone": {
+    "v": "No wrap dey for dat month. Wrap need at least 5 days wey you log for one month wey don finish.",
+    "s": "reviewed",
+    "src": "0eb820f2"
+  },
+  "home.wrapBack": {
+    "v": "Back",
+    "s": "reviewed",
+    "src": "c2954bc2"
+  },
+  "home.wrapNext": {
+    "v": "Next",
+    "s": "reviewed",
+    "src": "dce2da08"
+  },
+  "home.wrapHome": {
+    "v": "Back to Home",
+    "s": "reviewed",
+    "src": "69863d42"
+  },
+  "home.wrapUpdate": {
+    "v": "Update dis wrap",
+    "s": "reviewed",
+    "src": "594e0b9c"
+  },
+  "home.wrapUpdated": {
+    "v": "Wrap don update",
+    "s": "reviewed",
+    "src": "872b5cfe"
+  },
+  "home.wrapOpenTitle": {
+    "v": "You show face for {n} of {days} days",
+    "s": "reviewed",
+    "src": "09d170eb"
+  },
+  "home.wrapOpenBody": {
+    "v": "{month}, for your own numbers.",
+    "s": "reviewed",
+    "src": "37699b85"
+  },
+  "home.wrapSpentTitle": {
+    "v": "You spend {amount}",
+    "s": "reviewed",
+    "src": "e143f034"
+  },
+  "home.wrapSpentNone": {
+    "v": "You no log any spend",
+    "s": "reviewed",
+    "src": "3b5874bf"
+  },
+  "home.wrapMore": {
+    "v": "{amount} more than di month before",
+    "s": "reviewed",
+    "src": "d5d8ecaf"
+  },
+  "home.wrapLess": {
+    "v": "{amount} less than di month before",
+    "s": "reviewed",
+    "src": "14fdd6cf"
+  },
+  "home.wrapSame": {
+    "v": "About di same as di month before",
+    "s": "reviewed",
+    "src": "a7da9bc5"
+  },
+  "home.wrapWhere": {
+    "v": "Where e go",
+    "s": "reviewed",
+    "src": "e40488ed"
+  },
+  "home.wrapSpentEyebrow": {
+    "v": "For {month}",
+    "s": "reviewed",
+    "src": "58ac12be"
+  },
+  "home.wrapSpentBody": {
+    "v": "Every naira wey you log, all together.",
+    "s": "reviewed",
+    "src": "e6a47333"
+  },
+  "home.wrapTopEyebrow": {
+    "v": "Top {n}",
+    "s": "reviewed",
+    "src": "e51a6a5c"
+  },
+  "home.wrapBiggestEyebrow": {
+    "v": "Di day wey you spend pass",
+    "s": "reviewed",
+    "src": "0a1c465d"
+  },
+  "home.wrapBiggestBody": {
+    "v": "Big days dey happen. Di win na say you know which one.",
+    "s": "reviewed",
+    "src": "95a971b7"
+  },
+  "home.wrapQuiet": {
+    "v": "Quiet days: {n} days back to back, {from} to {to}",
+    "s": "reviewed",
+    "src": "801bd4bc"
+  },
+  "home.wrapStreakEyebrow": {
+    "v": "Your best streak",
+    "s": "reviewed",
+    "src": "d7474e96"
+  },
+  "home.wrapStreakTitle": {
+    "v": "{n} days back to back",
+    "s": "reviewed",
+    "src": "e43b83ba"
+  },
+  "home.wrapThen": {
+    "v": "Then",
+    "s": "reviewed",
+    "src": "654f3596"
+  },
+  "home.wrapDaysShort": {
+    "v": "{n} days",
+    "s": "reviewed",
+    "src": "64b9f5b6"
+  },
+  "home.wrapBadges": {
+    "v": "Milestones for dis month",
+    "s": "reviewed",
+    "src": "af69ad44"
+  },
+  "home.wrapNoBadges": {
+    "v": "No new milestone for dis month. Dem dey come as you dey show up.",
+    "s": "reviewed",
+    "src": "f770750b"
+  },
+  "home.wrapTipTitle": {
+    "v": "One thing to try",
+    "s": "reviewed",
+    "src": "63b2ed35"
+  },
+  "home.wrapCloseTitle": {
+    "v": "Make we see next month",
+    "s": "reviewed",
+    "src": "7d7ab5aa"
+  },
+  "home.wrapCloseBody": {
+    "v": "Every note wey you add go make di next wrap correct pass.",
+    "s": "reviewed",
+    "src": "3107a835"
+  },
+  "home.wrapStep": {
+    "v": "{i} of {n}",
+    "s": "reviewed",
+    "src": "da852201"
+  },
+  "home.wrapTapContinue": {
+    "v": "Tap to continue",
+    "s": "reviewed",
+    "src": "f484ea40"
+  },
+  "home.wrapTipMoreTitle": {
+    "v": "Write for few more days for {month}",
+    "s": "reviewed",
+    "src": "7e1d4343"
+  },
+  "home.wrapTipMoreBody": {
+    "v": "Di more days wey you write, di more wetin next month wrap fit show you.",
+    "s": "reviewed",
+    "src": "5598bd30"
+  },
+  "home.wrapTipMoreBox": {
+    "v": "Tip: turn on daily reminder for di time wey you dey usually write",
+    "s": "reviewed",
+    "src": "2c14fc87"
+  },
+  "home.wrapTipKeepTitle": {
+    "v": "Keep am up",
+    "s": "reviewed",
+    "src": "ae65d78b"
+  },
+  "home.wrapTipTopTitle": {
+    "v": "Keep eye on am",
+    "s": "reviewed",
+    "src": "36659005"
+  },
+  "home.wrapFresh": {
+    "v": "A fresh page",
+    "s": "reviewed",
+    "src": "e43039bb"
+  },
+  "home.wrapShare": {
+    "v": "Share my wrap",
+    "s": "reviewed",
+    "src": "601b2092"
+  },
+  "home.wrapShareText": {
+    "v": "I show face for {n} of {days} days for {month} with PennyPlan.",
+    "s": "reviewed",
+    "src": "bdb950d3"
+  },
+  "home.wrapShareCopied": {
+    "v": "Copied. Paste am anywhere.",
+    "s": "reviewed",
+    "src": "9ffc6d1a"
+  },
+  "home.wrapStopShare": {
+    "v": "Stop to share dis wrap",
+    "s": "reviewed",
+    "src": "d9ac5e19"
+  },
+  "home.wrapShareFailed": {
+    "v": "We no fit make link just now. Try again.",
+    "s": "reviewed",
+    "src": "119b5ddf"
+  },
+  "home.wrapStopped": {
+    "v": "Sharing don stop. Di link no dey work again.",
+    "s": "reviewed",
+    "src": "bc4a49b3"
+  },
+  "home.wrapScreenTitle": {
+    "v": "Your {month} {wrap}",
+    "s": "reviewed",
+    "src": "a9579c16"
+  },
+  "home.wrapKeysHint": {
+    "v": "Use ← → keys or click to move",
+    "s": "reviewed",
+    "src": "8466828d"
+  },
+  "home.wrapAgain": {
+    "v": "Watch again",
+    "s": "reviewed",
+    "src": "65173c74"
   }
 }

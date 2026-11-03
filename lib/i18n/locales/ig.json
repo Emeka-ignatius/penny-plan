@@ -270,17 +270,17 @@
     "src": "cced367c"
   },
   "signIn.sentTip": {
-    "v": "Ọ nweghị ihe ebe ahụ? Lelee spam, ma ọ bụ zighachi ya.",
+    "v": "Ọ nweghị ihe ebe ahụ? Lelee spam, ma ọ bụ zipu ya ọzọ.",
     "s": "reviewed",
     "src": "588769ec"
   },
   "signIn.sendAgain": {
-    "v": "Zighachi ya",
+    "v": "Zipu ya ọzọ",
     "s": "reviewed",
     "src": "ef7d1944"
   },
   "signIn.sendAgainIn": {
-    "v": "Zighachi ya n'ime {seconds}s",
+    "v": "Zipu ya ọzọ n'ime {seconds}s",
     "s": "reviewed",
     "src": "2180731b"
   },
@@ -365,7 +365,7 @@
     "src": "f99ef525"
   },
   "firstRun.points.0": {
-    "v": "Anyị anaghị ejide ma ọ bụ ebugharị ego gị",
+    "v": "Anyị anaghị ejide ego gị, anyị anaghịkwa ezipụ ya",
     "s": "reviewed",
     "src": "aa630d55"
   },
@@ -665,7 +665,7 @@
     "src": "a462d41b"
   },
   "tour.tours.budgets.1.body": {
-    "v": "Nye ngalaba otu oke nke aka ya, dị ka nri ma ọ bụ njem.",
+    "v": "Nye ngalaba otu oke nke aka ya, dị ka nri ma ọ bụ ụgwọ ụgbọ.",
     "s": "reviewed",
     "src": "50ea761b"
   },
@@ -710,7 +710,7 @@
     "src": "e7c0775e"
   },
   "home.noteLabel": {
-    "v": "Ndetu (nhọrọ)",
+    "v": "Ndetu (ọ bụrụ na ị chọrọ)",
     "s": "reviewed",
     "src": "5b254838"
   },
@@ -750,7 +750,7 @@
     "src": "9be96325"
   },
   "home.offlineDraft": {
-    "v": "Enweghị netwọk, yabụ anyị enweghị ike ịgụ ya maka gị. Lelee ego ahụ ma chekwaa. A ga-ezipụ ya mgbe ị laghachiri n'ịntanetị.",
+    "v": "Enweghị netwọk, yabụ anyị enweghị ike ịgụ ya maka gị. Lelee ego ahụ ma chekwaa. A ga-ezipụ ya mgbe netwọk lọtara.",
     "s": "reviewed",
     "src": "25a78042"
   },
@@ -785,7 +785,7 @@
     "src": "7f9863c0"
   },
   "home.waitingToSend": {
-    "v": "{n, one {# ide echekwara} other {# ide echekwara}} na ekwentị gị, na-eche ka e zipu",
+    "v": "{n, one {Ide # echekwara} other {Ide # echekwara}} na ekwentị gị, na-eche ka e zipu ya",
     "s": "reviewed",
     "src": "6b401506"
   },
@@ -865,12 +865,12 @@
     "src": "35f48658"
   },
   "home.leftForWeek": {
-    "v": "{amount} fọdụrụ maka izu · {days, one {# ụbọchị} other {# ụbọchị}} fọdụrụ",
+    "v": "{amount} fọdụrụ maka izu · ụbọchị {days} fọdụrụ",
     "s": "reviewed",
     "src": "9149b720"
   },
   "home.leftForMonth": {
-    "v": "{amount} fọdụrụ maka ọnwa · {days, one {# ụbọchị} other {# ụbọchị}} fọdụrụ",
+    "v": "{amount} fọdụrụ maka ọnwa · ụbọchị {days} fọdụrụ",
     "s": "reviewed",
     "src": "c6e556e6"
   },
@@ -990,7 +990,7 @@
     "src": "c2c76cb1"
   },
   "home.entryCount": {
-    "v": "{n, one {# ide} other {# ide}}",
+    "v": "{n, one {ide #} other {ide #}}",
     "s": "reviewed",
     "src": "0592c6f9"
   },
@@ -1105,7 +1105,7 @@
     "src": "146dde91"
   },
   "home.budgetLeftLine": {
-    "v": "{amount} fọdụrụ · {days, one {# ụbọchị} other {# ụbọchị}} fọdụrụ",
+    "v": "{amount} fọdụrụ · ụbọchị {days} fọdụrụ",
     "s": "reviewed",
     "src": "09abfa98"
   },
@@ -1248,5 +1248,265 @@
     "v": "Anyị nụrụ:",
     "s": "reviewed",
     "src": "6f644459"
+  },
+  "home.wrapCardTitle": {
+    "v": "Wrap gị nke {month} adịla njikere",
+    "s": "reviewed",
+    "src": "fb5f3abd"
+  },
+  "home.wrapCardBody": {
+    "v": "Hụ ka ọnwa ahụ si gaa.",
+    "s": "reviewed",
+    "src": "49b2c897"
+  },
+  "home.wrapOpen": {
+    "v": "Lee wrap gị",
+    "s": "reviewed",
+    "src": "c60a8ca1"
+  },
+  "home.wrapNotNow": {
+    "v": "Ọ bụghị ugbu a",
+    "s": "reviewed",
+    "src": "2c3d6fce"
+  },
+  "home.wrapAllTitle": {
+    "v": "Wrap gị niile",
+    "s": "reviewed",
+    "src": "752a63eb"
+  },
+  "home.wrapAllNone": {
+    "v": "Wrap gị nke mbụ ga-apụta mgbe ọnwa i dere ihe opekata mpe ụbọchị 5 gwụrụ.",
+    "s": "reviewed",
+    "src": "e69421c7"
+  },
+  "home.wrapNone": {
+    "v": "Enweghị wrap maka ọnwa ahụ. Wrap chọrọ opekata mpe ụbọchị 5 i dere ihe n'ime ọnwa gwụrụ agwụ.",
+    "s": "reviewed",
+    "src": "0eb820f2"
+  },
+  "home.wrapBack": {
+    "v": "Laghachi",
+    "s": "reviewed",
+    "src": "c2954bc2"
+  },
+  "home.wrapNext": {
+    "v": "Gaa n'ihu",
+    "s": "reviewed",
+    "src": "dce2da08"
+  },
+  "home.wrapHome": {
+    "v": "Laghachi n'Ụlọ",
+    "s": "reviewed",
+    "src": "69863d42"
+  },
+  "home.wrapUpdate": {
+    "v": "Melite wrap a",
+    "s": "reviewed",
+    "src": "594e0b9c"
+  },
+  "home.wrapUpdated": {
+    "v": "Emelitela wrap",
+    "s": "reviewed",
+    "src": "872b5cfe"
+  },
+  "home.wrapOpenTitle": {
+    "v": "I dere ihe n'ụbọchị {n} n'ime {days}",
+    "s": "reviewed",
+    "src": "09d170eb"
+  },
+  "home.wrapOpenBody": {
+    "v": "{month}, n'ọnụọgụ nke gị.",
+    "s": "reviewed",
+    "src": "37699b85"
+  },
+  "home.wrapSpentTitle": {
+    "v": "Ị mefuru {amount}",
+    "s": "reviewed",
+    "src": "e143f034"
+  },
+  "home.wrapSpentNone": {
+    "v": "I deghị mmefu ọ bụla",
+    "s": "reviewed",
+    "src": "3b5874bf"
+  },
+  "home.wrapMore": {
+    "v": "{amount} karịa ọnwa gara aga",
+    "s": "reviewed",
+    "src": "d5d8ecaf"
+  },
+  "home.wrapLess": {
+    "v": "{amount} dị ala karịa ọnwa gara aga",
+    "s": "reviewed",
+    "src": "14fdd6cf"
+  },
+  "home.wrapSame": {
+    "v": "O yiri ọnwa gara aga",
+    "s": "reviewed",
+    "src": "a7da9bc5"
+  },
+  "home.wrapWhere": {
+    "v": "Ebe ọ gara",
+    "s": "reviewed",
+    "src": "e40488ed"
+  },
+  "home.wrapSpentEyebrow": {
+    "v": "N'ọnwa {month}",
+    "s": "reviewed",
+    "src": "58ac12be"
+  },
+  "home.wrapSpentBody": {
+    "v": "Naịra ọ bụla i dere, agbakọtara ya.",
+    "s": "reviewed",
+    "src": "e6a47333"
+  },
+  "home.wrapTopEyebrow": {
+    "v": "{n} kacha elu",
+    "s": "reviewed",
+    "src": "e51a6a5c"
+  },
+  "home.wrapBiggestEyebrow": {
+    "v": "Ụbọchị i mefuru kacha",
+    "s": "reviewed",
+    "src": "0a1c465d"
+  },
+  "home.wrapBiggestBody": {
+    "v": "Ụbọchị mmefu ukwu na-adị. Ịmara nke ọ bụ bụ mmeri.",
+    "s": "reviewed",
+    "src": "95a971b7"
+  },
+  "home.wrapQuiet": {
+    "v": "Oge dị jụụ: ụbọchị {n} n'usoro, {from} ruo {to}",
+    "s": "reviewed",
+    "src": "801bd4bc"
+  },
+  "home.wrapStreakEyebrow": {
+    "v": "Usoro gị kacha mma",
+    "s": "reviewed",
+    "src": "d7474e96"
+  },
+  "home.wrapStreakTitle": {
+    "v": "Ụbọchị {n} n'usoro",
+    "s": "reviewed",
+    "src": "e43b83ba"
+  },
+  "home.wrapThen": {
+    "v": "Mgbe ahụ",
+    "s": "reviewed",
+    "src": "654f3596"
+  },
+  "home.wrapDaysShort": {
+    "v": "Ụbọchị {n}",
+    "s": "reviewed",
+    "src": "64b9f5b6"
+  },
+  "home.wrapBadges": {
+    "v": "Ihe i rụzuru n'ọnwa a",
+    "s": "reviewed",
+    "src": "af69ad44"
+  },
+  "home.wrapNoBadges": {
+    "v": "Enweghị ihe ọhụrụ i rụzuru n'ọnwa a. Ha na-abịa ka ị na-aga n'ihu na-ede ihe.",
+    "s": "reviewed",
+    "src": "f770750b"
+  },
+  "home.wrapTipTitle": {
+    "v": "Otu ihe ị nwere ike ịnwale",
+    "s": "reviewed",
+    "src": "63b2ed35"
+  },
+  "home.wrapCloseTitle": {
+    "v": "Ka anyị hụ n'ọnwa na-abịa",
+    "s": "reviewed",
+    "src": "7d7ab5aa"
+  },
+  "home.wrapCloseBody": {
+    "v": "Ndetu ọ bụla ị tinye na-eme ka wrap na-esote zie ezi karịa.",
+    "s": "reviewed",
+    "src": "3107a835"
+  },
+  "home.wrapStep": {
+    "v": "{i} n'ime {n}",
+    "s": "reviewed",
+    "src": "da852201"
+  },
+  "home.wrapTapContinue": {
+    "v": "Pịa ka ị gaa n'ihu",
+    "s": "reviewed",
+    "src": "f484ea40"
+  },
+  "home.wrapTipMoreTitle": {
+    "v": "Dee ihe n'ụbọchị ole na ole ọzọ n'ọnwa {month}",
+    "s": "reviewed",
+    "src": "7e1d4343"
+  },
+  "home.wrapTipMoreBody": {
+    "v": "Ka ụbọchị i dere ihe na-aba ụba, ka wrap ọnwa na-abịa ga-egosi gị ihe ka ukwuu.",
+    "s": "reviewed",
+    "src": "5598bd30"
+  },
+  "home.wrapTipMoreBox": {
+    "v": "Ndụmọdụ: gbanye ncheta kwa ụbọchị n'oge i na-edekarị ihe",
+    "s": "reviewed",
+    "src": "2c14fc87"
+  },
+  "home.wrapTipKeepTitle": {
+    "v": "Gaa n'ihu otu a",
+    "s": "reviewed",
+    "src": "ae65d78b"
+  },
+  "home.wrapTipTopTitle": {
+    "v": "Debe ya n'anya gị",
+    "s": "reviewed",
+    "src": "36659005"
+  },
+  "home.wrapFresh": {
+    "v": "Peeji ọhụrụ",
+    "s": "reviewed",
+    "src": "e43039bb"
+  },
+  "home.wrapShare": {
+    "v": "Kekọrịta wrap m",
+    "s": "reviewed",
+    "src": "601b2092"
+  },
+  "home.wrapShareText": {
+    "v": "Edere m mmefu m n'ụbọchị {n} n'ime {days} n'ọnwa {month} na PennyPlan.",
+    "s": "reviewed",
+    "src": "bdb950d3"
+  },
+  "home.wrapShareCopied": {
+    "v": "Edepụtala. Mado ya ebe ọ bụla.",
+    "s": "reviewed",
+    "src": "9ffc6d1a"
+  },
+  "home.wrapStopShare": {
+    "v": "Kwụsị ịkekọrịta wrap a",
+    "s": "reviewed",
+    "src": "d9ac5e19"
+  },
+  "home.wrapShareFailed": {
+    "v": "Anyị enweghị ike ịmepụta njikọ ugbu a. Nwaa ọzọ.",
+    "s": "reviewed",
+    "src": "119b5ddf"
+  },
+  "home.wrapStopped": {
+    "v": "Ekwụsịla ịkekọrịta. Njikọ ahụ anaghịzi arụ ọrụ.",
+    "s": "reviewed",
+    "src": "bc4a49b3"
+  },
+  "home.wrapScreenTitle": {
+    "v": "{wrap} gị nke {month}",
+    "s": "reviewed",
+    "src": "a9579c16"
+  },
+  "home.wrapKeysHint": {
+    "v": "Jiri igodo ← → ma ọ bụ pịa ka ị kwaga",
+    "s": "reviewed",
+    "src": "8466828d"
+  },
+  "home.wrapAgain": {
+    "v": "Lelee ọzọ",
+    "s": "reviewed",
+    "src": "65173c74"
   }
 }

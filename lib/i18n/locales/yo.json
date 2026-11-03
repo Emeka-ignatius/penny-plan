@@ -105,7 +105,7 @@
     "src": "c3650d26"
   },
   "primer.install.body": {
-    "v": "Ṣí i pẹ̀lú ìfọwọ́kan kan, lò ó kódà láìsí nẹ́tíwọ́kì, kí o sì gba àwọn ìránnilétí rẹ. Ó gba ìṣẹ́jú-ààyá díẹ̀, kò sì gba ààyè púpọ̀.",
+    "v": "Ṣí i pẹ̀lú ìfọwọ́kan kan, lò ó kódà láìsí nẹ́tíwọ́ọ̀kì, kí o sì gba àwọn ìránnilétí rẹ. Ó gba ìṣẹ́jú-ààyá díẹ̀, kò sì gba ààyè púpọ̀.",
     "s": "reviewed",
     "src": "f171aa37"
   },
@@ -365,7 +365,7 @@
     "src": "f99ef525"
   },
   "firstRun.points.0": {
-    "v": "A kì í mú tàbí gbé owó rẹ",
+    "v": "A kì í gba owó rẹ pamọ́, a kì í sì fi ránṣẹ́",
     "s": "reviewed",
     "src": "aa630d55"
   },
@@ -780,7 +780,7 @@
     "src": "50e888fe"
   },
   "home.emptyList": {
-    "v": "Kò sí nǹkan tí a kọ síbẹ̀. Àkọsílẹ̀ àkọ́kọ́ rẹ yóò hàn níbí.",
+    "v": "O kò tíì kọ nǹkan kan. Àkọsílẹ̀ àkọ́kọ́ rẹ yóò hàn níbí.",
     "s": "reviewed",
     "src": "7f9863c0"
   },
@@ -920,7 +920,7 @@
     "src": "5797ea6a"
   },
   "home.entryRemoved": {
-    "v": "A ti yọ ọ́",
+    "v": "A ti yọ ọ́ kúrò",
     "s": "reviewed",
     "src": "70a26e7b"
   },
@@ -1248,5 +1248,265 @@
     "v": "A gbọ́:",
     "s": "reviewed",
     "src": "6f644459"
+  },
+  "home.wrapCardTitle": {
+    "v": "Wrap rẹ ti {month} ti ṣetán",
+    "s": "reviewed",
+    "src": "fb5f3abd"
+  },
+  "home.wrapCardBody": {
+    "v": "Wo bí oṣù náà ṣe lọ.",
+    "s": "reviewed",
+    "src": "49b2c897"
+  },
+  "home.wrapOpen": {
+    "v": "Wo wrap rẹ",
+    "s": "reviewed",
+    "src": "c60a8ca1"
+  },
+  "home.wrapNotNow": {
+    "v": "Ní báyìí kọ́",
+    "s": "reviewed",
+    "src": "2c3d6fce"
+  },
+  "home.wrapAllTitle": {
+    "v": "Àwọn wrap rẹ",
+    "s": "reviewed",
+    "src": "752a63eb"
+  },
+  "home.wrapAllNone": {
+    "v": "Wrap àkọ́kọ́ rẹ yóò hàn lẹ́yìn oṣù kan tí o kọ nǹkan fún ọjọ́ 5 ó kéré tán.",
+    "s": "reviewed",
+    "src": "e69421c7"
+  },
+  "home.wrapNone": {
+    "v": "Kò sí wrap fún oṣù yẹn. Wrap nílò ọjọ́ 5 ó kéré tán tí o kọ nǹkan nínú oṣù tó ti parí.",
+    "s": "reviewed",
+    "src": "0eb820f2"
+  },
+  "home.wrapBack": {
+    "v": "Padà",
+    "s": "reviewed",
+    "src": "c2954bc2"
+  },
+  "home.wrapNext": {
+    "v": "Tẹ̀síwájú",
+    "s": "reviewed",
+    "src": "dce2da08"
+  },
+  "home.wrapHome": {
+    "v": "Padà sí Ilé",
+    "s": "reviewed",
+    "src": "69863d42"
+  },
+  "home.wrapUpdate": {
+    "v": "Ṣe àtúnṣe wrap yìí",
+    "s": "reviewed",
+    "src": "594e0b9c"
+  },
+  "home.wrapUpdated": {
+    "v": "A ti ṣe àtúnṣe wrap",
+    "s": "reviewed",
+    "src": "872b5cfe"
+  },
+  "home.wrapOpenTitle": {
+    "v": "O kọ nǹkan ní ọjọ́ {n} nínú {days}",
+    "s": "reviewed",
+    "src": "09d170eb"
+  },
+  "home.wrapOpenBody": {
+    "v": "{month}, nínú àwọn nọ́mbà tìrẹ.",
+    "s": "reviewed",
+    "src": "37699b85"
+  },
+  "home.wrapSpentTitle": {
+    "v": "O ná {amount}",
+    "s": "reviewed",
+    "src": "e143f034"
+  },
+  "home.wrapSpentNone": {
+    "v": "O kò kọ ìnáwó kankan",
+    "s": "reviewed",
+    "src": "3b5874bf"
+  },
+  "home.wrapMore": {
+    "v": "{amount} ju oṣù tó kọjá lọ",
+    "s": "reviewed",
+    "src": "d5d8ecaf"
+  },
+  "home.wrapLess": {
+    "v": "{amount} kéré sí oṣù tó kọjá",
+    "s": "reviewed",
+    "src": "14fdd6cf"
+  },
+  "home.wrapSame": {
+    "v": "Ó fẹ́rẹ̀ jọ oṣù tó kọjá",
+    "s": "reviewed",
+    "src": "a7da9bc5"
+  },
+  "home.wrapWhere": {
+    "v": "Ibi tó lọ",
+    "s": "reviewed",
+    "src": "e40488ed"
+  },
+  "home.wrapSpentEyebrow": {
+    "v": "Ní {month}",
+    "s": "reviewed",
+    "src": "58ac12be"
+  },
+  "home.wrapSpentBody": {
+    "v": "Gbogbo náírà tí o kọ, tí a ròpọ̀.",
+    "s": "reviewed",
+    "src": "e6a47333"
+  },
+  "home.wrapTopEyebrow": {
+    "v": "Àwọn {n} tó ga jù",
+    "s": "reviewed",
+    "src": "e51a6a5c"
+  },
+  "home.wrapBiggestEyebrow": {
+    "v": "Ọjọ́ tí o ná jù",
+    "s": "reviewed",
+    "src": "0a1c465d"
+  },
+  "home.wrapBiggestBody": {
+    "v": "Ọjọ́ ìnáwó ńlá máa ń wáyé. Mímọ èyí tó jẹ́ ni ìṣẹ́gun.",
+    "s": "reviewed",
+    "src": "95a971b7"
+  },
+  "home.wrapQuiet": {
+    "v": "Àsìkò tó dákẹ́: ọjọ́ {n} ní àtẹ̀léra, {from} sí {to}",
+    "s": "reviewed",
+    "src": "801bd4bc"
+  },
+  "home.wrapStreakEyebrow": {
+    "v": "Àtẹ̀léra rẹ tó dára jù",
+    "s": "reviewed",
+    "src": "d7474e96"
+  },
+  "home.wrapStreakTitle": {
+    "v": "Ọjọ́ {n} ní àtẹ̀léra",
+    "s": "reviewed",
+    "src": "e43b83ba"
+  },
+  "home.wrapThen": {
+    "v": "Lẹ́yìn náà",
+    "s": "reviewed",
+    "src": "654f3596"
+  },
+  "home.wrapDaysShort": {
+    "v": "Ọjọ́ {n}",
+    "s": "reviewed",
+    "src": "64b9f5b6"
+  },
+  "home.wrapBadges": {
+    "v": "Àwọn àṣeyọrí oṣù yìí",
+    "s": "reviewed",
+    "src": "af69ad44"
+  },
+  "home.wrapNoBadges": {
+    "v": "Kò sí àṣeyọrí tuntun ní oṣù yìí. Wọ́n ń dé bí o ṣe ń bá a lọ.",
+    "s": "reviewed",
+    "src": "f770750b"
+  },
+  "home.wrapTipTitle": {
+    "v": "Nǹkan kan láti gbìyànjú",
+    "s": "reviewed",
+    "src": "63b2ed35"
+  },
+  "home.wrapCloseTitle": {
+    "v": "Ó dìgbà oṣù tó ń bọ̀",
+    "s": "reviewed",
+    "src": "7d7ab5aa"
+  },
+  "home.wrapCloseBody": {
+    "v": "Gbogbo àlàyé tí o fi kún máa ń jẹ́ kí wrap tó kàn péye jù.",
+    "s": "reviewed",
+    "src": "3107a835"
+  },
+  "home.wrapStep": {
+    "v": "{i} nínú {n}",
+    "s": "reviewed",
+    "src": "da852201"
+  },
+  "home.wrapTapContinue": {
+    "v": "Tẹ láti tẹ̀síwájú",
+    "s": "reviewed",
+    "src": "f484ea40"
+  },
+  "home.wrapTipMoreTitle": {
+    "v": "Kọ nǹkan fún ọjọ́ díẹ̀ sí i ní {month}",
+    "s": "reviewed",
+    "src": "7e1d4343"
+  },
+  "home.wrapTipMoreBody": {
+    "v": "Bí o ṣe ń kọ ọjọ́ púpọ̀ sí i, bẹ́ẹ̀ ni wrap oṣù tó ń bọ̀ yóò fi hàn ọ́ ní púpọ̀ sí i.",
+    "s": "reviewed",
+    "src": "5598bd30"
+  },
+  "home.wrapTipMoreBox": {
+    "v": "Ìmọ̀ràn: tan ìránnilétí ojoojúmọ́ ní àsìkò tí o sábà máa ń kọ̀wé",
+    "s": "reviewed",
+    "src": "2c14fc87"
+  },
+  "home.wrapTipKeepTitle": {
+    "v": "Máa tẹ̀síwájú",
+    "s": "reviewed",
+    "src": "ae65d78b"
+  },
+  "home.wrapTipTopTitle": {
+    "v": "Jẹ́ kí ó máa hàn sí ọ",
+    "s": "reviewed",
+    "src": "36659005"
+  },
+  "home.wrapFresh": {
+    "v": "Ojú-ìwé tuntun",
+    "s": "reviewed",
+    "src": "e43039bb"
+  },
+  "home.wrapShare": {
+    "v": "Pín wrap mi",
+    "s": "reviewed",
+    "src": "601b2092"
+  },
+  "home.wrapShareText": {
+    "v": "Mo kọ ìnáwó mi ní ọjọ́ {n} nínú {days} ní {month} pẹ̀lú PennyPlan.",
+    "s": "reviewed",
+    "src": "bdb950d3"
+  },
+  "home.wrapShareCopied": {
+    "v": "A ti dà á kọ. Lẹ̀ ẹ́ mọ́ ibikíbi.",
+    "s": "reviewed",
+    "src": "9ffc6d1a"
+  },
+  "home.wrapStopShare": {
+    "v": "Dáwọ́ pínpín wrap yìí dúró",
+    "s": "reviewed",
+    "src": "d9ac5e19"
+  },
+  "home.wrapShareFailed": {
+    "v": "A kò lè ṣe línkì báyìí. Tún gbìyànjú.",
+    "s": "reviewed",
+    "src": "119b5ddf"
+  },
+  "home.wrapStopped": {
+    "v": "A ti dáwọ́ pínpín dúró. Línkì náà kò ṣiṣẹ́ mọ́.",
+    "s": "reviewed",
+    "src": "bc4a49b3"
+  },
+  "home.wrapScreenTitle": {
+    "v": "{wrap} rẹ ti {month}",
+    "s": "reviewed",
+    "src": "a9579c16"
+  },
+  "home.wrapKeysHint": {
+    "v": "Lo àwọn kọ́kọ́rọ́ ← → tàbí tẹ láti lọ",
+    "s": "reviewed",
+    "src": "8466828d"
+  },
+  "home.wrapAgain": {
+    "v": "Tún wò",
+    "s": "reviewed",
+    "src": "65173c74"
   }
 }
