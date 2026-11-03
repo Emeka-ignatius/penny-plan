@@ -1,1 +1,1252 @@
-{}
+{
+  "primer.close": {
+    "v": "Ní báyìí kọ́",
+    "s": "reviewed",
+    "src": "2c3d6fce"
+  },
+  "primer.notify.title": {
+    "v": "Máa ṣàkóso owó rẹ",
+    "s": "reviewed",
+    "src": "9bdd021e"
+  },
+  "primer.notify.body": {
+    "v": "PennyPlan lè rán ọ létí láti kọ ohun tí o ná sílẹ̀, kí ó sì kìlọ̀ fún ọ kí ètò ìnáwó tó tán. Yan ohun tí o fẹ́.",
+    "s": "reviewed",
+    "src": "1d9db175"
+  },
+  "primer.notify.all": {
+    "v": "Tan ìfitónilétí",
+    "s": "reviewed",
+    "src": "456c745e"
+  },
+  "primer.notify.important": {
+    "v": "Àwọn pàtàkì nìkan",
+    "s": "reviewed",
+    "src": "2db3f12a"
+  },
+  "primer.notify.importantHint": {
+    "v": "Àwọn pàtàkì ni ìkìlọ̀ pé ètò ìnáwó kan ti fẹ́rẹ̀ tán.",
+    "s": "reviewed",
+    "src": "5c135efe"
+  },
+  "primer.notify.turningOn": {
+    "v": "Ó ń tàn án…",
+    "s": "reviewed",
+    "src": "585b4777"
+  },
+  "primer.notify.sample1.title": {
+    "v": "Àsìkò ti tó láti kọ ti òní",
+    "s": "reviewed",
+    "src": "5dd7ab26"
+  },
+  "primer.notify.sample1.body": {
+    "v": "O kò tíì kọ nǹkan kan. Ó gba ìṣẹ́jú-ààyá márùn-ún péré.",
+    "s": "reviewed",
+    "src": "6829fa5b"
+  },
+  "primer.notify.sample1.when": {
+    "v": "báyìí",
+    "s": "reviewed",
+    "src": "28b19af7"
+  },
+  "primer.notify.sample2.title": {
+    "v": "Ètò ìnáwó oúnjẹ rẹ ti fẹ́rẹ̀ tán",
+    "s": "reviewed",
+    "src": "057f534c"
+  },
+  "primer.notify.sample2.body": {
+    "v": "O ti lo 90% rẹ̀ ní ọ̀sẹ̀ yìí.",
+    "s": "reviewed",
+    "src": "c70e5a47"
+  },
+  "primer.notify.sample2.when": {
+    "v": "wákàtí 1 sẹ́yìn",
+    "s": "reviewed",
+    "src": "2088d1f5"
+  },
+  "primer.notify.doneTitle": {
+    "v": "A ti tan ìfitónilétí",
+    "s": "reviewed",
+    "src": "59a6ebea"
+  },
+  "primer.notify.doneAll": {
+    "v": "A ó rán ọ létí ní alẹ́, ní àsìkò tí o sábà máa ń kọ̀wé, a ó sì kìlọ̀ fún ọ nípa ètò ìnáwó rẹ. Yí ohun tí o ń gbà padà nígbàkúgbà nínú Ètò.",
+    "s": "reviewed",
+    "src": "5482e2ad"
+  },
+  "primer.notify.doneImportant": {
+    "v": "A ó kìlọ̀ fún ọ nígbà tí ètò ìnáwó kan bá fẹ́rẹ̀ tán. Yí ohun tí o ń gbà padà nígbàkúgbà nínú Ètò.",
+    "s": "reviewed",
+    "src": "1f7b3e10"
+  },
+  "primer.notify.emailAlso": {
+    "v": "Fi wọ́n ránṣẹ́ sí ímeèlì mi pẹ̀lú",
+    "s": "reviewed",
+    "src": "3d1790b5"
+  },
+  "primer.notify.emailDone": {
+    "v": "Ó parí. Wọn yóò dé ímeèlì rẹ pẹ̀lú.",
+    "s": "reviewed",
+    "src": "05422c91"
+  },
+  "primer.notify.done": {
+    "v": "Ó parí",
+    "s": "reviewed",
+    "src": "8dd31791"
+  },
+  "primer.notify.gotIt": {
+    "v": "Mo ti gbọ́",
+    "s": "reviewed",
+    "src": "4c891c6a"
+  },
+  "primer.install.title": {
+    "v": "Fi PennyPlan sí ojú àkọ́kọ́ fóònù rẹ",
+    "s": "reviewed",
+    "src": "c3650d26"
+  },
+  "primer.install.body": {
+    "v": "Ṣí i pẹ̀lú ìfọwọ́kan kan, lò ó kódà láìsí nẹ́tíwọ́kì, kí o sì gba àwọn ìránnilétí rẹ. Ó gba ìṣẹ́jú-ààyá díẹ̀, kò sì gba ààyè púpọ̀.",
+    "s": "reviewed",
+    "src": "f171aa37"
+  },
+  "primer.install.install": {
+    "v": "Fi PennyPlan sórí fóònù",
+    "s": "reviewed",
+    "src": "912b0ca1"
+  },
+  "primer.install.installing": {
+    "v": "Ó ń fi sórí fóònù…",
+    "s": "reviewed",
+    "src": "735b4aaa"
+  },
+  "primer.install.later": {
+    "v": "Ìgbà míì",
+    "s": "reviewed",
+    "src": "7bfa4a05"
+  },
+  "primer.install.iosStep1": {
+    "v": "Tẹ bọ́tìnì Pín nínú Safari.",
+    "s": "reviewed",
+    "src": "1d106a3f"
+  },
+  "primer.install.iosStep2": {
+    "v": "Yan “Add to Home Screen”.",
+    "s": "reviewed",
+    "src": "c53d9c6a"
+  },
+  "primer.install.iosStep3": {
+    "v": "Tẹ Add, lẹ́yìn náà ṣí PennyPlan láti ojú àkọ́kọ́ fóònù rẹ.",
+    "s": "reviewed",
+    "src": "4253499d"
+  },
+  "primer.install.iosDone": {
+    "v": "Mo ti gbọ́",
+    "s": "reviewed",
+    "src": "4c891c6a"
+  },
+  "notify.blocked": {
+    "v": "Fóònù yìí ti dí ìfitónilétí láti PennyPlan. Ṣí ètò fóònù rẹ fún PennyPlan tàbí ojú-òpó yìí láti gbà wọ́n láàyè.",
+    "s": "reviewed",
+    "src": "c7b7bd4e"
+  },
+  "notify.couldNotTurnOn": {
+    "v": "A kò lè tàn wọ́n báyìí. Ṣàyẹ̀wò nẹ́tíwọ́ọ̀kì rẹ kí o tún gbìyànjú.",
+    "s": "reviewed",
+    "src": "a6d6ca68"
+  },
+  "notify.androidTip": {
+    "v": "Ṣé o fẹ́ kí wọ́n yọ sí òkè ojú fóònù rẹ? Ṣí Ètò fóònù rẹ, wá PennyPlan, lẹ́yìn náà Ìfitónilétí, kí o yan “Pop on screen”.",
+    "s": "reviewed",
+    "src": "3645c5f8"
+  },
+  "notify.notConfigured": {
+    "v": "A kò tíì tan ìfitónilétí fún ẹ̀dà PennyPlan yìí.",
+    "s": "reviewed",
+    "src": "29f0c8a4"
+  },
+  "language.betaNote": {
+    "v": "À ń ṣe é dáradára síi. Àwọn ìlà kan ṣì wà ní èdè Gẹ̀ẹ́sì.",
+    "s": "reviewed",
+    "src": "ba0e2aee"
+  },
+  "signIn.headline": {
+    "v": "Jẹ́ kí á wádìí ibi tí owó rẹ ń lọ.",
+    "s": "reviewed",
+    "src": "f363beeb"
+  },
+  "signIn.lead": {
+    "v": "Wọlé pẹ̀lú Google, ìka ọwọ́ rẹ tàbí línkì ímeèlì. Kò sí ọ̀rọ̀ aṣínà láti rántí.",
+    "s": "reviewed",
+    "src": "4eaa6435"
+  },
+  "signIn.leadNoPasskey": {
+    "v": "Wọlé pẹ̀lú Google tàbí línkì ímeèlì. Kò sí ọ̀rọ̀ aṣínà láti rántí. Tí o bá ti wọlé, o lè fi ìka ọwọ́ tàbí ojú rẹ kún un fún ìgbà tó kàn.",
+    "s": "reviewed",
+    "src": "5c9955db"
+  },
+  "signIn.google": {
+    "v": "Tẹ̀síwájú pẹ̀lú Google",
+    "s": "reviewed",
+    "src": "1ef2c91b"
+  },
+  "signIn.passkey": {
+    "v": "Lo ìka ọwọ́ tàbí ojú",
+    "s": "reviewed",
+    "src": "65ba5086"
+  },
+  "signIn.or": {
+    "v": "tàbí",
+    "s": "reviewed",
+    "src": "5d342984"
+  },
+  "signIn.emailLabel": {
+    "v": "Ímeèlì rẹ",
+    "s": "reviewed",
+    "src": "006804aa"
+  },
+  "signIn.sendLink": {
+    "v": "Fi línkì ìwọlé ránṣẹ́ sí ímeèlì mi",
+    "s": "reviewed",
+    "src": "80bd44d9"
+  },
+  "signIn.sending": {
+    "v": "Ń ránṣẹ́…",
+    "s": "reviewed",
+    "src": "967aa5dd"
+  },
+  "signIn.trust": {
+    "v": "A kì í gba owó rẹ pamọ́, a kì í sì fi ránṣẹ́.",
+    "s": "reviewed",
+    "src": "b4ee38a1"
+  },
+  "signIn.agreeLead": {
+    "v": "Tí o bá tẹ̀síwájú, o gbà sí",
+    "s": "reviewed",
+    "src": "130ced74"
+  },
+  "signIn.terms": {
+    "v": "Àwọn Òfin",
+    "s": "reviewed",
+    "src": "9435adcc"
+  },
+  "signIn.agreeAnd": {
+    "v": "àti",
+    "s": "reviewed",
+    "src": "0f29c2a6"
+  },
+  "signIn.privacy": {
+    "v": "Ìlànà Àṣírí",
+    "s": "reviewed",
+    "src": "2526541f"
+  },
+  "signIn.emailNote": {
+    "v": "A ó fi ìránnilétí kúkúrú àti àkópọ̀ ọ̀sẹ̀ ránṣẹ́ sí ímeèlì rẹ. O lè dá wọn dúró nígbàkúgbà.",
+    "s": "reviewed",
+    "src": "7e851fb4"
+  },
+  "signIn.previewSpends.0.label": {
+    "v": "Owó ọkọ̀ · Owó ọwọ́",
+    "s": "reviewed",
+    "src": "f5c262ed"
+  },
+  "signIn.previewSpends.1.label": {
+    "v": "Airtime · GTBank",
+    "s": "reviewed",
+    "src": "41d65648"
+  },
+  "signIn.previewSafeLabel": {
+    "v": "Iye tí o lè ná lónìí",
+    "s": "reviewed",
+    "src": "35f48658"
+  },
+  "signIn.sentTitle": {
+    "v": "Ṣàyẹ̀wò ímeèlì rẹ",
+    "s": "reviewed",
+    "src": "26eb828a"
+  },
+  "signIn.sentBody": {
+    "v": "A ti fi línkì ìwọlé ránṣẹ́ sí {email}. Tẹ̀ ẹ́ lórí fóònù yìí, wàá sì wọlé. Ó máa ṣiṣẹ́ fún ìṣẹ́jú 10.",
+    "s": "reviewed",
+    "src": "cced367c"
+  },
+  "signIn.sentTip": {
+    "v": "Kò sí níbẹ̀? Wo inú spam, tàbí tún fi ránṣẹ́.",
+    "s": "reviewed",
+    "src": "588769ec"
+  },
+  "signIn.sendAgain": {
+    "v": "Tún fi ránṣẹ́",
+    "s": "reviewed",
+    "src": "ef7d1944"
+  },
+  "signIn.sendAgainIn": {
+    "v": "Tún fi ránṣẹ́ ní {seconds}s",
+    "s": "reviewed",
+    "src": "2180731b"
+  },
+  "signIn.useAnotherEmail": {
+    "v": "Lo ímeèlì mìíràn",
+    "s": "reviewed",
+    "src": "5ccaecf2"
+  },
+  "signIn.confirmTitle": {
+    "v": "Ó ti fẹ́rẹ̀ parí",
+    "s": "reviewed",
+    "src": "f2f3a3d5"
+  },
+  "signIn.confirmBody": {
+    "v": "Tẹ bọ́tìnì náà láti parí wíwọlé lórí fóònù yìí.",
+    "s": "reviewed",
+    "src": "62fb19f2"
+  },
+  "signIn.confirmButton": {
+    "v": "Tẹ̀síwájú sí PennyPlan",
+    "s": "reviewed",
+    "src": "812660f0"
+  },
+  "signIn.confirmOpening": {
+    "v": "Ń mú ọ wọlé…",
+    "s": "reviewed",
+    "src": "8c7247a0"
+  },
+  "signIn.confirmIncomplete": {
+    "v": "Línkì yìí kò pé. Béèrè fún tuntun, a ó tún fi ránṣẹ́ sí ímeèlì rẹ.",
+    "s": "reviewed",
+    "src": "3da6ef51"
+  },
+  "signIn.confirmNewLink": {
+    "v": "Gba línkì tuntun",
+    "s": "reviewed",
+    "src": "6f31ac4e"
+  },
+  "signIn.needEmail": {
+    "v": "Fi ímeèlì rẹ kún, bíi ada@example.com",
+    "s": "reviewed",
+    "src": "f9aa3741"
+  },
+  "signIn.linkNotSent": {
+    "v": "A kò lè fi ránṣẹ́ báyìí. Ṣàyẹ̀wò nẹ́tíwọ́ọ̀kì rẹ kí o tún gbìyànjú.",
+    "s": "reviewed",
+    "src": "f1fdeee7"
+  },
+  "signIn.linkTooMany": {
+    "v": "O ti gbìyànjú ní ọ̀pọ̀ ìgbà. Dúró fún ìṣẹ́jú kan, kí o tó tún gbìyànjú.",
+    "s": "reviewed",
+    "src": "ae216c2e"
+  },
+  "signIn.googleNotOpened": {
+    "v": "Wíwọlé Google kò ṣí. Tún gbìyànjú, tàbí lo línkì ímeèlì.",
+    "s": "reviewed",
+    "src": "cc863715"
+  },
+  "signIn.passkeyNone": {
+    "v": "Fóònù yìí kò tíì ní ìka ọwọ́ tàbí ojú tí a fi pamọ́ fún wíwọlé. Kọ́kọ́ lo Google tàbí línkì ímeèlì, lẹ́yìn náà fi kún un.",
+    "s": "reviewed",
+    "src": "2d569e05"
+  },
+  "signIn.passkeyStopped": {
+    "v": "Kò sí ohun tí a yí padà. O lè tún gbìyànjú nígbàkúgbà tí o bá fẹ́.",
+    "s": "reviewed",
+    "src": "c9ae2a5d"
+  },
+  "signIn.linkExpired": {
+    "v": "Línkì náà kò ṣiṣẹ́ mọ́. Béèrè fún tuntun nísàlẹ̀.",
+    "s": "reviewed",
+    "src": "6faf2600"
+  },
+  "signIn.back": {
+    "v": "Padà sílé",
+    "s": "reviewed",
+    "src": "ec2cf262"
+  },
+  "firstRun.tagline": {
+    "v": "Kọ ọ́, sọ ọ́, tàbí fi ránṣẹ́. Gbogbo náírà ń balẹ̀ sínú ìwé kan.",
+    "s": "reviewed",
+    "src": "f99ef525"
+  },
+  "firstRun.points.0": {
+    "v": "A kì í mú tàbí gbé owó rẹ",
+    "s": "reviewed",
+    "src": "aa630d55"
+  },
+  "firstRun.points.1": {
+    "v": "Kò sí wíwọlé báńkì, kò sí PIN, kò sí ọ̀rọ̀ aṣínà",
+    "s": "reviewed",
+    "src": "8ceb5fdb"
+  },
+  "firstRun.points.2": {
+    "v": "Ìwọ nìkan ló lè rí àwọn àkọsílẹ̀ rẹ",
+    "s": "reviewed",
+    "src": "e6bcdadc"
+  },
+  "firstRun.steps.0.title": {
+    "v": "Nípa rẹ",
+    "s": "reviewed",
+    "src": "c0106a95"
+  },
+  "firstRun.steps.0.hint": {
+    "v": "Orúkọ àti èdè",
+    "s": "reviewed",
+    "src": "e6c100df"
+  },
+  "firstRun.steps.1.title": {
+    "v": "Owó tó ń wọlé",
+    "s": "reviewed",
+    "src": "2aa515b6"
+  },
+  "firstRun.steps.1.hint": {
+    "v": "Ìgbà mélòó ni wọ́n ń san owó fún ọ",
+    "s": "reviewed",
+    "src": "19137bf4"
+  },
+  "firstRun.steps.2.title": {
+    "v": "Àwọn ọ̀nà owó",
+    "s": "reviewed",
+    "src": "988d360d"
+  },
+  "firstRun.steps.2.hint": {
+    "v": "Ibi tí owó rẹ wà",
+    "s": "reviewed",
+    "src": "a10f0f20"
+  },
+  "firstRun.steps.3.title": {
+    "v": "Àkọsílẹ̀ àkọ́kọ́",
+    "s": "reviewed",
+    "src": "b391ce93"
+  },
+  "firstRun.steps.3.hint": {
+    "v": "Kò tó ìṣẹ́jú kan",
+    "s": "reviewed",
+    "src": "c3a45432"
+  },
+  "firstRun.stepEyebrow": {
+    "v": "Ìgbésẹ̀ {n} nínú {total}",
+    "s": "reviewed",
+    "src": "5e4b1200"
+  },
+  "firstRun.channelsNone": {
+    "v": "Kò tíì fi kún un",
+    "s": "reviewed",
+    "src": "91b75f17"
+  },
+  "firstRun.channelsAdded": {
+    "v": "A ti fi {n} kún un",
+    "s": "reviewed",
+    "src": "8aa7d8f1"
+  },
+  "firstRun.previewLabel": {
+    "v": "Àpẹẹrẹ",
+    "s": "reviewed",
+    "src": "fdda4cf7"
+  },
+  "firstRun.previewGreeting": {
+    "v": "Ẹ kú àárọ̀",
+    "s": "reviewed",
+    "src": "e9461a30"
+  },
+  "firstRun.previewChannelsLabel": {
+    "v": "Àpẹẹrẹ · Gbogbo owó rẹ, ìwé kan",
+    "s": "reviewed",
+    "src": "4596771f"
+  },
+  "firstRun.previewChannelsHint": {
+    "v": "Wàá fi ọ̀kan nínú wọn sí ìnáwó kọ̀ọ̀kan. A kì í sopọ̀ mọ́ wọn.",
+    "s": "reviewed",
+    "src": "2754abdb"
+  },
+  "firstRun.previewChannelsEmpty": {
+    "v": "Yan àwọn ibi tí o ń fi owó pamọ́, wọn yóò hàn níbí.",
+    "s": "reviewed",
+    "src": "c5c47e42"
+  },
+  "firstRun.previewIncome.DAILY": {
+    "v": "Ó ń tún bẹ̀rẹ̀ ní àárọ̀ kọ̀ọ̀kan, gẹ́gẹ́ bí ohun tó wọlé",
+    "s": "reviewed",
+    "src": "ea475ac1"
+  },
+  "firstRun.previewIncome.WEEKLY": {
+    "v": "Ó ń tún bẹ̀rẹ̀ ní ọ̀sẹ̀ kọ̀ọ̀kan, gẹ́gẹ́ bí ohun tó wọlé",
+    "s": "reviewed",
+    "src": "1c1d1ced"
+  },
+  "firstRun.previewIncome.MONTHLY": {
+    "v": "Ó ń tún bẹ̀rẹ̀ ní oṣooṣù, gẹ́gẹ́ bí ohun tó wọlé",
+    "s": "reviewed",
+    "src": "0a7629e3"
+  },
+  "firstRun.previewIncome.IRREGULAR": {
+    "v": "Ó ń yí padà bí owó ṣe ń wọlé",
+    "s": "reviewed",
+    "src": "314a1367"
+  },
+  "firstRun.previewIncomeIdle": {
+    "v": "Ó ń tún bẹ̀rẹ̀ gẹ́gẹ́ bí ohun tó wọlé",
+    "s": "reviewed",
+    "src": "1650c77e"
+  },
+  "firstRun.pickedCountNone": {
+    "v": "O kò tíì yan nǹkan kan",
+    "s": "reviewed",
+    "src": "e9dae9a0"
+  },
+  "firstRun.pickedCountSome": {
+    "v": "O ti yan {n}",
+    "s": "reviewed",
+    "src": "13f71f1d"
+  },
+  "firstRun.safeLabel": {
+    "v": "Iye tí o lè ná lónìí",
+    "s": "reviewed",
+    "src": "35f48658"
+  },
+  "firstRun.landsLabel": {
+    "v": "Níbí ni ó ń balẹ̀ sí",
+    "s": "reviewed",
+    "src": "24bc8d33"
+  },
+  "firstRun.updatedNow": {
+    "v": "A ṣẹ̀ṣẹ̀ ṣe àtúnṣe",
+    "s": "reviewed",
+    "src": "3a23b342"
+  },
+  "firstRun.justNow": {
+    "v": "Ní báyìí",
+    "s": "reviewed",
+    "src": "8440e32f"
+  },
+  "firstRun.todayTotal": {
+    "v": "Lónìí · {amount}",
+    "s": "reviewed",
+    "src": "e2024181"
+  },
+  "firstRun.nextSpend": {
+    "v": "Ìnáwó rẹ tó kàn yóò hàn níbí",
+    "s": "reviewed",
+    "src": "ed1d4978"
+  },
+  "tour.next": {
+    "v": "Tẹ̀síwájú",
+    "s": "reviewed",
+    "src": "dce2da08"
+  },
+  "tour.done": {
+    "v": "Mo ti gbọ́",
+    "s": "reviewed",
+    "src": "4c891c6a"
+  },
+  "tour.skip": {
+    "v": "Fo ìfihàn yìí",
+    "s": "reviewed",
+    "src": "3c19ef28"
+  },
+  "tour.stepOf": {
+    "v": "{n} nínú {total}",
+    "s": "reviewed",
+    "src": "4a099ba8"
+  },
+  "tour.dialogLabel": {
+    "v": "Ìfihàn kúkúrú",
+    "s": "reviewed",
+    "src": "88f62f27"
+  },
+  "tour.replayTitle": {
+    "v": "Tún ìfihàn náà wò",
+    "s": "reviewed",
+    "src": "63c71761"
+  },
+  "tour.replayHint": {
+    "v": "Ìfihàn kúkúrú àwọn ojú-ìwé pàtàkì",
+    "s": "reviewed",
+    "src": "cf196686"
+  },
+  "tour.replayDone": {
+    "v": "A ń tún ìfihàn náà bẹ̀rẹ̀.",
+    "s": "reviewed",
+    "src": "88f28d9a"
+  },
+  "tour.replayFailed": {
+    "v": "A kò lè tún un bẹ̀rẹ̀ báyìí. Ṣàyẹ̀wò nẹ́tíwọ́ọ̀kì rẹ kí o tún gbìyànjú.",
+    "s": "reviewed",
+    "src": "4c4a918b"
+  },
+  "tour.tours.home.0.title": {
+    "v": "Nọ́mbà rẹ fún òní",
+    "s": "reviewed",
+    "src": "0bc0890d"
+  },
+  "tour.tours.home.0.body": {
+    "v": "Èyí ni iye tí o lè ná lónìí. Ó ń dínkù bí o ṣe ń kọ ohun tí o ná.",
+    "s": "reviewed",
+    "src": "8790e1a5"
+  },
+  "tour.tours.home.1.title": {
+    "v": "Kọ ọ́ ní ọ̀rọ̀ díẹ̀",
+    "s": "reviewed",
+    "src": "1deac528"
+  },
+  "tour.tours.home.1.body": {
+    "v": "Kọ tàbí sọ ọ́, bíi “bus 300” tàbí “rice 4500”. O ń ṣàyẹ̀wò rẹ̀ kí ó tó fipamọ́.",
+    "s": "reviewed",
+    "src": "bbfd5837"
+  },
+  "tour.tours.home.2.title": {
+    "v": "Tàbí lo bọ́tìnì Fikún",
+    "s": "reviewed",
+    "src": "9f546d49"
+  },
+  "tour.tours.home.2.body": {
+    "v": "Ṣí fọ́ọ̀mù kíkún níbí, gba ohùn rẹ sílẹ̀, tàbí lẹ alert báńkì mọ́ ibí.",
+    "s": "reviewed",
+    "src": "8030a0b4"
+  },
+  "tour.tours.home.3.title": {
+    "v": "Kọ ọ́ lórí WhatsApp",
+    "s": "reviewed",
+    "src": "e956778b"
+  },
+  "tour.tours.home.3.body": {
+    "v": "Fi “bus 300”, fọ́tò rìsíìtì tàbí ohùn ránṣẹ́ sí PennyPlan lórí WhatsApp, a ó sì kọ ọ́ fún ọ.",
+    "s": "reviewed",
+    "src": "11bb0289"
+  },
+  "tour.tours.home.4.title": {
+    "v": "Ask Penny nígbàkúgbà",
+    "s": "reviewed",
+    "src": "78526347"
+  },
+  "tour.tours.home.4.body": {
+    "v": "Tẹ èyí lórí ojú-ìwé èyíkéyìí láti béèrè nǹkan bíi “Èló ni mo ná ní ọ̀sẹ̀ yìí?”. Ìdáhùn wá láti inú ohun tí o kọ.",
+    "s": "reviewed",
+    "src": "7f0589b0"
+  },
+  "tour.tours.home.5.title": {
+    "v": "Mọ ọ̀nà rẹ káàkiri",
+    "s": "reviewed",
+    "src": "77fe7a9b"
+  },
+  "tour.tours.home.5.body": {
+    "v": "Àkọsílẹ̀ ń fi gbogbo ohun tí o kọ hàn. Òye ń ṣàlàyé rẹ̀. Ètò ìnáwó ń pa ààlà rẹ mọ́.",
+    "s": "reviewed",
+    "src": "1ee0d877"
+  },
+  "tour.tours.activity.0.title": {
+    "v": "Wá nǹkan èyíkéyìí",
+    "s": "reviewed",
+    "src": "f1c6d3ec"
+  },
+  "tour.tours.activity.0.body": {
+    "v": "Wá, tàbí dín in kù nípasẹ̀ àkókò, irú tàbí ẹ̀ka.",
+    "s": "reviewed",
+    "src": "ce87fcf1"
+  },
+  "tour.tours.activity.1.title": {
+    "v": "Pa ẹ̀dà kan mọ́",
+    "s": "reviewed",
+    "src": "899deb88"
+  },
+  "tour.tours.activity.1.body": {
+    "v": "Ṣe ìgbàsílẹ̀ gbogbo rẹ̀ gẹ́gẹ́ bí fáìlì Excel nígbàkúgbà tí o bá fẹ́.",
+    "s": "reviewed",
+    "src": "e0acd071"
+  },
+  "tour.tours.budgets.0.title": {
+    "v": "Ṣètò ààlà tó bá ọ mu",
+    "s": "reviewed",
+    "src": "d8aeab17"
+  },
+  "tour.tours.budgets.0.body": {
+    "v": "Yan ààlà ọ̀sẹ̀ tàbí oṣù. Láti inú rẹ̀ ni a ti ń ṣírò iye tí o lè ná lónìí ní Ilé.",
+    "s": "reviewed",
+    "src": "3408b696"
+  },
+  "tour.tours.budgets.1.title": {
+    "v": "Fi àwọn ààlà míì kún",
+    "s": "reviewed",
+    "src": "a462d41b"
+  },
+  "tour.tours.budgets.1.body": {
+    "v": "Fún ẹ̀ka kan ní ààlà tirẹ̀, bíi oúnjẹ tàbí owó ọkọ̀.",
+    "s": "reviewed",
+    "src": "50ea761b"
+  },
+  "home.hello": {
+    "v": "Báwo, {name}",
+    "s": "reviewed",
+    "src": "1e4a22ee"
+  },
+  "home.helloNoName": {
+    "v": "Báwo",
+    "s": "reviewed",
+    "src": "f55c314b"
+  },
+  "home.quickLabel": {
+    "v": "Kí ni o ná tàbí gbà?",
+    "s": "reviewed",
+    "src": "537f922c"
+  },
+  "home.quickPlaceholder": {
+    "v": "Kọ ọ́ bí o ṣe ń sọ ọ́, bíi \"bus 300\"",
+    "s": "reviewed",
+    "src": "4faa2619"
+  },
+  "home.quickButton": {
+    "v": "Ṣàyẹ̀wò rẹ̀",
+    "s": "reviewed",
+    "src": "0fbb9a90"
+  },
+  "home.quickBusy": {
+    "v": "Ń kà…",
+    "s": "reviewed",
+    "src": "22c41287"
+  },
+  "home.amountLabel": {
+    "v": "Iye (₦)",
+    "s": "reviewed",
+    "src": "780a1c2c"
+  },
+  "home.dateToday": {
+    "v": "Lónìí",
+    "s": "reviewed",
+    "src": "e7c0775e"
+  },
+  "home.noteLabel": {
+    "v": "Àlàyé (tí o bá fẹ́)",
+    "s": "reviewed",
+    "src": "5b254838"
+  },
+  "home.noCategory": {
+    "v": "Kò sí ẹ̀ka síbẹ̀",
+    "s": "reviewed",
+    "src": "fb9ed858"
+  },
+  "home.save": {
+    "v": "Fipamọ́",
+    "s": "reviewed",
+    "src": "4d2d5d68"
+  },
+  "home.saving": {
+    "v": "Ń fipamọ́…",
+    "s": "reviewed",
+    "src": "74119e7f"
+  },
+  "home.cancel": {
+    "v": "Tún bẹ̀rẹ̀",
+    "s": "reviewed",
+    "src": "9a468407"
+  },
+  "home.amountUnreadable": {
+    "v": "A kò lè kà iye yẹn. Gbìyànjú \"1500\" tàbí \"1.5k\".",
+    "s": "reviewed",
+    "src": "799aad51"
+  },
+  "home.amountZero": {
+    "v": "Iye náà gbọ́dọ̀ ju ₦0 lọ.",
+    "s": "reviewed",
+    "src": "aaa860af"
+  },
+  "home.amountTooBig": {
+    "v": "Iye yẹn ti pọ̀ jù fún wa láti fi pamọ́. Jọ̀wọ́ ṣàyẹ̀wò rẹ̀.",
+    "s": "reviewed",
+    "src": "9be96325"
+  },
+  "home.offlineDraft": {
+    "v": "Kò sí nẹ́tíwọ́ọ̀kì, nítorí náà a kò lè kà á fún ọ. Ṣàyẹ̀wò iye náà kí o sì fipamọ́. Yóò lọ nígbà tí nẹ́tíwọ́ọ̀kì bá dé.",
+    "s": "reviewed",
+    "src": "25a78042"
+  },
+  "home.saved": {
+    "v": "A ti fipamọ́",
+    "s": "reviewed",
+    "src": "8a6979e4"
+  },
+  "home.savedOnPhone": {
+    "v": "A ti fipamọ́ sórí fóònù rẹ",
+    "s": "reviewed",
+    "src": "4082bcd0"
+  },
+  "home.undo": {
+    "v": "Mú padà",
+    "s": "reviewed",
+    "src": "71fd4acf"
+  },
+  "home.undone": {
+    "v": "A ti yọ ọ́ kúrò",
+    "s": "reviewed",
+    "src": "70a26e7b"
+  },
+  "home.recentTitle": {
+    "v": "Láìpẹ́ yìí",
+    "s": "reviewed",
+    "src": "50e888fe"
+  },
+  "home.emptyList": {
+    "v": "Kò sí nǹkan tí a kọ síbẹ̀. Àkọsílẹ̀ àkọ́kọ́ rẹ yóò hàn níbí.",
+    "s": "reviewed",
+    "src": "7f9863c0"
+  },
+  "home.waitingToSend": {
+    "v": "{n, one {# àkọsílẹ̀ wà} other {# àkọsílẹ̀ wà}} lórí fóònù rẹ, ó ń dúró láti ránṣẹ́",
+    "s": "reviewed",
+    "src": "6b401506"
+  },
+  "home.allSaved": {
+    "v": "Gbogbo rẹ̀ ti wà ní ìpamọ́",
+    "s": "reviewed",
+    "src": "5128c263"
+  },
+  "home.safeTitle": {
+    "v": "Iye tí o lè ná lónìí",
+    "s": "reviewed",
+    "src": "35f48658"
+  },
+  "home.leftToday": {
+    "v": "Ohun tó kù lónìí",
+    "s": "reviewed",
+    "src": "e755d3d1"
+  },
+  "home.spentToday": {
+    "v": "Ohun tí o ná lónìí",
+    "s": "reviewed",
+    "src": "6e786f52"
+  },
+  "home.signInAgain": {
+    "v": "Wọlé",
+    "s": "reviewed",
+    "src": "744be623"
+  },
+  "home.tryAgain": {
+    "v": "Tún gbìyànjú",
+    "s": "reviewed",
+    "src": "213e90fa"
+  },
+  "home.navHome": {
+    "v": "Ilé",
+    "s": "reviewed",
+    "src": "52f50eae"
+  },
+  "home.navActivity": {
+    "v": "Àkọsílẹ̀",
+    "s": "reviewed",
+    "src": "9e75940c"
+  },
+  "home.navInsights": {
+    "v": "Òye",
+    "s": "reviewed",
+    "src": "602ef1e8"
+  },
+  "home.navBudgets": {
+    "v": "Ètò ìnáwó",
+    "s": "reviewed",
+    "src": "626c3fc1"
+  },
+  "home.navAdd": {
+    "v": "Fikún",
+    "s": "reviewed",
+    "src": "9dc3aa14"
+  },
+  "home.navSettings": {
+    "v": "Ètò",
+    "s": "reviewed",
+    "src": "4b058728"
+  },
+  "home.navSignOut": {
+    "v": "Jáde",
+    "s": "reviewed",
+    "src": "8b4f3c70"
+  },
+  "home.navMain": {
+    "v": "Àtòjọ àkọ́kọ́",
+    "s": "reviewed",
+    "src": "51707928"
+  },
+  "home.safeOverline": {
+    "v": "Iye tí o lè ná lónìí",
+    "s": "reviewed",
+    "src": "35f48658"
+  },
+  "home.leftForWeek": {
+    "v": "{amount} ló kù fún ọ̀sẹ̀ · {days, one {ọjọ́ #} other {ọjọ́ #}} ló kù",
+    "s": "reviewed",
+    "src": "9149b720"
+  },
+  "home.leftForMonth": {
+    "v": "{amount} ló kù fún oṣù · {days, one {ọjọ́ #} other {ọjọ́ #}} ló kù",
+    "s": "reviewed",
+    "src": "c6e556e6"
+  },
+  "home.streakStart": {
+    "v": "Kọ nǹkan lónìí láti bẹ̀rẹ̀ àtẹ̀léra rẹ",
+    "s": "reviewed",
+    "src": "b9226a7a"
+  },
+  "home.streakDays": {
+    "v": "O ti kọ nǹkan fún {days, one {ọjọ́ #} other {ọjọ́ #}} ní àtẹ̀léra",
+    "s": "reviewed",
+    "src": "ef2b4267"
+  },
+  "home.seeAll": {
+    "v": "Wo gbogbo rẹ̀",
+    "s": "reviewed",
+    "src": "a475d9f3"
+  },
+  "home.addTitle": {
+    "v": "Fi ìnáwó kún",
+    "s": "reviewed",
+    "src": "ade3e853"
+  },
+  "home.addHint": {
+    "v": "Kọ ọ́ bí o ṣe ń sọ ọ́.",
+    "s": "reviewed",
+    "src": "5cf5dd17"
+  },
+  "home.categoryLabel": {
+    "v": "Ẹ̀ka",
+    "s": "reviewed",
+    "src": "afb3e591"
+  },
+  "home.chooseCategory": {
+    "v": "Yan ẹ̀ka",
+    "s": "reviewed",
+    "src": "91c7dea5"
+  },
+  "home.editTitle": {
+    "v": "Ṣàtúnṣe àkọsílẹ̀",
+    "s": "reviewed",
+    "src": "c6ad961d"
+  },
+  "home.delete": {
+    "v": "Pa á rẹ́",
+    "s": "reviewed",
+    "src": "5797ea6a"
+  },
+  "home.entryRemoved": {
+    "v": "A ti yọ ọ́",
+    "s": "reviewed",
+    "src": "70a26e7b"
+  },
+  "home.quickLogged": {
+    "v": "A ti kọ {what} {amount}",
+    "s": "reviewed",
+    "src": "f474c6d5"
+  },
+  "home.trustLine": {
+    "v": "Ìwọ nìkan ló lè rí àwọn àkọsílẹ̀ rẹ. PennyPlan ń kọ ìnáwó rẹ sílẹ̀, kì í sì í gba owó rẹ pamọ́.",
+    "s": "reviewed",
+    "src": "af673afe"
+  },
+  "home.activitySubtitle": {
+    "v": "Gbogbo ohun tí o ti kọ, èyí tó ṣẹ̀ṣẹ̀ dé ló kọ́kọ́ hàn.",
+    "s": "reviewed",
+    "src": "b18f0755"
+  },
+  "home.searchPlaceholder": {
+    "v": "Wá àkọsílẹ̀, orúkọ, ẹ̀ka tàbí iye",
+    "s": "reviewed",
+    "src": "c34192ac"
+  },
+  "home.periodAll": {
+    "v": "Gbogbo àkókò",
+    "s": "reviewed",
+    "src": "923f702d"
+  },
+  "home.periodToday": {
+    "v": "Lónìí",
+    "s": "reviewed",
+    "src": "e7c0775e"
+  },
+  "home.periodWeek": {
+    "v": "Ọ̀sẹ̀ yìí",
+    "s": "reviewed",
+    "src": "d7d31673"
+  },
+  "home.periodMonth": {
+    "v": "Oṣù yìí",
+    "s": "reviewed",
+    "src": "e28b5db7"
+  },
+  "home.typeAll": {
+    "v": "Gbogbo rẹ̀",
+    "s": "reviewed",
+    "src": "75afe364"
+  },
+  "home.noMatchTitle": {
+    "v": "Kò sí ohun tó bá a mu",
+    "s": "reviewed",
+    "src": "2aef98c4"
+  },
+  "home.noMatchBody": {
+    "v": "Gbìyànjú ọ̀rọ̀ míì, tàbí pa àwọn àlẹ̀mọ́ rẹ́.",
+    "s": "reviewed",
+    "src": "531538fa"
+  },
+  "home.clearFilters": {
+    "v": "Pa àlẹ̀mọ́ rẹ́",
+    "s": "reviewed",
+    "src": "240d53c9"
+  },
+  "home.edit": {
+    "v": "Ṣàtúnṣe",
+    "s": "reviewed",
+    "src": "c2c76cb1"
+  },
+  "home.entryCount": {
+    "v": "{n, one {# àkọsílẹ̀} other {# àkọsílẹ̀}}",
+    "s": "reviewed",
+    "src": "0592c6f9"
+  },
+  "home.searchLabel": {
+    "v": "Wá",
+    "s": "reviewed",
+    "src": "c646a2c9"
+  },
+  "home.insightsSubtitle": {
+    "v": "Ibi tí owó rẹ lọ, ní ọ̀rọ̀ tó rọrùn.",
+    "s": "reviewed",
+    "src": "ac61e509"
+  },
+  "home.periodLastWeek": {
+    "v": "Ọ̀sẹ̀ tó kọjá",
+    "s": "reviewed",
+    "src": "0b871beb"
+  },
+  "home.periodLastMonth": {
+    "v": "Oṣù tó kọjá",
+    "s": "reviewed",
+    "src": "be78c12f"
+  },
+  "home.insightsLess": {
+    "v": "Ìyẹn fi {percent}% kéré sí {before}.",
+    "s": "reviewed",
+    "src": "7944e3a5"
+  },
+  "home.insightsMore": {
+    "v": "Ìyẹn fi {percent}% pọ̀ ju {before} lọ.",
+    "s": "reviewed",
+    "src": "44545aed"
+  },
+  "home.insightsSame": {
+    "v": "Ó fẹ́rẹ̀ jọ {before}.",
+    "s": "reviewed",
+    "src": "5ae9ff66"
+  },
+  "home.byDayTitle": {
+    "v": "Ọjọ́ dé ọjọ́",
+    "s": "reviewed",
+    "src": "e2b061a4"
+  },
+  "home.busiestDay": {
+    "v": "Ọjọ́ tí o ná jù ni {day}, ó jẹ́ {amount}.",
+    "s": "reviewed",
+    "src": "2e8a09e0"
+  },
+  "home.byCategoryTitle": {
+    "v": "Ibi tó lọ",
+    "s": "reviewed",
+    "src": "e40488ed"
+  },
+  "home.noteTitle": {
+    "v": "Àkọsílẹ̀ Penny",
+    "s": "reviewed",
+    "src": "38a622e9"
+  },
+  "home.kpiLeft": {
+    "v": "Ìyókù látinú ohun tó wọlé",
+    "s": "reviewed",
+    "src": "dc096e9f"
+  },
+  "home.kpiLeftHint": {
+    "v": "{percent}% ohun tó wọlé",
+    "s": "reviewed",
+    "src": "37dc1409"
+  },
+  "home.kpiSafeHint": {
+    "v": "{days, one {ọjọ́ #} other {ọjọ́ #}} ló kù · {perDay} lójúmọ́",
+    "s": "reviewed",
+    "src": "3b3aa0dd"
+  },
+  "home.budgetsSubtitle": {
+    "v": "Yan ààlà fún ọ̀sẹ̀ tàbí oṣù kan, kí o sì wo iye tó kù.",
+    "s": "reviewed",
+    "src": "093c4b7e"
+  },
+  "home.budgetsOverallTitle": {
+    "v": "Gbogbo ìnáwó rẹ",
+    "s": "reviewed",
+    "src": "7e460b25"
+  },
+  "home.budgetsCategoryTitle": {
+    "v": "Nípasẹ̀ ẹ̀ka",
+    "s": "reviewed",
+    "src": "5d82c0d4"
+  },
+  "home.budgetsEmptyTitle": {
+    "v": "Kò sí ètò ìnáwó síbẹ̀",
+    "s": "reviewed",
+    "src": "021b5256"
+  },
+  "home.budgetsEmptyBody": {
+    "v": "Ètò ìnáwó jẹ́ ààlà tí o yàn fún ọ̀sẹ̀ tàbí oṣù. Bẹ̀rẹ̀ pẹ̀lú ọ̀kan fún gbogbo ìnáwó rẹ.",
+    "s": "reviewed",
+    "src": "42660f81"
+  },
+  "home.budgetNewTitle": {
+    "v": "Fi ètò ìnáwó kún",
+    "s": "reviewed",
+    "src": "6bc200a8"
+  },
+  "home.budgetEditTitle": {
+    "v": "Yí ètò ìnáwó padà",
+    "s": "reviewed",
+    "src": "6ae7699a"
+  },
+  "home.budgetOf": {
+    "v": "{spent} nínú {limit}",
+    "s": "reviewed",
+    "src": "146dde91"
+  },
+  "home.budgetLeftLine": {
+    "v": "{amount} ló kù · {days, one {ọjọ́ #} other {ọjọ́ #}} ló kù",
+    "s": "reviewed",
+    "src": "09abfa98"
+  },
+  "home.budgetOverBy": {
+    "v": "Ó ti kọjá ààlà pẹ̀lú {amount}",
+    "s": "reviewed",
+    "src": "8f86af64"
+  },
+  "home.budgetNear": {
+    "v": "Ó ti fẹ́rẹ̀ tán",
+    "s": "reviewed",
+    "src": "4da44d2a"
+  },
+  "home.budgetHowOften": {
+    "v": "Ìgbà mélòó?",
+    "s": "reviewed",
+    "src": "00a87a12"
+  },
+  "home.budgetEveryWeek": {
+    "v": "Ọ̀sẹ̀ kọ̀ọ̀kan",
+    "s": "reviewed",
+    "src": "bcb1a2a0"
+  },
+  "home.budgetEveryMonth": {
+    "v": "Oṣooṣù",
+    "s": "reviewed",
+    "src": "cb5eaf92"
+  },
+  "home.budgetLimitLabelWeek": {
+    "v": "Ààlà fún ọ̀sẹ̀ (₦)",
+    "s": "reviewed",
+    "src": "ec00e2e5"
+  },
+  "home.budgetLimitLabelMonth": {
+    "v": "Ààlà fún oṣù (₦)",
+    "s": "reviewed",
+    "src": "d9452b33"
+  },
+  "home.budgetSaved": {
+    "v": "A ti fi ètò ìnáwó pamọ́",
+    "s": "reviewed",
+    "src": "94d18c43"
+  },
+  "home.budgetRemoved": {
+    "v": "A ti yọ ètò ìnáwó kúrò",
+    "s": "reviewed",
+    "src": "81660eec"
+  },
+  "home.budgetRemove": {
+    "v": "Yọ ètò ìnáwó kúrò",
+    "s": "reviewed",
+    "src": "2ecea65a"
+  },
+  "home.budgetSetOverallWeek": {
+    "v": "Ṣètò ààlà ọ̀sẹ̀",
+    "s": "reviewed",
+    "src": "378bfa08"
+  },
+  "home.budgetSetOverallMonth": {
+    "v": "Ṣètò ààlà oṣù",
+    "s": "reviewed",
+    "src": "238cb43a"
+  },
+  "home.budgetSetOverallBody": {
+    "v": "Ààlà kan fún gbogbo ìnáwó rẹ ni ibi tó rọrùn jù láti bẹ̀rẹ̀.",
+    "s": "reviewed",
+    "src": "f0646f2c"
+  },
+  "home.budgetSpentSoFar": {
+    "v": "Ìnáwó títí di báyìí",
+    "s": "reviewed",
+    "src": "8f7ed7c2"
+  },
+  "home.tabType": {
+    "v": "Kọ",
+    "s": "reviewed",
+    "src": "d155d06d"
+  },
+  "home.tabReceipt": {
+    "v": "Rìsíìtì",
+    "s": "reviewed",
+    "src": "1b9120e3"
+  },
+  "home.receiptTake": {
+    "v": "Yà fọ́tò",
+    "s": "reviewed",
+    "src": "8b458ff5"
+  },
+  "home.receiptChoose": {
+    "v": "Yan fọ́tò tàbí PDF",
+    "s": "reviewed",
+    "src": "364ebfc2"
+  },
+  "home.receiptReading": {
+    "v": "Ó ń ka rìsíìtì rẹ…",
+    "s": "reviewed",
+    "src": "3c38a034"
+  },
+  "home.whenLabel": {
+    "v": "Ìgbà wo",
+    "s": "reviewed",
+    "src": "021e3a39"
+  },
+  "home.dateYesterday": {
+    "v": "Àná",
+    "s": "reviewed",
+    "src": "93ae68c7"
+  },
+  "home.dateChoose": {
+    "v": "Yan ọjọ́",
+    "s": "reviewed",
+    "src": "b98dd249"
+  },
+  "home.saveAnother": {
+    "v": "Kọ ọ́ kí o sì fi òmíràn kún",
+    "s": "reviewed",
+    "src": "afdc6b9b"
+  },
+  "home.speakLabel": {
+    "v": "Sọ ọ́",
+    "s": "reviewed",
+    "src": "31613029"
+  },
+  "home.speakDone": {
+    "v": "Mo ti parí",
+    "s": "reviewed",
+    "src": "8dd31791"
+  },
+  "home.listening": {
+    "v": "Mo ń gbọ́… {elapsed}. Tẹ Mo ti parí nígbà tí o bá parí.",
+    "s": "reviewed",
+    "src": "74161a4d"
+  },
+  "home.readingVoice": {
+    "v": "Ń ka ohun tí o sọ…",
+    "s": "reviewed",
+    "src": "ad5dee89"
+  },
+  "home.heardLabel": {
+    "v": "A gbọ́:",
+    "s": "reviewed",
+    "src": "6f644459"
+  }
+}

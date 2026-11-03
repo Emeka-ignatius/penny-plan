@@ -22,9 +22,9 @@ export interface Language {
 export const LANGUAGES: readonly Language[] = [
   { code: "EN", name: "English", nativeName: "English", dir: "ltr", status: "live" },
   { code: "PCM", name: "Pidgin", nativeName: "Pidgin", dir: "ltr", status: "beta" },
-  { code: "IG", name: "Igbo", nativeName: "Igbo", dir: "ltr", status: "community" },
-  { code: "YO", name: "Yoruba", nativeName: "Yorùbá", dir: "ltr", status: "community" },
-  { code: "HA", name: "Hausa", nativeName: "Hausa", dir: "ltr", status: "community" },
+  { code: "IG", name: "Igbo", nativeName: "Igbo", dir: "ltr", status: "beta" },
+  { code: "YO", name: "Yoruba", nativeName: "Yorùbá", dir: "ltr", status: "beta" },
+  { code: "HA", name: "Hausa", nativeName: "Hausa", dir: "ltr", status: "beta" },
 ];
 
 export const isLanguageCode = (value: unknown): value is LanguageCode => LANGUAGES.some((l) => l.code === value);

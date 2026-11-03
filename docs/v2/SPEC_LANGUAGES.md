@@ -10,6 +10,8 @@ Status: agreed 25 Oct 2026 (decisions in section 14 settled: seed drafts yes, 3 
 
 **Phase 2, slice 3 built (28 Oct 2026):** every Settings screen (profile, WhatsApp, notifications, channels, categories, privacy, phone, about; about 200 lines, 3 functions written out by hand) now reads from the language system through `settingsArea`. The 10 older Pidgin lines for Settings were carried into `pcm.json` as drafts: they wait for a look before they show, so Pidgin Settings is English until then. Settings also got a `layout.tsx` that keeps it in one readable column on desktop.
 
+**Survey drafts seeded (3 Nov 2026):** Igbo, Yoruba and Hausa each have first drafts for the same 250 core lines (the two full-screen asks and notification notes, language note, sign-in, first run, the tours, and the Home, Add, Activity, Insights and Budgets lines people see most). They were first written by an AI model as `draft`. **The owner then reviewed all 750 lines and corrected 214 of them (3 Nov 2026)**; every line is now `reviewed`, passes the automatic checks, and **Igbo, Yoruba and Hausa moved from `community` to `beta`** (they appear in the Settings language picker with the "still being improved" note; the other 568 lines per language stay English until written). Two lines were shortened to pass the length check. Agreed wording choices from the review: Budget = Yoruba "ètò ìnáwó", Hausa "kasafin kuɗi", Igbo "atụmatụ mmefu"; Activity = Yoruba "Àkọsílẹ̀", Hausa "Tarihi", Igbo "Ndekọ"; Insights = Yoruba "Òye"; "link" = Yoruba "línkì", Hausa "mahaɗi", Igbo "njikọ". The survey itself (phase 3) is not built yet; it will now ask about the lines in this core set and the next ones.
+
 ## 1. What this is for
 
 PennyPlan is for people whose money life happens in Pidgin, Yoruba, Igbo and Hausa as much as in English. The words on the screen
@@ -153,6 +155,17 @@ Run when a language file changes and when the owner approves a wording. A line t
 - **Not much longer than English:** no more than 40% longer on a button or a title, 60% on a paragraph, so layouts do not break.
 - **No markup, no links, no phone numbers, no emails** added in a suggestion.
 - **Abuse:** a suggestion is rejected if it contains an obvious insult list match, a link, or more than 500 characters. A person can suggest at most 30 lines a day.
+
+**Agreed words are enforced by the checks.** `lib/i18n/glossary.json` has a `terms` list: when the English line has the concept (budget, safe to spend, link, receipt, connection, activity, insights), the Igbo, Yoruba and Hausa wording must use the owner's agreed form (for example budget: Yoruba "ètò ìnáwó", Hausa "kasafin kuɗi", Igbo "atụmatụ mmefu"). A language with no entry for a term is not checked for it. To change an agreed word, change it in the glossary and then fix the lines the report lists.
+
+**House rules from the owner's review (3 Nov 2026)** that no script can check, so anyone writing or approving a line should follow them:
+
+- **Talk to the person directly**, as the Pidgin lines do ("you have not logged", not "nothing has been logged"). Bare verbs and impersonal phrases were corrected in all three languages.
+- **Use the words people actually say** over formal ones: network (not "connection" in the formal sense), alert (bank alert), receipt, fóònù/phone, "Excel file" (not "spreadsheet"), "menu".
+- **Number order:** in Hausa and Yoruba the number comes after the noun (`{days, one {rana #} other {kwanaki #}}`, `ọjọ́ #`), and Hausa says "saura" for "left".
+- **One word per idea:** the same English idea always gets the same wording across screens (for example "removed" and "undo" are different words in Igbo; "safe to spend" is the same everywhere).
+- **Grammar the checks cannot see:** Hausa noun gender agreement (hanya/mahaɗi, lamba/iyaka are feminine or masculine and change the words around them), Yoruba tone marks, and Igbo dot marks must be right.
+- **Screen names are the agreed nav names** in running text too: Activity is Yoruba "Àkọsílẹ̀", Hausa "Tarihi", Igbo "Ndekọ"; Insights is Yoruba "Òye", Hausa "Fahimta", Igbo "Nghọta".
 
 ## 10. Server text (notifications and emails)
 

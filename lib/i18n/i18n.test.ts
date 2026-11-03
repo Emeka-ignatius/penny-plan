@@ -107,6 +107,15 @@ describe("the automatic checks", () => {
     expect(ok("Welcome to PennyPlan", "Welcome to pennyplan")).not.toEqual([]);
   });
 
+  it("uses the words the owner agreed for each language", () => {
+    const yo = (english: string, wording: string) => checkLine(english, wording, { glossary, lang: "YO" });
+    expect(yo("Add a budget", "Fi ètò ìnáwó kún")).toEqual([]);
+    expect(yo("Add a budget", "Fi ìwé ìnáwó kún")).not.toEqual([]);
+    expect(yo("Check your connection", "Ṣàyẹ̀wò ìsopọ̀ rẹ")).not.toEqual([]);
+    expect(checkLine("Send a link", "Aiko mahaɗin", { glossary, lang: "HA" })).toEqual([]);
+    expect(checkLine("Add a budget", "anything", { glossary, lang: "PCM" })).toEqual([]); // no agreed wording for Pidgin: not checked
+  });
+
   it("refuses links, emails, phone numbers and markup that were not in the English", () => {
     for (const bad of ["See https://example.com", "Write to a@b.com", "Call 08012345678", "Hi <b>there</b>"]) expect(ok("Hello there my friend", bad)).not.toEqual([]);
   });
@@ -126,8 +135,8 @@ describe("the language files", () => {
     expect(files.filter((f) => f !== "en.areas.json").sort()).toEqual(LANGUAGES.map((l) => localeFile(l.code)).sort());
   });
 
-  it("offers only English and Pidgin in the picker for now", () => {
-    expect(pickableLanguages().map((l) => l.code)).toEqual(["EN", "PCM"]);
+  it("offers every language that covers the core set in the picker", () => {
+    expect(pickableLanguages().map((l) => l.code)).toEqual(["EN", "PCM", "IG", "YO", "HA"]);
   });
 
   it("writes every English line in plain words: no technical terms, no blame, nothing about holding money", () => {
@@ -149,7 +158,7 @@ describe("the language files", () => {
         }
       });
       it("passes the automatic checks on every line, drafts included, so a draft can be promoted as it is", () => {
-        for (const [key, line] of Object.entries(locale)) expect(checkLine(en[key].v, line.v, { glossary }), key).toEqual([]);
+        for (const [key, line] of Object.entries(locale)) expect(checkLine(en[key].v, line.v, { glossary, lang: file.replace(".json", "").toUpperCase() }), key).toEqual([]);
       });
     });
   }
