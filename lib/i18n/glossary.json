@@ -1,1 +1,108 @@
-{ "keep": ["PennyPlan", "Ask Penny", "ajo", "esusu"] }
+{
+  "keep": [
+    "PennyPlan",
+    "Ask Penny",
+    "ajo",
+    "esusu"
+  ],
+  "terms": [
+    {
+      "en": "budget",
+      "use": {
+        "IG": [
+          "atụmatụ mmefu"
+        ],
+        "YO": [
+          "ètò ìnáwó"
+        ],
+        "HA": [
+          "kasafin kuɗi"
+        ]
+      }
+    },
+    {
+      "en": "safe to spend",
+      "use": {
+        "IG": [
+          "ego ị nwere ike imefu"
+        ],
+        "YO": [
+          "iye tí o lè ná"
+        ],
+        "HA": [
+          "abin da za ka iya kashewa"
+        ]
+      }
+    },
+    {
+      "en": "link",
+      "use": {
+        "IG": [
+          "njikọ"
+        ],
+        "YO": [
+          "línkì"
+        ],
+        "HA": [
+          "mahaɗi"
+        ]
+      }
+    },
+    {
+      "en": "receipt",
+      "use": {
+        "IG": [
+          "risiti"
+        ],
+        "YO": [
+          "rìsíìtì"
+        ],
+        "HA": [
+          "rasit"
+        ]
+      }
+    },
+    {
+      "en": "connection",
+      "use": {
+        "IG": [
+          "netwọk"
+        ],
+        "YO": [
+          "nẹ́tíwọ́ọ̀kì"
+        ],
+        "HA": [
+          "haɗi"
+        ]
+      }
+    },
+    {
+      "en": "activity",
+      "use": {
+        "IG": [
+          "ndekọ"
+        ],
+        "YO": [
+          "àkọsílẹ̀"
+        ],
+        "HA": [
+          "tarihi"
+        ]
+      }
+    },
+    {
+      "en": "insights",
+      "use": {
+        "IG": [
+          "nghọta"
+        ],
+        "YO": [
+          "òye"
+        ],
+        "HA": [
+          "fahimta"
+        ]
+      }
+    }
+  ]
+}

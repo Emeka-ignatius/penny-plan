@@ -43,7 +43,7 @@ for (const language of LANGUAGES) {
     else count.missing += 1;
 
     if (line) {
-      const problems = checkLine(en[key].v, line.v, { glossary });
+      const problems = checkLine(en[key].v, line.v, { glossary, lang: language.code });
       if (problems.length > 0 && line.s !== "draft") {
         failed = true;
         console.error(`${file}  ${key}: ${problems.join(" ")}`);
