@@ -30,7 +30,7 @@ export function Penny({ mood = "smile", left = "down", right = "down", className
     );
   };
   return (
-    <svg aria-hidden viewBox="0 0 200 230" className={className} {...box}>
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden viewBox="0 0 200 230" className={className} {...box}>
       <ellipse cx={100} cy={206} rx={58} ry={9} fill="#000" opacity={0.2} />
       <ellipse cx={80} cy={190} rx={15} ry={8} fill={BROWN} />
       <ellipse cx={122} cy={190} rx={15} ry={8} fill={BROWN} />
@@ -43,24 +43,24 @@ export function Penny({ mood = "smile", left = "down", right = "down", className
       <circle cx={66} cy={126} r={8} fill="#E8693A" opacity={0.65} />
       <circle cx={134} cy={126} r={8} fill="#E8693A" opacity={0.65} />
       {mood === "wink" ? (
-        <>
+        <g>
           <path d="M70 108 Q80 98 90 108" fill="none" stroke={NAVY} strokeWidth={5} strokeLinecap="round" />
           <ellipse cx={120} cy={106} rx={6.5} ry={8.5} fill={NAVY} />
           <circle cx={122} cy={103} r={2.2} fill="#fff" />
-        </>
+        </g>
       ) : (
-        <>
+        <g>
           <ellipse cx={80} cy={106} rx={mood === "wow" ? 8 : 6.5} ry={mood === "wow" ? 10 : 8.5} fill={NAVY} />
           <ellipse cx={120} cy={106} rx={mood === "wow" ? 8 : 6.5} ry={mood === "wow" ? 10 : 8.5} fill={NAVY} />
           <circle cx={82} cy={103} r={2.2} fill="#fff" />
           <circle cx={122} cy={103} r={2.2} fill="#fff" />
-        </>
+        </g>
       )}
       {mood === "fierce" && (
-        <>
+        <g>
           <path d="M66 92 L92 100" stroke={NAVY} strokeWidth={5} strokeLinecap="round" />
           <path d="M134 92 L108 100" stroke={NAVY} strokeWidth={5} strokeLinecap="round" />
-        </>
+        </g>
       )}
       {mood === "wow" ? <ellipse cx={100} cy={136} rx={6} ry={8} fill={NAVY} /> : mood === "fierce" ? <path d="M78 128 Q100 150 122 128 Z" fill={NAVY} /> : <path d="M82 126 Q100 142 118 126" fill="none" stroke={NAVY} strokeWidth={4.5} strokeLinecap="round" />}
     </svg>
