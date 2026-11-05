@@ -1508,5 +1508,1130 @@
     "v": "Tún wò",
     "s": "reviewed",
     "src": "65173c74"
+  },
+  "home.checkTitle": {
+    "v": "Ṣé ó tọ̀nà?",
+    "s": "draft",
+    "src": "87187336"
+  },
+  "home.spent": {
+    "v": "Ohun tí o ná",
+    "s": "draft",
+    "src": "1c5ed083"
+  },
+  "home.received": {
+    "v": "Ohun tí o gbà",
+    "s": "draft",
+    "src": "5cf817d2"
+  },
+  "home.noAmount": {
+    "v": "A kò rí iye kankan. Gbìyànjú nǹkan bíi \"bus 300\".",
+    "s": "draft",
+    "src": "bbceb5e0"
+  },
+  "home.needLook": {
+    "v": "{n, one {àkọsílẹ̀ #} other {àkọsílẹ̀ #}} nílò àyẹ̀wò",
+    "s": "draft",
+    "src": "be771862"
+  },
+  "home.otherPersonTitle": {
+    "v": "Ẹlòmíràn ti lo fóònù yìí",
+    "s": "draft",
+    "src": "365758c3"
+  },
+  "home.otherPersonBody": {
+    "v": "Fóònù yìí ṣì ní {n, one {àkọsílẹ̀ #} other {àkọsílẹ̀ #}} láti àkáǹtì mìíràn tí a kò tíì fi ránṣẹ́. Jáde kí wọ́n lè wà ní ààbò, tàbí pa wọ́n rẹ́ kí o bẹ̀rẹ̀ tuntun.",
+    "s": "draft",
+    "src": "23d106ca"
+  },
+  "home.otherPersonBodyNone": {
+    "v": "Fóònù yìí ní àwọn àkọsílẹ̀ láti àkáǹtì mìíràn. Jáde, tàbí pa wọ́n rẹ́ kí o bẹ̀rẹ̀ tuntun.",
+    "s": "draft",
+    "src": "df42ec39"
+  },
+  "home.otherPersonSignOut": {
+    "v": "Jáde",
+    "s": "draft",
+    "src": "8b4f3c70"
+  },
+  "home.otherPersonHelp": {
+    "v": "Jíjáde yóò jẹ́ kí àwọn àkọsílẹ̀ náà wà lórí fóònù yìí, ní ààbò fún ẹni tó ni wọ́n. Pípa wọ́n rẹ́ yóò mú wọn kúrò pátápátá.",
+    "s": "draft",
+    "src": "28be6c49"
+  },
+  "home.otherPersonClear": {
+    "v": "Pa á rẹ́ kí o bẹ̀rẹ̀ tuntun",
+    "s": "draft",
+    "src": "010269cf"
+  },
+  "home.setLimit": {
+    "v": "Ṣètò ààlà ọ̀sẹ̀",
+    "s": "draft",
+    "src": "378bfa08"
+  },
+  "home.tipTitle": {
+    "v": "Ìmọ̀ràn Penny",
+    "s": "draft",
+    "src": "dd6fccf6"
+  },
+  "home.pennyLabel": {
+    "v": "Kí ni o fi owó ná sí?",
+    "s": "draft",
+    "src": "0cc0e0db"
+  },
+  "home.logIt": {
+    "v": "Kọ ọ́",
+    "s": "draft",
+    "src": "3c3b579e"
+  },
+  "home.checkThis": {
+    "v": "Ṣàyẹ̀wò èyí",
+    "s": "draft",
+    "src": "bda90d01"
+  },
+  "home.changeCategory": {
+    "v": "Yí ẹ̀ka padà",
+    "s": "draft",
+    "src": "f1fd051b"
+  },
+  "home.dayTotal": {
+    "v": "{label} · {amount}",
+    "s": "draft",
+    "src": "853e09b6"
+  },
+  "home.moreOlder": {
+    "v": "Fi àwọn àkọsílẹ̀ àtijọ́ hàn",
+    "s": "draft",
+    "src": "0c0678e6"
+  },
+  "home.nothingOlder": {
+    "v": "Ìyẹn ni gbogbo rẹ̀ títí di báyìí",
+    "s": "draft",
+    "src": "6113930a"
+  },
+  "home.back": {
+    "v": "Padà",
+    "s": "draft",
+    "src": "c2954bc2"
+  },
+  "home.dailyLimit": {
+    "v": "Ààlà ojoojúmọ́",
+    "s": "draft",
+    "src": "6cb9ada9"
+  },
+  "home.leftThisPeriodWeek": {
+    "v": "Ohun tó kù ní ọ̀sẹ̀ yìí",
+    "s": "draft",
+    "src": "375e8ca0"
+  },
+  "home.leftThisPeriodMonth": {
+    "v": "Ohun tó kù ní oṣù yìí",
+    "s": "draft",
+    "src": "e9930d92"
+  },
+  "home.paceOnTrack": {
+    "v": "O wà lójú ọ̀nà",
+    "s": "draft",
+    "src": "6b6f80f7"
+  },
+  "home.paceAhead": {
+    "v": "O ṣáájú díẹ̀ lórí ìyára",
+    "s": "draft",
+    "src": "ccd2def6"
+  },
+  "home.percentLeft": {
+    "v": "{pct}% ló kù",
+    "s": "draft",
+    "src": "d88db58c"
+  },
+  "home.viewBreakdown": {
+    "v": "Wo àlàyé ètò ìnáwó",
+    "s": "draft",
+    "src": "6cdd4146"
+  },
+  "home.paceTitle": {
+    "v": "Ìyára ìnáwó",
+    "s": "draft",
+    "src": "23fdb8f0"
+  },
+  "home.paceSoFar": {
+    "v": "O ti ná {spent} títí di báyìí ní {period} yìí.",
+    "s": "draft",
+    "src": "eb07f350"
+  },
+  "home.paceBefore": {
+    "v": "{label}: {amount}.",
+    "s": "draft",
+    "src": "c93bd48d"
+  },
+  "home.quickLogsTitle": {
+    "v": "Àkọsílẹ̀ kíákíá",
+    "s": "draft",
+    "src": "f79de70f"
+  },
+  "home.weekMore": {
+    "v": "{n, one {ọjọ́ # sí i} other {ọjọ́ # sí i}} láti dé ìfojúsùn ọ̀sẹ̀ yìí",
+    "s": "draft",
+    "src": "ec3d5259"
+  },
+  "home.noSpendToday": {
+    "v": "O kò ná nǹkan kan lónìí",
+    "s": "draft",
+    "src": "a54203df"
+  },
+  "home.noSpendDone": {
+    "v": "Ó dára. Ìyẹn kà bí ọjọ́ tí o kọ nǹkan.",
+    "s": "draft",
+    "src": "672be149"
+  },
+  "home.steadyWeek": {
+    "v": "Ọ̀sẹ̀ tó dúró ṣinṣin: o kọ nǹkan ní ọjọ́ 5 tàbí jù bẹ́ẹ̀ lọ.",
+    "s": "draft",
+    "src": "887cf3a2"
+  },
+  "home.restDayNote": {
+    "v": "Ọjọ́ ìsinmi jẹ́ kí àtẹ̀léra rẹ máa lọ.",
+    "s": "draft",
+    "src": "8984b68d"
+  },
+  "home.milestoneNew": {
+    "v": "Àṣeyọrí tuntun",
+    "s": "draft",
+    "src": "3ea7d7b3"
+  },
+  "home.milestoneDismiss": {
+    "v": "O ṣé",
+    "s": "draft",
+    "src": "05024ed0"
+  },
+  "home.milestonesTitle": {
+    "v": "Àwọn àṣeyọrí",
+    "s": "draft",
+    "src": "836aa82a"
+  },
+  "home.milestonesIntro": {
+    "v": "Àwọn ìṣẹ́gun kéékèèké fún ṣíṣe ìtọ́jú ìwé rẹ. Wọ́n jẹ mọ́ wíwá déédé, kì í ṣe iye tí o ná.",
+    "s": "draft",
+    "src": "46594a67"
+  },
+  "home.milestonesSee": {
+    "v": "Wo àwọn àṣeyọrí",
+    "s": "draft",
+    "src": "012f0ccb"
+  },
+  "home.milestonesEarned": {
+    "v": "Tí o ti gbà",
+    "s": "draft",
+    "src": "9b273786"
+  },
+  "home.milestonesNext": {
+    "v": "Tó ṣì ń bọ̀",
+    "s": "draft",
+    "src": "4ef41b22"
+  },
+  "home.milestonesNone": {
+    "v": "Àkọ́kọ́ rẹ ń dúró de ọ. Kọ nǹkan tí o ná sílẹ̀.",
+    "s": "draft",
+    "src": "a779a0fd"
+  },
+  "home.badgeInfo.FIRST_NOTE.name": {
+    "v": "Àlàyé àkọ́kọ́",
+    "s": "draft",
+    "src": "61d8f6d3"
+  },
+  "home.badgeInfo.FIRST_NOTE.how": {
+    "v": "O kọ àkọsílẹ̀ àkọ́kọ́ rẹ.",
+    "s": "draft",
+    "src": "6c900e5e"
+  },
+  "home.badgeInfo.FIRST_RECEIPT.name": {
+    "v": "Rìsíìtì àkọ́kọ́",
+    "s": "draft",
+    "src": "9847ee25"
+  },
+  "home.badgeInfo.FIRST_RECEIPT.how": {
+    "v": "O fi rìsíìtì àkọ́kọ́ rẹ kún un.",
+    "s": "draft",
+    "src": "6ad924a3"
+  },
+  "home.badgeInfo.STEADY_WEEK.name": {
+    "v": "Ọ̀sẹ̀ tó dúró ṣinṣin",
+    "s": "draft",
+    "src": "fdf56d29"
+  },
+  "home.badgeInfo.STEADY_WEEK.how": {
+    "v": "O kọ nǹkan ní ọjọ́ 5 nínú ọ̀sẹ̀ kan.",
+    "s": "draft",
+    "src": "e8553030"
+  },
+  "home.badgeInfo.STREAK_3.name": {
+    "v": "Ọjọ́ 3 ní àtẹ̀léra",
+    "s": "draft",
+    "src": "b4f0188b"
+  },
+  "home.badgeInfo.STREAK_3.how": {
+    "v": "O kọ nǹkan fún ọjọ́ mẹ́ta ní àtẹ̀léra.",
+    "s": "draft",
+    "src": "65540de3"
+  },
+  "home.badgeInfo.STREAK_7.name": {
+    "v": "Ọjọ́ 7 ní àtẹ̀léra",
+    "s": "draft",
+    "src": "7fcd28df"
+  },
+  "home.badgeInfo.STREAK_7.how": {
+    "v": "O kọ nǹkan fún ọjọ́ méje ní àtẹ̀léra.",
+    "s": "draft",
+    "src": "a706a964"
+  },
+  "home.badgeInfo.STREAK_14.name": {
+    "v": "Ọjọ́ 14 ní àtẹ̀léra",
+    "s": "draft",
+    "src": "a0061065"
+  },
+  "home.badgeInfo.STREAK_14.how": {
+    "v": "O kọ nǹkan fún ọjọ́ mẹ́rìnlá ní àtẹ̀léra.",
+    "s": "draft",
+    "src": "c13d7783"
+  },
+  "home.badgeInfo.STREAK_30.name": {
+    "v": "Ọjọ́ 30 ní àtẹ̀léra",
+    "s": "draft",
+    "src": "6d3e1a5f"
+  },
+  "home.badgeInfo.STREAK_30.how": {
+    "v": "O kọ nǹkan fún ọjọ́ ọgbọ̀n ní àtẹ̀léra.",
+    "s": "draft",
+    "src": "ca53ff0f"
+  },
+  "home.badgeInfo.STREAK_60.name": {
+    "v": "Ọjọ́ 60 ní àtẹ̀léra",
+    "s": "draft",
+    "src": "4772e262"
+  },
+  "home.badgeInfo.STREAK_60.how": {
+    "v": "O kọ nǹkan fún ọjọ́ ọgọ́ta ní àtẹ̀léra.",
+    "s": "draft",
+    "src": "38799afa"
+  },
+  "home.badgeInfo.STREAK_100.name": {
+    "v": "Ọjọ́ 100 ní àtẹ̀léra",
+    "s": "draft",
+    "src": "ba60f779"
+  },
+  "home.badgeInfo.STREAK_100.how": {
+    "v": "O kọ nǹkan fún ọgọ́rùn-ún ọjọ́ ní àtẹ̀léra.",
+    "s": "draft",
+    "src": "fb6211df"
+  },
+  "home.badgeInfo.STREAK_365.name": {
+    "v": "Ọdún kan gbáko",
+    "s": "draft",
+    "src": "3020448c"
+  },
+  "home.badgeInfo.STREAK_365.how": {
+    "v": "O kọ nǹkan fún ọjọ́ 365 ní àtẹ̀léra.",
+    "s": "draft",
+    "src": "2d0148f7"
+  },
+  "home.badgeInfo.FULL_MONTH.name": {
+    "v": "Oṣù kíkún",
+    "s": "draft",
+    "src": "5c12724a"
+  },
+  "home.badgeInfo.FULL_MONTH.how": {
+    "v": "O kọ nǹkan ní ọjọ́ 25 nínú oṣù kan.",
+    "s": "draft",
+    "src": "84d7e82e"
+  },
+  "home.badgeInfo.BUDGET_SET.name": {
+    "v": "A ti ṣètò ètò ìnáwó",
+    "s": "draft",
+    "src": "af3d2098"
+  },
+  "home.badgeInfo.BUDGET_SET.how": {
+    "v": "O ṣètò ètò ìnáwó àkọ́kọ́ rẹ.",
+    "s": "draft",
+    "src": "22f96dd8"
+  },
+  "home.badgeInfo.BACK_AGAIN.name": {
+    "v": "O ti padà",
+    "s": "draft",
+    "src": "b598c81e"
+  },
+  "home.badgeInfo.BACK_AGAIN.how": {
+    "v": "O padà lẹ́yìn ọ̀sẹ̀ kan. Ẹ kú àbọ̀.",
+    "s": "draft",
+    "src": "e3d43437"
+  },
+  "home.whatsappPromptTitle": {
+    "v": "Kọ ọ́ lórí WhatsApp",
+    "s": "draft",
+    "src": "e956778b"
+  },
+  "home.whatsappPromptBody": {
+    "v": "Fi “bus 300”, fọ́tò rìsíìtì tàbí ohùn ránṣẹ́ sí PennyPlan lórí WhatsApp, yóò sì wọ inú ìwé rẹ.",
+    "s": "draft",
+    "src": "7a39deb6"
+  },
+  "home.whatsappPromptSetUp": {
+    "v": "Ṣètò rẹ̀",
+    "s": "draft",
+    "src": "cc7373e9"
+  },
+  "home.whatsappPromptNotNow": {
+    "v": "Ní báyìí kọ́",
+    "s": "draft",
+    "src": "2c3d6fce"
+  },
+  "home.whatsappHint": {
+    "v": "O tún lè kọ ọ́ nípa fífi ìránṣẹ́ ránṣẹ́ lórí WhatsApp.",
+    "s": "draft",
+    "src": "ff816b58"
+  },
+  "home.whatsappHintLink": {
+    "v": "Ṣètò WhatsApp",
+    "s": "draft",
+    "src": "7535cc0a"
+  },
+  "home.pasteLabel": {
+    "v": "Lẹ̀ ẹ́ mọ́",
+    "s": "draft",
+    "src": "b34a0288"
+  },
+  "home.pasteBlocked": {
+    "v": "A kò lè dé clipboard rẹ. Tẹ̀ kí o dì mú nínú àpótí náà, lẹ́yìn náà yan Lẹ̀ ẹ́ mọ́.",
+    "s": "draft",
+    "src": "c9141ce4"
+  },
+  "home.chipsLabel": {
+    "v": "Fikún kíákíá",
+    "s": "draft",
+    "src": "9d262fcf"
+  },
+  "home.clearSearch": {
+    "v": "Pa ìwádìí rẹ́",
+    "s": "draft",
+    "src": "5a13e946"
+  },
+  "home.categoryAll": {
+    "v": "Gbogbo ẹ̀ka",
+    "s": "draft",
+    "src": "ff36a250"
+  },
+  "home.showingAll": {
+    "v": "{shown, one {àkọsílẹ̀ #} other {àkọsílẹ̀ #}}",
+    "s": "draft",
+    "src": "6bafeb7e"
+  },
+  "home.showingSome": {
+    "v": "Ń fi {shown} hàn nínú {total}",
+    "s": "draft",
+    "src": "e8675f4a"
+  },
+  "home.exportLabel": {
+    "v": "Ṣe ìgbàsílẹ̀",
+    "s": "draft",
+    "src": "e86349d3"
+  },
+  "home.exportReady": {
+    "v": "Fáìlì Excel rẹ ti ṣetán",
+    "s": "draft",
+    "src": "0788c4e7"
+  },
+  "home.searchingOlder": {
+    "v": "Ń wo àwọn àkọsílẹ̀ àtijọ́…",
+    "s": "draft",
+    "src": "4b53d7cd"
+  },
+  "home.moreActions": {
+    "v": "Àwọn iṣẹ́ míì",
+    "s": "draft",
+    "src": "3074e04b"
+  },
+  "home.daySpent": {
+    "v": "A ná {amount}",
+    "s": "draft",
+    "src": "b51eccf5"
+  },
+  "home.dayIn": {
+    "v": "+{amount} wọlé",
+    "s": "draft",
+    "src": "b254c435"
+  },
+  "home.insightsSpentTitle.week": {
+    "v": "Ohun tí o ná ní ọ̀sẹ̀ yìí",
+    "s": "draft",
+    "src": "7f285e5f"
+  },
+  "home.insightsSpentTitle.last_week": {
+    "v": "Ohun tí o ná ní ọ̀sẹ̀ tó kọjá",
+    "s": "draft",
+    "src": "28bdfe8f"
+  },
+  "home.insightsSpentTitle.month": {
+    "v": "Ohun tí o ná ní oṣù yìí",
+    "s": "draft",
+    "src": "479b7cf3"
+  },
+  "home.insightsSpentTitle.last_month": {
+    "v": "Ohun tí o ná ní oṣù tó kọjá",
+    "s": "draft",
+    "src": "191f5c83"
+  },
+  "home.insightsTop": {
+    "v": "Èyí tó pọ̀ jù lọ lọ sórí {name} ({percent}%).",
+    "s": "draft",
+    "src": "13ec559f"
+  },
+  "home.insightsBeforeWas": {
+    "v": "{label}: {amount} lápapọ̀.",
+    "s": "draft",
+    "src": "7c0fd02c"
+  },
+  "home.insightsNoneTitle": {
+    "v": "O kò tíì ná nǹkan kan ní àkókò yìí",
+    "s": "draft",
+    "src": "66847bd2"
+  },
+  "home.insightsNoneBody": {
+    "v": "Kọ ìnáwó kan, yóò sì hàn níbí.",
+    "s": "draft",
+    "src": "b93fcb06"
+  },
+  "home.insightsOfflineTitle": {
+    "v": "Àwọn nọ́mbà wọ̀nyí nílò nẹ́tíwọ́ọ̀kì",
+    "s": "draft",
+    "src": "576177cf"
+  },
+  "home.insightsOfflineBody": {
+    "v": "Àwọn àkọsílẹ̀ rẹ wà ní ààbò lórí fóònù yìí. Tún so nẹ́tíwọ́ọ̀kì pọ̀ kí o lè rí ojú-ìwé yìí.",
+    "s": "draft",
+    "src": "dd2aa2bc"
+  },
+  "home.daysLoggedLine": {
+    "v": "O kọ nǹkan ní ọjọ́ {logged} nínú {total}.",
+    "s": "draft",
+    "src": "0dc8174f"
+  },
+  "home.everythingElse": {
+    "v": "Gbogbo nǹkan míì",
+    "s": "draft",
+    "src": "37643ef1"
+  },
+  "home.receivedLine": {
+    "v": "O gbà {amount}.",
+    "s": "draft",
+    "src": "07ab8afd"
+  },
+  "home.entriesLabel": {
+    "v": "Àwọn àkọsílẹ̀",
+    "s": "draft",
+    "src": "dcaca293"
+  },
+  "home.daysLoggedLabel": {
+    "v": "Ọjọ́ tí o kọ nǹkan",
+    "s": "draft",
+    "src": "83e05c20"
+  },
+  "home.kpiLeftOver": {
+    "v": "Ó jáde ju ohun tó wọlé lọ",
+    "s": "draft",
+    "src": "237c7170"
+  },
+  "home.pacingTitle": {
+    "v": "Ní gbólóhùn kan",
+    "s": "draft",
+    "src": "9bc5c3fa"
+  },
+  "home.pacingLine": {
+    "v": "O ná {spent} nínú {entries, one {àkọsílẹ̀ #} other {àkọsílẹ̀ #}}. {names} jẹ́ {percent}% rẹ̀.",
+    "s": "draft",
+    "src": "73297cc3"
+  },
+  "home.spentOnlyLine": {
+    "v": "O ná {spent} nínú {entries, one {àkọsílẹ̀ #} other {àkọsílẹ̀ #}}.",
+    "s": "draft",
+    "src": "b34786fb"
+  },
+  "home.sameDayLine": {
+    "v": "Lónìí o ti ná {thisAmount}. {day} tó kọjá ó jẹ́ {lastAmount}.",
+    "s": "draft",
+    "src": "23920257"
+  },
+  "home.whenWords.today": {
+    "v": "lónìí",
+    "s": "draft",
+    "src": "420372be"
+  },
+  "home.whenWords.week": {
+    "v": "ní ọ̀sẹ̀ yìí",
+    "s": "draft",
+    "src": "310eb6d3"
+  },
+  "home.whenWords.last_week": {
+    "v": "ní ọ̀sẹ̀ tó kọjá",
+    "s": "draft",
+    "src": "e6f9c64b"
+  },
+  "home.whenWords.month": {
+    "v": "ní oṣù yìí",
+    "s": "draft",
+    "src": "f8eed097"
+  },
+  "home.whenWords.last_month": {
+    "v": "ní oṣù tó kọjá",
+    "s": "draft",
+    "src": "c1076c0f"
+  },
+  "home.chargesTitle": {
+    "v": "Àwọn owó kékeré ń kóra jọ",
+    "s": "draft",
+    "src": "cc900c86"
+  },
+  "home.chargesLine": {
+    "v": "O san {amount} fún owó POS àti owó báńkì nínú {count, one {àkọsílẹ̀ #} other {àkọsílẹ̀ #}} {when}.",
+    "s": "draft",
+    "src": "e2576681"
+  },
+  "home.shareLabel": {
+    "v": "Pín ọ̀sẹ̀ mi",
+    "s": "draft",
+    "src": "4577130a"
+  },
+  "home.shareTitle": {
+    "v": "Ọ̀sẹ̀ mi lórí PennyPlan",
+    "s": "draft",
+    "src": "369bb67b"
+  },
+  "home.shareTextTop": {
+    "v": "{headline}. Èyí tó pọ̀ jù nínú ìnáwó mi lọ sórí {topCategory}.",
+    "s": "draft",
+    "src": "228e33ff"
+  },
+  "home.shareText": {
+    "v": "{headline}.",
+    "s": "draft",
+    "src": "633771bd"
+  },
+  "home.shareCopied": {
+    "v": "A ti dà á kọ. Lẹ̀ ẹ́ mọ́ ibi tí o bá fẹ́.",
+    "s": "draft",
+    "src": "ce07fd0d"
+  },
+  "home.askTitle": {
+    "v": "Ask Penny",
+    "s": "draft",
+    "src": "c622304c"
+  },
+  "home.askSubtitle": {
+    "v": "Àwọn ìdáhùn wá láti inú àwọn àkọsílẹ̀ rẹ.",
+    "s": "draft",
+    "src": "b53e3937"
+  },
+  "home.askPlaceholder": {
+    "v": "Gbìyànjú \"èló ni mo ná lórí oúnjẹ ní oṣù yìí?\"",
+    "s": "draft",
+    "src": "53b21baf"
+  },
+  "home.askButton": {
+    "v": "Béèrè",
+    "s": "draft",
+    "src": "7cfd61b2"
+  },
+  "home.askQuick.0": {
+    "v": "Èló ni mo ná ní ọ̀sẹ̀ yìí?",
+    "s": "draft",
+    "src": "dc2cf855"
+  },
+  "home.askQuick.1": {
+    "v": "Kí ni mo ná jù ní oṣù yìí?",
+    "s": "draft",
+    "src": "19e8ee41"
+  },
+  "home.askQuick.2": {
+    "v": "Ṣé mo wà lójú ọ̀nà lónìí?",
+    "s": "draft",
+    "src": "5d82b4f0"
+  },
+  "home.askQuickLabel": {
+    "v": "Àwọn ìbéèrè kíákíá",
+    "s": "draft",
+    "src": "4d827c81"
+  },
+  "home.askFrom": {
+    "v": "Láti inú àwọn àkọsílẹ̀ rẹ",
+    "s": "draft",
+    "src": "e04fed0c"
+  },
+  "home.askUnknown": {
+    "v": "Mo lè sọ ohun tí o ná tàbí gbà fún ọ, lórí kí ni, àti ìgbà wo. Gbìyànjú ọ̀kan nínú àwọn ìbéèrè tó wà nísàlẹ̀.",
+    "s": "draft",
+    "src": "e22b422a"
+  },
+  "home.askCategoryTotal": {
+    "v": "O ná {amount} lórí {category} {when}, nínú {count, one {àkọsílẹ̀ #} other {àkọsílẹ̀ #}}.",
+    "s": "draft",
+    "src": "eee96f65"
+  },
+  "home.askCategoryNone": {
+    "v": "O kò tíì kọ nǹkan kan lórí {category} {when}.",
+    "s": "draft",
+    "src": "327ce3b6"
+  },
+  "home.askSpent": {
+    "v": "O ná {amount} {when}, nínú {count, one {àkọsílẹ̀ #} other {àkọsílẹ̀ #}}.",
+    "s": "draft",
+    "src": "aa69f99c"
+  },
+  "home.askReceived": {
+    "v": "O gbà {amount} {when}.",
+    "s": "draft",
+    "src": "9a33eafb"
+  },
+  "home.askNothing": {
+    "v": "O kò kọ ìnáwó kankan {when}.",
+    "s": "draft",
+    "src": "f1e2034d"
+  },
+  "home.askNoneReceived": {
+    "v": "O kò kọ owó tó wọlé {when}.",
+    "s": "draft",
+    "src": "92f08fe2"
+  },
+  "home.askTop": {
+    "v": "Èyí tó pọ̀ jù nínú ìnáwó rẹ {when} lọ sórí {category}: {amount} ({percent}%).",
+    "s": "draft",
+    "src": "aab9ed2e"
+  },
+  "home.askSafeFallback": {
+    "v": "Ṣí Ilé láti rí iye tí o lè ná lónìí.",
+    "s": "draft",
+    "src": "456525b8"
+  },
+  "home.askStreakFallback": {
+    "v": "Mi ò lè dé àtẹ̀léra rẹ báyìí. Tún gbìyànjú nígbà tí nẹ́tíwọ́ọ̀kì bá wà.",
+    "s": "draft",
+    "src": "cbac0569"
+  },
+  "home.habitsTitle": {
+    "v": "Àwọn ìwà tó yẹ kí o wò",
+    "s": "draft",
+    "src": "5e260ca8"
+  },
+  "home.habitsCount": {
+    "v": "Nǹkan {n} láti wò",
+    "s": "draft",
+    "src": "44366c6f"
+  },
+  "home.habitsLook": {
+    "v": "Wo àwọn àkọsílẹ̀ wọ̀nyí",
+    "s": "draft",
+    "src": "35172c93"
+  },
+  "home.chargesAdvice": {
+    "v": "Yíyọ owó ní ìgbà díẹ̀, tó pọ̀, máa ń dín owó ìdíyelé kù.",
+    "s": "draft",
+    "src": "7c8d8fbd"
+  },
+  "home.habitRepeated": {
+    "v": "O kọ {label} {amount} ní ìgbà {count} {when}: {total} lápapọ̀. Àwọn ìnáwó kékeré ń kóra jọ.",
+    "s": "draft",
+    "src": "2ca94ee2"
+  },
+  "home.habitLogging": {
+    "v": "O ti kọ nǹkan ní ọjọ́ {logged} nínú {target} ní ọ̀sẹ̀ yìí. Àlàyé kúkúrú lójoojúmọ́ ń jẹ́ kí àwọn nọ́mbà wọ̀nyí péye.",
+    "s": "draft",
+    "src": "36b63531"
+  },
+  "home.habitAhead": {
+    "v": "O ṣáájú díẹ̀ lórí ààlà rẹ. {left} ló kù fún {days, one {ọjọ́ #} other {ọjọ́ #}}.",
+    "s": "draft",
+    "src": "907e7537"
+  },
+  "home.habitsNone": {
+    "v": "Kò sí ohun tó yọ síta báyìí. Máa kọ̀wé, ìmọ̀ràn yóò hàn níbí.",
+    "s": "draft",
+    "src": "e810553e"
+  },
+  "home.budgetAdd": {
+    "v": "Fi ètò ìnáwó kún",
+    "s": "draft",
+    "src": "6bc200a8"
+  },
+  "home.budgetAllSpending": {
+    "v": "Gbogbo ìnáwó",
+    "s": "draft",
+    "src": "238fcfa4"
+  },
+  "home.budgetAppliesTo": {
+    "v": "Fún kí ni?",
+    "s": "draft",
+    "src": "6b328dae"
+  },
+  "home.budgetNoSalary": {
+    "v": "Kò nílò owó oṣù. Yan iye tó bá ọ mu, kí o sì yí i padà nígbàkúgbà.",
+    "s": "draft",
+    "src": "01c1fd96"
+  },
+  "home.budgetIncludesSub": {
+    "v": "Ó ní gbogbo nǹkan tó wà lábẹ́ rẹ̀, bíi bọ́ọ̀sì àti kẹ̀kẹ́ fún owó ọkọ̀.",
+    "s": "draft",
+    "src": "50d3d814"
+  },
+  "home.budgetExists": {
+    "v": "O ti ní ètò ìnáwó fún èyí. Yí iye rẹ̀ padà dípò rẹ̀.",
+    "s": "draft",
+    "src": "31ef6b3b"
+  },
+  "home.budgetEdit": {
+    "v": "Yí ètò ìnáwó {name} padà",
+    "s": "draft",
+    "src": "8982bda3"
+  },
+  "home.budgetFilterAll": {
+    "v": "Gbogbo rẹ̀",
+    "s": "draft",
+    "src": "75afe364"
+  },
+  "home.budgetFilterOnTrack": {
+    "v": "Lójú ọ̀nà",
+    "s": "draft",
+    "src": "6b6f80f7"
+  },
+  "home.budgetFilterLook": {
+    "v": "Nílò àyẹ̀wò",
+    "s": "draft",
+    "src": "1573224c"
+  },
+  "home.budgetUsedPct": {
+    "v": "A ti lo {pct}%",
+    "s": "draft",
+    "src": "89ce0184"
+  },
+  "home.budgetPerDay": {
+    "v": "Nǹkan bí {amount} lójoojúmọ́ fún {days, one {ọjọ́ #} other {ọjọ́ #}}",
+    "s": "draft",
+    "src": "c52d9cdc"
+  },
+  "home.budgetAdjust": {
+    "v": "Ṣàtúnṣe ààlà",
+    "s": "draft",
+    "src": "0b00ac89"
+  },
+  "home.budgetStartsAgain": {
+    "v": "Yóò tún bẹ̀rẹ̀ {when}",
+    "s": "draft",
+    "src": "d1425890"
+  },
+  "home.budgetTipNear": {
+    "v": "A ti lo {pct}% ti {name} pẹ̀lú {days, one {ọjọ́ #} other {ọjọ́ #}} tó kù. Nǹkan bí {perDay} lójoojúmọ́ yóò jẹ́ kí o wà nínú rẹ̀.",
+    "s": "draft",
+    "src": "c9748c67"
+  },
+  "home.budgetTipOver": {
+    "v": "{name} ti kọjá {amount} ní {when} yìí. Ṣé o fẹ́ ṣàtúnṣe ààlà náà?",
+    "s": "draft",
+    "src": "b5a9c7cf"
+  },
+  "home.budgetTipSteady": {
+    "v": "O wà nínú gbogbo ààlà títí di báyìí. Ó dára gan-an.",
+    "s": "draft",
+    "src": "68b5a5d5"
+  },
+  "home.budgetNothingHere": {
+    "v": "Kò sí nǹkan níbí báyìí.",
+    "s": "draft",
+    "src": "f8dcf688"
+  },
+  "home.budgetQuickLabel": {
+    "v": "Yí ààlà padà pẹ̀lú ìfọwọ́kan kan",
+    "s": "draft",
+    "src": "79921105"
+  },
+  "home.budgetRaiseTo": {
+    "v": "Gbé e dé {amount}",
+    "s": "draft",
+    "src": "4386a178"
+  },
+  "home.budgetRaisedTo": {
+    "v": "Ààlà ti di {amount} báyìí",
+    "s": "draft",
+    "src": "11656b8c"
+  },
+  "home.budgetDaysToGo": {
+    "v": "{days, one {ọjọ́ #} other {ọjọ́ #}} ló kù",
+    "s": "draft",
+    "src": "df8d7a24"
+  },
+  "home.budgetPacingLabel": {
+    "v": "Bí ó ṣe ń lọ",
+    "s": "draft",
+    "src": "6f53df94"
+  },
+  "home.budgetPacingWell": {
+    "v": "Ó ń lọ dáradára",
+    "s": "draft",
+    "src": "9194e8df"
+  },
+  "home.budgetLeftShort": {
+    "v": "{amount} ló kù",
+    "s": "draft",
+    "src": "9dac577a"
+  },
+  "home.budgetOnComfortable": {
+    "v": "Lójú ọ̀nà tó dára",
+    "s": "draft",
+    "src": "988fa82b"
+  },
+  "home.budgetRecordedSpent": {
+    "v": "A ti kọ {amount} títí di báyìí",
+    "s": "draft",
+    "src": "3fa28db0"
+  },
+  "home.budgetRemainingOf": {
+    "v": "tó kù nínú",
+    "s": "draft",
+    "src": "ced833ac"
+  },
+  "home.weekdayNames.0": {
+    "v": "Ọjọ́ Ajé",
+    "s": "draft",
+    "src": "3a56e759"
+  },
+  "home.weekdayNames.1": {
+    "v": "Ọjọ́ Ìṣẹ́gun",
+    "s": "draft",
+    "src": "fe18fbb0"
+  },
+  "home.weekdayNames.2": {
+    "v": "Ọjọ́rú",
+    "s": "draft",
+    "src": "e8239b77"
+  },
+  "home.weekdayNames.3": {
+    "v": "Ọjọ́bọ̀",
+    "s": "draft",
+    "src": "99eb4fd7"
+  },
+  "home.weekdayNames.4": {
+    "v": "Ọjọ́ Ẹtì",
+    "s": "draft",
+    "src": "bc09cf52"
+  },
+  "home.weekdayNames.5": {
+    "v": "Ọjọ́ Àbámẹ́ta",
+    "s": "draft",
+    "src": "0e68b936"
+  },
+  "home.weekdayNames.6": {
+    "v": "Ọjọ́ Àìkú",
+    "s": "draft",
+    "src": "d0f065f9"
+  },
+  "home.budgetHistoryTitleWeek": {
+    "v": "Bí àwọn ọ̀sẹ̀ tó kọjá ṣe lọ",
+    "s": "draft",
+    "src": "0b3a8c81"
+  },
+  "home.budgetHistoryTitleMonth": {
+    "v": "Bí àwọn oṣù tó kọjá ṣe lọ",
+    "s": "draft",
+    "src": "fb879d1f"
+  },
+  "home.budgetHistoryLineWeek": {
+    "v": "O wà nínú ààlà rẹ ní ọ̀sẹ̀ {under} nínú {of} tó kọjá.",
+    "s": "draft",
+    "src": "db7c377e"
+  },
+  "home.budgetHistoryLineMonth": {
+    "v": "O wà nínú ààlà rẹ ní oṣù {under} nínú {of} tó kọjá.",
+    "s": "draft",
+    "src": "83ff570a"
+  },
+  "home.budgetHistoryAverage": {
+    "v": "{percent}% ààlà rẹ ni o lò ní àròpín",
+    "s": "draft",
+    "src": "e2138a03"
+  },
+  "home.budgetHistoryUnspentWeek": {
+    "v": "{amount} ló kù lábẹ́ ààlà rẹ láàrin àwọn ọ̀sẹ̀ wọ̀nyí.",
+    "s": "draft",
+    "src": "ca44e9c2"
+  },
+  "home.budgetHistoryUnspentMonth": {
+    "v": "{amount} ló kù lábẹ́ ààlà rẹ láàrin àwọn oṣù wọ̀nyí.",
+    "s": "draft",
+    "src": "82f1c39e"
+  },
+  "home.budgetHistoryNotExact": {
+    "v": "A ṣètò àwọn ààlà àtijọ́ kan kí a tó bẹ̀rẹ̀ sí í tọ́jú àkọsílẹ̀ àwọn àyípadà, nítorí náà àwọn ọ̀pá wọ̀nyí lè má péye.",
+    "s": "draft",
+    "src": "ecff4e0c"
+  },
+  "home.budgetHistoryNoLimit": {
+    "v": "Kò sí ààlà nígbà náà",
+    "s": "draft",
+    "src": "a3d799c4"
+  },
+  "home.budgetHistoryBar": {
+    "v": "{when}: {percent}% ti {limit} ni a lò",
+    "s": "draft",
+    "src": "14edc2b8"
+  },
+  "home.budgetHistoryBarNone": {
+    "v": "{when}: kò sí ààlà nígbà náà",
+    "s": "draft",
+    "src": "422bfb7e"
+  },
+  "home.budgetEntriesCount": {
+    "v": "A ti kọ {n, one {àkọsílẹ̀ #} other {àkọsílẹ̀ #}}",
+    "s": "draft",
+    "src": "bd980175"
+  },
+  "home.incomeTitle": {
+    "v": "Ìgbà tí owó máa ń wọlé",
+    "s": "draft",
+    "src": "4aafcda8"
+  },
+  "home.incomeWeek": {
+    "v": "Nǹkan bí {amount} ní ọ̀sẹ̀ tó wọ́pọ̀",
+    "s": "draft",
+    "src": "02df2ce8"
+  },
+  "home.incomeDay": {
+    "v": "{day} · nǹkan bí {amount} · {times} nínú ọ̀sẹ̀ {weeks}",
+    "s": "draft",
+    "src": "452e3486"
+  },
+  "home.incomeNote": {
+    "v": "Láti ohun tí o kọ ní ọ̀sẹ̀ {weeks} tó kọjá.",
+    "s": "draft",
+    "src": "b5fba352"
+  },
+  "home.budgetTipWeekday": {
+    "v": "O sábà máa ń ná nǹkan bí {amount} ní {day}. O ní {left} tó kù.",
+    "s": "draft",
+    "src": "7209778b"
+  },
+  "home.budgetTipWeekdayOn": {
+    "v": "O sábà máa ń ná nǹkan bí {amount} ní {day} lórí {name}. O ní {left} tó kù.",
+    "s": "draft",
+    "src": "ad43a8d5"
+  },
+  "home.budgetQuickAdd": {
+    "v": "+{amount}",
+    "s": "draft",
+    "src": "5c87204e"
+  },
+  "home.budgetAddQuickLabel": {
+    "v": "Fi kún iye náà",
+    "s": "draft",
+    "src": "f87f94c2"
+  },
+  "home.budgetADay": {
+    "v": "Nǹkan bí {amount} lójoojúmọ́",
+    "s": "draft",
+    "src": "7459f59f"
+  },
+  "home.budgetCountsInTotal": {
+    "v": "Ìnáwó níbí tún ń ka sí ààlà rẹ fún gbogbo ìnáwó.",
+    "s": "draft",
+    "src": "31d79f2f"
+  },
+  "home.budgetPlannedMore": {
+    "v": "Àwọn ààlà ẹ̀ka rẹ pọ̀ dé {planned}, ó ju {limit} rẹ fún gbogbo ìnáwó lọ. Kò burú, ó dára kí o mọ̀.",
+    "s": "draft",
+    "src": "f0415ae5"
+  },
+  "home.budgetPlannedLine": {
+    "v": "Àwọn ààlà ẹ̀ka pọ̀ dé {amount}",
+    "s": "draft",
+    "src": "95eadfce"
+  },
+  "home.budgetAlreadySet": {
+    "v": "A ti ṣètò rẹ̀ · tẹ láti yí i padà",
+    "s": "draft",
+    "src": "78790c8c"
+  },
+  "home.budgetChooseFirst": {
+    "v": "Yan ohun tó wà fún. Tẹ èyí tí a ti ṣètò láti yí i padà.",
+    "s": "draft",
+    "src": "bf807650"
+  },
+  "home.receiptHint": {
+    "v": "Tẹ́ ẹ pẹrẹsẹ, ní ìmọ́lẹ̀ tó dára, kí àpapọ̀ hàn.",
+    "s": "draft",
+    "src": "4c850e5c"
+  },
+  "home.receiptAlt": {
+    "v": "Rìsíìtì rẹ",
+    "s": "draft",
+    "src": "3c225d76"
+  },
+  "home.moreCategories": {
+    "v": "Àwọn míì",
+    "s": "draft",
+    "src": "4f34d900"
+  },
+  "home.pastePlaceholder": {
+    "v": "Lẹ ìránṣẹ́ tàbí alert báńkì mọ́ ibí",
+    "s": "draft",
+    "src": "e787a0d7"
+  },
+  "home.budgetBadge": {
+    "v": "{today} · {days, one {ọjọ́ #} other {ọjọ́ #}} ló kù",
+    "s": "draft",
+    "src": "93fdfec0"
+  },
+  "home.budgetNoneThisPeriodWeek": {
+    "v": "Kò sí ètò ìnáwó ọ̀sẹ̀ síbẹ̀.",
+    "s": "draft",
+    "src": "34673539"
+  },
+  "home.budgetNoneThisPeriodMonth": {
+    "v": "Kò sí ètò ìnáwó oṣù síbẹ̀.",
+    "s": "draft",
+    "src": "f308c22b"
+  },
+  "home.heardNoAmount": {
+    "v": "A gbọ́ “{text}”, ṣùgbọ́n a kò rí iye kankan. Fi ọ̀kan kún, bíi \"bus 300\".",
+    "s": "draft",
+    "src": "99748d11"
+  },
+  "home.consentTitle": {
+    "v": "Jẹ́ kí Penny lo AI?",
+    "s": "draft",
+    "src": "4db58d20"
+  },
+  "home.consentBody": {
+    "v": "Fún ohùn àti rìsíìtì, a ń fi ìgbàsílẹ̀ tàbí fọ́tò rẹ ránṣẹ́ sí iṣẹ́ kan tó ń kà á, a kì í sì í pa á mọ́. Fún àwọn ìbéèrè, a ń fi ìbéèrè rẹ ránṣẹ́ lẹ́yìn tí a ti yọ àwọn orúkọ àti nọ́mbà kúrò. A kì í fi àwọn àkọsílẹ̀ rẹ ránṣẹ́ rí. O lè yí èyí padà nínú Ètò.",
+    "s": "draft",
+    "src": "291757d6"
+  },
+  "home.consentAllow": {
+    "v": "Gbà láàyè",
+    "s": "draft",
+    "src": "546d19d2"
+  },
+  "home.consentNotNow": {
+    "v": "Ní báyìí kọ́",
+    "s": "draft",
+    "src": "2c3d6fce"
+  },
+  "home.askThinking": {
+    "v": "Ń ronú…",
+    "s": "draft",
+    "src": "fa41d121"
+  },
+  "home.askAiFrom": {
+    "v": "A ṣírò rẹ̀ láti inú àwọn nọ́mbà rẹ",
+    "s": "draft",
+    "src": "2802e060"
+  },
+  "home.andJoin": {
+    "v": "{head} àti {last}",
+    "s": "draft",
+    "src": "5ae73676"
   }
 }

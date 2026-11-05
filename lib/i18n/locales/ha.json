@@ -1508,5 +1508,1130 @@
     "v": "Sake kallo",
     "s": "reviewed",
     "src": "65173c74"
+  },
+  "home.checkTitle": {
+    "v": "Daidai ne?",
+    "s": "draft",
+    "src": "87187336"
+  },
+  "home.spent": {
+    "v": "Abin da ka kashe",
+    "s": "draft",
+    "src": "1c5ed083"
+  },
+  "home.received": {
+    "v": "Abin da ka karɓa",
+    "s": "draft",
+    "src": "5cf817d2"
+  },
+  "home.noAmount": {
+    "v": "Ba mu sami adadi ba. Gwada wani abu kamar \"bus 300\".",
+    "s": "draft",
+    "src": "bbceb5e0"
+  },
+  "home.needLook": {
+    "v": "{n, one {Rubutu #} other {Rubuce-rubuce #}} na buƙatar dubawa",
+    "s": "draft",
+    "src": "be771862"
+  },
+  "home.otherPersonTitle": {
+    "v": "Wani ya yi amfani da wannan wayar",
+    "s": "draft",
+    "src": "365758c3"
+  },
+  "home.otherPersonBody": {
+    "v": "Wannan wayar har yanzu tana da {n, one {rubutu #} other {rubuce-rubuce #}} daga wani asusu da ba a aika ba. Fita don su kasance lafiya, ko ka share su ka fara sabo.",
+    "s": "draft",
+    "src": "23d106ca"
+  },
+  "home.otherPersonBodyNone": {
+    "v": "Wannan wayar tana da rubuce-rubuce daga wani asusu. Fita, ko ka share su ka fara sabo.",
+    "s": "draft",
+    "src": "df42ec39"
+  },
+  "home.otherPersonSignOut": {
+    "v": "Fita",
+    "s": "draft",
+    "src": "8b4f3c70"
+  },
+  "home.otherPersonHelp": {
+    "v": "Fita zai bar waɗannan rubuce-rubuce a wannan wayar, lafiya ga mai su. Share su yana cire su gaba ɗaya.",
+    "s": "draft",
+    "src": "28be6c49"
+  },
+  "home.otherPersonClear": {
+    "v": "Share ka fara sabo",
+    "s": "draft",
+    "src": "010269cf"
+  },
+  "home.setLimit": {
+    "v": "Saita iyakar mako",
+    "s": "draft",
+    "src": "378bfa08"
+  },
+  "home.tipTitle": {
+    "v": "Shawarar Penny",
+    "s": "draft",
+    "src": "dd6fccf6"
+  },
+  "home.pennyLabel": {
+    "v": "Me ka kashe kuɗi a kai?",
+    "s": "draft",
+    "src": "0cc0e0db"
+  },
+  "home.logIt": {
+    "v": "Rubuta shi",
+    "s": "draft",
+    "src": "3c3b579e"
+  },
+  "home.checkThis": {
+    "v": "Duba wannan",
+    "s": "draft",
+    "src": "bda90d01"
+  },
+  "home.changeCategory": {
+    "v": "Canja rukuni",
+    "s": "draft",
+    "src": "f1fd051b"
+  },
+  "home.dayTotal": {
+    "v": "{label} · {amount}",
+    "s": "draft",
+    "src": "853e09b6"
+  },
+  "home.moreOlder": {
+    "v": "Nuna tsofaffin rubuce-rubuce",
+    "s": "draft",
+    "src": "0c0678e6"
+  },
+  "home.nothingOlder": {
+    "v": "Wannan shi ne duka zuwa yanzu",
+    "s": "draft",
+    "src": "6113930a"
+  },
+  "home.back": {
+    "v": "Koma",
+    "s": "draft",
+    "src": "c2954bc2"
+  },
+  "home.dailyLimit": {
+    "v": "Iyaka ta yau da kullum",
+    "s": "draft",
+    "src": "6cb9ada9"
+  },
+  "home.leftThisPeriodWeek": {
+    "v": "Saura a wannan makon",
+    "s": "draft",
+    "src": "375e8ca0"
+  },
+  "home.leftThisPeriodMonth": {
+    "v": "Saura a wannan watan",
+    "s": "draft",
+    "src": "e9930d92"
+  },
+  "home.paceOnTrack": {
+    "v": "Kana kan hanya",
+    "s": "draft",
+    "src": "6b6f80f7"
+  },
+  "home.paceAhead": {
+    "v": "Ka ɗan fi gaba a sauri",
+    "s": "draft",
+    "src": "ccd2def6"
+  },
+  "home.percentLeft": {
+    "v": "{pct}% ya rage",
+    "s": "draft",
+    "src": "d88db58c"
+  },
+  "home.viewBreakdown": {
+    "v": "Duba bayanin kasafin kuɗi",
+    "s": "draft",
+    "src": "6cdd4146"
+  },
+  "home.paceTitle": {
+    "v": "Saurin kashewa",
+    "s": "draft",
+    "src": "23fdb8f0"
+  },
+  "home.paceSoFar": {
+    "v": "Ka kashe {spent} zuwa yanzu a wannan {period}.",
+    "s": "draft",
+    "src": "eb07f350"
+  },
+  "home.paceBefore": {
+    "v": "{label}: {amount}.",
+    "s": "draft",
+    "src": "c93bd48d"
+  },
+  "home.quickLogsTitle": {
+    "v": "Rubutu cikin sauri",
+    "s": "draft",
+    "src": "f79de70f"
+  },
+  "home.weekMore": {
+    "v": "Saura {n, one {rana #} other {kwanaki #}} don kai ga burin wannan makon",
+    "s": "draft",
+    "src": "ec3d5259"
+  },
+  "home.noSpendToday": {
+    "v": "Ba ka kashe komai ba yau",
+    "s": "draft",
+    "src": "a54203df"
+  },
+  "home.noSpendDone": {
+    "v": "To. Wannan yana ƙirgawa a matsayin ranar da ka rubuta.",
+    "s": "draft",
+    "src": "672be149"
+  },
+  "home.steadyWeek": {
+    "v": "Mako mai ƙarfi: ka rubuta a kwanaki 5 ko fiye.",
+    "s": "draft",
+    "src": "887cf3a2"
+  },
+  "home.restDayNote": {
+    "v": "Ranar hutu ta ci gaba da jerin kwanakinka.",
+    "s": "draft",
+    "src": "8984b68d"
+  },
+  "home.milestoneNew": {
+    "v": "Sabuwar nasara",
+    "s": "draft",
+    "src": "3ea7d7b3"
+  },
+  "home.milestoneDismiss": {
+    "v": "Na gode",
+    "s": "draft",
+    "src": "05024ed0"
+  },
+  "home.milestonesTitle": {
+    "v": "Nasarori",
+    "s": "draft",
+    "src": "836aa82a"
+  },
+  "home.milestonesIntro": {
+    "v": "Ƙananan nasarori don kula da littafinka. Suna game da ci gaba da bayyana, ba game da yawan abin da ka kashe ba.",
+    "s": "draft",
+    "src": "46594a67"
+  },
+  "home.milestonesSee": {
+    "v": "Duba nasarori",
+    "s": "draft",
+    "src": "012f0ccb"
+  },
+  "home.milestonesEarned": {
+    "v": "Waɗanda ka samu",
+    "s": "draft",
+    "src": "9b273786"
+  },
+  "home.milestonesNext": {
+    "v": "Masu zuwa",
+    "s": "draft",
+    "src": "4ef41b22"
+  },
+  "home.milestonesNone": {
+    "v": "Na farko naka yana jira. Rubuta duk abin da ka kashe.",
+    "s": "draft",
+    "src": "a779a0fd"
+  },
+  "home.badgeInfo.FIRST_NOTE.name": {
+    "v": "Bayani na farko",
+    "s": "draft",
+    "src": "61d8f6d3"
+  },
+  "home.badgeInfo.FIRST_NOTE.how": {
+    "v": "Ka rubuta rubutunka na farko.",
+    "s": "draft",
+    "src": "6c900e5e"
+  },
+  "home.badgeInfo.FIRST_RECEIPT.name": {
+    "v": "Rasit na farko",
+    "s": "draft",
+    "src": "9847ee25"
+  },
+  "home.badgeInfo.FIRST_RECEIPT.how": {
+    "v": "Ka ƙara rasit ɗinka na farko.",
+    "s": "draft",
+    "src": "6ad924a3"
+  },
+  "home.badgeInfo.STEADY_WEEK.name": {
+    "v": "Mako mai ƙarfi",
+    "s": "draft",
+    "src": "fdf56d29"
+  },
+  "home.badgeInfo.STEADY_WEEK.how": {
+    "v": "Ka rubuta a kwanaki 5 a mako ɗaya.",
+    "s": "draft",
+    "src": "e8553030"
+  },
+  "home.badgeInfo.STREAK_3.name": {
+    "v": "Kwanaki 3 a jere",
+    "s": "draft",
+    "src": "b4f0188b"
+  },
+  "home.badgeInfo.STREAK_3.how": {
+    "v": "Ka rubuta kwanaki uku a jere.",
+    "s": "draft",
+    "src": "65540de3"
+  },
+  "home.badgeInfo.STREAK_7.name": {
+    "v": "Kwanaki 7 a jere",
+    "s": "draft",
+    "src": "7fcd28df"
+  },
+  "home.badgeInfo.STREAK_7.how": {
+    "v": "Ka rubuta kwanaki bakwai a jere.",
+    "s": "draft",
+    "src": "a706a964"
+  },
+  "home.badgeInfo.STREAK_14.name": {
+    "v": "Kwanaki 14 a jere",
+    "s": "draft",
+    "src": "a0061065"
+  },
+  "home.badgeInfo.STREAK_14.how": {
+    "v": "Ka rubuta kwanaki goma sha huɗu a jere.",
+    "s": "draft",
+    "src": "c13d7783"
+  },
+  "home.badgeInfo.STREAK_30.name": {
+    "v": "Kwanaki 30 a jere",
+    "s": "draft",
+    "src": "6d3e1a5f"
+  },
+  "home.badgeInfo.STREAK_30.how": {
+    "v": "Ka rubuta kwanaki talatin a jere.",
+    "s": "draft",
+    "src": "ca53ff0f"
+  },
+  "home.badgeInfo.STREAK_60.name": {
+    "v": "Kwanaki 60 a jere",
+    "s": "draft",
+    "src": "4772e262"
+  },
+  "home.badgeInfo.STREAK_60.how": {
+    "v": "Ka rubuta kwanaki sittin a jere.",
+    "s": "draft",
+    "src": "38799afa"
+  },
+  "home.badgeInfo.STREAK_100.name": {
+    "v": "Kwanaki 100 a jere",
+    "s": "draft",
+    "src": "ba60f779"
+  },
+  "home.badgeInfo.STREAK_100.how": {
+    "v": "Ka rubuta kwanaki ɗari a jere.",
+    "s": "draft",
+    "src": "fb6211df"
+  },
+  "home.badgeInfo.STREAK_365.name": {
+    "v": "Shekara gabaɗaya",
+    "s": "draft",
+    "src": "3020448c"
+  },
+  "home.badgeInfo.STREAK_365.how": {
+    "v": "Ka rubuta kwanaki 365 a jere.",
+    "s": "draft",
+    "src": "2d0148f7"
+  },
+  "home.badgeInfo.FULL_MONTH.name": {
+    "v": "Cikakken wata",
+    "s": "draft",
+    "src": "5c12724a"
+  },
+  "home.badgeInfo.FULL_MONTH.how": {
+    "v": "Ka rubuta a kwanaki 25 a wata ɗaya.",
+    "s": "draft",
+    "src": "84d7e82e"
+  },
+  "home.badgeInfo.BUDGET_SET.name": {
+    "v": "An saita kasafin kuɗi",
+    "s": "draft",
+    "src": "af3d2098"
+  },
+  "home.badgeInfo.BUDGET_SET.how": {
+    "v": "Ka saita kasafin kuɗinka na farko.",
+    "s": "draft",
+    "src": "22f96dd8"
+  },
+  "home.badgeInfo.BACK_AGAIN.name": {
+    "v": "Ka dawo",
+    "s": "draft",
+    "src": "b598c81e"
+  },
+  "home.badgeInfo.BACK_AGAIN.how": {
+    "v": "Ka dawo bayan mako ɗaya. Barka da dawowa.",
+    "s": "draft",
+    "src": "e3d43437"
+  },
+  "home.whatsappPromptTitle": {
+    "v": "Rubuta shi a WhatsApp",
+    "s": "draft",
+    "src": "e956778b"
+  },
+  "home.whatsappPromptBody": {
+    "v": "Aika “bus 300”, hoton rasit ko saƙon murya zuwa PennyPlan a WhatsApp, zai shiga littafinka.",
+    "s": "draft",
+    "src": "7a39deb6"
+  },
+  "home.whatsappPromptSetUp": {
+    "v": "Saita shi",
+    "s": "draft",
+    "src": "cc7373e9"
+  },
+  "home.whatsappPromptNotNow": {
+    "v": "Ba yanzu ba",
+    "s": "draft",
+    "src": "2c3d6fce"
+  },
+  "home.whatsappHint": {
+    "v": "Za ka iya rubuta shi ta aika saƙo a WhatsApp.",
+    "s": "draft",
+    "src": "ff816b58"
+  },
+  "home.whatsappHintLink": {
+    "v": "Saita WhatsApp",
+    "s": "draft",
+    "src": "7535cc0a"
+  },
+  "home.pasteLabel": {
+    "v": "Manna",
+    "s": "draft",
+    "src": "b34a0288"
+  },
+  "home.pasteBlocked": {
+    "v": "Ba mu iya isa clipboard ɗinka ba. Danna ka riƙe a cikin akwatin, sannan ka zaɓi Manna.",
+    "s": "draft",
+    "src": "c9141ce4"
+  },
+  "home.chipsLabel": {
+    "v": "Ƙara da sauri",
+    "s": "draft",
+    "src": "9d262fcf"
+  },
+  "home.clearSearch": {
+    "v": "Share bincike",
+    "s": "draft",
+    "src": "5a13e946"
+  },
+  "home.categoryAll": {
+    "v": "Duk rukunai",
+    "s": "draft",
+    "src": "ff36a250"
+  },
+  "home.showingAll": {
+    "v": "{shown, one {rubutu #} other {rubuce-rubuce #}}",
+    "s": "draft",
+    "src": "6bafeb7e"
+  },
+  "home.showingSome": {
+    "v": "Ana nuna {shown} cikin {total}",
+    "s": "draft",
+    "src": "e8675f4a"
+  },
+  "home.exportLabel": {
+    "v": "Fitarwa",
+    "s": "draft",
+    "src": "e86349d3"
+  },
+  "home.exportReady": {
+    "v": "Fayil ɗin Excel ɗinka ya shirya",
+    "s": "draft",
+    "src": "0788c4e7"
+  },
+  "home.searchingOlder": {
+    "v": "Ana duba tsofaffin rubuce-rubuce…",
+    "s": "draft",
+    "src": "4b53d7cd"
+  },
+  "home.moreActions": {
+    "v": "Ƙarin ayyuka",
+    "s": "draft",
+    "src": "3074e04b"
+  },
+  "home.daySpent": {
+    "v": "An kashe {amount}",
+    "s": "draft",
+    "src": "b51eccf5"
+  },
+  "home.dayIn": {
+    "v": "+{amount} ya shigo",
+    "s": "draft",
+    "src": "b254c435"
+  },
+  "home.insightsSpentTitle.week": {
+    "v": "An kashe a wannan makon",
+    "s": "draft",
+    "src": "7f285e5f"
+  },
+  "home.insightsSpentTitle.last_week": {
+    "v": "An kashe a makon da ya wuce",
+    "s": "draft",
+    "src": "28bdfe8f"
+  },
+  "home.insightsSpentTitle.month": {
+    "v": "An kashe a wannan watan",
+    "s": "draft",
+    "src": "479b7cf3"
+  },
+  "home.insightsSpentTitle.last_month": {
+    "v": "An kashe a watan da ya wuce",
+    "s": "draft",
+    "src": "191f5c83"
+  },
+  "home.insightsTop": {
+    "v": "Mafi yawansa ya tafi kan {name} ({percent}%).",
+    "s": "draft",
+    "src": "13ec559f"
+  },
+  "home.insightsBeforeWas": {
+    "v": "{label}: {amount} gaba ɗaya.",
+    "s": "draft",
+    "src": "7c0fd02c"
+  },
+  "home.insightsNoneTitle": {
+    "v": "Ba ka kashe komai ba a wannan lokacin tukuna",
+    "s": "draft",
+    "src": "66847bd2"
+  },
+  "home.insightsNoneBody": {
+    "v": "Rubuta wani kashewa, zai bayyana a nan.",
+    "s": "draft",
+    "src": "b93fcb06"
+  },
+  "home.insightsOfflineTitle": {
+    "v": "Waɗannan lambobi suna buƙatar network",
+    "s": "draft",
+    "src": "576177cf"
+  },
+  "home.insightsOfflineBody": {
+    "v": "Rubuce-rubucenka suna lafiya a wannan wayar. Sake haɗa network don ganin wannan shafi.",
+    "s": "draft",
+    "src": "dd2aa2bc"
+  },
+  "home.daysLoggedLine": {
+    "v": "Ka rubuta a kwanaki {logged} cikin {total}.",
+    "s": "draft",
+    "src": "0dc8174f"
+  },
+  "home.everythingElse": {
+    "v": "Sauran duka",
+    "s": "draft",
+    "src": "37643ef1"
+  },
+  "home.receivedLine": {
+    "v": "Ka karɓi {amount}.",
+    "s": "draft",
+    "src": "07ab8afd"
+  },
+  "home.entriesLabel": {
+    "v": "Rubuce-rubuce",
+    "s": "draft",
+    "src": "dcaca293"
+  },
+  "home.daysLoggedLabel": {
+    "v": "Kwanakin da ka rubuta",
+    "s": "draft",
+    "src": "83e05c20"
+  },
+  "home.kpiLeftOver": {
+    "v": "Abin da ya fita ya fi wanda ya shigo",
+    "s": "draft",
+    "src": "237c7170"
+  },
+  "home.pacingTitle": {
+    "v": "A gajeriyar magana",
+    "s": "draft",
+    "src": "9bc5c3fa"
+  },
+  "home.pacingLine": {
+    "v": "Ka kashe {spent} a cikin {entries, one {rubutu #} other {rubuce-rubuce #}}. {names} ya kai {percent}% na shi.",
+    "s": "draft",
+    "src": "73297cc3"
+  },
+  "home.spentOnlyLine": {
+    "v": "Ka kashe {spent} a cikin {entries, one {rubutu #} other {rubuce-rubuce #}}.",
+    "s": "draft",
+    "src": "b34786fb"
+  },
+  "home.sameDayLine": {
+    "v": "Yau ka kashe {thisAmount}. A {day} da ya wuce ya kasance {lastAmount}.",
+    "s": "draft",
+    "src": "23920257"
+  },
+  "home.whenWords.today": {
+    "v": "yau",
+    "s": "draft",
+    "src": "420372be"
+  },
+  "home.whenWords.week": {
+    "v": "a wannan makon",
+    "s": "draft",
+    "src": "310eb6d3"
+  },
+  "home.whenWords.last_week": {
+    "v": "a makon da ya wuce",
+    "s": "draft",
+    "src": "e6f9c64b"
+  },
+  "home.whenWords.month": {
+    "v": "a wannan watan",
+    "s": "draft",
+    "src": "f8eed097"
+  },
+  "home.whenWords.last_month": {
+    "v": "a watan da ya wuce",
+    "s": "draft",
+    "src": "c1076c0f"
+  },
+  "home.chargesTitle": {
+    "v": "Ƙananan kuɗaɗe suna taruwa",
+    "s": "draft",
+    "src": "cc900c86"
+  },
+  "home.chargesLine": {
+    "v": "Ka biya {amount} na kuɗin POS da na banki a cikin {count, one {rubutu #} other {rubuce-rubuce #}} {when}.",
+    "s": "draft",
+    "src": "e2576681"
+  },
+  "home.shareLabel": {
+    "v": "Raba makona",
+    "s": "draft",
+    "src": "4577130a"
+  },
+  "home.shareTitle": {
+    "v": "Makona a PennyPlan",
+    "s": "draft",
+    "src": "369bb67b"
+  },
+  "home.shareTextTop": {
+    "v": "{headline}. Mafi yawan kashe kuɗina ya tafi kan {topCategory}.",
+    "s": "draft",
+    "src": "228e33ff"
+  },
+  "home.shareText": {
+    "v": "{headline}.",
+    "s": "draft",
+    "src": "633771bd"
+  },
+  "home.shareCopied": {
+    "v": "An kwafe. Manna shi duk inda kake so.",
+    "s": "draft",
+    "src": "ce07fd0d"
+  },
+  "home.askTitle": {
+    "v": "Ask Penny",
+    "s": "draft",
+    "src": "c622304c"
+  },
+  "home.askSubtitle": {
+    "v": "Amsoshi suna fitowa daga rubuce-rubucenka.",
+    "s": "draft",
+    "src": "b53e3937"
+  },
+  "home.askPlaceholder": {
+    "v": "Gwada \"nawa na kashe kan abinci a wannan watan?\"",
+    "s": "draft",
+    "src": "53b21baf"
+  },
+  "home.askButton": {
+    "v": "Tambaya",
+    "s": "draft",
+    "src": "7cfd61b2"
+  },
+  "home.askQuick.0": {
+    "v": "Nawa na kashe a wannan makon?",
+    "s": "draft",
+    "src": "dc2cf855"
+  },
+  "home.askQuick.1": {
+    "v": "Me na fi kashewa a wannan watan?",
+    "s": "draft",
+    "src": "19e8ee41"
+  },
+  "home.askQuick.2": {
+    "v": "Ina kan hanya yau?",
+    "s": "draft",
+    "src": "5d82b4f0"
+  },
+  "home.askQuickLabel": {
+    "v": "Tambayoyi masu sauri",
+    "s": "draft",
+    "src": "4d827c81"
+  },
+  "home.askFrom": {
+    "v": "Daga rubuce-rubucenka",
+    "s": "draft",
+    "src": "e04fed0c"
+  },
+  "home.askUnknown": {
+    "v": "Zan iya gaya maka abin da ka kashe ko ka karɓa, a kan me, da yaushe. Gwada ɗaya daga cikin tambayoyin da ke ƙasa.",
+    "s": "draft",
+    "src": "e22b422a"
+  },
+  "home.askCategoryTotal": {
+    "v": "Ka kashe {amount} kan {category} {when}, a cikin {count, one {rubutu #} other {rubuce-rubuce #}}.",
+    "s": "draft",
+    "src": "eee96f65"
+  },
+  "home.askCategoryNone": {
+    "v": "Ba ka rubuta komai kan {category} {when} ba.",
+    "s": "draft",
+    "src": "327ce3b6"
+  },
+  "home.askSpent": {
+    "v": "Ka kashe {amount} {when}, a cikin {count, one {rubutu #} other {rubuce-rubuce #}}.",
+    "s": "draft",
+    "src": "aa69f99c"
+  },
+  "home.askReceived": {
+    "v": "Ka karɓi {amount} {when}.",
+    "s": "draft",
+    "src": "9a33eafb"
+  },
+  "home.askNothing": {
+    "v": "Ba ka rubuta wani kashewa {when} ba.",
+    "s": "draft",
+    "src": "f1e2034d"
+  },
+  "home.askNoneReceived": {
+    "v": "Ba ka rubuta wani kuɗi da ya shigo {when} ba.",
+    "s": "draft",
+    "src": "92f08fe2"
+  },
+  "home.askTop": {
+    "v": "Mafi yawan kashe kuɗinka {when} ya tafi kan {category}: {amount} ({percent}%).",
+    "s": "draft",
+    "src": "aab9ed2e"
+  },
+  "home.askSafeFallback": {
+    "v": "Buɗe Gida don ganin abin da za ka iya kashewa yau.",
+    "s": "draft",
+    "src": "456525b8"
+  },
+  "home.askStreakFallback": {
+    "v": "Ba zan iya isa jerin kwanakinka yanzu ba. Sake gwadawa idan network ya dawo.",
+    "s": "draft",
+    "src": "cbac0569"
+  },
+  "home.habitsTitle": {
+    "v": "Halaye masu kyau a duba",
+    "s": "draft",
+    "src": "5e260ca8"
+  },
+  "home.habitsCount": {
+    "v": "{n, one {Abu #} other {Abubuwa #}} da za a duba",
+    "s": "draft",
+    "src": "44366c6f"
+  },
+  "home.habitsLook": {
+    "v": "Duba waɗannan rubuce-rubuce",
+    "s": "draft",
+    "src": "35172c93"
+  },
+  "home.chargesAdvice": {
+    "v": "Cire kuɗi sau kaɗan, mai yawa, yawanci yana rage kuɗin cire.",
+    "s": "draft",
+    "src": "7c8d8fbd"
+  },
+  "home.habitRepeated": {
+    "v": "Ka rubuta {label} {amount} sau {count} {when}: {total} gaba ɗaya. Ƙananan kashe kuɗi suna taruwa.",
+    "s": "draft",
+    "src": "2ca94ee2"
+  },
+  "home.habitLogging": {
+    "v": "Ka rubuta a kwanaki {logged} cikin {target} a wannan makon. Ɗan bayani kowace rana yana sa waɗannan lambobi su zama daidai.",
+    "s": "draft",
+    "src": "36b63531"
+  },
+  "home.habitAhead": {
+    "v": "Ka ɗan fi gaba a iyakarka. Saura {left} na {days, one {rana #} other {kwanaki #}}.",
+    "s": "draft",
+    "src": "907e7537"
+  },
+  "home.habitsNone": {
+    "v": "Babu abin da ya fito fili tukuna. Ci gaba da rubutawa, shawarwari za su bayyana a nan.",
+    "s": "draft",
+    "src": "e810553e"
+  },
+  "home.budgetAdd": {
+    "v": "Ƙara kasafin kuɗi",
+    "s": "draft",
+    "src": "6bc200a8"
+  },
+  "home.budgetAllSpending": {
+    "v": "Duk kashe kuɗi",
+    "s": "draft",
+    "src": "238fcfa4"
+  },
+  "home.budgetAppliesTo": {
+    "v": "Don me ne?",
+    "s": "draft",
+    "src": "6b328dae"
+  },
+  "home.budgetNoSalary": {
+    "v": "Ba a buƙatar albashi. Zaɓi adadin da ya dace da kai, ka canja shi a kowane lokaci.",
+    "s": "draft",
+    "src": "01c1fd96"
+  },
+  "home.budgetIncludesSub": {
+    "v": "Ya haɗa da duk abin da ke ƙarƙashinsa, kamar bas da keke don sufuri.",
+    "s": "draft",
+    "src": "50d3d814"
+  },
+  "home.budgetExists": {
+    "v": "Kana da kasafin kuɗi na wannan. Canja adadinsa maimakon haka.",
+    "s": "draft",
+    "src": "31ef6b3b"
+  },
+  "home.budgetEdit": {
+    "v": "Canja kasafin kuɗin {name}",
+    "s": "draft",
+    "src": "8982bda3"
+  },
+  "home.budgetFilterAll": {
+    "v": "Duka",
+    "s": "draft",
+    "src": "75afe364"
+  },
+  "home.budgetFilterOnTrack": {
+    "v": "Kan hanya",
+    "s": "draft",
+    "src": "6b6f80f7"
+  },
+  "home.budgetFilterLook": {
+    "v": "Yana buƙatar dubawa",
+    "s": "draft",
+    "src": "1573224c"
+  },
+  "home.budgetUsedPct": {
+    "v": "An yi amfani da {pct}%",
+    "s": "draft",
+    "src": "89ce0184"
+  },
+  "home.budgetPerDay": {
+    "v": "Kusan {amount} a rana na {days, one {rana #} other {kwanaki #}}",
+    "s": "draft",
+    "src": "c52d9cdc"
+  },
+  "home.budgetAdjust": {
+    "v": "Gyara iyaka",
+    "s": "draft",
+    "src": "0b00ac89"
+  },
+  "home.budgetStartsAgain": {
+    "v": "Zai sake farawa {when}",
+    "s": "draft",
+    "src": "d1425890"
+  },
+  "home.budgetTipNear": {
+    "v": "An yi amfani da {pct}% na {name} saura {days, one {rana #} other {kwanaki #}}. Kusan {perDay} a rana zai sa ka kasance a cikinsa.",
+    "s": "draft",
+    "src": "c9748c67"
+  },
+  "home.budgetTipOver": {
+    "v": "{name} ya wuce da {amount} a wannan {when}. Kana son gyara iyakar?",
+    "s": "draft",
+    "src": "b5a9c7cf"
+  },
+  "home.budgetTipSteady": {
+    "v": "Kana cikin kowace iyaka zuwa yanzu. Madalla.",
+    "s": "draft",
+    "src": "68b5a5d5"
+  },
+  "home.budgetNothingHere": {
+    "v": "Babu komai a nan yanzu.",
+    "s": "draft",
+    "src": "f8dcf688"
+  },
+  "home.budgetQuickLabel": {
+    "v": "Canja iyaka da taɓawa ɗaya",
+    "s": "draft",
+    "src": "79921105"
+  },
+  "home.budgetRaiseTo": {
+    "v": "Ɗaga zuwa {amount}",
+    "s": "draft",
+    "src": "4386a178"
+  },
+  "home.budgetRaisedTo": {
+    "v": "Iyaka yanzu {amount}",
+    "s": "draft",
+    "src": "11656b8c"
+  },
+  "home.budgetDaysToGo": {
+    "v": "Saura {days, one {rana #} other {kwanaki #}}",
+    "s": "draft",
+    "src": "df8d7a24"
+  },
+  "home.budgetPacingLabel": {
+    "v": "Yadda yake tafiya",
+    "s": "draft",
+    "src": "6f53df94"
+  },
+  "home.budgetPacingWell": {
+    "v": "Yana tafiya da kyau",
+    "s": "draft",
+    "src": "9194e8df"
+  },
+  "home.budgetLeftShort": {
+    "v": "{amount} ya rage",
+    "s": "draft",
+    "src": "9dac577a"
+  },
+  "home.budgetOnComfortable": {
+    "v": "Kan hanya mai kyau",
+    "s": "draft",
+    "src": "988fa82b"
+  },
+  "home.budgetRecordedSpent": {
+    "v": "An rubuta {amount} zuwa yanzu",
+    "s": "draft",
+    "src": "3fa28db0"
+  },
+  "home.budgetRemainingOf": {
+    "v": "saura daga",
+    "s": "draft",
+    "src": "ced833ac"
+  },
+  "home.weekdayNames.0": {
+    "v": "Litinin",
+    "s": "draft",
+    "src": "3a56e759"
+  },
+  "home.weekdayNames.1": {
+    "v": "Talata",
+    "s": "draft",
+    "src": "fe18fbb0"
+  },
+  "home.weekdayNames.2": {
+    "v": "Laraba",
+    "s": "draft",
+    "src": "e8239b77"
+  },
+  "home.weekdayNames.3": {
+    "v": "Alhamis",
+    "s": "draft",
+    "src": "99eb4fd7"
+  },
+  "home.weekdayNames.4": {
+    "v": "Jumma'a",
+    "s": "draft",
+    "src": "bc09cf52"
+  },
+  "home.weekdayNames.5": {
+    "v": "Asabar",
+    "s": "draft",
+    "src": "0e68b936"
+  },
+  "home.weekdayNames.6": {
+    "v": "Lahadi",
+    "s": "draft",
+    "src": "d0f065f9"
+  },
+  "home.budgetHistoryTitleWeek": {
+    "v": "Yadda makonnin da suka wuce suka kasance",
+    "s": "draft",
+    "src": "0b3a8c81"
+  },
+  "home.budgetHistoryTitleMonth": {
+    "v": "Yadda watannin da suka wuce suka kasance",
+    "s": "draft",
+    "src": "fb879d1f"
+  },
+  "home.budgetHistoryLineWeek": {
+    "v": "Ka kasance cikin iyakarka a makonni {under} cikin {of} da suka wuce.",
+    "s": "draft",
+    "src": "db7c377e"
+  },
+  "home.budgetHistoryLineMonth": {
+    "v": "Ka kasance cikin iyakarka a watanni {under} cikin {of} da suka wuce.",
+    "s": "draft",
+    "src": "83ff570a"
+  },
+  "home.budgetHistoryAverage": {
+    "v": "Matsakaicin {percent}% na iyakarka aka yi amfani da shi",
+    "s": "draft",
+    "src": "e2138a03"
+  },
+  "home.budgetHistoryUnspentWeek": {
+    "v": "{amount} ya rage ƙarƙashin iyakarka a cikin waɗannan makonni.",
+    "s": "draft",
+    "src": "ca44e9c2"
+  },
+  "home.budgetHistoryUnspentMonth": {
+    "v": "{amount} ya rage ƙarƙashin iyakarka a cikin waɗannan watanni.",
+    "s": "draft",
+    "src": "82f1c39e"
+  },
+  "home.budgetHistoryNotExact": {
+    "v": "An saita wasu tsofaffin iyaka kafin mu fara adana canje-canje, don haka waɗannan sanduna na iya ɗan kuskure.",
+    "s": "draft",
+    "src": "ecff4e0c"
+  },
+  "home.budgetHistoryNoLimit": {
+    "v": "Babu iyaka a lokacin",
+    "s": "draft",
+    "src": "a3d799c4"
+  },
+  "home.budgetHistoryBar": {
+    "v": "{when}: an yi amfani da {percent}% na {limit}",
+    "s": "draft",
+    "src": "14edc2b8"
+  },
+  "home.budgetHistoryBarNone": {
+    "v": "{when}: babu iyaka a lokacin",
+    "s": "draft",
+    "src": "422bfb7e"
+  },
+  "home.budgetEntriesCount": {
+    "v": "An rubuta {n, one {rubutu #} other {rubuce-rubuce #}}",
+    "s": "draft",
+    "src": "bd980175"
+  },
+  "home.incomeTitle": {
+    "v": "Lokacin da kuɗi ke shigowa yawanci",
+    "s": "draft",
+    "src": "4aafcda8"
+  },
+  "home.incomeWeek": {
+    "v": "Kusan {amount} a mako na yau da kullum",
+    "s": "draft",
+    "src": "02df2ce8"
+  },
+  "home.incomeDay": {
+    "v": "{day} · kusan {amount} · {times} cikin makonni {weeks}",
+    "s": "draft",
+    "src": "452e3486"
+  },
+  "home.incomeNote": {
+    "v": "Daga abin da ka rubuta a makonni {weeks} da suka wuce.",
+    "s": "draft",
+    "src": "b5fba352"
+  },
+  "home.budgetTipWeekday": {
+    "v": "Yawanci kana kashe kusan {amount} a {day}. Saura maka {left}.",
+    "s": "draft",
+    "src": "7209778b"
+  },
+  "home.budgetTipWeekdayOn": {
+    "v": "Yawanci kana kashe kusan {amount} a {day} kan {name}. Saura maka {left}.",
+    "s": "draft",
+    "src": "ad43a8d5"
+  },
+  "home.budgetQuickAdd": {
+    "v": "+{amount}",
+    "s": "draft",
+    "src": "5c87204e"
+  },
+  "home.budgetAddQuickLabel": {
+    "v": "Ƙara kan adadin",
+    "s": "draft",
+    "src": "f87f94c2"
+  },
+  "home.budgetADay": {
+    "v": "Kusan {amount} a rana",
+    "s": "draft",
+    "src": "7459f59f"
+  },
+  "home.budgetCountsInTotal": {
+    "v": "Kashe kuɗi a nan yana ƙirgawa a iyakarka ta duk kashe kuɗi.",
+    "s": "draft",
+    "src": "31d79f2f"
+  },
+  "home.budgetPlannedMore": {
+    "v": "Iyakokin rukunanka sun kai {planned}, fiye da {limit} naka na duk kashe kuɗi. Babu laifi, kawai ka sani.",
+    "s": "draft",
+    "src": "f0415ae5"
+  },
+  "home.budgetPlannedLine": {
+    "v": "Iyakokin rukunai sun kai {amount}",
+    "s": "draft",
+    "src": "95eadfce"
+  },
+  "home.budgetAlreadySet": {
+    "v": "An riga an saita · taɓa don canja",
+    "s": "draft",
+    "src": "78790c8c"
+  },
+  "home.budgetChooseFirst": {
+    "v": "Zaɓi abin da yake don shi. Taɓa wanda aka riga aka saita don canja shi.",
+    "s": "draft",
+    "src": "bf807650"
+  },
+  "home.receiptHint": {
+    "v": "Shimfiɗa shi, a haske mai kyau, jimillar ta bayyana.",
+    "s": "draft",
+    "src": "4c850e5c"
+  },
+  "home.receiptAlt": {
+    "v": "Rasit ɗinka",
+    "s": "draft",
+    "src": "3c225d76"
+  },
+  "home.moreCategories": {
+    "v": "Ƙari",
+    "s": "draft",
+    "src": "4f34d900"
+  },
+  "home.pastePlaceholder": {
+    "v": "Manna saƙo ko alat ɗin banki a nan",
+    "s": "draft",
+    "src": "e787a0d7"
+  },
+  "home.budgetBadge": {
+    "v": "{today} · saura {days, one {rana #} other {kwanaki #}}",
+    "s": "draft",
+    "src": "93fdfec0"
+  },
+  "home.budgetNoneThisPeriodWeek": {
+    "v": "Babu kasafin kuɗi na mako tukuna.",
+    "s": "draft",
+    "src": "34673539"
+  },
+  "home.budgetNoneThisPeriodMonth": {
+    "v": "Babu kasafin kuɗi na wata tukuna.",
+    "s": "draft",
+    "src": "f308c22b"
+  },
+  "home.heardNoAmount": {
+    "v": "Mun ji “{text}”, amma ba mu sami adadi ba. Ƙara ɗaya, kamar \"bus 300\".",
+    "s": "draft",
+    "src": "99748d11"
+  },
+  "home.consentTitle": {
+    "v": "Penny ta yi amfani da AI?",
+    "s": "draft",
+    "src": "4db58d20"
+  },
+  "home.consentBody": {
+    "v": "Don murya da rasit, muna aika rikodin ko hotonka zuwa sabis da ke karanta shi, kuma ba ma adana shi. Don tambayoyi, muna aika tambayarka bayan cire sunaye da lambobi. Ba ma taɓa aika rubuce-rubucenka ba. Za ka iya canja wannan a Saituna.",
+    "s": "draft",
+    "src": "291757d6"
+  },
+  "home.consentAllow": {
+    "v": "Ba da izini",
+    "s": "draft",
+    "src": "546d19d2"
+  },
+  "home.consentNotNow": {
+    "v": "Ba yanzu ba",
+    "s": "draft",
+    "src": "2c3d6fce"
+  },
+  "home.askThinking": {
+    "v": "Ana tunani…",
+    "s": "draft",
+    "src": "fa41d121"
+  },
+  "home.askAiFrom": {
+    "v": "An ƙididdige shi daga lambobinka",
+    "s": "draft",
+    "src": "2802e060"
+  },
+  "home.andJoin": {
+    "v": "{head} da {last}",
+    "s": "draft",
+    "src": "5ae73676"
   }
 }
