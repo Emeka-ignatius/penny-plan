@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { UnsubscribeScreen } from "./unsubscribe-screen";
 
-export const metadata: Metadata = { title: "Stop these emails | PennyPlan", robots: { index: false } };
+export const metadata: Metadata = { title: "Stop these emails", robots: { index: false } };
 
 /**
  * The page behind "Stop these emails" at the bottom of every email. It asks first (one button) instead of stopping on open,

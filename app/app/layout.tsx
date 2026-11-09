@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
@@ -9,6 +10,8 @@ import { Providers } from "@/app/app/_components/providers";
 import { RegisterServiceWorker } from "@/app/app/_components/register-sw";
 
 export const dynamic = "force-dynamic";
+/** Everything signed-in is personal: never indexed, whichever page forgets to say so. */
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 /** Every signed-in screen sits behind this one check. Visitors with no sign-in cookie go to sign in and come straight back (a cheap check; the API validates the session on every data call). */
 export default async function AppLayout({ children }: { children: ReactNode }) {

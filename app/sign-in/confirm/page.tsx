@@ -5,7 +5,7 @@ import { hasSessionCookie, safeNext } from "@/lib/session";
 import { ConfirmScreen } from "./confirm-screen";
 
 // The address carries a one-time link. Never indexed, and never sent on to another site as a referrer.
-export const metadata: Metadata = { title: "Finish signing in | PennyPlan", robots: { index: false }, referrer: "no-referrer" };
+export const metadata: Metadata = { title: "Finish signing in", robots: { index: false }, referrer: "no-referrer" };
 
 /** What the sign-in library issues: letters, digits, dashes and underscores only. Anything else is not one of our links. */
 const LOOKS_RIGHT = /^[A-Za-z0-9_-]{16,128}$/;

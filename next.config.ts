@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Belt and braces with the page-level robots tags: personal and one-time pages are never indexed.
+        source: "/:path(app|api|w|sign-in|sign-out|unsubscribe)/:rest*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         source: "/sw.js",
         headers: [
           {

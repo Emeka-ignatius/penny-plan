@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { WrapStory } from "../wrap-story";
 
-export const metadata: Metadata = { title: "Your wrap | PennyPlan", robots: { index: false } };
+export const metadata: Metadata = { title: "Your wrap", robots: { index: false } };
 
 export default async function WrapPeriodPage({ params }: { params: Promise<{ period: string }> }) {
   const { period } = await params;

@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ token: st
   const card = await fetchSharedWrap((await params).token);
   if (!card) return { title: "PennyPlan", robots: { index: false } };
   const { title } = sharedWords(card);
-  return { title: `${title} | PennyPlan`, description: DESCRIPTION, robots: { index: false, follow: false }, openGraph: { title, description: DESCRIPTION, type: "website" }, twitter: { card: "summary_large_image", title, description: DESCRIPTION } };
+  return { title, description: DESCRIPTION, robots: { index: false, follow: false }, openGraph: { title, description: DESCRIPTION, type: "website" }, twitter: { card: "summary_large_image", title, description: DESCRIPTION } };
 }
 
 /**

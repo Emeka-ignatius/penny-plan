@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AppPreview } from "@/components/pages/landing/app-preview";
+import { GuideSection } from "@/components/pages/landing/guide-section";
 import { FinalCta } from "@/components/pages/landing/final-cta";
 import { Hero } from "@/components/pages/landing/hero";
 import { LandingFooter } from "@/components/pages/landing/landing-footer";
@@ -9,15 +10,35 @@ import { ProblemSection } from "@/components/pages/landing/problem-section";
 import { SafeToSpendSection } from "@/components/pages/landing/safe-to-spend-section";
 import { TrustSection } from "@/components/pages/landing/trust-section";
 import { WaysSection } from "@/components/pages/landing/ways-section";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "PennyPlan: the money diary that listens",
-  description: "Type it, say it in Pidgin, or forward your bank alert. Every naira from your bank, wallet, cash and ajo in one simple diary.",
+  title: { absolute: SITE_TITLE },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+};
+
+/** Tells search engines what this is: the organisation and the app. Facts only, nothing that is not on the page. */
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", name: SITE_NAME, url: siteUrl().origin, logo: `${siteUrl().origin}/icons/android-chrome-512x512.png` },
+    {
+      "@type": "SoftwareApplication",
+      name: SITE_NAME,
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Web, Android, iOS (installable web app)",
+      description: SITE_DESCRIPTION,
+      inLanguage: "en-NG",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "NGN" },
+    },
+  ],
 };
 
 export default function LandingPage() {
   return (
     <div className="bg-slate-50 text-slate-900">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <Hero />
       <AppPreview />
       <main>
@@ -27,6 +48,7 @@ export default function LandingPage() {
         <PeaceSection />
         <TrustSection />
         <OrganisationsSection />
+        <GuideSection />
         <FinalCta />
       </main>
       <LandingFooter />
