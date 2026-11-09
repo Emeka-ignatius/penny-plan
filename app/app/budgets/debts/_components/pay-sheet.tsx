@@ -27,7 +27,7 @@ type Step = "form" | "overpay";
  * it is more than what is left, ask once (never silently either way). A payment the person really made is never refused. With
  * `pick`, choose which debt first (the chip in the Add sheet opens it this way).
  */
-export function PaySheet({ target, views, prefillAmount = "", onClose }: { target: string | null; views: DebtView[]; prefillAmount?: string; onClose: () => void }) {
+export function PaySheet({ target, views, prefillAmount = "", prefillNote = "", onClose }: { target: string | null; views: DebtView[]; prefillAmount?: string; prefillNote?: string; onClose: () => void }) {
   const { copy, lang, diary, syncAndRefresh } = useApp();
   const d = useCopy(debtsArea);
   const router = useRouter();
@@ -50,7 +50,7 @@ export function PaySheet({ target, views, prefillAmount = "", onClose }: { targe
     setAmountText(prefillAmount);
     setWhen("today");
     setAccountId(null);
-    setNote("");
+    setNote(prefillNote);
     setProblem(null);
     setStep("form");
     setBusy(false);

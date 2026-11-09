@@ -4,17 +4,24 @@ import type { DebtView } from "@/lib/offline-sync/debts";
 /** What the API said a typed message might be about a debt ("paid Tunde 20k", "I owe Ada 50k"). */
 export type DebtHint = NonNullable<components["schemas"]["CaptureResponse"]["debtHint"]>;
 
+/** Another person named in the same message ("I owe Tunde 5k and Ada 3k"). */
+export interface Other {
+  name: string;
+  amountKobo: number;
+  note?: string | null;
+}
+
 /**
  * What the Add sheet offers for such a message. The API reads the words; the debts live on the phone, so the matching happens here
  * and works with no extra call. Nothing is saved by this: the person always taps.
  */
 export type DebtOffer =
   /** exactly one open debt fits: record the payment on it */
-  | { kind: "pay"; debtId: string; name: string; amountKobo: number; leftKobo: number }
+  | { kind: "pay"; debtId: string; name: string; amountKobo: number; leftKobo: number; note: string | null }
   /** more than one fits: choose which */
-  | { kind: "pay-pick"; amountKobo: number }
+  | { kind: "pay-pick"; amountKobo: number; note: string | null }
   /** no debt fits, or "I owe" / "borrowed" with a new name: add a debt */
-  | { kind: "new"; name: string; amountKobo: number }
+  | { kind: "new"; name: string; amountKobo: number; note: string | null; dueOn: string | null; others: Other[] }
   /** "I owe Tunde 50k" while Tunde is already open: nothing new, add to it or leave it */
   | { kind: "exists"; debtId: string; name: string; amountKobo: number; leftKobo: number };
 
@@ -59,17 +66,20 @@ export function matchOpen(name: string, views: DebtView[]): DebtView[] {
 export function offerFor(hint: DebtHint, views: DebtView[]): DebtOffer | null {
   const matches = matchOpen(hint.name, views);
   const one = matches.length === 1 ? matches[0] : null;
-  const info = one && { debtId: one.debt.id, name: one.debt.personName, amountKobo: hint.amountKobo, leftKobo: one.figures.remainingKobo };
+  const note = hint.note ?? null;
+  const info = one && { debtId: one.debt.id, name: one.debt.personName, amountKobo: hint.amountKobo, leftKobo: one.figures.remainingKobo, note };
 
   if (hint.intent === "repay") {
-    if (matches.length > 1) return { kind: "pay-pick", amountKobo: hint.amountKobo };
+    if (matches.length > 1) return { kind: "pay-pick", amountKobo: hint.amountKobo, note };
     // A payment to a name that is not a debt is most likely ordinary spending ("paid rent 50k"): no offer, so nobody is nagged.
     return info ? { kind: "pay", ...info } : null;
   }
-  // "owe" / "borrowed"
-  if (info) return { kind: "exists", ...info };
+  // "owe" / "borrowed". Several people in one message always go to the Add-debt sheet, which checks each name itself.
+  const others = hint.others ?? [];
+  if (others.length > 0) return { kind: "new", name: hint.name, amountKobo: hint.amountKobo, note, dueOn: hint.dueOn ?? null, others };
+  if (info) return { kind: "exists", debtId: info.debtId, name: info.name, amountKobo: info.amountKobo, leftKobo: info.leftKobo };
   if (matches.length > 1) return { kind: "exists", debtId: matches[0].debt.id, name: matches[0].debt.personName, amountKobo: hint.amountKobo, leftKobo: matches[0].figures.remainingKobo };
-  return { kind: "new", name: hint.name, amountKobo: hint.amountKobo };
+  return { kind: "new", name: hint.name, amountKobo: hint.amountKobo, note, dueOn: hint.dueOn ?? null, others: [] };
 }
 
 /** Whole naira as the amount box wants it ("20000"; kobo only when there are some). */

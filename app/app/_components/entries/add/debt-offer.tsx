@@ -9,6 +9,14 @@ import { nairaParam, offerFor, type DebtHint } from "@/app/app/_lib/debt-hint";
 import { useLocalDebts } from "@/app/app/_lib/use-local-debts";
 import { useCopy } from "@/app/app/_lib/use-t";
 
+const noteParam = (note: string | null) => (note ? `&note=${encodeURIComponent(note)}` : "");
+
+/** The Add-debt sheet's address for what was typed: the first person, why, by when, and anyone else named in the same message. */
+function newDebtQuery(offer: Extract<NonNullable<ReturnType<typeof offerFor>>, { kind: "new" }>): string {
+  const more = offer.others.map((o) => ({ name: o.name, amount: nairaParam(o.amountKobo), note: o.note ?? "" }));
+  return `debt=new&name=${encodeURIComponent(offer.name)}&amount=${nairaParam(offer.amountKobo)}${noteParam(offer.note)}${offer.dueOn ? `&due=${offer.dueOn}` : ""}${more.length > 0 ? `&more=${encodeURIComponent(JSON.stringify(more))}` : ""}`;
+}
+
 /**
  * Under the Add sheet when typed words sound like a debt: "paid Tunde 20k" offers to record a payment on Tunde's debt, "I owe Ada
  * 50k" offers to add a debt (borrowing is not spending). Nothing is saved here; the buttons open the debt screens with the amount
@@ -27,12 +35,14 @@ export default function DebtOffer({ hint, onNotDebt }: { hint: DebtHint; onNotDe
   const amount = formatNaira(offer.amountKobo);
   const { text, cta, open } =
     offer.kind === "pay"
-      ? { text: d.offerPay(offer.name, amount), cta: d.offerPayCta, open: () => go(`pay=${encodeURIComponent(offer.debtId)}&amount=${nairaParam(offer.amountKobo)}`) }
+      ? { text: d.offerPay(offer.name, amount), cta: d.offerPayCta, open: () => go(`pay=${encodeURIComponent(offer.debtId)}&amount=${nairaParam(offer.amountKobo)}${noteParam(offer.note)}`) }
       : offer.kind === "pay-pick"
-        ? { text: d.offerPick(amount), cta: d.offerPickCta, open: () => go(`pay=pick&amount=${nairaParam(offer.amountKobo)}`) }
+        ? { text: d.offerPick(amount), cta: d.offerPickCta, open: () => go(`pay=pick&amount=${nairaParam(offer.amountKobo)}${noteParam(offer.note)}`) }
         : offer.kind === "exists"
           ? { text: d.offerExists(offer.name, formatNaira(offer.leftKobo)), cta: d.offerExistsCta, open: () => go(`debt=${encodeURIComponent(offer.debtId)}`) }
-          : { text: d.offerNew(offer.name, amount), cta: d.offerNewCta, open: () => go(`debt=new&name=${encodeURIComponent(offer.name)}&amount=${nairaParam(offer.amountKobo)}`) };
+          : offer.others.length > 0
+            ? { text: d.offerNewMany(offer.others.length + 1), cta: d.offerNewManyCta, open: () => go(newDebtQuery(offer)) }
+            : { text: d.offerNew(offer.name, amount), cta: d.offerNewCta, open: () => go(newDebtQuery(offer)) };
 
   return (
     <div role="status" className="space-y-2 rounded-pp-md bg-pp-brand-container p-3 text-body-sm text-pp-on-brand-container">

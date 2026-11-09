@@ -153,7 +153,7 @@ export function DebtsScreen() {
       )}
 
       {(wanted.add || sheet.value?.kind === "add") && <AddDebtSheet open={sheet.value?.kind === "add"} views={list} prefill={sheet.prefill} onClose={sheet.close} />}
-      {(wanted.pay || sheet.value?.kind === "pay") && <PaySheet target={sheet.value?.kind === "pay" ? sheet.value.id : null} views={list} prefillAmount={sheet.prefill.amount} onClose={sheet.close} />}
+      {(wanted.pay || sheet.value?.kind === "pay") && <PaySheet target={sheet.value?.kind === "pay" ? sheet.value.id : null} views={list} prefillAmount={sheet.prefill.amount} prefillNote={sheet.prefill.note} onClose={sheet.close} />}
       {(wanted.debt || sheet.value?.kind === "debt") && <DebtSheet debtId={sheet.value?.kind === "debt" ? sheet.value.id : null} views={list} onClose={sheet.close} onPay={sheet.switchToPay} />}
     </main>
   );
