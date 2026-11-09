@@ -25,16 +25,16 @@ export function TypeToggle({ value, onChange }: { value: "EXPENSE" | "INCOME"; o
 }
 
 /** The amount, in naira. People type "1500", "1.5k" or "N1500". */
-export function AmountField({ value, onChange, problem, autoFocus, label }: { value: string; onChange: (v: string) => void; problem: string | null; autoFocus?: boolean; label?: string }) {
+export function AmountField({ value, onChange, problem, autoFocus, label, id = "amount" }: { value: string; onChange: (v: string) => void; problem: string | null; autoFocus?: boolean; label?: string; id?: string }) {
   const { copy } = useApp();
   return (
     <div className="space-y-1.5">
-      <Label htmlFor="amount" className="text-label-md">
+      <Label htmlFor={id} className="text-label-md">
         {label ?? copy.amountLabel}
       </Label>
-      <Input id="amount" inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} className={cn(input, "pp-num text-headline-md")} aria-invalid={!!problem} aria-describedby={problem ? "amount-problem" : undefined} autoFocus={autoFocus} />
+      <Input id={id} inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} className={cn(input, "pp-num text-headline-md")} aria-invalid={!!problem} aria-describedby={problem ? `${id}-problem` : undefined} autoFocus={autoFocus} />
       {problem && (
-        <p id="amount-problem" role="alert" className="text-body-sm text-pp-warning">
+        <p id={`${id}-problem`} role="alert" className="text-body-sm text-pp-warning">
           {problem}
         </p>
       )}

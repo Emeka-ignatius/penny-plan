@@ -2810,6 +2810,49 @@
   "debts.saveDebt": {
     "v": "Save debt"
   },
+  "debts.whoElse": {
+    "v": "Who else do you owe?"
+  },
+  "debts.addPerson": {
+    "v": "Add another person"
+  },
+  "debts.removePerson": {
+    "v": "Remove person {n}",
+    "args": [
+      "n"
+    ]
+  },
+  "debts.manyHint": {
+    "v": "Each person is kept as their own debt, so you can pay them back one by one."
+  },
+  "debts.saveDebts": {
+    "v": "Save {n} debts",
+    "args": [
+      "n"
+    ]
+  },
+  "debts.debtsSaved": {
+    "v": "{n} debts saved on your phone",
+    "args": [
+      "n"
+    ]
+  },
+  "debts.someSaved": {
+    "v": "{saved} of {total} saved. Check the rest and save again.",
+    "args": [
+      "saved",
+      "total"
+    ]
+  },
+  "debts.nameTwice": {
+    "v": "This name is already in the list. Use one row for each person."
+  },
+  "debts.nameAlreadyOpen": {
+    "v": "You already owe {name}. Add to that debt from its page, or change the name.",
+    "args": [
+      "name"
+    ]
+  },
   "debts.debtSaved": {
     "v": "Debt saved on your phone"
   },
@@ -2943,6 +2986,15 @@
   },
   "debts.offerNewCta": {
     "v": "Add as a debt"
+  },
+  "debts.offerNewMany": {
+    "v": "Did you borrow from {people} people? Borrowing is not spending, so add each as a debt.",
+    "args": [
+      "people"
+    ]
+  },
+  "debts.offerNewManyCta": {
+    "v": "Add these debts"
   },
   "debts.offerExists": {
     "v": "You already owe {name} {left}. If you borrowed more, add it to that debt.",

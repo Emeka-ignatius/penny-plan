@@ -1736,6 +1736,16 @@ export interface components {
             /** @description false when there is nothing to save (no amount found) */
             canSave: boolean;
         };
+        DebtHintPerson: {
+            /** @example Ada */
+            name: string;
+            /**
+             * @description Whole kobo
+             * @example 300000
+             */
+            amountKobo: number;
+            note?: string | null;
+        };
         DebtHint: {
             /**
              * @description repay: "paid Tunde 20k". owe: "I owe Tunde 50k". borrowed: "borrowed 50k from Tunde"
@@ -1752,6 +1762,18 @@ export interface components {
              * @example 2000000
              */
             amountKobo: number;
+            /**
+             * @description What it was for, in the typed words ("for TV")
+             * @example TV
+             */
+            note?: string | null;
+            /**
+             * @description When they said they would pay, as a local day
+             * @example 2026-12-15
+             */
+            dueOn?: string | null;
+            /** @description More people named in the same message ("I owe Tunde 5k and Ada 3k"); the fields above are the first person */
+            others?: components["schemas"]["DebtHintPerson"][];
         };
         CaptureResponse: {
             id: string;
