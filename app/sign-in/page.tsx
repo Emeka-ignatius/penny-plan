@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { hasSessionCookie, safeNext } from "@/lib/session";
 import { SignInScreen } from "./_components/sign-in-screen";
 
-export const metadata: Metadata = { title: "Sign in | PennyPlan", robots: { index: false } };
+export const metadata: Metadata = { title: "Sign in", robots: { index: false } };
 
 /** What the sign-in library tells us went wrong with a link or with Google, in plain terms for the page. */
 const noticeFor = (error?: string): "link" | "google" | null => {
