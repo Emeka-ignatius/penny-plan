@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { ResponsiveSheet } from "@/components/shared/responsive-sheet";
@@ -9,6 +10,7 @@ import { useCategories } from "@/lib/queries/categories";
 import { createEntry } from "@/lib/offline-sync/outbox";
 import { readText } from "@/lib/queries/capture";
 import { ApiProblem } from "@/lib/query/api";
+import type { DebtHint } from "../../_lib/debt-hint";
 import { formatNaira, parseNairaInput } from "@/lib/money";
 import { friendlyError, type FriendlyMessage } from "@/lib/messages/messages";
 import { cn } from "@/lib/utils";
@@ -24,6 +26,10 @@ import { blankForm, formFromDraft, isFilled, withType, type Form } from "../../_
 import { isoFromWhen } from "../../_lib/add/when";
 
 type View = "form" | "category";
+
+// Only when there is a debt still to clear, and in its own chunk: the Add sheet does not carry the debt words.
+const PayingBackChip = dynamic(() => import("./add/paying-back-chip"), { ssr: false });
+const DebtOffer = dynamic(() => import("./add/debt-offer"), { ssr: false });
 
 const LAST_ACCOUNT = "pp-last-account";
 const lastAccount = (): string | null => {
@@ -59,6 +65,9 @@ export function AddEntrySheet() {
   const [saving, setSaving] = useState(false);
   const [problem, setProblem] = useState<FriendlyMessage | null>(null);
   const [amountProblem, setAmountProblem] = useState<string | null>(null);
+  // Words that sounded like a debt ("paid Tunde 20k", "I owe Ada 50k"), and, for "I owe", the reading held back until the person says it was spending.
+  const [debtHint, setDebtHint] = useState<DebtHint | null>(null);
+  const [held, setHeld] = useState<CaptureResponse | null>(null);
 
   const patch = (changes: Partial<Form>) => setForm((f) => ({ ...f, ...changes }));
   const startAgain = () => {
@@ -66,6 +75,8 @@ export function AddEntrySheet() {
     setText("");
     setProblem(null);
     setAmountProblem(null);
+    setDebtHint(null);
+    setHeld(null);
     setView("form");
   };
 
@@ -76,7 +87,17 @@ export function AddEntrySheet() {
     setReading(true);
     setProblem(null);
     try {
-      const next = draftFromCapture(await readText(typed));
+      const capture = await readText(typed);
+      const hint = capture.debtHint ?? null;
+      setDebtHint(hint);
+      setHeld(null);
+      // "I owe Tunde 50k" is borrowing, not spending: hold the reading back, and show only the debt offer until the person says otherwise.
+      if (hint && hint.intent !== "repay") {
+        setHeld(capture);
+        setText("");
+        return;
+      }
+      const next = draftFromCapture(capture);
       if (!next) return setProblem({ title: "Add an amount", body: copy.noAmount, next: "fix", tone: "info" });
       setForm(formFromDraft(next));
       setAmountProblem(null);
@@ -187,6 +208,18 @@ export function AddEntrySheet() {
 
           <InputTabs text={text} onText={setText} onRead={(words) => void read(words)} onCapture={fillFromCapture} reading={reading} />
 
+          {debtHint && (
+            <DebtOffer
+              hint={debtHint}
+              onNotDebt={() => {
+                const next = held ? draftFromCapture(held) : null;
+                if (next) setForm(formFromDraft(next));
+                setDebtHint(null);
+                setHeld(null);
+              }}
+            />
+          )}
+
           {problem && (
             <div role="status" className="rounded-pp-md bg-pp-warning-container p-3 text-body-sm">
               <p className="text-label-md">{problem.title}</p>
@@ -243,6 +276,7 @@ export function AddEntrySheet() {
               )}
             </div>
           </form>
+          {form.type === "EXPENSE" && <PayingBackChip />}
         </div>
       )}
     </ResponsiveSheet>

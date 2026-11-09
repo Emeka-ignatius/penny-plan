@@ -1,6 +1,8 @@
 import type { HomeCopy } from "@/lib/messages/copy";
 import { formatNaira } from "@/lib/money";
+import type { DebtsCopy } from "@/lib/messages/debts-copy";
 import type { LocalEntry } from "@/lib/offline-sync/db";
+import type { DebtView } from "@/lib/offline-sync/debts";
 
 /**
  * "Ask Penny": plain questions answered from the person's OWN entries, by rules. It does not guess and it does not
@@ -23,6 +25,8 @@ export type Intent =
   | { kind: "top-category"; period: AskPeriod }
   | { kind: "safe-today" }
   | { kind: "streak" }
+  /** "how much do I owe", "who am I owing", "do I owe Tunde": answered from the debts on this phone */
+  | { kind: "debts" }
   | { kind: "unknown" };
 
 /** Everyday words for a category (the ones the API's reader also knows), so "pos", "danfo" or "chop" find it. */
@@ -73,6 +77,8 @@ export function understand(question: string, categories: CategoryRef[]): Intent 
 
   if (has(q, "on track", "safe to spend", "can i spend", "left today", "allowance")) return { kind: "safe-today" };
   if (has(q, "streak", "days in a row", "days logged", "logged")) return { kind: "streak" };
+  // Before the money words below: "how much am I owing" must not be read as "how much did I spend".
+  if (has(q, "owe", "owes", "owing", "owed", "debt", "debts") && !has(q, "spend", "spent", "spending")) return { kind: "debts" };
 
   const category = findCategory(q, categories);
   if (category) {
@@ -102,6 +108,8 @@ export interface Answer {
   text: string;
   /** where "From your entries" should lead: Activity, already filtered */
   link?: { period?: "TODAY" | "WEEK" | "MONTH"; categoryId?: string; type?: "EXPENSE" | "INCOME" };
+  /** a page of the app to lead to instead (the debts page, for a debt answer) */
+  page?: string;
 }
 
 export interface AnswerContext {
@@ -112,6 +120,11 @@ export interface AnswerContext {
   /** today's safe-to-spend sentence from the API, shown as it was written */
   safeMessage?: string | null;
   streakDays?: number | null;
+  /** the debts on this phone, and their words (only a debt question needs them) */
+  debts?: DebtView[] | null;
+  debtCopy?: DebtsCopy;
+  /** what was asked, so a debt answer can find a name in it */
+  question?: string;
 }
 
 const activityPeriod = (p: AskPeriod): "TODAY" | "WEEK" | "MONTH" | undefined => (p === "today" ? "TODAY" : p === "week" ? "WEEK" : p === "month" ? "MONTH" : undefined);
@@ -158,7 +171,33 @@ export function answer(intent: Intent, ctx: AnswerContext): Answer {
       return { text: ctx.safeMessage || copy.askSafeFallback };
     case "streak":
       return { text: ctx.streakDays === null || ctx.streakDays === undefined ? copy.askStreakFallback : copy.streakLine(ctx.streakDays) };
+    case "debts":
+      return answerDebts(ctx);
     default:
       return { text: copy.askUnknown };
   }
+}
+
+const wordsOf = (text: string): string[] => text.toLowerCase().replace(/[^\p{L}\s]/gu, " ").split(/\s+/).filter(Boolean);
+
+/** What is owed, from the debts on this phone: all of it, or one person's when a name in the question matches an open debt. */
+function answerDebts(ctx: AnswerContext): Answer {
+  const d = ctx.debtCopy;
+  const page = "/app/budgets/debts";
+  if (!d || !ctx.debts) return { text: ctx.copy.askUnknown };
+  const open = ctx.debts.filter((v) => v.figures.status === "OPEN" && v.debt.direction === "I_OWE");
+  if (open.length === 0) return { text: d.askDebtNone, page };
+
+  const asked = new Set(wordsOf(ctx.question ?? ""));
+  const named = open.filter((v) => wordsOf(v.debt.personName).some((w) => w.length >= 3 && asked.has(w)));
+  if (named.length === 1) {
+    const f = named[0].figures;
+    return { text: f.remainingKobo === f.totalKobo ? d.askDebtOne(named[0].debt.personName, formatNaira(f.remainingKobo)) : d.askDebtPart(named[0].debt.personName, formatNaira(f.remainingKobo), formatNaira(f.totalKobo)), page };
+  }
+  const left = open.reduce((sum, v) => sum + v.figures.remainingKobo, 0);
+  if (open.length === 1) return { text: left === open[0].figures.totalKobo ? d.askDebtOne(open[0].debt.personName, formatNaira(left)) : d.askDebtPart(open[0].debt.personName, formatNaira(left), formatNaira(open[0].figures.totalKobo)), page };
+  const biggest = [...open].sort((a, b) => b.figures.remainingKobo - a.figures.remainingKobo);
+  const shown = biggest.slice(0, 3).map((v) => `${v.debt.personName} ${formatNaira(v.figures.remainingKobo)}`);
+  const list = shown.join(", ");
+  return { text: open.length > shown.length ? d.askDebtManyMore(formatNaira(left), open.length, list, open.length - shown.length) : d.askDebtMany(formatNaira(left), open.length, list), page };
 }

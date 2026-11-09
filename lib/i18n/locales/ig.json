@@ -1508,5 +1508,1130 @@
     "v": "Lelee ọzọ",
     "s": "reviewed",
     "src": "65173c74"
+  },
+  "home.checkTitle": {
+    "v": "Ọ ziri ezi?",
+    "s": "draft",
+    "src": "87187336"
+  },
+  "home.spent": {
+    "v": "Ihe i mefuru",
+    "s": "draft",
+    "src": "1c5ed083"
+  },
+  "home.received": {
+    "v": "Ihe i natara",
+    "s": "draft",
+    "src": "5cf817d2"
+  },
+  "home.noAmount": {
+    "v": "Anyị ahụghị ego ọ bụla. Nwaa ihe dị ka \"bus 300\".",
+    "s": "draft",
+    "src": "bbceb5e0"
+  },
+  "home.needLook": {
+    "v": "{n, one {Ide # chọrọ} other {Ide # chọrọ}} ka ị lelee ya",
+    "s": "draft",
+    "src": "be771862"
+  },
+  "home.otherPersonTitle": {
+    "v": "Onye ọzọ ejiriwo ekwentị a",
+    "s": "draft",
+    "src": "365758c3"
+  },
+  "home.otherPersonBody": {
+    "v": "Ekwentị a ka nwere {n, one {ide #} other {ide #}} sitere n'akaụntụ ọzọ e zipubeghị. Pụọ ka ha dịrị n'enweghị nsogbu, ma ọ bụ hichapụ ha ka ị malite ọhụrụ.",
+    "s": "draft",
+    "src": "23d106ca"
+  },
+  "home.otherPersonBodyNone": {
+    "v": "Ekwentị a nwere ide sitere n'akaụntụ ọzọ. Pụọ, ma ọ bụ hichapụ ha ka ị malite ọhụrụ.",
+    "s": "draft",
+    "src": "df42ec39"
+  },
+  "home.otherPersonSignOut": {
+    "v": "Pụọ",
+    "s": "draft",
+    "src": "8b4f3c70"
+  },
+  "home.otherPersonHelp": {
+    "v": "Ịpụ na-eme ka ide ndị ahụ nọgide na ekwentị a, n'enweghị nsogbu maka ndị nwe ha. Ịhichapụ ha na-ewepụ ha kpamkpam.",
+    "s": "draft",
+    "src": "28be6c49"
+  },
+  "home.otherPersonClear": {
+    "v": "Hichapụ ma malite ọhụrụ",
+    "s": "draft",
+    "src": "010269cf"
+  },
+  "home.setLimit": {
+    "v": "Tọọ oke kwa izu",
+    "s": "draft",
+    "src": "378bfa08"
+  },
+  "home.tipTitle": {
+    "v": "Ndụmọdụ Penny",
+    "s": "draft",
+    "src": "dd6fccf6"
+  },
+  "home.pennyLabel": {
+    "v": "Gịnị ka i mefuru ego na ya?",
+    "s": "draft",
+    "src": "0cc0e0db"
+  },
+  "home.logIt": {
+    "v": "Dee ya",
+    "s": "draft",
+    "src": "3c3b579e"
+  },
+  "home.checkThis": {
+    "v": "Lelee nke a",
+    "s": "draft",
+    "src": "bda90d01"
+  },
+  "home.changeCategory": {
+    "v": "Gbanwee ngalaba",
+    "s": "draft",
+    "src": "f1fd051b"
+  },
+  "home.dayTotal": {
+    "v": "{label} · {amount}",
+    "s": "draft",
+    "src": "853e09b6"
+  },
+  "home.moreOlder": {
+    "v": "Gosi ide ndị mbụ",
+    "s": "draft",
+    "src": "0c0678e6"
+  },
+  "home.nothingOlder": {
+    "v": "Ọ bụ ihe niile ruo ugbu a",
+    "s": "draft",
+    "src": "6113930a"
+  },
+  "home.back": {
+    "v": "Laghachi",
+    "s": "draft",
+    "src": "c2954bc2"
+  },
+  "home.dailyLimit": {
+    "v": "Oke kwa ụbọchị",
+    "s": "draft",
+    "src": "6cb9ada9"
+  },
+  "home.leftThisPeriodWeek": {
+    "v": "Ihe fọdụrụ n'izu a",
+    "s": "draft",
+    "src": "375e8ca0"
+  },
+  "home.leftThisPeriodMonth": {
+    "v": "Ihe fọdụrụ n'ọnwa a",
+    "s": "draft",
+    "src": "e9930d92"
+  },
+  "home.paceOnTrack": {
+    "v": "Ị nọ n'ụzọ ziri ezi",
+    "s": "draft",
+    "src": "6b6f80f7"
+  },
+  "home.paceAhead": {
+    "v": "Ị dị ntakịrị n'ihu",
+    "s": "draft",
+    "src": "ccd2def6"
+  },
+  "home.percentLeft": {
+    "v": "{pct}% fọdụrụ",
+    "s": "draft",
+    "src": "d88db58c"
+  },
+  "home.viewBreakdown": {
+    "v": "Lee nkọwa atụmatụ mmefu",
+    "s": "draft",
+    "src": "6cdd4146"
+  },
+  "home.paceTitle": {
+    "v": "Ọsọ mmefu",
+    "s": "draft",
+    "src": "23fdb8f0"
+  },
+  "home.paceSoFar": {
+    "v": "Ị mefuru {spent} ruo ugbu a n'{period} a.",
+    "s": "draft",
+    "src": "eb07f350"
+  },
+  "home.paceBefore": {
+    "v": "{label}: {amount}.",
+    "s": "draft",
+    "src": "c93bd48d"
+  },
+  "home.quickLogsTitle": {
+    "v": "Ndekọ ngwa ngwa",
+    "s": "draft",
+    "src": "f79de70f"
+  },
+  "home.weekMore": {
+    "v": "{n, one {Ụbọchị # ọzọ} other {Ụbọchị # ọzọ}} iji ruo ebumnuche izu a",
+    "s": "draft",
+    "src": "ec3d5259"
+  },
+  "home.noSpendToday": {
+    "v": "Ị emeghị ihe ọ bụla taa",
+    "s": "draft",
+    "src": "a54203df"
+  },
+  "home.noSpendDone": {
+    "v": "Ọ dị mma. Nke ahụ bụ ụbọchị i dere ihe.",
+    "s": "draft",
+    "src": "672be149"
+  },
+  "home.steadyWeek": {
+    "v": "Izu kwụsiri ike: i dere ihe n'ụbọchị 5 ma ọ bụ karịa.",
+    "s": "draft",
+    "src": "887cf3a2"
+  },
+  "home.restDayNote": {
+    "v": "Ụbọchị izu ike mere ka usoro gị gaa n'ihu.",
+    "s": "draft",
+    "src": "8984b68d"
+  },
+  "home.milestoneNew": {
+    "v": "Ihe ọhụrụ i rụzuru",
+    "s": "draft",
+    "src": "3ea7d7b3"
+  },
+  "home.milestoneDismiss": {
+    "v": "Daalụ",
+    "s": "draft",
+    "src": "05024ed0"
+  },
+  "home.milestonesTitle": {
+    "v": "Ihe i rụzuru",
+    "s": "draft",
+    "src": "836aa82a"
+  },
+  "home.milestonesIntro": {
+    "v": "Obere mmeri maka ilekọta akwụkwọ gị. Ha bụ maka ịpụta, ọ bụghị maka ego ole ị mefuru.",
+    "s": "draft",
+    "src": "46594a67"
+  },
+  "home.milestonesSee": {
+    "v": "Lee ihe i rụzuru",
+    "s": "draft",
+    "src": "012f0ccb"
+  },
+  "home.milestonesEarned": {
+    "v": "Enwetara",
+    "s": "draft",
+    "src": "9b273786"
+  },
+  "home.milestonesNext": {
+    "v": "Ka na-abịa",
+    "s": "draft",
+    "src": "4ef41b22"
+  },
+  "home.milestonesNone": {
+    "v": "Nke mbụ gị na-echere gị. Dee ihe ọ bụla ị mefuru.",
+    "s": "draft",
+    "src": "a779a0fd"
+  },
+  "home.badgeInfo.FIRST_NOTE.name": {
+    "v": "Ndetu mbụ",
+    "s": "draft",
+    "src": "61d8f6d3"
+  },
+  "home.badgeInfo.FIRST_NOTE.how": {
+    "v": "I dere ihe mbụ gị.",
+    "s": "draft",
+    "src": "6c900e5e"
+  },
+  "home.badgeInfo.FIRST_RECEIPT.name": {
+    "v": "Risiti mbụ",
+    "s": "draft",
+    "src": "9847ee25"
+  },
+  "home.badgeInfo.FIRST_RECEIPT.how": {
+    "v": "I tinyere risiti mbụ gị.",
+    "s": "draft",
+    "src": "6ad924a3"
+  },
+  "home.badgeInfo.STEADY_WEEK.name": {
+    "v": "Izu kwụsiri ike",
+    "s": "draft",
+    "src": "fdf56d29"
+  },
+  "home.badgeInfo.STEADY_WEEK.how": {
+    "v": "I dere ihe n'ụbọchị 5 n'otu izu.",
+    "s": "draft",
+    "src": "e8553030"
+  },
+  "home.badgeInfo.STREAK_3.name": {
+    "v": "Ụbọchị 3 n'usoro",
+    "s": "draft",
+    "src": "b4f0188b"
+  },
+  "home.badgeInfo.STREAK_3.how": {
+    "v": "I dere ihe ụbọchị atọ n'usoro.",
+    "s": "draft",
+    "src": "65540de3"
+  },
+  "home.badgeInfo.STREAK_7.name": {
+    "v": "Ụbọchị 7 n'usoro",
+    "s": "draft",
+    "src": "7fcd28df"
+  },
+  "home.badgeInfo.STREAK_7.how": {
+    "v": "I dere ihe ụbọchị asaa n'usoro.",
+    "s": "draft",
+    "src": "a706a964"
+  },
+  "home.badgeInfo.STREAK_14.name": {
+    "v": "Ụbọchị 14 n'usoro",
+    "s": "draft",
+    "src": "a0061065"
+  },
+  "home.badgeInfo.STREAK_14.how": {
+    "v": "I dere ihe ụbọchị iri na anọ n'usoro.",
+    "s": "draft",
+    "src": "c13d7783"
+  },
+  "home.badgeInfo.STREAK_30.name": {
+    "v": "Ụbọchị 30 n'usoro",
+    "s": "draft",
+    "src": "6d3e1a5f"
+  },
+  "home.badgeInfo.STREAK_30.how": {
+    "v": "I dere ihe ụbọchị iri atọ n'usoro.",
+    "s": "draft",
+    "src": "ca53ff0f"
+  },
+  "home.badgeInfo.STREAK_60.name": {
+    "v": "Ụbọchị 60 n'usoro",
+    "s": "draft",
+    "src": "4772e262"
+  },
+  "home.badgeInfo.STREAK_60.how": {
+    "v": "I dere ihe ụbọchị iri isii n'usoro.",
+    "s": "draft",
+    "src": "38799afa"
+  },
+  "home.badgeInfo.STREAK_100.name": {
+    "v": "Ụbọchị 100 n'usoro",
+    "s": "draft",
+    "src": "ba60f779"
+  },
+  "home.badgeInfo.STREAK_100.how": {
+    "v": "I dere ihe ụbọchị otu narị n'usoro.",
+    "s": "draft",
+    "src": "fb6211df"
+  },
+  "home.badgeInfo.STREAK_365.name": {
+    "v": "Otu afọ zuru ezu",
+    "s": "draft",
+    "src": "3020448c"
+  },
+  "home.badgeInfo.STREAK_365.how": {
+    "v": "I dere ihe ụbọchị 365 n'usoro.",
+    "s": "draft",
+    "src": "2d0148f7"
+  },
+  "home.badgeInfo.FULL_MONTH.name": {
+    "v": "Ọnwa zuru ezu",
+    "s": "draft",
+    "src": "5c12724a"
+  },
+  "home.badgeInfo.FULL_MONTH.how": {
+    "v": "I dere ihe n'ụbọchị 25 n'otu ọnwa.",
+    "s": "draft",
+    "src": "84d7e82e"
+  },
+  "home.badgeInfo.BUDGET_SET.name": {
+    "v": "Etọrọla atụmatụ mmefu",
+    "s": "draft",
+    "src": "af3d2098"
+  },
+  "home.badgeInfo.BUDGET_SET.how": {
+    "v": "I tọrọ atụmatụ mmefu mbụ gị.",
+    "s": "draft",
+    "src": "22f96dd8"
+  },
+  "home.badgeInfo.BACK_AGAIN.name": {
+    "v": "Alọghachila",
+    "s": "draft",
+    "src": "b598c81e"
+  },
+  "home.badgeInfo.BACK_AGAIN.how": {
+    "v": "I laghachiri mgbe otu izu gachara. Nnọọ ọzọ.",
+    "s": "draft",
+    "src": "e3d43437"
+  },
+  "home.whatsappPromptTitle": {
+    "v": "Dee ya na WhatsApp",
+    "s": "draft",
+    "src": "e956778b"
+  },
+  "home.whatsappPromptBody": {
+    "v": "Zipu “bus 300”, foto risiti ma ọ bụ ozi olu na PennyPlan na WhatsApp, ọ ga-abanye n'akwụkwọ gị.",
+    "s": "draft",
+    "src": "7a39deb6"
+  },
+  "home.whatsappPromptSetUp": {
+    "v": "Setịa ya",
+    "s": "draft",
+    "src": "cc7373e9"
+  },
+  "home.whatsappPromptNotNow": {
+    "v": "Ọ bụghị ugbu a",
+    "s": "draft",
+    "src": "2c3d6fce"
+  },
+  "home.whatsappHint": {
+    "v": "Ị nwekwara ike idee ya site n'izipu ozi na WhatsApp.",
+    "s": "draft",
+    "src": "ff816b58"
+  },
+  "home.whatsappHintLink": {
+    "v": "Setịa WhatsApp",
+    "s": "draft",
+    "src": "7535cc0a"
+  },
+  "home.pasteLabel": {
+    "v": "Mado",
+    "s": "draft",
+    "src": "b34a0288"
+  },
+  "home.pasteBlocked": {
+    "v": "Anyị enweghị ike ịbanye na clipboard gị. Pịa ma jide n'ime igbe ahụ, wee họrọ Mado.",
+    "s": "draft",
+    "src": "c9141ce4"
+  },
+  "home.chipsLabel": {
+    "v": "Tinye ngwa ngwa",
+    "s": "draft",
+    "src": "9d262fcf"
+  },
+  "home.clearSearch": {
+    "v": "Hichapụ nchọcha",
+    "s": "draft",
+    "src": "5a13e946"
+  },
+  "home.categoryAll": {
+    "v": "Ngalaba niile",
+    "s": "draft",
+    "src": "ff36a250"
+  },
+  "home.showingAll": {
+    "v": "{shown, one {ide #} other {ide #}}",
+    "s": "draft",
+    "src": "6bafeb7e"
+  },
+  "home.showingSome": {
+    "v": "A na-egosi {shown} n'ime {total}",
+    "s": "draft",
+    "src": "e8675f4a"
+  },
+  "home.exportLabel": {
+    "v": "Budata",
+    "s": "draft",
+    "src": "e86349d3"
+  },
+  "home.exportReady": {
+    "v": "Faịlụ Excel gị adịla njikere",
+    "s": "draft",
+    "src": "0788c4e7"
+  },
+  "home.searchingOlder": {
+    "v": "Na-achọ n'ide ndị mbụ…",
+    "s": "draft",
+    "src": "4b53d7cd"
+  },
+  "home.moreActions": {
+    "v": "Ọrụ ndị ọzọ",
+    "s": "draft",
+    "src": "3074e04b"
+  },
+  "home.daySpent": {
+    "v": "Emefuru {amount}",
+    "s": "draft",
+    "src": "b51eccf5"
+  },
+  "home.dayIn": {
+    "v": "+{amount} batara",
+    "s": "draft",
+    "src": "b254c435"
+  },
+  "home.insightsSpentTitle.week": {
+    "v": "Ihe i mefuru n'izu a",
+    "s": "draft",
+    "src": "7f285e5f"
+  },
+  "home.insightsSpentTitle.last_week": {
+    "v": "Ihe i mefuru n'izu gara aga",
+    "s": "draft",
+    "src": "28bdfe8f"
+  },
+  "home.insightsSpentTitle.month": {
+    "v": "Ihe i mefuru n'ọnwa a",
+    "s": "draft",
+    "src": "479b7cf3"
+  },
+  "home.insightsSpentTitle.last_month": {
+    "v": "Ihe i mefuru n'ọnwa gara aga",
+    "s": "draft",
+    "src": "191f5c83"
+  },
+  "home.insightsTop": {
+    "v": "Ọtụtụ ya gara na {name} ({percent}%).",
+    "s": "draft",
+    "src": "13ec559f"
+  },
+  "home.insightsBeforeWas": {
+    "v": "{label}: {amount} n'ozuzu.",
+    "s": "draft",
+    "src": "7c0fd02c"
+  },
+  "home.insightsNoneTitle": {
+    "v": "Ị emebeghị ihe ọ bụla n'oge a",
+    "s": "draft",
+    "src": "66847bd2"
+  },
+  "home.insightsNoneBody": {
+    "v": "Dee mmefu, ọ ga-apụta ebe a.",
+    "s": "draft",
+    "src": "b93fcb06"
+  },
+  "home.insightsOfflineTitle": {
+    "v": "Ọnụọgụ ndị a chọrọ netwọk",
+    "s": "draft",
+    "src": "576177cf"
+  },
+  "home.insightsOfflineBody": {
+    "v": "Ide gị dị mma n'ekwentị a. Jikọọ netwọk ọzọ ka ị hụ peeji a.",
+    "s": "draft",
+    "src": "dd2aa2bc"
+  },
+  "home.daysLoggedLine": {
+    "v": "I dere ihe n'ụbọchị {logged} n'ime {total}.",
+    "s": "draft",
+    "src": "0dc8174f"
+  },
+  "home.everythingElse": {
+    "v": "Ihe ndị ọzọ niile",
+    "s": "draft",
+    "src": "37643ef1"
+  },
+  "home.receivedLine": {
+    "v": "I natara {amount}.",
+    "s": "draft",
+    "src": "07ab8afd"
+  },
+  "home.entriesLabel": {
+    "v": "Ide",
+    "s": "draft",
+    "src": "dcaca293"
+  },
+  "home.daysLoggedLabel": {
+    "v": "Ụbọchị i dere ihe",
+    "s": "draft",
+    "src": "83e05c20"
+  },
+  "home.kpiLeftOver": {
+    "v": "Ego gafere nke batara",
+    "s": "draft",
+    "src": "237c7170"
+  },
+  "home.pacingTitle": {
+    "v": "N'otu ahịrị",
+    "s": "draft",
+    "src": "9bc5c3fa"
+  },
+  "home.pacingLine": {
+    "v": "I mefuru {spent} n'ime {entries, one {ide #} other {ide #}}. {names} bụ {percent}% ya.",
+    "s": "draft",
+    "src": "73297cc3"
+  },
+  "home.spentOnlyLine": {
+    "v": "I mefuru {spent} n'ime {entries, one {ide #} other {ide #}}.",
+    "s": "draft",
+    "src": "b34786fb"
+  },
+  "home.sameDayLine": {
+    "v": "Taa i mefuru {thisAmount}. {day} gara aga ọ bụ {lastAmount}.",
+    "s": "draft",
+    "src": "23920257"
+  },
+  "home.whenWords.today": {
+    "v": "taa",
+    "s": "draft",
+    "src": "420372be"
+  },
+  "home.whenWords.week": {
+    "v": "n'izu a",
+    "s": "draft",
+    "src": "310eb6d3"
+  },
+  "home.whenWords.last_week": {
+    "v": "n'izu gara aga",
+    "s": "draft",
+    "src": "e6f9c64b"
+  },
+  "home.whenWords.month": {
+    "v": "n'ọnwa a",
+    "s": "draft",
+    "src": "f8eed097"
+  },
+  "home.whenWords.last_month": {
+    "v": "n'ọnwa gara aga",
+    "s": "draft",
+    "src": "c1076c0f"
+  },
+  "home.chargesTitle": {
+    "v": "Obere ọnụ ahịa na-agbakwunye",
+    "s": "draft",
+    "src": "cc900c86"
+  },
+  "home.chargesLine": {
+    "v": "I kwụrụ {amount} na ụgwọ POS na ụgwọ ụlọ akụ n'ime {count, one {ide #} other {ide #}} {when}.",
+    "s": "draft",
+    "src": "e2576681"
+  },
+  "home.shareLabel": {
+    "v": "Kekọrịta izu m",
+    "s": "draft",
+    "src": "4577130a"
+  },
+  "home.shareTitle": {
+    "v": "Izu m na PennyPlan",
+    "s": "draft",
+    "src": "369bb67b"
+  },
+  "home.shareTextTop": {
+    "v": "{headline}. Ọtụtụ mmefu m gara na {topCategory}.",
+    "s": "draft",
+    "src": "228e33ff"
+  },
+  "home.shareText": {
+    "v": "{headline}.",
+    "s": "draft",
+    "src": "633771bd"
+  },
+  "home.shareCopied": {
+    "v": "Edepụtala. Mado ya ebe ọ bụla ịchọrọ.",
+    "s": "draft",
+    "src": "ce07fd0d"
+  },
+  "home.askTitle": {
+    "v": "Ask Penny",
+    "s": "draft",
+    "src": "c622304c"
+  },
+  "home.askSubtitle": {
+    "v": "Azịza na-esi n'ihe ị dere.",
+    "s": "draft",
+    "src": "b53e3937"
+  },
+  "home.askPlaceholder": {
+    "v": "Nwaa \"ego ole ka m mefuru na nri n'ọnwa a?\"",
+    "s": "draft",
+    "src": "53b21baf"
+  },
+  "home.askButton": {
+    "v": "Jụọ",
+    "s": "draft",
+    "src": "7cfd61b2"
+  },
+  "home.askQuick.0": {
+    "v": "Ego ole ka m mefuru n'izu a?",
+    "s": "draft",
+    "src": "dc2cf855"
+  },
+  "home.askQuick.1": {
+    "v": "Gịnị ka m mefuru kacha n'ọnwa a?",
+    "s": "draft",
+    "src": "19e8ee41"
+  },
+  "home.askQuick.2": {
+    "v": "Ana m aga nke ọma taa?",
+    "s": "draft",
+    "src": "5d82b4f0"
+  },
+  "home.askQuickLabel": {
+    "v": "Ajụjụ ngwa ngwa",
+    "s": "draft",
+    "src": "4d827c81"
+  },
+  "home.askFrom": {
+    "v": "Site n'ide gị",
+    "s": "draft",
+    "src": "e04fed0c"
+  },
+  "home.askUnknown": {
+    "v": "Enwere m ike ịgwa gị ihe i mefuru ma ọ bụ natara, n'ihe, na mgbe. Nwaa otu n'ime ajụjụ ndị a n'okpuru.",
+    "s": "draft",
+    "src": "e22b422a"
+  },
+  "home.askCategoryTotal": {
+    "v": "I mefuru {amount} na {category} {when}, n'ime {count, one {ide #} other {ide #}}.",
+    "s": "draft",
+    "src": "eee96f65"
+  },
+  "home.askCategoryNone": {
+    "v": "I deghị ihe ọ bụla na {category} {when}.",
+    "s": "draft",
+    "src": "327ce3b6"
+  },
+  "home.askSpent": {
+    "v": "I mefuru {amount} {when}, n'ime {count, one {ide #} other {ide #}}.",
+    "s": "draft",
+    "src": "aa69f99c"
+  },
+  "home.askReceived": {
+    "v": "I natara {amount} {when}.",
+    "s": "draft",
+    "src": "9a33eafb"
+  },
+  "home.askNothing": {
+    "v": "I deghị mmefu ọ bụla {when}.",
+    "s": "draft",
+    "src": "f1e2034d"
+  },
+  "home.askNoneReceived": {
+    "v": "I deghị ego ọ bụla batara {when}.",
+    "s": "draft",
+    "src": "92f08fe2"
+  },
+  "home.askTop": {
+    "v": "Ọtụtụ mmefu gị {when} gara na {category}: {amount} ({percent}%).",
+    "s": "draft",
+    "src": "aab9ed2e"
+  },
+  "home.askSafeFallback": {
+    "v": "Mepee Ụlọ ka ị hụ ego ị nwere ike imefu taa.",
+    "s": "draft",
+    "src": "456525b8"
+  },
+  "home.askStreakFallback": {
+    "v": "Enweghị m ike ịbanye na usoro gị ugbu a. Nwaa ọzọ mgbe netwọk dị.",
+    "s": "draft",
+    "src": "cbac0569"
+  },
+  "home.habitsTitle": {
+    "v": "Omume bara uru ilele",
+    "s": "draft",
+    "src": "5e260ca8"
+  },
+  "home.habitsCount": {
+    "v": "Ihe {n} ị ga-elele",
+    "s": "draft",
+    "src": "44366c6f"
+  },
+  "home.habitsLook": {
+    "v": "Lee ide ndị a",
+    "s": "draft",
+    "src": "35172c93"
+  },
+  "home.chargesAdvice": {
+    "v": "Iwepụ ego ugboro ole na ole, nke buru ibu, na-eme ka ụgwọ dị ntakịrị.",
+    "s": "draft",
+    "src": "7c8d8fbd"
+  },
+  "home.habitRepeated": {
+    "v": "I dere {label} {amount} ugboro {count} {when}: {total} n'ozuzu. Obere mmefu na-agbakwunye.",
+    "s": "draft",
+    "src": "2ca94ee2"
+  },
+  "home.habitLogging": {
+    "v": "I dere ihe n'ụbọchị {logged} n'ime {target} n'izu a. Otu obere ndetu kwa ụbọchị na-eme ka ọnụọgụ ndị a ziere ezi.",
+    "s": "draft",
+    "src": "36b63531"
+  },
+  "home.habitAhead": {
+    "v": "Ị dị ntakịrị n'ihu na oke gị. {left} fọdụrụ maka ụbọchị {days}.",
+    "s": "draft",
+    "src": "907e7537"
+  },
+  "home.habitsNone": {
+    "v": "Ọ nweghị ihe pụtara ìhè ugbu a. Gaa n'ihu na-ede ihe, ndụmọdụ ga-apụta ebe a.",
+    "s": "draft",
+    "src": "e810553e"
+  },
+  "home.budgetAdd": {
+    "v": "Tinye atụmatụ mmefu",
+    "s": "draft",
+    "src": "6bc200a8"
+  },
+  "home.budgetAllSpending": {
+    "v": "Mmefu niile",
+    "s": "draft",
+    "src": "238fcfa4"
+  },
+  "home.budgetAppliesTo": {
+    "v": "Gịnị ka ọ bụ maka ya?",
+    "s": "draft",
+    "src": "6b328dae"
+  },
+  "home.budgetNoSalary": {
+    "v": "Achọghị ụgwọ ọnwa. Họrọ ego dị gị mma, gbanwee ya n'oge ọ bụla.",
+    "s": "draft",
+    "src": "01c1fd96"
+  },
+  "home.budgetIncludesSub": {
+    "v": "O gụnyere ihe niile n'okpuru ya, dị ka bus na keke maka ụgwọ ụgbọ.",
+    "s": "draft",
+    "src": "50d3d814"
+  },
+  "home.budgetExists": {
+    "v": "Ị nwere atụmatụ mmefu maka nke a. Gbanwee ego ya kama.",
+    "s": "draft",
+    "src": "31ef6b3b"
+  },
+  "home.budgetEdit": {
+    "v": "Gbanwee atụmatụ mmefu {name}",
+    "s": "draft",
+    "src": "8982bda3"
+  },
+  "home.budgetFilterAll": {
+    "v": "Niile",
+    "s": "draft",
+    "src": "75afe364"
+  },
+  "home.budgetFilterOnTrack": {
+    "v": "N'ụzọ ziri ezi",
+    "s": "draft",
+    "src": "6b6f80f7"
+  },
+  "home.budgetFilterLook": {
+    "v": "Chọrọ ilele",
+    "s": "draft",
+    "src": "1573224c"
+  },
+  "home.budgetUsedPct": {
+    "v": "{pct}% ejirila",
+    "s": "draft",
+    "src": "89ce0184"
+  },
+  "home.budgetPerDay": {
+    "v": "Ihe dị ka {amount} kwa ụbọchị maka ụbọchị {days}",
+    "s": "draft",
+    "src": "c52d9cdc"
+  },
+  "home.budgetAdjust": {
+    "v": "Hazie oke",
+    "s": "draft",
+    "src": "0b00ac89"
+  },
+  "home.budgetStartsAgain": {
+    "v": "Ọ ga-amalitegharị {when}",
+    "s": "draft",
+    "src": "d1425890"
+  },
+  "home.budgetTipNear": {
+    "v": "{name} jirila {pct}% ma ụbọchị {days} fọdụrụ. Ihe dị ka {perDay} kwa ụbọchị ga-eme ka ị nọrọ n'ime ya.",
+    "s": "draft",
+    "src": "c9748c67"
+  },
+  "home.budgetTipOver": {
+    "v": "{name} gafere {amount} n'{when} a. Ị chọrọ ịhazi oke ahụ?",
+    "s": "draft",
+    "src": "b5a9c7cf"
+  },
+  "home.budgetTipSteady": {
+    "v": "Ị nọ n'ime oke niile ruo ugbu a. Ọ dị mma.",
+    "s": "draft",
+    "src": "68b5a5d5"
+  },
+  "home.budgetNothingHere": {
+    "v": "Ọ nweghị ihe ebe a ugbu a.",
+    "s": "draft",
+    "src": "f8dcf688"
+  },
+  "home.budgetQuickLabel": {
+    "v": "Gbanwee oke site n'otu mmetụ",
+    "s": "draft",
+    "src": "79921105"
+  },
+  "home.budgetRaiseTo": {
+    "v": "Welie ya ruo {amount}",
+    "s": "draft",
+    "src": "4386a178"
+  },
+  "home.budgetRaisedTo": {
+    "v": "Oke bụ {amount} ugbu a",
+    "s": "draft",
+    "src": "11656b8c"
+  },
+  "home.budgetDaysToGo": {
+    "v": "Ụbọchị {days} fọdụrụ",
+    "s": "draft",
+    "src": "df8d7a24"
+  },
+  "home.budgetPacingLabel": {
+    "v": "Ka ọ na-aga",
+    "s": "draft",
+    "src": "6f53df94"
+  },
+  "home.budgetPacingWell": {
+    "v": "Na-aga nke ọma",
+    "s": "draft",
+    "src": "9194e8df"
+  },
+  "home.budgetLeftShort": {
+    "v": "{amount} fọdụrụ",
+    "s": "draft",
+    "src": "9dac577a"
+  },
+  "home.budgetOnComfortable": {
+    "v": "N'ụzọ dị mma",
+    "s": "draft",
+    "src": "988fa82b"
+  },
+  "home.budgetRecordedSpent": {
+    "v": "Edere {amount} ruo ugbu a",
+    "s": "draft",
+    "src": "3fa28db0"
+  },
+  "home.budgetRemainingOf": {
+    "v": "fọdụrụ n'ime",
+    "s": "draft",
+    "src": "ced833ac"
+  },
+  "home.weekdayNames.0": {
+    "v": "Mọnde",
+    "s": "draft",
+    "src": "3a56e759"
+  },
+  "home.weekdayNames.1": {
+    "v": "Tiuzdee",
+    "s": "draft",
+    "src": "fe18fbb0"
+  },
+  "home.weekdayNames.2": {
+    "v": "Wenezdee",
+    "s": "draft",
+    "src": "e8239b77"
+  },
+  "home.weekdayNames.3": {
+    "v": "Tọọzdee",
+    "s": "draft",
+    "src": "99eb4fd7"
+  },
+  "home.weekdayNames.4": {
+    "v": "Fraịdee",
+    "s": "draft",
+    "src": "bc09cf52"
+  },
+  "home.weekdayNames.5": {
+    "v": "Satọdee",
+    "s": "draft",
+    "src": "0e68b936"
+  },
+  "home.weekdayNames.6": {
+    "v": "Sọnde",
+    "s": "draft",
+    "src": "d0f065f9"
+  },
+  "home.budgetHistoryTitleWeek": {
+    "v": "Ka izu ndị gara aga si gaa",
+    "s": "draft",
+    "src": "0b3a8c81"
+  },
+  "home.budgetHistoryTitleMonth": {
+    "v": "Ka ọnwa ndị gara aga si gaa",
+    "s": "draft",
+    "src": "fb879d1f"
+  },
+  "home.budgetHistoryLineWeek": {
+    "v": "I nọrọ n'ime oke gị n'izu {under} n'ime {of} gara aga.",
+    "s": "draft",
+    "src": "db7c377e"
+  },
+  "home.budgetHistoryLineMonth": {
+    "v": "I nọrọ n'ime oke gị n'ọnwa {under} n'ime {of} gara aga.",
+    "s": "draft",
+    "src": "83ff570a"
+  },
+  "home.budgetHistoryAverage": {
+    "v": "{percent}% nke oke gị ka ejiri n'otu n'otu",
+    "s": "draft",
+    "src": "e2138a03"
+  },
+  "home.budgetHistoryUnspentWeek": {
+    "v": "{amount} fọdụrụ n'okpuru oke gị n'izu ndị a.",
+    "s": "draft",
+    "src": "ca44e9c2"
+  },
+  "home.budgetHistoryUnspentMonth": {
+    "v": "{amount} fọdụrụ n'okpuru oke gị n'ọnwa ndị a.",
+    "s": "draft",
+    "src": "82f1c39e"
+  },
+  "home.budgetHistoryNotExact": {
+    "v": "A tọrọ ụfọdụ oke ochie tupu anyị ebido idebe ndekọ mgbanwe, ya mere ogwe ndị a nwere ike ghara ịdị kpọmkwem.",
+    "s": "draft",
+    "src": "ecff4e0c"
+  },
+  "home.budgetHistoryNoLimit": {
+    "v": "Enweghị oke mgbe ahụ",
+    "s": "draft",
+    "src": "a3d799c4"
+  },
+  "home.budgetHistoryBar": {
+    "v": "{when}: {percent}% nke {limit} ejiri",
+    "s": "draft",
+    "src": "14edc2b8"
+  },
+  "home.budgetHistoryBarNone": {
+    "v": "{when}: enweghị oke mgbe ahụ",
+    "s": "draft",
+    "src": "422bfb7e"
+  },
+  "home.budgetEntriesCount": {
+    "v": "Edere {n, one {ide #} other {ide #}}",
+    "s": "draft",
+    "src": "bd980175"
+  },
+  "home.incomeTitle": {
+    "v": "Mgbe ego na-abata n'ozuzu",
+    "s": "draft",
+    "src": "4aafcda8"
+  },
+  "home.incomeWeek": {
+    "v": "Ihe dị ka {amount} n'izu nkịtị",
+    "s": "draft",
+    "src": "02df2ce8"
+  },
+  "home.incomeDay": {
+    "v": "{day} · ihe dị ka {amount} · {times} n'ime izu {weeks}",
+    "s": "draft",
+    "src": "452e3486"
+  },
+  "home.incomeNote": {
+    "v": "Site n'ihe i dere n'izu {weeks} gara aga.",
+    "s": "draft",
+    "src": "b5fba352"
+  },
+  "home.budgetTipWeekday": {
+    "v": "I na-emefu ihe dị ka {amount} na {day}. Ị nwere {left} fọdụrụ.",
+    "s": "draft",
+    "src": "7209778b"
+  },
+  "home.budgetTipWeekdayOn": {
+    "v": "I na-emefu ihe dị ka {amount} na {day} na {name}. Ị nwere {left} fọdụrụ.",
+    "s": "draft",
+    "src": "ad43a8d5"
+  },
+  "home.budgetQuickAdd": {
+    "v": "+{amount}",
+    "s": "draft",
+    "src": "5c87204e"
+  },
+  "home.budgetAddQuickLabel": {
+    "v": "Tinye n'ego ahụ",
+    "s": "draft",
+    "src": "f87f94c2"
+  },
+  "home.budgetADay": {
+    "v": "Ihe dị ka {amount} kwa ụbọchị",
+    "s": "draft",
+    "src": "7459f59f"
+  },
+  "home.budgetCountsInTotal": {
+    "v": "Mmefu ebe a na-agụkwa n'oke gị maka mmefu niile.",
+    "s": "draft",
+    "src": "31d79f2f"
+  },
+  "home.budgetPlannedMore": {
+    "v": "Oke ngalaba gị na-agbakwunye ruo {planned}, karịa {limit} gị maka mmefu niile. Ọ dị mma, naanị ka ị mara.",
+    "s": "draft",
+    "src": "f0415ae5"
+  },
+  "home.budgetPlannedLine": {
+    "v": "Oke ngalaba na-agbakwunye ruo {amount}",
+    "s": "draft",
+    "src": "95eadfce"
+  },
+  "home.budgetAlreadySet": {
+    "v": "Atọrọla · pịa ka ị gbanwee",
+    "s": "draft",
+    "src": "78790c8c"
+  },
+  "home.budgetChooseFirst": {
+    "v": "Họrọ gịnị ka ọ bụ maka ya. Pịa nke e setịrị ka ị gbanwee ya.",
+    "s": "draft",
+    "src": "bf807650"
+  },
+  "home.receiptHint": {
+    "v": "Dọkpụrụ ya ala, n'ọkụ dị mma, ka ngụkọta pụta ìhè.",
+    "s": "draft",
+    "src": "4c850e5c"
+  },
+  "home.receiptAlt": {
+    "v": "Risiti gị",
+    "s": "draft",
+    "src": "3c225d76"
+  },
+  "home.moreCategories": {
+    "v": "Ndị ọzọ",
+    "s": "draft",
+    "src": "4f34d900"
+  },
+  "home.pastePlaceholder": {
+    "v": "Mado ozi ma ọ bụ alert ụlọ akụ ebe a",
+    "s": "draft",
+    "src": "e787a0d7"
+  },
+  "home.budgetBadge": {
+    "v": "{today} · ụbọchị {days} fọdụrụ",
+    "s": "draft",
+    "src": "93fdfec0"
+  },
+  "home.budgetNoneThisPeriodWeek": {
+    "v": "Enweghị atụmatụ mmefu kwa izu ugbu a.",
+    "s": "draft",
+    "src": "34673539"
+  },
+  "home.budgetNoneThisPeriodMonth": {
+    "v": "Enweghị atụmatụ mmefu kwa ọnwa ugbu a.",
+    "s": "draft",
+    "src": "f308c22b"
+  },
+  "home.heardNoAmount": {
+    "v": "Anyị nụrụ “{text}”, mana anyị ahụghị ego. Tinye otu, dị ka \"bus 300\".",
+    "s": "draft",
+    "src": "99748d11"
+  },
+  "home.consentTitle": {
+    "v": "Ka Penny jiri AI?",
+    "s": "draft",
+    "src": "4db58d20"
+  },
+  "home.consentBody": {
+    "v": "Maka olu na risiti, anyị na-ezigara ndekọ gị ma ọ bụ foto gị ọrụ na-agụ ya, anyị anaghị edebe ya. Maka ajụjụ, anyị na-ezigara ajụjụ gị mgbe e wepụsịrị aha na ọnụọgụ. Anyị anaghị ezipụ ide gị ọ bụla. Ị nwere ike ịgbanwe nke a na ntọala.",
+    "s": "draft",
+    "src": "291757d6"
+  },
+  "home.consentAllow": {
+    "v": "Kwe",
+    "s": "draft",
+    "src": "546d19d2"
+  },
+  "home.consentNotNow": {
+    "v": "Ọ bụghị ugbu a",
+    "s": "draft",
+    "src": "2c3d6fce"
+  },
+  "home.askThinking": {
+    "v": "Na-eche…",
+    "s": "draft",
+    "src": "fa41d121"
+  },
+  "home.askAiFrom": {
+    "v": "Esi n'ọnụọgụ nke gị gbakọọ ya",
+    "s": "draft",
+    "src": "2802e060"
+  },
+  "home.andJoin": {
+    "v": "{head} na {last}",
+    "s": "draft",
+    "src": "5ae73676"
   }
 }

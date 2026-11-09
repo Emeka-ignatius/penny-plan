@@ -14,7 +14,10 @@ export async function mergeServerEntries(db: PennyPlanDb, serverEntries: ServerE
       const local = await db.entries.get(s.id);
       const incoming = fromServer(s);
       if (local && Date.parse(local.clientUpdatedAt) > Date.parse(incoming.clientUpdatedAt)) continue;
-      if (local && local.synced && local.clientUpdatedAt === incoming.clientUpdatedAt && local.deleted === incoming.deleted) continue;
+      // The server may change the debt link or the category without a new edit time (it keeps a repayment's category, and clears the
+      // link when a debt is deleted), so those count as differences too.
+      const sameDebtLink = (local?.debtId ?? null) === (incoming.debtId ?? null) && local?.categoryId === incoming.categoryId;
+      if (local && local.synced && local.clientUpdatedAt === incoming.clientUpdatedAt && local.deleted === incoming.deleted && sameDebtLink) continue;
       await db.entries.put(incoming);
       changed++;
     }

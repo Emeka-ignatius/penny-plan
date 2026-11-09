@@ -16,6 +16,16 @@ Owns the local store (IndexedDB) and the **outbox** that carries entries created
 - Money is integer kobo.
 - A failed sync keeps the item in the outbox with its error; it is retried, never silently skipped.
 
+## Debts (Nov 7 2026): what changed in this module, and why
+Debts (docs/v2/SPEC_DEBTS.md) must work with no signal, so this module now also holds them. **Public interface changes, stated per the STRICT rule:**
+- **IndexedDB version 2, additive only:** new stores `debts`, `debtIncreases`, `debtOutbox`, and an index on `entries.debtId`. Every version 1 row (entries, outbox items, meta) is carried forward untouched; `migration.test.ts` builds a real version 1 database with unsent and refused items and proves it.
+- **A second queue, `debtOutbox`,** with the same rules as the entry outbox: an item leaves only after the server acknowledges it, a refused item stays with its error, nothing is dropped on error, schema change or logout. `hasUnsynced`, `unsyncedCount`, `outboxCounts` and `clearLocalData` cover both queues, so signing out or switching person can never discard unsent debt work.
+- **`syncOutbox(db, sendEntries, sendDebts?)` flushes debts FIRST,** inside the same lock. A repayment is an entry that points at a debt, so the debt must reach the server first. If the debts cannot be sent (offline, expired sign-in, busy, refused call) NO entries are sent that run: nothing is lost and the order stays right. Callers that pass no debt sender behave exactly as before.
+- **A repayment is an ordinary entry** with a `debtId` (`LocalEntry.debtId`, optional so version 1 rows stay valid). It goes through the entry outbox and `POST /v1/entries/sync`; there is no payment queue. The debt repayment category is applied locally too, mirroring the server.
+- **`mergeServerDebts` fills a new phone** from `GET /v1/debts` and never overwrites unsent or newer local work. A debt the server no longer lists is treated as deleted elsewhere ONLY if it was already safely sent before the list was requested (`snapshotSynced`), so a debt sent while the list was on its way is never wrongly removed.
+- **Two modules on purpose:** `debts-server.ts` (the server's copy turned into the phone's shape, and the merge) is all the sync needs on every screen; `debts.ts` (the operations and reading the debt screens use) is only loaded by those screens, so it stays out of the shared bundle. Do not import `debts.ts` from the sync path.
+- **Everything a debt screen shows is worked out on the phone** by `lib/debts/debt-math.ts`, a mirror of the API's file, tested against the byte-identical `test/fixtures/debt-math.v1.json` (checksum-verified). Never store "remaining" or "status".
+
 ## Never
 - **Never drop an unsynced entry.** Not on error, not on schema change, not on logout.
 - Never clear the outbox or local store without confirming everything in it has been acknowledged by the server.

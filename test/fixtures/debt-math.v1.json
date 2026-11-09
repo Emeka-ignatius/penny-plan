@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "about": "Shared by the API and the web app. Amounts are whole kobo. Never edit this file once published; add debt-math.v2.json.",
+  "cases": [
+    {
+      "name": "a new debt with nothing paid",
+      "debt": { "initialKobo": 5000000, "forgivenAt": null },
+      "increases": [],
+      "repayments": [],
+      "expect": { "totalKobo": 5000000, "paidKobo": 0, "remainingKobo": 5000000, "overpaidKobo": 0, "status": "OPEN", "clearedAt": null }
+    },
+    {
+      "name": "one part payment",
+      "debt": { "initialKobo": 5000000, "forgivenAt": null },
+      "increases": [],
+      "repayments": [{ "amountKobo": 2000000, "occurredAt": "2026-11-03T09:00:00.000Z" }],
+      "expect": { "totalKobo": 5000000, "paidKobo": 2000000, "remainingKobo": 3000000, "overpaidKobo": 0, "status": "OPEN", "clearedAt": null }
+    },
+    {
+      "name": "paid in full by two payments: cleared on the day of the last one",
+      "debt": { "initialKobo": 5000000, "forgivenAt": null },
+      "increases": [],
+      "repayments": [
+        { "amountKobo": 2000000, "occurredAt": "2026-11-03T09:00:00.000Z" },
+        { "amountKobo": 3000000, "occurredAt": "2026-11-10T09:00:00.000Z" }
+      ],
+      "expect": { "totalKobo": 5000000, "paidKobo": 5000000, "remainingKobo": 0, "overpaidKobo": 0, "status": "CLEARED", "clearedAt": "2026-11-10T09:00:00.000Z" }
+    },
+    {
+      "name": "payments given out of order still clear on the payment that reached the total",
+      "debt": { "initialKobo": 5000000, "forgivenAt": null },
+      "increases": [],
+      "repayments": [
+        { "amountKobo": 3000000, "occurredAt": "2026-11-10T09:00:00.000Z" },
+        { "amountKobo": 2000000, "occurredAt": "2026-11-03T09:00:00.000Z" }
+      ],
+      "expect": { "totalKobo": 5000000, "paidKobo": 5000000, "remainingKobo": 0, "overpaidKobo": 0, "status": "CLEARED", "clearedAt": "2026-11-10T09:00:00.000Z" }
+    },
+    {
+      "name": "paying more than owed: remaining stops at zero and the extra is reported",
+      "debt": { "initialKobo": 1500000, "forgivenAt": null },
+      "increases": [],
+      "repayments": [{ "amountKobo": 2000000, "occurredAt": "2026-11-04T08:00:00.000Z" }],
+      "expect": { "totalKobo": 1500000, "paidKobo": 2000000, "remainingKobo": 0, "overpaidKobo": 500000, "status": "CLEARED", "clearedAt": "2026-11-04T08:00:00.000Z" }
+    },
+    {
+      "name": "borrowing more after clearing reopens the debt",
+      "debt": { "initialKobo": 5000000, "forgivenAt": null },
+      "increases": [1000000],
+      "repayments": [{ "amountKobo": 5000000, "occurredAt": "2026-11-03T09:00:00.000Z" }],
+      "expect": { "totalKobo": 6000000, "paidKobo": 5000000, "remainingKobo": 1000000, "overpaidKobo": 0, "status": "OPEN", "clearedAt": null }
+    },
+    {
+      "name": "undoing the last payment reopens a cleared debt",
+      "debt": { "initialKobo": 5000000, "forgivenAt": null },
+      "increases": [],
+      "repayments": [{ "amountKobo": 2000000, "occurredAt": "2026-11-03T09:00:00.000Z" }],
+      "expect": { "totalKobo": 5000000, "paidKobo": 2000000, "remainingKobo": 3000000, "overpaidKobo": 0, "status": "OPEN", "clearedAt": null }
+    },
+    {
+      "name": "forgiven with money still owed: closed, and the status stays forgiven",
+      "debt": { "initialKobo": 5000000, "forgivenAt": "2026-11-05T10:00:00.000Z" },
+      "increases": [],
+      "repayments": [{ "amountKobo": 2000000, "occurredAt": "2026-11-03T09:00:00.000Z" }],
+      "expect": { "totalKobo": 5000000, "paidKobo": 2000000, "remainingKobo": 3000000, "overpaidKobo": 0, "status": "FORGIVEN", "clearedAt": null }
+    },
+    {
+      "name": "two payments at the same moment keep the order given",
+      "debt": { "initialKobo": 1000000, "forgivenAt": null },
+      "increases": [],
+      "repayments": [
+        { "amountKobo": 600000, "occurredAt": "2026-11-03T09:00:00.000Z" },
+        { "amountKobo": 600000, "occurredAt": "2026-11-03T09:00:00.000Z" }
+      ],
+      "expect": { "totalKobo": 1000000, "paidKobo": 1200000, "remainingKobo": 0, "overpaidKobo": 200000, "status": "CLEARED", "clearedAt": "2026-11-03T09:00:00.000Z" }
+    }
+  ],
+  "summaries": [
+    {
+      "name": "nothing yet",
+      "figures": [],
+      "expect": { "owedKobo": 0, "paidKobo": 0, "remainingKobo": 0, "openCount": 0, "clearedCount": 0, "forgivenCount": 0 }
+    },
+    {
+      "name": "owed, paid and left cover the open debts; cleared and forgiven are only counted",
+      "figures": [
+        { "totalKobo": 5000000, "paidKobo": 2000000, "remainingKobo": 3000000, "overpaidKobo": 0, "status": "OPEN", "clearedAt": null },
+        { "totalKobo": 3000000, "paidKobo": 1000000, "remainingKobo": 2000000, "overpaidKobo": 0, "status": "OPEN", "clearedAt": null },
+        { "totalKobo": 1000000, "paidKobo": 1000000, "remainingKobo": 0, "overpaidKobo": 0, "status": "CLEARED", "clearedAt": "2026-11-02T09:00:00.000Z" },
+        { "totalKobo": 4000000, "paidKobo": 500000, "remainingKobo": 3500000, "overpaidKobo": 0, "status": "FORGIVEN", "clearedAt": null }
+      ],
+      "expect": { "owedKobo": 8000000, "paidKobo": 3000000, "remainingKobo": 5000000, "openCount": 2, "clearedCount": 1, "forgivenCount": 1 }
+    }
+  ]
+}

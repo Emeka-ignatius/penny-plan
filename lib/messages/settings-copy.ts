@@ -136,7 +136,7 @@ export interface SettingsCopy {
   pushInstallFirst: string;
   pushUnavailable: string;
   pushPerKind: string;
-  notifTypes: { DAILY_REMINDER: { name: string; hint: string }; OVERSPENDING_ALERT: { name: string; hint: string }; WEEKLY_DIGEST: { name: string; hint: string }; MONTHLY_RECAP: { name: string; hint: string } };
+  notifTypes: { DAILY_REMINDER: { name: string; hint: string }; OVERSPENDING_ALERT: { name: string; hint: string }; WEEKLY_DIGEST: { name: string; hint: string }; MONTHLY_RECAP: { name: string; hint: string }; DEBT_DUE: { name: string; hint: string } };
   notifEmail: string;
   notifEmailNeeded: string;
   notifWhatsApp: string;
@@ -343,6 +343,7 @@ const EN: SettingsCopy = {
     OVERSPENDING_ALERT: { name: "Budget alert", hint: "When a budget is nearly or fully used." },
     WEEKLY_DIGEST: { name: "Weekly summary", hint: "One short look back at your week." },
     MONTHLY_RECAP: { name: "Monthly wrap", hint: "On the 1st, a look back at the month that just ended." },
+    DEBT_DUE: { name: "Payment due dates", hint: "A short note 3 days before and on the day a payment you planned is due. It never shows a name or an amount." },
   },
   notifEmail: "Send to my email",
   notifEmailNeeded: "There is no email on your sign-in yet, so these cannot be sent.",

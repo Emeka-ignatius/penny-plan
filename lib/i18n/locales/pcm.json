@@ -1508,5 +1508,1575 @@
     "v": "Watch again",
     "s": "reviewed",
     "src": "65173c74"
+  },
+  "home.amountLabel": {
+    "v": "Amount (₦)",
+    "s": "draft",
+    "src": "780a1c2c"
+  },
+  "home.dateToday": {
+    "v": "Today",
+    "s": "draft",
+    "src": "e7c0775e"
+  },
+  "home.noteLabel": {
+    "v": "Note (optional)",
+    "s": "draft",
+    "src": "5b254838"
+  },
+  "home.noCategory": {
+    "v": "No category yet",
+    "s": "draft",
+    "src": "fb9ed858"
+  },
+  "home.cancel": {
+    "v": "Start again",
+    "s": "draft",
+    "src": "9a468407"
+  },
+  "home.amountUnreadable": {
+    "v": "We no fit read dat amount. Try \"1500\" or \"1.5k\".",
+    "s": "draft",
+    "src": "799aad51"
+  },
+  "home.amountZero": {
+    "v": "Di amount must pass ₦0.",
+    "s": "draft",
+    "src": "aaa860af"
+  },
+  "home.amountTooBig": {
+    "v": "Dat amount too big for us to keep. Abeg check am.",
+    "s": "draft",
+    "src": "9be96325"
+  },
+  "home.offlineDraft": {
+    "v": "No network, so we no fit read am for you. Check di amount and save. E go send when network come back.",
+    "s": "draft",
+    "src": "25a78042"
+  },
+  "home.undo": {
+    "v": "Undo",
+    "s": "draft",
+    "src": "71fd4acf"
+  },
+  "home.undone": {
+    "v": "E don comot",
+    "s": "draft",
+    "src": "70a26e7b"
+  },
+  "home.waitingToSend": {
+    "v": "{n, one {# entry} other {# entries}} don save for your phone, dey wait to send",
+    "s": "draft",
+    "src": "6b401506"
+  },
+  "home.signInAgain": {
+    "v": "Sign in",
+    "s": "draft",
+    "src": "744be623"
+  },
+  "home.tryAgain": {
+    "v": "Try again",
+    "s": "draft",
+    "src": "213e90fa"
+  },
+  "home.navHome": {
+    "v": "Home",
+    "s": "draft",
+    "src": "52f50eae"
+  },
+  "home.navActivity": {
+    "v": "Activity",
+    "s": "draft",
+    "src": "9e75940c"
+  },
+  "home.navInsights": {
+    "v": "Insights",
+    "s": "draft",
+    "src": "602ef1e8"
+  },
+  "home.navBudgets": {
+    "v": "Budgets",
+    "s": "draft",
+    "src": "626c3fc1"
+  },
+  "home.navAdd": {
+    "v": "Add",
+    "s": "draft",
+    "src": "9dc3aa14"
+  },
+  "home.navSettings": {
+    "v": "Settings",
+    "s": "draft",
+    "src": "4b058728"
+  },
+  "home.navSignOut": {
+    "v": "Sign out",
+    "s": "draft",
+    "src": "8b4f3c70"
+  },
+  "home.navMain": {
+    "v": "Main",
+    "s": "draft",
+    "src": "51707928"
+  },
+  "home.safeOverline": {
+    "v": "Wetin you fit spend today",
+    "s": "draft",
+    "src": "35f48658"
+  },
+  "home.leftForWeek": {
+    "v": "{amount} remain for di week · {days, one {# day} other {# days}} to go",
+    "s": "draft",
+    "src": "9149b720"
+  },
+  "home.leftForMonth": {
+    "v": "{amount} remain for di month · {days, one {# day} other {# days}} to go",
+    "s": "draft",
+    "src": "c6e556e6"
+  },
+  "home.streakStart": {
+    "v": "Log something today to start your streak",
+    "s": "draft",
+    "src": "b9226a7a"
+  },
+  "home.streakDays": {
+    "v": "{days, one {# day} other {# days}} wey you log back to back",
+    "s": "draft",
+    "src": "ef2b4267"
+  },
+  "home.seeAll": {
+    "v": "See all",
+    "s": "draft",
+    "src": "a475d9f3"
+  },
+  "home.addTitle": {
+    "v": "Add spend",
+    "s": "draft",
+    "src": "ade3e853"
+  },
+  "home.categoryLabel": {
+    "v": "Category",
+    "s": "draft",
+    "src": "afb3e591"
+  },
+  "home.chooseCategory": {
+    "v": "Choose category",
+    "s": "draft",
+    "src": "91c7dea5"
+  },
+  "home.editTitle": {
+    "v": "Edit entry",
+    "s": "draft",
+    "src": "c6ad961d"
+  },
+  "home.delete": {
+    "v": "Delete",
+    "s": "draft",
+    "src": "5797ea6a"
+  },
+  "home.entryRemoved": {
+    "v": "E don comot",
+    "s": "draft",
+    "src": "70a26e7b"
+  },
+  "home.quickLogged": {
+    "v": "You don log {what} {amount}",
+    "s": "draft",
+    "src": "f474c6d5"
+  },
+  "home.trustLine": {
+    "v": "Na only you fit see your entries. PennyPlan dey record your spending and e no dey hold your money.",
+    "s": "draft",
+    "src": "af673afe"
+  },
+  "home.searchPlaceholder": {
+    "v": "Search notes, names, categories or amounts",
+    "s": "draft",
+    "src": "c34192ac"
+  },
+  "home.periodAll": {
+    "v": "All time",
+    "s": "draft",
+    "src": "923f702d"
+  },
+  "home.periodToday": {
+    "v": "Today",
+    "s": "draft",
+    "src": "e7c0775e"
+  },
+  "home.periodWeek": {
+    "v": "Dis week",
+    "s": "draft",
+    "src": "d7d31673"
+  },
+  "home.periodMonth": {
+    "v": "Dis month",
+    "s": "draft",
+    "src": "e28b5db7"
+  },
+  "home.typeAll": {
+    "v": "All",
+    "s": "draft",
+    "src": "75afe364"
+  },
+  "home.noMatchBody": {
+    "v": "Try another word, or clear di filters.",
+    "s": "draft",
+    "src": "531538fa"
+  },
+  "home.clearFilters": {
+    "v": "Clear filters",
+    "s": "draft",
+    "src": "240d53c9"
+  },
+  "home.edit": {
+    "v": "Edit",
+    "s": "draft",
+    "src": "c2c76cb1"
+  },
+  "home.entryCount": {
+    "v": "{n, one {# entry} other {# entries}}",
+    "s": "draft",
+    "src": "0592c6f9"
+  },
+  "home.searchLabel": {
+    "v": "Search",
+    "s": "draft",
+    "src": "c646a2c9"
+  },
+  "home.insightsSubtitle": {
+    "v": "Where your money go, for simple words.",
+    "s": "draft",
+    "src": "ac61e509"
+  },
+  "home.periodLastWeek": {
+    "v": "Last week",
+    "s": "draft",
+    "src": "0b871beb"
+  },
+  "home.periodLastMonth": {
+    "v": "Last month",
+    "s": "draft",
+    "src": "be78c12f"
+  },
+  "home.insightsLess": {
+    "v": "Dat one na {percent}% less than {before}.",
+    "s": "draft",
+    "src": "7944e3a5"
+  },
+  "home.insightsMore": {
+    "v": "Dat one na {percent}% more than {before}.",
+    "s": "draft",
+    "src": "44545aed"
+  },
+  "home.insightsSame": {
+    "v": "About di same as {before}.",
+    "s": "draft",
+    "src": "5ae9ff66"
+  },
+  "home.byDayTitle": {
+    "v": "Day by day",
+    "s": "draft",
+    "src": "e2b061a4"
+  },
+  "home.busiestDay": {
+    "v": "Di day wey you spend pass na {day}, with {amount}.",
+    "s": "draft",
+    "src": "2e8a09e0"
+  },
+  "home.byCategoryTitle": {
+    "v": "Where e go",
+    "s": "draft",
+    "src": "e40488ed"
+  },
+  "home.noteTitle": {
+    "v": "Penny note",
+    "s": "draft",
+    "src": "38a622e9"
+  },
+  "home.kpiLeft": {
+    "v": "Wetin remain from wetin enter",
+    "s": "draft",
+    "src": "dc096e9f"
+  },
+  "home.kpiLeftHint": {
+    "v": "{percent}% of wetin enter",
+    "s": "draft",
+    "src": "37dc1409"
+  },
+  "home.kpiSafeHint": {
+    "v": "{days, one {# day} other {# days}} remain · {perDay} a day",
+    "s": "draft",
+    "src": "3b3aa0dd"
+  },
+  "home.budgetsOverallTitle": {
+    "v": "All your spending",
+    "s": "draft",
+    "src": "7e460b25"
+  },
+  "home.budgetsCategoryTitle": {
+    "v": "By category",
+    "s": "draft",
+    "src": "5d82c0d4"
+  },
+  "home.budgetsEmptyTitle": {
+    "v": "No budget yet",
+    "s": "draft",
+    "src": "021b5256"
+  },
+  "home.budgetsEmptyBody": {
+    "v": "Budget na limit wey you pick for di week or month. Start with one for all your spending.",
+    "s": "draft",
+    "src": "42660f81"
+  },
+  "home.budgetNewTitle": {
+    "v": "Add budget",
+    "s": "draft",
+    "src": "6bc200a8"
+  },
+  "home.budgetEditTitle": {
+    "v": "Change budget",
+    "s": "draft",
+    "src": "6ae7699a"
+  },
+  "home.budgetOf": {
+    "v": "{spent} of {limit}",
+    "s": "draft",
+    "src": "146dde91"
+  },
+  "home.budgetLeftLine": {
+    "v": "{amount} remain · {days, one {# day} other {# days}} to go",
+    "s": "draft",
+    "src": "09abfa98"
+  },
+  "home.budgetOverBy": {
+    "v": "E pass by {amount}",
+    "s": "draft",
+    "src": "8f86af64"
+  },
+  "home.budgetNear": {
+    "v": "E don almost finish",
+    "s": "draft",
+    "src": "4da44d2a"
+  },
+  "home.budgetHowOften": {
+    "v": "How often?",
+    "s": "draft",
+    "src": "00a87a12"
+  },
+  "home.budgetEveryWeek": {
+    "v": "Every week",
+    "s": "draft",
+    "src": "bcb1a2a0"
+  },
+  "home.budgetEveryMonth": {
+    "v": "Every month",
+    "s": "draft",
+    "src": "cb5eaf92"
+  },
+  "home.budgetLimitLabelWeek": {
+    "v": "Limit for di week (₦)",
+    "s": "draft",
+    "src": "ec00e2e5"
+  },
+  "home.budgetLimitLabelMonth": {
+    "v": "Limit for di month (₦)",
+    "s": "draft",
+    "src": "d9452b33"
+  },
+  "home.budgetSaved": {
+    "v": "Budget don save",
+    "s": "draft",
+    "src": "94d18c43"
+  },
+  "home.budgetRemoved": {
+    "v": "Budget don comot",
+    "s": "draft",
+    "src": "81660eec"
+  },
+  "home.budgetRemove": {
+    "v": "Remove budget",
+    "s": "draft",
+    "src": "2ecea65a"
+  },
+  "home.budgetSetOverallWeek": {
+    "v": "Set weekly limit",
+    "s": "draft",
+    "src": "378bfa08"
+  },
+  "home.budgetSetOverallMonth": {
+    "v": "Set monthly limit",
+    "s": "draft",
+    "src": "238cb43a"
+  },
+  "home.budgetSetOverallBody": {
+    "v": "One limit for all your spending na di easy place to start.",
+    "s": "draft",
+    "src": "f0646f2c"
+  },
+  "home.budgetSpentSoFar": {
+    "v": "Wetin you spend so far",
+    "s": "draft",
+    "src": "8f7ed7c2"
+  },
+  "home.tabType": {
+    "v": "Type",
+    "s": "draft",
+    "src": "d155d06d"
+  },
+  "home.tabReceipt": {
+    "v": "Receipt",
+    "s": "draft",
+    "src": "1b9120e3"
+  },
+  "home.receiptTake": {
+    "v": "Take photo",
+    "s": "draft",
+    "src": "8b458ff5"
+  },
+  "home.receiptChoose": {
+    "v": "Choose photo or PDF",
+    "s": "draft",
+    "src": "364ebfc2"
+  },
+  "home.receiptReading": {
+    "v": "I dey read your receipt…",
+    "s": "draft",
+    "src": "3c38a034"
+  },
+  "home.whenLabel": {
+    "v": "When",
+    "s": "draft",
+    "src": "021e3a39"
+  },
+  "home.dateYesterday": {
+    "v": "Yesterday",
+    "s": "draft",
+    "src": "93ae68c7"
+  },
+  "home.dateChoose": {
+    "v": "Pick day",
+    "s": "draft",
+    "src": "b98dd249"
+  },
+  "home.saveAnother": {
+    "v": "Log am and add anoda one",
+    "s": "draft",
+    "src": "afdc6b9b"
+  },
+  "home.speakLabel": {
+    "v": "Talk",
+    "s": "draft",
+    "src": "31613029"
+  },
+  "home.speakDone": {
+    "v": "Done",
+    "s": "draft",
+    "src": "8dd31791"
+  },
+  "home.listening": {
+    "v": "I dey listen… {elapsed}. Tap Done when you finish.",
+    "s": "draft",
+    "src": "74161a4d"
+  },
+  "home.readingVoice": {
+    "v": "I dey read wetin you talk…",
+    "s": "draft",
+    "src": "ad5dee89"
+  },
+  "home.heardLabel": {
+    "v": "We hear:",
+    "s": "draft",
+    "src": "6f644459"
+  },
+  "home.noAmount": {
+    "v": "We no see any amount. Try something like \"bus 300\".",
+    "s": "draft",
+    "src": "bbceb5e0"
+  },
+  "home.needLook": {
+    "v": "{n, one {# entry} other {# entries}} need make you look am",
+    "s": "draft",
+    "src": "be771862"
+  },
+  "home.otherPersonTitle": {
+    "v": "Another person don use dis phone",
+    "s": "draft",
+    "src": "365758c3"
+  },
+  "home.otherPersonBody": {
+    "v": "Dis phone still get {n, one {# entry} other {# entries}} from another account wey dem never send. Sign out make dem safe, or clear dem make you start fresh.",
+    "s": "draft",
+    "src": "23d106ca"
+  },
+  "home.otherPersonBodyNone": {
+    "v": "Dis phone get entries from another account. Sign out, or clear dem to start fresh.",
+    "s": "draft",
+    "src": "df42ec39"
+  },
+  "home.otherPersonSignOut": {
+    "v": "Sign out",
+    "s": "draft",
+    "src": "8b4f3c70"
+  },
+  "home.otherPersonHelp": {
+    "v": "If you sign out, di entries go still dey dis phone, safe for di owner. If you clear dem, dem go comot for good.",
+    "s": "draft",
+    "src": "28be6c49"
+  },
+  "home.otherPersonClear": {
+    "v": "Clear and start fresh",
+    "s": "draft",
+    "src": "010269cf"
+  },
+  "home.setLimit": {
+    "v": "Set weekly limit",
+    "s": "draft",
+    "src": "378bfa08"
+  },
+  "home.tipTitle": {
+    "v": "Penny tip",
+    "s": "draft",
+    "src": "dd6fccf6"
+  },
+  "home.checkThis": {
+    "v": "Check dis",
+    "s": "draft",
+    "src": "bda90d01"
+  },
+  "home.changeCategory": {
+    "v": "Change category",
+    "s": "draft",
+    "src": "f1fd051b"
+  },
+  "home.dayTotal": {
+    "v": "{label} · {amount}",
+    "s": "draft",
+    "src": "853e09b6"
+  },
+  "home.moreOlder": {
+    "v": "Show older entries",
+    "s": "draft",
+    "src": "0c0678e6"
+  },
+  "home.nothingOlder": {
+    "v": "Na everything so far",
+    "s": "draft",
+    "src": "6113930a"
+  },
+  "home.back": {
+    "v": "Back",
+    "s": "draft",
+    "src": "c2954bc2"
+  },
+  "home.dailyLimit": {
+    "v": "Daily limit",
+    "s": "draft",
+    "src": "6cb9ada9"
+  },
+  "home.leftThisPeriodWeek": {
+    "v": "Wetin remain dis week",
+    "s": "draft",
+    "src": "375e8ca0"
+  },
+  "home.leftThisPeriodMonth": {
+    "v": "Wetin remain dis month",
+    "s": "draft",
+    "src": "e9930d92"
+  },
+  "home.paceOnTrack": {
+    "v": "You dey on track",
+    "s": "draft",
+    "src": "6b6f80f7"
+  },
+  "home.paceAhead": {
+    "v": "You dey small ahead of pace",
+    "s": "draft",
+    "src": "ccd2def6"
+  },
+  "home.percentLeft": {
+    "v": "{pct}% remain",
+    "s": "draft",
+    "src": "d88db58c"
+  },
+  "home.viewBreakdown": {
+    "v": "See budget breakdown",
+    "s": "draft",
+    "src": "6cdd4146"
+  },
+  "home.paceTitle": {
+    "v": "Spending pace",
+    "s": "draft",
+    "src": "23fdb8f0"
+  },
+  "home.paceSoFar": {
+    "v": "You don spend {spent} so far dis {period}.",
+    "s": "draft",
+    "src": "eb07f350"
+  },
+  "home.paceBefore": {
+    "v": "{label}: {amount}.",
+    "s": "draft",
+    "src": "c93bd48d"
+  },
+  "home.quickLogsTitle": {
+    "v": "Quick logs",
+    "s": "draft",
+    "src": "f79de70f"
+  },
+  "home.weekMore": {
+    "v": "{n, one {# more day} other {# more days}} to reach dis week goal",
+    "s": "draft",
+    "src": "ec3d5259"
+  },
+  "home.noSpendToday": {
+    "v": "You no spend anything today",
+    "s": "draft",
+    "src": "a54203df"
+  },
+  "home.noSpendDone": {
+    "v": "Okay. Dat one count as day wey you log.",
+    "s": "draft",
+    "src": "672be149"
+  },
+  "home.steadyWeek": {
+    "v": "Steady week: you log for 5 days or more.",
+    "s": "draft",
+    "src": "887cf3a2"
+  },
+  "home.restDayNote": {
+    "v": "Rest day keep your streak going.",
+    "s": "draft",
+    "src": "8984b68d"
+  },
+  "home.milestoneNew": {
+    "v": "New milestone",
+    "s": "draft",
+    "src": "3ea7d7b3"
+  },
+  "home.milestoneDismiss": {
+    "v": "Thank you",
+    "s": "draft",
+    "src": "05024ed0"
+  },
+  "home.milestonesTitle": {
+    "v": "Milestones",
+    "s": "draft",
+    "src": "836aa82a"
+  },
+  "home.milestonesIntro": {
+    "v": "Small wins for taking care of your diary. Dem dey about say you dey show up, no be about how much you spend.",
+    "s": "draft",
+    "src": "46594a67"
+  },
+  "home.milestonesSee": {
+    "v": "See milestones",
+    "s": "draft",
+    "src": "012f0ccb"
+  },
+  "home.milestonesEarned": {
+    "v": "Wetin you don earn",
+    "s": "draft",
+    "src": "9b273786"
+  },
+  "home.milestonesNext": {
+    "v": "Wetin still dey come",
+    "s": "draft",
+    "src": "4ef41b22"
+  },
+  "home.milestonesNone": {
+    "v": "Your first one dey wait for you. Write anything wey you spend.",
+    "s": "draft",
+    "src": "a779a0fd"
+  },
+  "home.badgeInfo.FIRST_NOTE.name": {
+    "v": "First note",
+    "s": "draft",
+    "src": "61d8f6d3"
+  },
+  "home.badgeInfo.FIRST_NOTE.how": {
+    "v": "You write your first entry.",
+    "s": "draft",
+    "src": "6c900e5e"
+  },
+  "home.badgeInfo.FIRST_RECEIPT.name": {
+    "v": "First receipt",
+    "s": "draft",
+    "src": "9847ee25"
+  },
+  "home.badgeInfo.FIRST_RECEIPT.how": {
+    "v": "You add your first receipt.",
+    "s": "draft",
+    "src": "6ad924a3"
+  },
+  "home.badgeInfo.STEADY_WEEK.name": {
+    "v": "Steady week",
+    "s": "draft",
+    "src": "fdf56d29"
+  },
+  "home.badgeInfo.STEADY_WEEK.how": {
+    "v": "You log for 5 days for one week.",
+    "s": "draft",
+    "src": "e8553030"
+  },
+  "home.badgeInfo.STREAK_3.name": {
+    "v": "3 days back to back",
+    "s": "draft",
+    "src": "b4f0188b"
+  },
+  "home.badgeInfo.STREAK_3.how": {
+    "v": "You log three days back to back.",
+    "s": "draft",
+    "src": "65540de3"
+  },
+  "home.badgeInfo.STREAK_7.name": {
+    "v": "7 days back to back",
+    "s": "draft",
+    "src": "7fcd28df"
+  },
+  "home.badgeInfo.STREAK_7.how": {
+    "v": "You log seven days back to back.",
+    "s": "draft",
+    "src": "a706a964"
+  },
+  "home.badgeInfo.STREAK_14.name": {
+    "v": "14 days back to back",
+    "s": "draft",
+    "src": "a0061065"
+  },
+  "home.badgeInfo.STREAK_14.how": {
+    "v": "You log fourteen days back to back.",
+    "s": "draft",
+    "src": "c13d7783"
+  },
+  "home.badgeInfo.STREAK_30.name": {
+    "v": "30 days back to back",
+    "s": "draft",
+    "src": "6d3e1a5f"
+  },
+  "home.badgeInfo.STREAK_30.how": {
+    "v": "You log thirty days back to back.",
+    "s": "draft",
+    "src": "ca53ff0f"
+  },
+  "home.badgeInfo.STREAK_60.name": {
+    "v": "60 days back to back",
+    "s": "draft",
+    "src": "4772e262"
+  },
+  "home.badgeInfo.STREAK_60.how": {
+    "v": "You log sixty days back to back.",
+    "s": "draft",
+    "src": "38799afa"
+  },
+  "home.badgeInfo.STREAK_100.name": {
+    "v": "100 days back to back",
+    "s": "draft",
+    "src": "ba60f779"
+  },
+  "home.badgeInfo.STREAK_100.how": {
+    "v": "You log one hundred days back to back.",
+    "s": "draft",
+    "src": "fb6211df"
+  },
+  "home.badgeInfo.STREAK_365.name": {
+    "v": "A whole year",
+    "s": "draft",
+    "src": "3020448c"
+  },
+  "home.badgeInfo.STREAK_365.how": {
+    "v": "You log 365 days back to back.",
+    "s": "draft",
+    "src": "2d0148f7"
+  },
+  "home.badgeInfo.FULL_MONTH.name": {
+    "v": "Full month",
+    "s": "draft",
+    "src": "5c12724a"
+  },
+  "home.badgeInfo.FULL_MONTH.how": {
+    "v": "You log for 25 days for one month.",
+    "s": "draft",
+    "src": "84d7e82e"
+  },
+  "home.badgeInfo.BUDGET_SET.name": {
+    "v": "Budget set",
+    "s": "draft",
+    "src": "af3d2098"
+  },
+  "home.badgeInfo.BUDGET_SET.how": {
+    "v": "You set your first budget.",
+    "s": "draft",
+    "src": "22f96dd8"
+  },
+  "home.badgeInfo.BACK_AGAIN.name": {
+    "v": "Back again",
+    "s": "draft",
+    "src": "b598c81e"
+  },
+  "home.badgeInfo.BACK_AGAIN.how": {
+    "v": "You come back after one week. Welcome back.",
+    "s": "draft",
+    "src": "e3d43437"
+  },
+  "home.whatsappPromptTitle": {
+    "v": "Log am for WhatsApp",
+    "s": "draft",
+    "src": "e956778b"
+  },
+  "home.whatsappPromptBody": {
+    "v": "Send “bus 300”, receipt photo or voice note to PennyPlan for WhatsApp, and e go enter your diary.",
+    "s": "draft",
+    "src": "7a39deb6"
+  },
+  "home.whatsappPromptSetUp": {
+    "v": "Set am up",
+    "s": "draft",
+    "src": "cc7373e9"
+  },
+  "home.whatsappPromptNotNow": {
+    "v": "Later",
+    "s": "draft",
+    "src": "2c3d6fce"
+  },
+  "home.whatsappHint": {
+    "v": "You fit also log am if you send message for WhatsApp.",
+    "s": "draft",
+    "src": "ff816b58"
+  },
+  "home.whatsappHintLink": {
+    "v": "Set up WhatsApp",
+    "s": "draft",
+    "src": "7535cc0a"
+  },
+  "home.pasteLabel": {
+    "v": "Paste",
+    "s": "draft",
+    "src": "b34a0288"
+  },
+  "home.pasteBlocked": {
+    "v": "We no fit reach your clipboard. Press and hold for di box, then choose Paste.",
+    "s": "draft",
+    "src": "c9141ce4"
+  },
+  "home.chipsLabel": {
+    "v": "Quick add",
+    "s": "draft",
+    "src": "9d262fcf"
+  },
+  "home.clearSearch": {
+    "v": "Clear search",
+    "s": "draft",
+    "src": "5a13e946"
+  },
+  "home.categoryAll": {
+    "v": "All categories",
+    "s": "draft",
+    "src": "ff36a250"
+  },
+  "home.showingAll": {
+    "v": "{shown, one {# entry} other {# entries}}",
+    "s": "draft",
+    "src": "6bafeb7e"
+  },
+  "home.showingSome": {
+    "v": "Dey show {shown} of {total}",
+    "s": "draft",
+    "src": "e8675f4a"
+  },
+  "home.exportLabel": {
+    "v": "Export",
+    "s": "draft",
+    "src": "e86349d3"
+  },
+  "home.exportReady": {
+    "v": "Your Excel file don ready",
+    "s": "draft",
+    "src": "0788c4e7"
+  },
+  "home.searchingOlder": {
+    "v": "I dey look for older entries…",
+    "s": "draft",
+    "src": "4b53d7cd"
+  },
+  "home.moreActions": {
+    "v": "More actions",
+    "s": "draft",
+    "src": "3074e04b"
+  },
+  "home.daySpent": {
+    "v": "{amount} spent",
+    "s": "draft",
+    "src": "b51eccf5"
+  },
+  "home.dayIn": {
+    "v": "+{amount} in",
+    "s": "draft",
+    "src": "b254c435"
+  },
+  "home.insightsSpentTitle.week": {
+    "v": "Wetin you spend dis week",
+    "s": "draft",
+    "src": "7f285e5f"
+  },
+  "home.insightsSpentTitle.last_week": {
+    "v": "Wetin you spend last week",
+    "s": "draft",
+    "src": "28bdfe8f"
+  },
+  "home.insightsSpentTitle.month": {
+    "v": "Wetin you spend dis month",
+    "s": "draft",
+    "src": "479b7cf3"
+  },
+  "home.insightsSpentTitle.last_month": {
+    "v": "Wetin you spend last month",
+    "s": "draft",
+    "src": "191f5c83"
+  },
+  "home.insightsTop": {
+    "v": "Most of am go on {name} ({percent}%).",
+    "s": "draft",
+    "src": "13ec559f"
+  },
+  "home.insightsBeforeWas": {
+    "v": "{label}: {amount} in total.",
+    "s": "draft",
+    "src": "7c0fd02c"
+  },
+  "home.insightsNoneTitle": {
+    "v": "You never spend anything for dis period",
+    "s": "draft",
+    "src": "66847bd2"
+  },
+  "home.insightsNoneBody": {
+    "v": "Log one spend and e go show here.",
+    "s": "draft",
+    "src": "b93fcb06"
+  },
+  "home.insightsOfflineTitle": {
+    "v": "Dis numbers need network",
+    "s": "draft",
+    "src": "576177cf"
+  },
+  "home.insightsOfflineBody": {
+    "v": "Your entries safe for dis phone. Connect network again make you see dis page.",
+    "s": "draft",
+    "src": "dd2aa2bc"
+  },
+  "home.daysLoggedLine": {
+    "v": "You log for {logged} of {total} days.",
+    "s": "draft",
+    "src": "0dc8174f"
+  },
+  "home.everythingElse": {
+    "v": "Everything else",
+    "s": "draft",
+    "src": "37643ef1"
+  },
+  "home.receivedLine": {
+    "v": "You collect {amount}.",
+    "s": "draft",
+    "src": "07ab8afd"
+  },
+  "home.entriesLabel": {
+    "v": "Entries",
+    "s": "draft",
+    "src": "dcaca293"
+  },
+  "home.daysLoggedLabel": {
+    "v": "Days wey you log",
+    "s": "draft",
+    "src": "83e05c20"
+  },
+  "home.kpiLeftOver": {
+    "v": "More money comot pass wetin enter",
+    "s": "draft",
+    "src": "237c7170"
+  },
+  "home.pacingTitle": {
+    "v": "For one sentence",
+    "s": "draft",
+    "src": "9bc5c3fa"
+  },
+  "home.pacingLine": {
+    "v": "You spend {spent} across {entries, one {# entry} other {# entries}}. {names} na {percent}% of am.",
+    "s": "draft",
+    "src": "73297cc3"
+  },
+  "home.spentOnlyLine": {
+    "v": "You spend {spent} across {entries, one {# entry} other {# entries}}.",
+    "s": "draft",
+    "src": "b34786fb"
+  },
+  "home.sameDayLine": {
+    "v": "Today you don spend {thisAmount}. Last {day} na {lastAmount}.",
+    "s": "draft",
+    "src": "23920257"
+  },
+  "home.whenWords.today": {
+    "v": "today",
+    "s": "draft",
+    "src": "420372be"
+  },
+  "home.whenWords.week": {
+    "v": "dis week",
+    "s": "draft",
+    "src": "310eb6d3"
+  },
+  "home.whenWords.last_week": {
+    "v": "last week",
+    "s": "draft",
+    "src": "e6f9c64b"
+  },
+  "home.whenWords.month": {
+    "v": "dis month",
+    "s": "draft",
+    "src": "f8eed097"
+  },
+  "home.whenWords.last_month": {
+    "v": "last month",
+    "s": "draft",
+    "src": "c1076c0f"
+  },
+  "home.chargesTitle": {
+    "v": "Small costs dey add up",
+    "s": "draft",
+    "src": "cc900c86"
+  },
+  "home.chargesLine": {
+    "v": "You pay {amount} for POS and bank charges across {count, one {# entry} other {# entries}} {when}.",
+    "s": "draft",
+    "src": "e2576681"
+  },
+  "home.shareLabel": {
+    "v": "Share my week",
+    "s": "draft",
+    "src": "4577130a"
+  },
+  "home.shareTitle": {
+    "v": "My week for PennyPlan",
+    "s": "draft",
+    "src": "369bb67b"
+  },
+  "home.shareTextTop": {
+    "v": "{headline}. Most of my spending go on {topCategory}.",
+    "s": "draft",
+    "src": "228e33ff"
+  },
+  "home.shareText": {
+    "v": "{headline}.",
+    "s": "draft",
+    "src": "633771bd"
+  },
+  "home.shareCopied": {
+    "v": "Copied. Paste am anywhere you like.",
+    "s": "draft",
+    "src": "ce07fd0d"
+  },
+  "home.askTitle": {
+    "v": "Ask Penny",
+    "s": "draft",
+    "src": "c622304c"
+  },
+  "home.askSubtitle": {
+    "v": "Di answers dey come from your own entries.",
+    "s": "draft",
+    "src": "b53e3937"
+  },
+  "home.askPlaceholder": {
+    "v": "Try \"how much I spend on food dis month?\"",
+    "s": "draft",
+    "src": "53b21baf"
+  },
+  "home.askButton": {
+    "v": "Ask",
+    "s": "draft",
+    "src": "7cfd61b2"
+  },
+  "home.askQuick.0": {
+    "v": "How much I spend dis week?",
+    "s": "draft",
+    "src": "dc2cf855"
+  },
+  "home.askQuick.1": {
+    "v": "Wetin I spend pass for dis month?",
+    "s": "draft",
+    "src": "19e8ee41"
+  },
+  "home.askQuick.2": {
+    "v": "I dey on track today?",
+    "s": "draft",
+    "src": "5d82b4f0"
+  },
+  "home.askQuickLabel": {
+    "v": "Quick questions",
+    "s": "draft",
+    "src": "4d827c81"
+  },
+  "home.askFrom": {
+    "v": "From your entries",
+    "s": "draft",
+    "src": "e04fed0c"
+  },
+  "home.askUnknown": {
+    "v": "I fit tell you wetin you spend or collect, for wetin, and when. Try one of di questions below.",
+    "s": "draft",
+    "src": "e22b422a"
+  },
+  "home.askCategoryTotal": {
+    "v": "You spend {amount} on {category} {when}, across {count, one {# entry} other {# entries}}.",
+    "s": "draft",
+    "src": "eee96f65"
+  },
+  "home.askCategoryNone": {
+    "v": "You no log anything on {category} {when}.",
+    "s": "draft",
+    "src": "327ce3b6"
+  },
+  "home.askSpent": {
+    "v": "You spend {amount} {when}, across {count, one {# entry} other {# entries}}.",
+    "s": "draft",
+    "src": "aa69f99c"
+  },
+  "home.askReceived": {
+    "v": "You collect {amount} {when}.",
+    "s": "draft",
+    "src": "9a33eafb"
+  },
+  "home.askNothing": {
+    "v": "You no log any spend {when}.",
+    "s": "draft",
+    "src": "f1e2034d"
+  },
+  "home.askNoneReceived": {
+    "v": "You no log any money wey enter {when}.",
+    "s": "draft",
+    "src": "92f08fe2"
+  },
+  "home.askTop": {
+    "v": "Most of your spending {when} go on {category}: {amount} ({percent}%).",
+    "s": "draft",
+    "src": "aab9ed2e"
+  },
+  "home.askSafeFallback": {
+    "v": "Open Home make you see wetin you fit spend today.",
+    "s": "draft",
+    "src": "456525b8"
+  },
+  "home.askStreakFallback": {
+    "v": "I no fit reach your streak now. Try again when network dey.",
+    "s": "draft",
+    "src": "cbac0569"
+  },
+  "home.habitsTitle": {
+    "v": "Habits wey worth look",
+    "s": "draft",
+    "src": "5e260ca8"
+  },
+  "home.habitsCount": {
+    "v": "{n, one {# thing} other {# things}} to look",
+    "s": "draft",
+    "src": "44366c6f"
+  },
+  "home.habitsLook": {
+    "v": "See dis entries",
+    "s": "draft",
+    "src": "35172c93"
+  },
+  "home.chargesAdvice": {
+    "v": "If you withdraw less times with bigger amount, you go pay fewer charges.",
+    "s": "draft",
+    "src": "7c8d8fbd"
+  },
+  "home.habitRepeated": {
+    "v": "You log {label} {amount} {count} times {when}: {total} in total. Small spends dey add up.",
+    "s": "draft",
+    "src": "2ca94ee2"
+  },
+  "home.habitLogging": {
+    "v": "You don log {logged} of {target} days dis week. One quick note every day go keep dis numbers correct.",
+    "s": "draft",
+    "src": "36b63531"
+  },
+  "home.habitAhead": {
+    "v": "You dey small ahead of pace for your limit. {left} remain for {days, one {# day} other {# days}}.",
+    "s": "draft",
+    "src": "907e7537"
+  },
+  "home.habitsNone": {
+    "v": "Nothing stand out yet. Keep logging and tips go show here.",
+    "s": "draft",
+    "src": "e810553e"
+  },
+  "home.budgetAllSpending": {
+    "v": "All spending",
+    "s": "draft",
+    "src": "238fcfa4"
+  },
+  "home.budgetAppliesTo": {
+    "v": "Wetin e dey for?",
+    "s": "draft",
+    "src": "6b328dae"
+  },
+  "home.budgetIncludesSub": {
+    "v": "E include everything under am, like bus and keke for Transport.",
+    "s": "draft",
+    "src": "50d3d814"
+  },
+  "home.budgetExists": {
+    "v": "You don already get budget for dis one. Change di amount instead.",
+    "s": "draft",
+    "src": "31ef6b3b"
+  },
+  "home.budgetEdit": {
+    "v": "Change {name} budget",
+    "s": "draft",
+    "src": "8982bda3"
+  },
+  "home.budgetFilterAll": {
+    "v": "All",
+    "s": "draft",
+    "src": "75afe364"
+  },
+  "home.budgetFilterOnTrack": {
+    "v": "On track",
+    "s": "draft",
+    "src": "6b6f80f7"
+  },
+  "home.budgetFilterLook": {
+    "v": "Need look",
+    "s": "draft",
+    "src": "1573224c"
+  },
+  "home.budgetUsedPct": {
+    "v": "{pct}% used",
+    "s": "draft",
+    "src": "89ce0184"
+  },
+  "home.budgetPerDay": {
+    "v": "About {amount} a day for {days, one {# day} other {# days}}",
+    "s": "draft",
+    "src": "c52d9cdc"
+  },
+  "home.budgetAdjust": {
+    "v": "Adjust limit",
+    "s": "draft",
+    "src": "0b00ac89"
+  },
+  "home.budgetStartsAgain": {
+    "v": "E go start again {when}",
+    "s": "draft",
+    "src": "d1425890"
+  },
+  "home.budgetTipNear": {
+    "v": "{name} don use {pct}% with {days, one {# day} other {# days}} to go. About {perDay} a day go keep you inside am.",
+    "s": "draft",
+    "src": "c9748c67"
+  },
+  "home.budgetTipOver": {
+    "v": "{name} don pass by {amount} dis {when}. You want adjust di limit?",
+    "s": "draft",
+    "src": "b5a9c7cf"
+  },
+  "home.budgetTipSteady": {
+    "v": "You dey inside every limit so far. Steady steady.",
+    "s": "draft",
+    "src": "68b5a5d5"
+  },
+  "home.budgetNothingHere": {
+    "v": "Nothing dey here now.",
+    "s": "draft",
+    "src": "f8dcf688"
+  },
+  "home.budgetQuickLabel": {
+    "v": "Change di limit with one tap",
+    "s": "draft",
+    "src": "79921105"
+  },
+  "home.budgetRaiseTo": {
+    "v": "Raise am to {amount}",
+    "s": "draft",
+    "src": "4386a178"
+  },
+  "home.budgetRaisedTo": {
+    "v": "Limit don be {amount} now",
+    "s": "draft",
+    "src": "11656b8c"
+  },
+  "home.budgetDaysToGo": {
+    "v": "{days, one {# day} other {# days}} to go",
+    "s": "draft",
+    "src": "df8d7a24"
+  },
+  "home.budgetPacingLabel": {
+    "v": "How e dey go",
+    "s": "draft",
+    "src": "6f53df94"
+  },
+  "home.budgetPacingWell": {
+    "v": "Pace dey good",
+    "s": "draft",
+    "src": "9194e8df"
+  },
+  "home.budgetLeftShort": {
+    "v": "{amount} remain",
+    "s": "draft",
+    "src": "9dac577a"
+  },
+  "home.budgetOnComfortable": {
+    "v": "You dey comfortable on track",
+    "s": "draft",
+    "src": "988fa82b"
+  },
+  "home.budgetRecordedSpent": {
+    "v": "{amount} don log so far",
+    "s": "draft",
+    "src": "3fa28db0"
+  },
+  "home.budgetRemainingOf": {
+    "v": "remain of",
+    "s": "draft",
+    "src": "ced833ac"
+  },
+  "home.weekdayNames.0": {
+    "v": "Monday",
+    "s": "draft",
+    "src": "3a56e759"
+  },
+  "home.weekdayNames.1": {
+    "v": "Tuesday",
+    "s": "draft",
+    "src": "fe18fbb0"
+  },
+  "home.weekdayNames.2": {
+    "v": "Wednesday",
+    "s": "draft",
+    "src": "e8239b77"
+  },
+  "home.weekdayNames.3": {
+    "v": "Thursday",
+    "s": "draft",
+    "src": "99eb4fd7"
+  },
+  "home.weekdayNames.4": {
+    "v": "Friday",
+    "s": "draft",
+    "src": "bc09cf52"
+  },
+  "home.weekdayNames.5": {
+    "v": "Saturday",
+    "s": "draft",
+    "src": "0e68b936"
+  },
+  "home.weekdayNames.6": {
+    "v": "Sunday",
+    "s": "draft",
+    "src": "d0f065f9"
+  },
+  "home.budgetHistoryTitleWeek": {
+    "v": "How your last weeks go",
+    "s": "draft",
+    "src": "0b3a8c81"
+  },
+  "home.budgetHistoryTitleMonth": {
+    "v": "How your last months go",
+    "s": "draft",
+    "src": "fb879d1f"
+  },
+  "home.budgetHistoryLineWeek": {
+    "v": "You stay inside your limit for {under} of di last {of} weeks.",
+    "s": "draft",
+    "src": "db7c377e"
+  },
+  "home.budgetHistoryLineMonth": {
+    "v": "You stay inside your limit for {under} of di last {of} months.",
+    "s": "draft",
+    "src": "83ff570a"
+  },
+  "home.budgetHistoryAverage": {
+    "v": "{percent}% of your limit used on average",
+    "s": "draft",
+    "src": "e2138a03"
+  },
+  "home.budgetHistoryUnspentWeek": {
+    "v": "{amount} remain under your limit across dis weeks.",
+    "s": "draft",
+    "src": "ca44e9c2"
+  },
+  "home.budgetHistoryUnspentMonth": {
+    "v": "{amount} remain under your limit across dis months.",
+    "s": "draft",
+    "src": "82f1c39e"
+  },
+  "home.budgetHistoryNotExact": {
+    "v": "Some older limits dey set before we start to keep record of changes, so dis bars fit no too correct.",
+    "s": "draft",
+    "src": "ecff4e0c"
+  },
+  "home.budgetHistoryNoLimit": {
+    "v": "No limit den",
+    "s": "draft",
+    "src": "a3d799c4"
+  },
+  "home.budgetHistoryBar": {
+    "v": "{when}: {percent}% of {limit} used",
+    "s": "draft",
+    "src": "14edc2b8"
+  },
+  "home.budgetHistoryBarNone": {
+    "v": "{when}: no limit den",
+    "s": "draft",
+    "src": "422bfb7e"
+  },
+  "home.budgetEntriesCount": {
+    "v": "{n, one {# entry} other {# entries}} don log",
+    "s": "draft",
+    "src": "bd980175"
+  },
+  "home.incomeTitle": {
+    "v": "When money dey usually enter",
+    "s": "draft",
+    "src": "4aafcda8"
+  },
+  "home.incomeWeek": {
+    "v": "About {amount} for usual week",
+    "s": "draft",
+    "src": "02df2ce8"
+  },
+  "home.incomeDay": {
+    "v": "{day}s · about {amount} · {times} of {weeks} weeks",
+    "s": "draft",
+    "src": "452e3486"
+  },
+  "home.incomeNote": {
+    "v": "From wetin you log for di last {weeks} weeks.",
+    "s": "draft",
+    "src": "b5fba352"
+  },
+  "home.budgetTipWeekday": {
+    "v": "You dey usually spend about {amount} on {day}s. You get {left} remain.",
+    "s": "draft",
+    "src": "7209778b"
+  },
+  "home.budgetTipWeekdayOn": {
+    "v": "You dey usually spend about {amount} on {day}s on {name}. You get {left} remain.",
+    "s": "draft",
+    "src": "ad43a8d5"
+  },
+  "home.budgetQuickAdd": {
+    "v": "+{amount}",
+    "s": "draft",
+    "src": "5c87204e"
+  },
+  "home.budgetAddQuickLabel": {
+    "v": "Add to di amount",
+    "s": "draft",
+    "src": "f87f94c2"
+  },
+  "home.budgetADay": {
+    "v": "About {amount} a day",
+    "s": "draft",
+    "src": "7459f59f"
+  },
+  "home.budgetCountsInTotal": {
+    "v": "Wetin you spend here dey count for your limit for all spending too.",
+    "s": "draft",
+    "src": "31d79f2f"
+  },
+  "home.budgetPlannedMore": {
+    "v": "Your category limits add reach {planned}, e pass your {limit} for all spending. No wahala, just make you know.",
+    "s": "draft",
+    "src": "f0415ae5"
+  },
+  "home.budgetPlannedLine": {
+    "v": "Category limits add reach {amount}",
+    "s": "draft",
+    "src": "95eadfce"
+  },
+  "home.budgetAlreadySet": {
+    "v": "E don set already · tap to change",
+    "s": "draft",
+    "src": "78790c8c"
+  },
+  "home.budgetChooseFirst": {
+    "v": "Choose wetin e dey for. Tap one wey don set to change am.",
+    "s": "draft",
+    "src": "bf807650"
+  },
+  "home.receiptHint": {
+    "v": "Put am flat, for good light, make di total show.",
+    "s": "draft",
+    "src": "4c850e5c"
+  },
+  "home.receiptAlt": {
+    "v": "Your receipt",
+    "s": "draft",
+    "src": "3c225d76"
+  },
+  "home.moreCategories": {
+    "v": "More",
+    "s": "draft",
+    "src": "4f34d900"
+  },
+  "home.pastePlaceholder": {
+    "v": "Paste message or bank alert here",
+    "s": "draft",
+    "src": "e787a0d7"
+  },
+  "home.budgetBadge": {
+    "v": "{today} · {days, one {# day} other {# days}} to go",
+    "s": "draft",
+    "src": "93fdfec0"
+  },
+  "home.budgetNoneThisPeriodWeek": {
+    "v": "No weekly budget yet.",
+    "s": "draft",
+    "src": "34673539"
+  },
+  "home.budgetNoneThisPeriodMonth": {
+    "v": "No monthly budget yet.",
+    "s": "draft",
+    "src": "f308c22b"
+  },
+  "home.heardNoAmount": {
+    "v": "We hear “{text}”, but we no see amount. Add one, like \"bus 300\".",
+    "s": "draft",
+    "src": "99748d11"
+  },
+  "home.consentTitle": {
+    "v": "Make Penny use AI?",
+    "s": "draft",
+    "src": "4db58d20"
+  },
+  "home.consentBody": {
+    "v": "For voice and receipts, we dey send your recording or photo go service wey dey read am, and we no dey keep am. For questions, we dey send your question with names and numbers removed. We no dey ever send your entries. You fit change dis for settings.",
+    "s": "draft",
+    "src": "291757d6"
+  },
+  "home.consentAllow": {
+    "v": "Allow",
+    "s": "draft",
+    "src": "546d19d2"
+  },
+  "home.consentNotNow": {
+    "v": "Later",
+    "s": "draft",
+    "src": "2c3d6fce"
+  },
+  "home.askThinking": {
+    "v": "I dey think…",
+    "s": "draft",
+    "src": "fa41d121"
+  },
+  "home.askAiFrom": {
+    "v": "Dem work am out from your own numbers",
+    "s": "draft",
+    "src": "2802e060"
+  },
+  "home.andJoin": {
+    "v": "{head} and {last}",
+    "s": "draft",
+    "src": "5ae73676"
   }
 }

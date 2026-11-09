@@ -1,3 +1,4 @@
+import { DEBT_REPAYMENT_CATEGORY_ID } from "@/lib/debts/constants";
 import type { LocalEntry, OutboxItem, PennyPlanDb, ServerEntry, SyncPayload } from "./db";
 
 /** The API's limits, checked here too so a bad entry is caught before it ever reaches the queue. */
@@ -11,17 +12,19 @@ export interface NewEntry {
   accountId?: string | null;
   note?: string | null;
   counterparty?: string | null;
+  /** The debt this entry repays. A linked expense always gets the debt repayment category, as on the server. */
+  debtId?: string | null;
   source?: LocalEntry["source"];
   confidence?: number | null;
 }
 
 export class EntryInputError extends Error {}
 
-const newId = () => globalThis.crypto.randomUUID();
-const nowIso = () => new Date().toISOString();
+export const newId = () => globalThis.crypto.randomUUID();
+export const nowIso = () => new Date().toISOString();
 
 /** A clock that never goes backwards for one entry, so a later edit always has a later time. */
-const nextTime = (previous?: string) => {
+export const nextTime = (previous?: string) => {
   const t = Math.max(Date.now(), previous ? Date.parse(previous) + 1 : 0);
   return new Date(t).toISOString();
 };
@@ -42,6 +45,7 @@ const toPayload = (e: LocalEntry): SyncPayload => ({
   accountId: e.accountId,
   note: e.note,
   counterparty: e.counterparty,
+  debtId: e.debtId ?? null,
   source: e.source,
   confidence: e.confidence,
   clientUpdatedAt: e.clientUpdatedAt,
@@ -51,15 +55,17 @@ const toPayload = (e: LocalEntry): SyncPayload => ({
 /** Saves an entry on the device AND queues it for the server, in one all-or-nothing step. Works with no signal. */
 export async function createEntry(db: PennyPlanDb, input: NewEntry): Promise<LocalEntry> {
   assertValid(input);
+  const debtId = input.debtId ?? null;
   const entry: LocalEntry = {
     id: newId(),
     type: input.type,
     amountKobo: input.amountKobo,
-    categoryId: input.categoryId ?? null,
+    categoryId: debtId && input.type === "EXPENSE" ? DEBT_REPAYMENT_CATEGORY_ID : (input.categoryId ?? null),
     accountId: input.accountId ?? null,
     occurredAt: input.occurredAt ?? nowIso(),
     note: input.note?.trim() || null,
     counterparty: input.counterparty?.trim() || null,
+    debtId,
     source: input.source ?? "MANUAL",
     confidence: input.confidence ?? null,
     clientUpdatedAt: nowIso(),
@@ -73,7 +79,7 @@ export async function createEntry(db: PennyPlanDb, input: NewEntry): Promise<Loc
   return entry;
 }
 
-export type EntryChanges = Partial<Pick<NewEntry, "type" | "amountKobo" | "occurredAt" | "categoryId" | "accountId" | "note" | "counterparty">>;
+export type EntryChanges = Partial<Pick<NewEntry, "type" | "amountKobo" | "occurredAt" | "categoryId" | "accountId" | "note" | "counterparty" | "debtId">>;
 
 export async function editEntry(db: PennyPlanDb, id: string, changes: EntryChanges): Promise<LocalEntry> {
   return db.transaction("rw", db.entries, db.outbox, async () => {
@@ -88,9 +94,12 @@ export async function editEntry(db: PennyPlanDb, id: string, changes: EntryChang
       ...(changes.accountId !== undefined && { accountId: changes.accountId }),
       ...(changes.note !== undefined && { note: changes.note?.trim() || null }),
       ...(changes.counterparty !== undefined && { counterparty: changes.counterparty?.trim() || null }),
+      ...(changes.debtId !== undefined && { debtId: changes.debtId }),
       clientUpdatedAt: nextTime(existing.clientUpdatedAt),
       synced: false,
     };
+    // Same rule as the server: while an entry repays a debt it keeps the debt repayment category, whatever was asked for.
+    if (next.debtId && next.type === "EXPENSE") next.categoryId = DEBT_REPAYMENT_CATEGORY_ID;
     assertValid(next);
     await db.entries.put(next);
     await dropRejected(db, id); // the corrected version replaces the one the server refused
@@ -125,7 +134,7 @@ export async function restoreEntry(db: PennyPlanDb, id: string): Promise<void> {
 /** Removes the refused versions of an entry once the person has changed or deleted it. */
 const dropRejected = (db: PennyPlanDb, entryId: string) => db.outbox.where("entryId").equals(entryId).filter((o) => o.status === "rejected").delete();
 
-const queued = (e: LocalEntry): OutboxItem => ({ entryId: e.id, payload: toPayload(e), createdAt: nowIso(), status: "pending", attempts: 0 });
+export const queued = (e: LocalEntry): OutboxItem => ({ entryId: e.id, payload: toPayload(e), createdAt: nowIso(), status: "pending", attempts: 0 });
 
 /** Turns the server's version of an entry into the local shape. */
 export const fromServer = (s: ServerEntry): LocalEntry => ({
@@ -137,6 +146,7 @@ export const fromServer = (s: ServerEntry): LocalEntry => ({
   occurredAt: new Date(s.occurredAt).toISOString(),
   note: s.note,
   counterparty: s.counterparty,
+  debtId: s.debtId ?? null,
   source: (s.source === "IMPORT" ? "MANUAL" : s.source) as LocalEntry["source"],
   confidence: s.confidence,
   clientUpdatedAt: new Date(s.clientUpdatedAt).toISOString(),
@@ -156,14 +166,24 @@ export interface OutboxCounts {
   rejected: number;
 }
 
+/** What is waiting to send, entries and debts together: to the person it is one pile of unsent work. */
 export async function outboxCounts(db: PennyPlanDb): Promise<OutboxCounts> {
-  const [pending, rejected] = await Promise.all([db.outbox.where("status").equals("pending").count(), db.outbox.where("status").equals("rejected").count()]);
-  return { pending, rejected };
+  const [pending, rejected, debtPending, debtRejected] = await Promise.all([
+    db.outbox.where("status").equals("pending").count(),
+    db.outbox.where("status").equals("rejected").count(),
+    db.debtOutbox.where("status").equals("pending").count(),
+    db.debtOutbox.where("status").equals("rejected").count(),
+  ]);
+  return { pending: pending + debtPending, rejected: rejected + debtRejected };
 }
 
 /** True while anything has not reached the server. Signing out or switching account must never discard this silently. */
+export async function unsyncedCount(db: PennyPlanDb): Promise<number> {
+  return (await db.outbox.count()) + (await db.debtOutbox.count());
+}
+
 export async function hasUnsynced(db: PennyPlanDb): Promise<boolean> {
-  return (await db.outbox.count()) > 0;
+  return (await unsyncedCount(db)) > 0;
 }
 
 export async function rejectedItems(db: PennyPlanDb): Promise<OutboxItem[]> {

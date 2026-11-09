@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { homeCopy } from "@/lib/messages/copy";
+import { debtsCopy } from "@/lib/messages/debts-copy";
 import type { LocalEntry } from "@/lib/offline-sync/db";
+import type { DebtView } from "@/lib/offline-sync/debts";
 import { answer, boundsOf, detectPeriod, understand, type CategoryRef } from "./ask";
 
 const categories: CategoryRef[] = [
@@ -126,5 +128,37 @@ describe("answering from the person's own entries", () => {
   it("offers what it can answer when it does not understand", () => {
     expect(ask("tell me a joke").text).toBe(copy.askUnknown);
     expect(ask("tell me a joke").link).toBeUndefined();
+  });
+});
+
+describe("debt questions", () => {
+  const view = (name: string, left: number, total: number, status = "OPEN"): DebtView =>
+    ({ debt: { id: name, personName: name, direction: "I_OWE" }, figures: { status, remainingKobo: left * 100, totalKobo: total * 100 } }) as unknown as DebtView;
+  const owe = (q: string, debts: DebtView[]) => answer(understand(q, categories), { entries: [], categories, copy, now, debts, debtCopy: debtsCopy, question: q });
+
+  it.each(["how much am i owing", "how much do I owe?", "who am I owing", "my debts", "do I owe anybody"])("reads %s as a debt question", (q) => {
+    expect(understand(q, categories).kind).toBe("debts");
+  });
+
+  it("still reads spending questions as spending, even about debt repayment", () => {
+    expect(understand("how much did I spend this month", categories).kind).toBe("total-spent");
+    expect(understand("how much did I spend on debt", categories).kind).not.toBe("debts");
+  });
+
+  it("adds up what is left across the open debts and leads to the debts page", () => {
+    const r = owe("how much am i owing", [view("Tunde", 30_000, 50_000), view("Ada", 5_000, 5_000), view("Old", 0, 1_000, "CLEARED")]);
+    expect(r.text).toBe("You owe ₦35,000 in all, across 2 people: Tunde ₦30,000, Ada ₦5,000.");
+    expect(r.page).toBe("/app/budgets/debts");
+  });
+
+  it("answers for one person when the name is in the question, and for a single debt", () => {
+    const debts = [view("Tunde", 30_000, 50_000), view("Ada", 5_000, 5_000)];
+    expect(owe("how much do I owe Tunde", debts).text).toBe("You owe Tunde ₦30,000 more, out of ₦50,000.");
+    expect(owe("how much do I owe", [view("Ada", 5_000, 5_000)]).text).toBe("You owe Ada ₦5,000.");
+  });
+
+  it("says so when there is nothing owed, or the debts could not be read", () => {
+    expect(owe("do I owe anybody", [view("Old", 0, 1_000, "CLEARED")]).text).toBe("You have no open debts.");
+    expect(answer({ kind: "debts" }, { entries: [], categories, copy, now }).text).toBe(copy.askUnknown);
   });
 });
