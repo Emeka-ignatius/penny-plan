@@ -960,6 +960,18 @@
   "home.badgeInfo.BACK_AGAIN.how": {
     "v": "You came back after a week away. Welcome back."
   },
+  "home.badgeInfo.FIRST_DEBT_CLEARED.name": {
+    "v": "First debt cleared"
+  },
+  "home.badgeInfo.FIRST_DEBT_CLEARED.how": {
+    "v": "You kept going until a debt was cleared."
+  },
+  "home.badgeInfo.DEBT_FREE.name": {
+    "v": "Debt free"
+  },
+  "home.badgeInfo.DEBT_FREE.how": {
+    "v": "Every debt you were keeping track of is cleared."
+  },
   "home.wrapCardTitle": {
     "v": "Your {month} wrap is ready"
   },
@@ -2387,6 +2399,12 @@
   "settings.notifTypes.MONTHLY_RECAP.hint": {
     "v": "On the 1st, a look back at the month that just ended."
   },
+  "settings.notifTypes.DEBT_DUE.name": {
+    "v": "Payment due dates"
+  },
+  "settings.notifTypes.DEBT_DUE.hint": {
+    "v": "A short note 3 days before and on the day a payment you planned is due. It never shows a name or an amount."
+  },
   "settings.notifEmail": {
     "v": "Send to my email"
   },
@@ -2581,5 +2599,506 @@
   },
   "settings.aboutBody": {
     "v": "PennyPlan is a diary for your money. It records and explains your spending. It never holds, moves, saves or lends your money."
+  },
+  "debts.title": {
+    "v": "My Debts"
+  },
+  "debts.sectionTitle": {
+    "v": "Clear my debts"
+  },
+  "debts.subtitle": {
+    "v": "Keep track of who you owe and how much is left."
+  },
+  "debts.recordOnly": {
+    "v": "PennyPlan only keeps the record. Money stays between you and them."
+  },
+  "debts.emptyHint": {
+    "v": "Owe someone? Track it here."
+  },
+  "debts.emptyTitle": {
+    "v": "Nothing here yet"
+  },
+  "debts.emptyBody": {
+    "v": "Add someone you owe, then record each payment as you make it. PennyPlan shows how much is left."
+  },
+  "debts.add": {
+    "v": "Add debt"
+  },
+  "debts.announceBadge": {
+    "v": "New"
+  },
+  "debts.announceTitle": {
+    "v": "Clear my debts"
+  },
+  "debts.announceIntro": {
+    "v": "Track who you owe, record every payment, and watch what's left go down."
+  },
+  "debts.announceStep1": {
+    "v": "Add who you owe."
+  },
+  "debts.announceStep1Body": {
+    "v": "One line per person, with a due date if you like."
+  },
+  "debts.announceStep2": {
+    "v": "Pay, then record it."
+  },
+  "debts.announceStep2Body": {
+    "v": "Tap a debt and log each payment as you make it."
+  },
+  "debts.announceStep3": {
+    "v": "See paid vs left."
+  },
+  "debts.announceStep3Body": {
+    "v": "A bar fills as each debt is cleared."
+  },
+  "debts.announcePrivate": {
+    "v": "Only you can see it. We never pay or contact anyone for you."
+  },
+  "debts.announceCta": {
+    "v": "Add my first debt"
+  },
+  "debts.announceLater": {
+    "v": "Maybe later"
+  },
+  "debts.announceClose": {
+    "v": "Close"
+  },
+  "debts.open": {
+    "v": "Open My Debts"
+  },
+  "debts.owed": {
+    "v": "Owed"
+  },
+  "debts.paid": {
+    "v": "Paid"
+  },
+  "debts.left": {
+    "v": "Left"
+  },
+  "debts.peopleCount": {
+    "v": "{n, one {# person} other {# people}}"
+  },
+  "debts.clearedThisWeek": {
+    "v": "{n} cleared this week",
+    "args": [
+      "n"
+    ]
+  },
+  "debts.plannedLine": {
+    "v": "Planned this month: {planned} · Paid {paid}",
+    "args": [
+      "planned",
+      "paid"
+    ]
+  },
+  "debts.summaryAria": {
+    "v": "Owed {owed}, paid {paid}, left {left}",
+    "args": [
+      "owed",
+      "paid",
+      "left"
+    ]
+  },
+  "debts.openTitle": {
+    "v": "Still to clear"
+  },
+  "debts.clearedTitle": {
+    "v": "Cleared"
+  },
+  "debts.forgivenTitle": {
+    "v": "Forgiven"
+  },
+  "debts.rowLeft": {
+    "v": "{left} left of {total}",
+    "args": [
+      "left",
+      "total"
+    ]
+  },
+  "debts.ofTotal": {
+    "v": "left of {total}",
+    "args": [
+      "total"
+    ]
+  },
+  "debts.rowAria": {
+    "v": "{name}: {left} left of {total}. Open the history",
+    "args": [
+      "name",
+      "left",
+      "total"
+    ]
+  },
+  "debts.progressLabel": {
+    "v": "{percent}% paid",
+    "args": [
+      "percent"
+    ]
+  },
+  "debts.pay": {
+    "v": "Pay"
+  },
+  "debts.payAria": {
+    "v": "Pay {name}",
+    "args": [
+      "name"
+    ]
+  },
+  "debts.payAll": {
+    "v": "Pay all {amount}",
+    "args": [
+      "amount"
+    ]
+  },
+  "debts.dueToday": {
+    "v": "Due today"
+  },
+  "debts.dueTomorrow": {
+    "v": "Due tomorrow"
+  },
+  "debts.dueIn": {
+    "v": "Due in {days, one {# day} other {# days}}"
+  },
+  "debts.dueOn": {
+    "v": "Due {date}",
+    "args": [
+      "date"
+    ]
+  },
+  "debts.duePast": {
+    "v": "Was due {date}",
+    "args": [
+      "date"
+    ]
+  },
+  "debts.overpaidNote": {
+    "v": "{amount} more than owed",
+    "args": [
+      "amount"
+    ]
+  },
+  "debts.clearedOn": {
+    "v": "Cleared {date}",
+    "args": [
+      "date"
+    ]
+  },
+  "debts.addTitle": {
+    "v": "Add a debt"
+  },
+  "debts.who": {
+    "v": "Who do you owe?"
+  },
+  "debts.whoPlaceholder": {
+    "v": "A name, like Tunde"
+  },
+  "debts.howMuch": {
+    "v": "How much?"
+  },
+  "debts.dueDate": {
+    "v": "When should it be cleared? (optional)"
+  },
+  "debts.clearDate": {
+    "v": "No date"
+  },
+  "debts.noteLabel": {
+    "v": "Note (optional)"
+  },
+  "debts.borrowNotIncome": {
+    "v": "This does not change what you spent."
+  },
+  "debts.saveDebt": {
+    "v": "Save debt"
+  },
+  "debts.debtSaved": {
+    "v": "Debt saved on your phone"
+  },
+  "debts.exists": {
+    "v": "You already owe {name}. Add to it?",
+    "args": [
+      "name"
+    ]
+  },
+  "debts.existsAdd": {
+    "v": "Add to it"
+  },
+  "debts.existsSeparate": {
+    "v": "Keep separate"
+  },
+  "debts.payTitle": {
+    "v": "Pay {name}",
+    "args": [
+      "name"
+    ]
+  },
+  "debts.payHint": {
+    "v": "{left} left",
+    "args": [
+      "left"
+    ]
+  },
+  "debts.savePayment": {
+    "v": "Record payment"
+  },
+  "debts.paymentSaved": {
+    "v": "Paid {name}. {left} left.",
+    "args": [
+      "name",
+      "left"
+    ]
+  },
+  "debts.paymentSavedCleared": {
+    "v": "Paid {name}. All cleared.",
+    "args": [
+      "name"
+    ]
+  },
+  "debts.overpay": {
+    "v": "Only {left} left. Record {left}?",
+    "args": [
+      "left"
+    ]
+  },
+  "debts.overpayRecordLeft": {
+    "v": "Record {left}",
+    "args": [
+      "left"
+    ]
+  },
+  "debts.overpayRecordAll": {
+    "v": "Record {amount} anyway",
+    "args": [
+      "amount"
+    ]
+  },
+  "debts.payingBackChip": {
+    "v": "Paying back a debt?"
+  },
+  "debts.pickDebt": {
+    "v": "Which debt?"
+  },
+  "debts.askDebtNone": {
+    "v": "You have no open debts."
+  },
+  "debts.askDebtOne": {
+    "v": "You owe {name} {left}.",
+    "args": [
+      "name",
+      "left"
+    ]
+  },
+  "debts.askDebtPart": {
+    "v": "You owe {name} {left} more, out of {total}.",
+    "args": [
+      "name",
+      "left",
+      "total"
+    ]
+  },
+  "debts.askDebtMany": {
+    "v": "You owe {left} in all, across {people} people: {list}.",
+    "args": [
+      "left",
+      "people",
+      "list"
+    ]
+  },
+  "debts.askDebtManyMore": {
+    "v": "You owe {left} in all, across {people} people: {list} and {more} more.",
+    "args": [
+      "left",
+      "people",
+      "list",
+      "more"
+    ]
+  },
+  "debts.askDebtLink": {
+    "v": "See my debts"
+  },
+  "debts.offerPay": {
+    "v": "Paying back {name}? Record {amount} as a payment.",
+    "args": [
+      "name",
+      "amount"
+    ]
+  },
+  "debts.offerPayCta": {
+    "v": "Record as payment"
+  },
+  "debts.offerPick": {
+    "v": "Paying back a debt? Record {amount} as a payment.",
+    "args": [
+      "amount"
+    ]
+  },
+  "debts.offerPickCta": {
+    "v": "Choose the debt"
+  },
+  "debts.offerNew": {
+    "v": "Did you borrow {amount} from {name}? Borrowing is not spending, so add it as a debt.",
+    "args": [
+      "name",
+      "amount"
+    ]
+  },
+  "debts.offerNewCta": {
+    "v": "Add as a debt"
+  },
+  "debts.offerExists": {
+    "v": "You already owe {name} {left}. If you borrowed more, add it to that debt.",
+    "args": [
+      "name",
+      "left"
+    ]
+  },
+  "debts.offerExistsCta": {
+    "v": "Add to that debt"
+  },
+  "debts.offerNotDebt": {
+    "v": "No, log it as spending"
+  },
+  "debts.historyTitle": {
+    "v": "History"
+  },
+  "debts.noPayments": {
+    "v": "No payments yet."
+  },
+  "debts.historyStart": {
+    "v": "Started at {amount}",
+    "args": [
+      "amount"
+    ]
+  },
+  "debts.historyPaid": {
+    "v": "Paid {amount} · {date}",
+    "args": [
+      "amount",
+      "date"
+    ]
+  },
+  "debts.historyBorrowed": {
+    "v": "Borrowed {amount} more · {date}",
+    "args": [
+      "amount",
+      "date"
+    ]
+  },
+  "debts.openPayment": {
+    "v": "Open payment"
+  },
+  "debts.edit": {
+    "v": "Edit"
+  },
+  "debts.editTitle": {
+    "v": "Change debt"
+  },
+  "debts.borrowedMore": {
+    "v": "Borrowed more"
+  },
+  "debts.moreTitle": {
+    "v": "More from {name}",
+    "args": [
+      "name"
+    ]
+  },
+  "debts.moreSaved": {
+    "v": "{amount} added",
+    "args": [
+      "amount"
+    ]
+  },
+  "debts.undoMore": {
+    "v": "Take that back"
+  },
+  "debts.forgive": {
+    "v": "Mark as forgiven"
+  },
+  "debts.forgiveTitle": {
+    "v": "Close this debt?"
+  },
+  "debts.forgiveBody": {
+    "v": "{left} will be marked as forgiven, not paid.",
+    "args": [
+      "left"
+    ]
+  },
+  "debts.forgiveYes": {
+    "v": "Close it"
+  },
+  "debts.forgiven": {
+    "v": "Closed as forgiven."
+  },
+  "debts.reopen": {
+    "v": "Reopen"
+  },
+  "debts.reopened": {
+    "v": "Debt reopened."
+  },
+  "debts.deleteDebt": {
+    "v": "Delete debt"
+  },
+  "debts.deleteTitle": {
+    "v": "Keep the payments in your spending?"
+  },
+  "debts.deleteBody": {
+    "v": "Your payments stay in Activity as ordinary spending. Only the link to this debt goes."
+  },
+  "debts.deleteKeep": {
+    "v": "Keep them"
+  },
+  "debts.deleteRemove": {
+    "v": "Delete them too"
+  },
+  "debts.deleted": {
+    "v": "Debt deleted."
+  },
+  "debts.back": {
+    "v": "Back"
+  },
+  "debts.cleared": {
+    "v": "{name}: cleared. {amount} paid back.",
+    "args": [
+      "name",
+      "amount"
+    ]
+  },
+  "debts.allCleared": {
+    "v": "Every debt cleared. Well done."
+  },
+  "debts.momentDone": {
+    "v": "Thank you"
+  },
+  "debts.homeLine": {
+    "v": "Debts: {left} left",
+    "args": [
+      "left"
+    ]
+  },
+  "debts.homeToday": {
+    "v": "{amount} of today went to debts.",
+    "args": [
+      "amount"
+    ]
+  },
+  "debts.partOfDebt": {
+    "v": "Part of a debt payment. Open the debt to change it."
+  },
+  "debts.openDebt": {
+    "v": "Open the debt"
+  },
+  "debts.problems.name": {
+    "v": "Write who you owe, 2 to 40 letters."
+  },
+  "debts.problems.tooMany": {
+    "v": "You can keep up to 200 debts. Clear or delete one to add another."
+  },
+  "debts.problems.tooBig": {
+    "v": "That is more than PennyPlan can keep for one debt."
+  },
+  "debts.problems.gone": {
+    "v": "That debt is not on your phone any more."
+  },
+  "debts.problems.date": {
+    "v": "Pick a real day, like the 1st of December."
   }
 }

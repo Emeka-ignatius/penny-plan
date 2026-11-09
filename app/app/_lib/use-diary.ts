@@ -1,12 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { fetchDebts } from "@/lib/queries/debts";
 import { listEntries } from "@/lib/queries/entries";
-import { sendViaProxy } from "@/lib/offline-sync/api";
+import { sendDebtsViaProxy, sendViaProxy } from "@/lib/offline-sync/api";
 import { getDb } from "@/lib/offline-sync/db";
 import type { LocalEntry } from "@/lib/offline-sync/db";
+import { mergeServerDebts, snapshotSynced } from "@/lib/offline-sync/debts-server";
 import { mergeServerEntries } from "@/lib/offline-sync/hydrate";
-import { outboxCounts, recentEntries, type OutboxCounts } from "@/lib/offline-sync/outbox";
+import { outboxCounts, recentEntries, unsyncedCount, type OutboxCounts } from "@/lib/offline-sync/outbox";
 import { bindOwner, clearLocalData } from "@/lib/offline-sync/owner";
 import { syncOutbox, type SyncOutcome } from "@/lib/offline-sync/sync";
 
@@ -41,14 +43,22 @@ export function useDiary(userId: string | undefined) {
   const runSync = useCallback(async (): Promise<SyncOutcome | undefined> => {
     if (!ownerOk.current) return undefined;
     setSync("syncing");
-    const result = await syncOutbox(db, sendViaProxy);
+    // Debts go first, inside the same sync: a repayment is an entry that points at a debt.
+    const result = await syncOutbox(db, sendViaProxy, sendDebtsViaProxy);
     // Only pull the server's list when nothing of ours was just sent (open, reconnect): after our own save we already have it.
     if (result.state === "nothing") {
+      const before = await snapshotSynced(db); // what was already safely sent before we ask, so a debt sent meanwhile is never mistaken for a deleted one
       try {
         const page = await listEntries({ limit: 50 });
         await mergeServerEntries(db, page.items);
       } catch {
         // no signal for the second call: the first part already worked, and the list refreshes next time
+      }
+      try {
+        const debts = await fetchDebts();
+        await mergeServerDebts(db, debts.items, before);
+      } catch {
+        // same: a new phone fills its debts the next time it can reach the server
       }
     }
     setOutcome(result);
@@ -65,7 +75,7 @@ export function useDiary(userId: string | undefined) {
       const result = await bindOwner(db, userId);
       if (cancelled) return;
       ownerOk.current = result === "ok";
-      if (result === "mismatch") setUnsentFromOther(await db.outbox.count());
+      if (result === "mismatch") setUnsentFromOther(await unsyncedCount(db));
       setOwner(result);
       if (result === "ok") {
         await refresh();

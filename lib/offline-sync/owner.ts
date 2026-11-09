@@ -23,9 +23,12 @@ export async function bindOwner(db: PennyPlanDb, userId: string): Promise<"ok" |
  * lost: anything still waiting to send is deleted with it. Check `hasUnsynced` first and show the number.
  */
 export async function clearLocalData(db: PennyPlanDb): Promise<void> {
-  await db.transaction("rw", db.entries, db.outbox, db.meta, async () => {
+  await db.transaction("rw", [db.entries, db.outbox, db.debts, db.debtIncreases, db.debtOutbox, db.meta], async () => {
     await db.entries.clear();
     await db.outbox.clear();
+    await db.debts.clear();
+    await db.debtIncreases.clear();
+    await db.debtOutbox.clear();
     await db.meta.clear();
   });
 }

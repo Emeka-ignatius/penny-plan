@@ -470,6 +470,8 @@ const EN: HomeCopy = {
     FULL_MONTH: { name: "Full month", how: "You logged on 25 days in one month." },
     BUDGET_SET: { name: "Budget set", how: "You set your first budget." },
     BACK_AGAIN: { name: "Back again", how: "You came back after a week away. Welcome back." },
+    FIRST_DEBT_CLEARED: { name: "First debt cleared", how: "You kept going until a debt was cleared." },
+    DEBT_FREE: { name: "Debt free", how: "Every debt you were keeping track of is cleared." },
   },
   wrapCardTitle: "Your {month} wrap is ready",
   wrapCardBody: "See how the month went.",

@@ -5,6 +5,12 @@ import type { components } from "@/lib/api/schema";
 export type SyncPayload = components["schemas"]["SyncEntryRequest"];
 export type ServerEntry = components["schemas"]["EntryResponse"];
 
+/** What the API's debt sync wants: a debt, or a "borrowed more" row. Generated from the contract, never hand-written. */
+export type DebtSyncItem = components["schemas"]["SyncDebtItemRequest"] | components["schemas"]["SyncIncreaseItemRequest"];
+export type ServerDebt = components["schemas"]["DebtViewResponse"];
+export type ServerDebtRow = components["schemas"]["DebtResponse"];
+export type ServerIncrease = components["schemas"]["DebtIncreaseResponse"];
+
 export type EntrySource = "MANUAL" | "WHATSAPP" | "VOICE" | "ALERT" | "RECEIPT";
 
 /** What the app shows. Saved on the device first, so it works with no signal. */
@@ -19,6 +25,8 @@ export interface LocalEntry {
   counterparty: string | null;
   source: EntrySource;
   confidence: number | null;
+  /** The debt this entry repays, or null. Rows saved before debts existed have none. A linked expense always has the debt repayment category. */
+  debtId?: string | null;
   /** when this device last edited it: drives last-write-wins on the server */
   clientUpdatedAt: string;
   deleted: boolean;
@@ -46,6 +54,50 @@ export interface OutboxItem {
   error?: OutboxError;
 }
 
+/** A debt the person owes, as saved on this phone (docs/v2/SPEC_DEBTS.md). Only what was typed is stored: what is left is worked out. */
+export interface LocalDebt {
+  id: string;
+  direction: "I_OWE" | "OWED_TO_ME";
+  personName: string;
+  initialKobo: number;
+  /** a calendar day, "2026-12-01" */
+  dueOn: string | null;
+  note: string | null;
+  /** set only when the person closed the debt without paying it all */
+  forgivenAt: string | null;
+  /** when the "cleared" moment was shown, so no device shows it twice */
+  celebratedAt: string | null;
+  clientUpdatedAt: string;
+  deleted: boolean;
+  /** false while a change to this debt is still waiting in the debt outbox */
+  synced: boolean;
+}
+
+/** "Borrowed more". Append-only, so two phones adding at once both count. */
+export interface LocalIncrease {
+  id: string;
+  debtId: string;
+  amountKobo: number;
+  /** a calendar day */
+  addedOn: string;
+  note: string | null;
+  clientUpdatedAt: string;
+  deleted: boolean;
+  synced: boolean;
+}
+
+/** One debt change waiting to reach the server. Same rules as the entry outbox: it leaves only when the server has it, and a refused one stays. */
+export interface DebtOutboxItem {
+  seq?: number;
+  /** the id of the debt or increase this change is about */
+  itemId: string;
+  payload: DebtSyncItem;
+  createdAt: string;
+  status: "pending" | "rejected";
+  attempts: number;
+  error?: OutboxError;
+}
+
 export interface MetaRow {
   key: string;
   value: string;
@@ -55,6 +107,9 @@ export class PennyPlanDb extends Dexie {
   entries!: EntityTable<LocalEntry, "id">;
   outbox!: EntityTable<OutboxItem, "seq">;
   meta!: EntityTable<MetaRow, "key">;
+  debts!: EntityTable<LocalDebt, "id">;
+  debtIncreases!: EntityTable<LocalIncrease, "id">;
+  debtOutbox!: EntityTable<DebtOutboxItem, "seq">;
 
   constructor(name = "pennyplan") {
     super(name);
@@ -64,6 +119,14 @@ export class PennyPlanDb extends Dexie {
       entries: "id, occurredAt",
       outbox: "++seq, entryId, status",
       meta: "key",
+    });
+    // Version 2 (debts) only ADDS: three new tables and an index on entries. Every row from version 1 is carried forward untouched,
+    // including entries and outbox items that have not reached the server yet.
+    this.version(2).stores({
+      entries: "id, occurredAt, debtId",
+      debts: "id",
+      debtIncreases: "id, debtId",
+      debtOutbox: "++seq, itemId, status",
     });
   }
 }

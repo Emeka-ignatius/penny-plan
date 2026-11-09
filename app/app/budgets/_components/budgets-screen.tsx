@@ -24,6 +24,8 @@ import { IncomePanel } from "./income-panel";
 
 // The sheet (and the pop-up library behind it) is fetched the first time it is wanted.
 const BudgetSheet = dynamic(() => import("./budget-sheet").then((m) => m.BudgetSheet), { ssr: false });
+// "Clear my debts" reads the phone's own copy, so it is fetched on its own and never holds Budgets up.
+const DebtsCard = dynamic(() => import("./debts-card").then((m) => m.DebtsCard), { ssr: false });
 
 /**
  * The limits a person has set, and how much of each is left. Budgets are worked out by the API from the entries, so
@@ -116,12 +118,15 @@ export function BudgetsScreen() {
       ) : budgets.isError ? (
         <Problem error={budgets.error} lang={lang} onRetry={() => void budgets.refetch()} retrying={budgets.isFetching} />
       ) : all.length === 0 ? (
-        <div data-tour="budgets-main" className="space-y-3 rounded-pp-lg border border-dashed border-pp-outline-strong p-6 text-center">
-          <p className="text-title-md">{copy.budgetsEmptyTitle}</p>
-          <p className="text-body-md text-pp-ink-muted">{copy.budgetsEmptyBody}</p>
-          <p className="text-body-sm text-pp-ink-muted">{copy.budgetNoSalary}</p>
-          {add}
-        </div>
+        <>
+          <div data-tour="budgets-main" className="space-y-3 rounded-pp-lg border border-dashed border-pp-outline-strong p-6 text-center">
+            <p className="text-title-md">{copy.budgetsEmptyTitle}</p>
+            <p className="text-body-md text-pp-ink-muted">{copy.budgetsEmptyBody}</p>
+            <p className="text-body-sm text-pp-ink-muted">{copy.budgetNoSalary}</p>
+            {add}
+          </div>
+          <DebtsCard />
+        </>
       ) : (
         <>
           <SegmentedControl label="Period" value={period} onChange={(p: BudgetPeriod) => { setChosen(p); setFilter("ALL"); }} options={[["WEEK", copy.periodWeek], ["MONTH", copy.periodMonth]]} />
@@ -156,6 +161,9 @@ export function BudgetsScreen() {
               </div>
             </aside>
           )}
+
+          {/* Right under the summary and tip, where it is seen without scrolling past every category. */}
+          <DebtsCard />
 
           {categories.length > 0 ? (
             <section aria-labelledby="budgets-categories" className="space-y-2">

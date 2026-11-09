@@ -10,6 +10,9 @@ import { Label } from "@/components/ui/label";
 import { useBudgetsSafe } from "./use-ask-context";
 import { useCategories } from "@/lib/queries/categories";
 import { recentEntries } from "@/lib/offline-sync/outbox";
+import { listDebts } from "@/lib/offline-sync/debts";
+import { debtsArea } from "@/lib/i18n/areas/debts";
+import { useCopy } from "../../_lib/use-t";
 import { friendlyError } from "@/lib/messages/messages";
 import { askAssistant } from "@/lib/queries/assistant";
 import { useAiConsent } from "../../_components/ai-consent";
@@ -46,6 +49,7 @@ export function useAskPenny() {
   const { ensure: ensureConsent, dialog: consentDialog } = useAiConsent();
   const { list: categories } = useCategories();
   const context = useBudgetsSafe();
+  const debtCopy = useCopy(debtsArea);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
 
@@ -58,7 +62,9 @@ export function useAskPenny() {
       // The answer reads this phone's entries, so first make sure the phone holds that whole period.
       if ("period" in intent && diary.online) await ensureCovered(diary.db, boundsOf(intent.period).start).catch(() => undefined);
       const entries = await recentEntries(diary.db, 1000);
-      const result = answer(intent, { entries, categories, copy, safeMessage: context.safeMessage, streakDays: context.streakDays });
+      // Only a debt question reads the debts on this phone.
+      const debts = intent.kind === "debts" ? await listDebts(diary.db) : null;
+      const result = answer(intent, { entries, categories, copy, safeMessage: context.safeMessage, streakDays: context.streakDays, debts, debtCopy, question });
       const add = (turn: Omit<Turn, "id">) => setTurns((t) => [...t.slice(-(MAX_TURNS - 1)), { id: Date.now(), ...turn }]);
 
       // Our rules did not understand it. If we can reach the AI helper (and the person agrees), let it try; it reads
@@ -83,6 +89,7 @@ export function useAskPenny() {
 /** The conversation, the quick questions and the box to type in. `onNavigate` lets a sheet close when an answer's link is followed. */
 export function AskPennyChat({ ask, onNavigate }: { ask: ReturnType<typeof useAskPenny>; onNavigate?: () => void }) {
   const { copy } = useApp();
+  const debtCopy = useCopy(debtsArea);
   const inputId = useId();
   const [text, setText] = useState("");
   const { turns, busy } = ask;
@@ -105,6 +112,11 @@ export function AskPennyChat({ ask, onNavigate }: { ask: ReturnType<typeof useAs
             <div className="max-w-[92%] rounded-pp-lg bg-muted px-3 py-2">
               <p className="pp-num text-body-md">{t.answer.text}</p>
               {t.ai && <p className="mt-1 text-label-sm text-muted-foreground">{copy.askAiFrom}</p>}
+              {t.answer.page && (
+                <Link href={t.answer.page} onClick={onNavigate} className="mt-1 inline-flex min-h-touch items-center text-label-md text-primary">
+                  {debtCopy.askDebtLink}
+                </Link>
+              )}
               {t.answer.link && (
                 <Link href={hrefFor(t.answer.link)} onClick={onNavigate} className="mt-1 inline-flex min-h-touch items-center text-label-md text-primary">
                   {copy.askFrom}

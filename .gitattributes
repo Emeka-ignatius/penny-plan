@@ -1,0 +1,3 @@
+# Shared test fixtures must stay byte-for-byte identical across repos (their checksum is verified).
+# Never convert their line endings.
+test/fixtures/* -text

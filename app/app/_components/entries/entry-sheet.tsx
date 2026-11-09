@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,9 @@ import { AmountField, CategoryChip, NoteField, TypeToggle } from "./entry-fields
 import { useRemoveEntry } from "./use-remove-entry";
 
 type Step = "edit" | "category";
+
+// Loaded only when such an entry is opened.
+const LinkedToDebt = dynamic(() => import("./linked-to-debt"), { ssr: false });
 
 /** `?entry=<id>`: change or delete one entry. A delete can be undone for ten seconds. */
 export function EntrySheet() {
@@ -78,7 +82,7 @@ export function EntrySheet() {
         <form onSubmit={save} className="space-y-4 pt-2">
           <TypeToggle value={type} onChange={changeType} />
           <AmountField value={amountText} onChange={setAmountText} problem={amountProblem} />
-          <CategoryChip categoryId={categoryId} name={nameOf(categoryId)} type={type} onClick={() => setStep("category")} />
+          {entry.debtId ? <LinkedToDebt debtId={entry.debtId} /> : <CategoryChip categoryId={categoryId} name={nameOf(categoryId)} type={type} onClick={() => setStep("category")} />}
           <NoteField value={note} onChange={setNote} />
           <div className="grid gap-2">
             <Button size="app" type="submit" block loading={saving}>

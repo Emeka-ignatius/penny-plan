@@ -6,6 +6,7 @@ import { EntryCard, EntryRow } from "@/app/app/_components/entry-row";
 import { useApp } from "@/app/app/_components/app-provider";
 import { useCategories } from "@/lib/queries/categories";
 import { formatNaira } from "@/lib/money";
+import { CardGuard } from "./card-guard";
 import { StreakCard, TipCard, WrapCard } from "./home-cards";
 import { PennyBar } from "./penny-bar";
 import { NeedsALook } from "./needs-a-look";
@@ -16,6 +17,10 @@ import { SpendingPaceCard } from "./spending-pace-card";
 // Loaded on its own so the sign-in library stays out of Home's first load.
 const WhatsAppHint = dynamic(() => import("./whatsapp-hint").then((m) => m.WhatsAppHint), { ssr: false });
 const HomePrompts = dynamic(() => import("./home-prompts").then((m) => m.HomePrompts), { ssr: false });
+// One line about debts, only when something is still to clear: its own chunk, so Home's first load does not carry it.
+const DebtsHomeRow = dynamic(() => import("./debts-row"), { ssr: false });
+// The one-time "Clear my debts is new" pop-up: its own chunk, fetched only after Home has drawn.
+const DebtsAnnouncement = dynamic(() => import("../announce/debts-announcement"), { ssr: false });
 
 const isToday = (iso: string) => new Date(iso).toDateString() === new Date().toDateString();
 
@@ -39,7 +44,12 @@ export function HomeScreen() {
           <div data-tour="safe-to-spend">
             <SafeToSpendCard />
           </div>
-          <HomePrompts />
+          <CardGuard name="debts">
+            <DebtsHomeRow />
+          </CardGuard>
+          <CardGuard name="prompts">
+            <HomePrompts />
+          </CardGuard>
           <div className="lg:hidden" data-tour="penny-bar">
             <PennyBar />
           </div>
@@ -71,14 +81,23 @@ export function HomeScreen() {
         </div>
 
         <div className="space-y-5">
-          <WrapCard />
-          <StreakCard />
-          <SpendingPaceCard />
-          <TipCard />
+          <CardGuard name="wrap">
+            <WrapCard />
+          </CardGuard>
+          <CardGuard name="streak">
+            <StreakCard />
+          </CardGuard>
+          <CardGuard name="spending pace">
+            <SpendingPaceCard />
+          </CardGuard>
+          <CardGuard name="tip">
+            <TipCard />
+          </CardGuard>
         </div>
       </div>
 
       <p className="pb-2 text-center text-body-sm text-pp-ink-subtle">{copy.trustLine}</p>
+      <DebtsAnnouncement />
     </main>
   );
 }
