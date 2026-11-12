@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { HowVideo } from "./how-video";
 import { Chip, Eyebrow, LINKS, Section, SectionTitle } from "./parts";
 
 const WAVE = [10, 22, 14, 26, 12, 20, 8, 18, 24, 10];
@@ -58,6 +59,8 @@ export function WaysSection() {
           </div>
         </Way>
       </div>
+
+      <HowVideo />
     </Section>
   );
 }

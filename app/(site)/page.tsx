@@ -22,10 +22,13 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", name: SITE_NAME, url: siteUrl().origin, logo: `${siteUrl().origin}/icons/android-chrome-512x512.png` },
+    // "Penny Plan" (with a space) is how many people type the name: say so, so search engines connect the two.
+    { "@type": "WebSite", name: SITE_NAME, alternateName: ["Penny Plan"], url: siteUrl().origin, inLanguage: "en-NG" },
+    { "@type": "Organization", name: SITE_NAME, alternateName: ["Penny Plan"], url: siteUrl().origin, logo: `${siteUrl().origin}/icons/android-chrome-512x512.png` },
     {
       "@type": "SoftwareApplication",
       name: SITE_NAME,
+      alternateName: ["Penny Plan"],
       applicationCategory: "FinanceApplication",
       operatingSystem: "Web, Android, iOS (installable web app)",
       description: SITE_DESCRIPTION,

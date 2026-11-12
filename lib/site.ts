@@ -16,5 +16,5 @@ export function siteUrl(): URL {
 export const PUBLIC_PATHS = ["/", "/faq", "/privacy", "/terms"] as const;
 
 export const SITE_NAME = "PennyPlan";
-export const SITE_TITLE = "PennyPlan: the money diary that listens";
+export const SITE_TITLE = "PennyPlan: the money diary app that listens";
 export const SITE_DESCRIPTION = "Type it, say it in Pidgin, or forward your bank alert. Every naira from your bank, wallet, cash and ajo in one simple diary. Free, works offline, and we never hold your money.";
