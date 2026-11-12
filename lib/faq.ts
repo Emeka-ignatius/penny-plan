@@ -18,6 +18,10 @@ export const FAQ_GROUPS: FaqGroup[] = [
     title: "The basics",
     items: [
       {
+        q: "What is PennyPlan (Penny Plan)?",
+        a: "PennyPlan, sometimes written Penny Plan, is a free money diary app for Nigerians at pennyplan.com.ng. It is not a bank and not a debt advice company. You log what you spend by typing, speaking or forwarding a bank alert, and see what is safe to spend today.",
+      },
+      {
         q: "What is a money diary app?",
         a: "A money diary is a simple record of what comes in and what goes out, written down as it happens. PennyPlan is a money diary app for Nigerians: you type or say what you spent, and it adds it up so you can see where your money went.",
         home: true,
