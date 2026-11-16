@@ -13,7 +13,7 @@ export function siteUrl(): URL {
 }
 
 /** Pages anyone (and any search engine) may see. Everything else is private or personal and stays out of search. */
-export const PUBLIC_PATHS = ["/", "/faq", "/privacy", "/terms"] as const;
+export const PUBLIC_PATHS = ["/", "/faq", "/guides", "/guides/track-ajo-esusu", "/guides/budget-on-a-daily-income", "/guides/track-and-pay-off-debt", "/guides/stop-running-out-of-money-before-month-end", "/privacy", "/terms"] as const;
 
 export const SITE_NAME = "PennyPlan";
 export const SITE_TITLE = "PennyPlan: the money diary app that listens";

@@ -4,6 +4,7 @@ import { LINKS } from "./parts";
 const FOOTER_LINKS = [
   { href: "#how", label: "How it works" },
   { href: "#trust", label: "How we protect you" },
+  { href: "/guides", label: "Guides" },
   { href: "/faq", label: "FAQ" },
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms" },
