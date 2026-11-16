@@ -9,7 +9,7 @@ import type { LocalEntry } from "@/lib/offline-sync/db";
 import { mergeServerDebts, snapshotSynced } from "@/lib/offline-sync/debts-server";
 import { mergeServerEntries } from "@/lib/offline-sync/hydrate";
 import { outboxCounts, recentEntries, unsyncedCount, type OutboxCounts } from "@/lib/offline-sync/outbox";
-import { bindOwner, clearLocalData } from "@/lib/offline-sync/owner";
+import { bindOwner, clearLocalData, switchOwner } from "@/lib/offline-sync/owner";
 import { syncOutbox, type SyncOutcome } from "@/lib/offline-sync/sync";
 
 export type SyncState = "idle" | "syncing" | SyncOutcome["state"];
@@ -72,7 +72,16 @@ export function useDiary(userId: string | undefined) {
     if (!userId) return;
     let cancelled = false;
     (async () => {
-      const result = await bindOwner(db, userId);
+      // A different account on this phone no longer means a question: the other person's unsent work is set aside for them
+      // and this person's own is handed back. The screen asking what to do is only the fallback if that cannot be done.
+      let result = await bindOwner(db, userId);
+      if (result === "mismatch") {
+        try {
+          result = await switchOwner(db, userId);
+        } catch {
+          result = "mismatch";
+        }
+      }
       if (cancelled) return;
       ownerOk.current = result === "ok";
       if (result === "mismatch") setUnsentFromOther(await unsyncedCount(db));

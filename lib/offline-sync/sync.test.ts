@@ -2,7 +2,7 @@ import "fake-indexeddb/auto";
 import { beforeEach, describe, expect, it } from "vitest";
 import { PennyPlanDb, type ServerEntry } from "./db";
 import { createEntry, editEntry, hasUnsynced, outboxCounts, recentEntries, rejectedItems, removeEntry } from "./outbox";
-import { bindOwner, clearLocalData } from "./owner";
+import { bindOwner, clearLocalData, switchOwner } from "./owner";
 import { syncOutbox, type SendFn, type SyncResult } from "./sync";
 
 let db: PennyPlanDb;
@@ -228,6 +228,58 @@ describe("a different person on the same phone", () => {
     expect(await hasUnsynced(db)).toBe(false);
     expect(await recentEntries(db)).toEqual([]);
     expect(await bindOwner(db, "user-b")).toBe("ok");
+  });
+});
+
+describe("a different account signs in: nothing is asked, nothing is lost", () => {
+  const who = () => `user-${Math.random().toString(36).slice(2)}`;
+
+  it("lets the new person in at once when the other person had sent everything", async () => {
+    const a = who();
+    const b = who();
+    await bindOwner(db, a);
+    await db.entries.put({ id: "e1", type: "EXPENSE", amountKobo: 100, categoryId: null, accountId: null, occurredAt: new Date().toISOString(), note: null, counterparty: null, source: "MANUAL", confidence: null, clientUpdatedAt: new Date().toISOString(), deleted: false, synced: true });
+    expect(await switchOwner(db, b)).toBe("ok");
+    expect(await recentEntries(db)).toEqual([]); // the other person's copy is gone; theirs is on the server
+    expect(await bindOwner(db, b)).toBe("ok");
+  });
+
+  it("sets the other person's unsent entry aside and gives it back when they return", async () => {
+    const a = who();
+    const b = who();
+    await bindOwner(db, a);
+    const mine = (await add()).id;
+    expect(await switchOwner(db, b)).toBe("ok");
+    expect(await hasUnsynced(db)).toBe(false); // never sent from the new account
+    expect(await outboxCounts(db)).toEqual({ pending: 0, rejected: 0 });
+
+    expect(await switchOwner(db, a)).toBe("ok");
+    expect(await hasUnsynced(db)).toBe(true);
+    expect((await recentEntries(db)).map((e) => e.id)).toContain(mine);
+  });
+
+  it("keeps a refused entry too, and each person's own unsent work stays with them", async () => {
+    const a = who();
+    const b = who();
+    await bindOwner(db, a);
+    const refused = (await add()).id;
+    await syncOutbox(db, async (entries) => ({ status: 200, results: entries.map((e) => ({ id: e.id, status: "rejected", error: { code: "VALIDATION", message: "no" } })) as unknown as SyncResult[] }));
+    expect((await outboxCounts(db)).rejected).toBe(1);
+
+    await switchOwner(db, b);
+    const theirs = (await add()).id;
+    await switchOwner(db, a);
+    expect((await rejectedItems(db)).map((r) => r.entryId)).toEqual([refused]);
+    await switchOwner(db, b);
+    expect((await recentEntries(db)).map((e) => e.id)).toEqual([theirs]);
+  });
+
+  it("changes nothing when it is the same person", async () => {
+    const a = who();
+    await bindOwner(db, a);
+    await add();
+    expect(await switchOwner(db, a)).toBe("ok");
+    expect(await hasUnsynced(db)).toBe(true);
   });
 });
 
