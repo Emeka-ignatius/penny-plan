@@ -26,6 +26,13 @@ Debts (docs/v2/SPEC_DEBTS.md) must work with no signal, so this module now also 
 - **Two modules on purpose:** `debts-server.ts` (the server's copy turned into the phone's shape, and the merge) is all the sync needs on every screen; `debts.ts` (the operations and reading the debt screens use) is only loaded by those screens, so it stays out of the shared bundle. Do not import `debts.ts` from the sync path.
 - **Everything a debt screen shows is worked out on the phone** by `lib/debts/debt-math.ts`, a mirror of the API's file, tested against the byte-identical `test/fixtures/debt-math.v1.json` (checksum-verified). Never store "remaining" or "status".
 
+## A different account on the same phone (Nov 16 2026): what changed, and why
+**Public behaviour change, stated per the STRICT rule.** Before: a different account signing in hit a screen ("Someone else used this phone") whose only ways forward were sign out or clear everything, so a person with many entries (or a stuck refused one) could not get in without deleting. Now `switchOwner(db, userId)` (owner.ts) runs on that mismatch, with no question:
+- what the other person had already sent is dropped from this phone (it is on the server and refills on their next sign-in);
+- what they had NOT sent, waiting or refused, in either outbox, is copied first to a store of its own, `pennyplan-parked-<their id>`, and only then is the main store cleared. It is never sent from the new account and never mixes with the new person's diary;
+- if the signing-in person parked work earlier, it is copied back, and the parked copy is deleted only after that copy succeeded.
+Every step is safe to stop halfway (copy out, clear, copy in, delete). The "never drop an unsynced entry" rule still holds: unsent work is moved, not deleted. The old screen stays only as a fallback if the switch itself throws (storage error). `clearLocalData` is unchanged and is still only for that fallback.
+
 ## Never
 - **Never drop an unsynced entry.** Not on error, not on schema change, not on logout.
 - Never clear the outbox or local store without confirming everything in it has been acknowledged by the server.

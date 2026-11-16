@@ -79,6 +79,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const copy = useCopy(homeArea, language);
   const diary = useDiary(me.data?.id ?? saved?.ownerId ?? undefined);
 
+  // The name and language are remembered once the phone has been handed to this person (it may have just switched).
+  useEffect(() => {
+    if (me.data && diary.owner === "ok") void saveProfile(getDb(), { id: me.data.id, name: me.data.name, lang: me.data.language === "PCM" ? "PCM" : "EN" });
+  }, [me.data, diary.owner]);
+
   const [rejected, setRejected] = useState<OutboxItem[]>([]);
   useEffect(() => {
     if (diary.owner === "ok") void rejectedItems(diary.db).then(setRejected);
