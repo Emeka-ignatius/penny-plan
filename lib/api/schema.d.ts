@@ -817,6 +817,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/survey": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My answers to the "Help shape PennyPlan" survey
+         * @description Only your own. status is "none" until you open it.
+         */
+        get: operations["SurveyController_mine"];
+        /**
+         * Save my answers
+         * @description Saved as you go, so leaving halfway still counts. Any question can be skipped. Safe to repeat: the answers are added to what is already saved.
+         */
+        put: operations["SurveyController_save"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/survey": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save a survey answer without an account
+         * @description Safe to repeat: with the guestId from the first save, answers are added to what is saved. Any question can be skipped. Name and email are optional. Nothing here creates an account.
+         */
+        post: operations["PublicSurveyController_save"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/whatsapp/link": {
         parameters: {
             query?: never;
@@ -2006,6 +2050,67 @@ export interface components {
             /** @description false: your sign-in is removed from our login provider as a separate step */
             loginRemoved: boolean;
             note: string;
+        };
+        SurveyAnswers: {
+            /** @enum {string} */
+            logHow?: "whatsapp_text" | "voice_note" | "receipt_alert" | "in_app" | "not_yet";
+            /** @description 1 is very hard, 5 is very easy */
+            ease?: number;
+            features?: ("budgets" | "safe_to_spend" | "whatsapp" | "voice_notes" | "receipts" | "debts" | "ask_penny" | "insights" | "wrap" | "undo")[];
+            /** @enum {string} */
+            whatsapp?: "great" | "misunderstands" | "not_tried";
+            /** @description Only kept while whatsapp is "misunderstands" */
+            whatsappIssues?: ("amount" | "category" | "joined" | "debt_as_spend" | "slow")[];
+            whatsappNote?: string;
+            /** @enum {string} */
+            seeMoney?: "a_lot" | "a_little" | "not_yet";
+            wish?: string;
+            /** @enum {string} */
+            disappointed?: "very" | "somewhat" | "not";
+        };
+        SurveyResponseBody: {
+            /** @example founder-2026-11 */
+            survey: string;
+            /** @enum {string} */
+            status: "none" | "started" | "done";
+            /** @description Only the questions answered; a skipped one is missing */
+            answers: components["schemas"]["SurveyAnswers"];
+        };
+        SaveSurveyRequest: {
+            /** @description Some answers; they are added to what is already saved. An empty text or list clears that answer */
+            answers: components["schemas"]["SurveyAnswers"];
+            /** @description true when the person has reached the end */
+            done?: boolean;
+        };
+        GuestContact: {
+            name?: string;
+            /** @example ada@example.com */
+            email?: string;
+        };
+        GuestSaveRequest: {
+            /**
+             * Format: uuid
+             * @description Given back by the first save; send it on every later one so they add to the same answers
+             */
+            guestId?: string;
+            /** @description The same questions and limits as PUT /v1/survey */
+            answers: components["schemas"]["SurveyAnswers"];
+            contact?: components["schemas"]["GuestContact"];
+            /**
+             * @description Where the link came from (?ref=)
+             * @example tiktok
+             */
+            source?: string;
+            /** @description true when the person has reached the end */
+            done?: boolean;
+            /** @description A box people never see. Leave it empty. */
+            website?: string;
+        };
+        GuestSaveResponse: {
+            /** Format: uuid */
+            guestId: string;
+            /** @enum {string} */
+            status: "started" | "done";
         };
         PendingLinkResponse: {
             /**
@@ -4065,6 +4170,115 @@ export interface operations {
             };
             /** @description Missing, invalid or expired token */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SurveyController_mine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyResponseBody"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SurveyController_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveSurveyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyResponseBody"];
+                };
+            };
+            /** @description An answer that is not one of the choices, or a text that is too long */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PublicSurveyController_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuestSaveRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuestSaveResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too many answers from one place; try again later */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

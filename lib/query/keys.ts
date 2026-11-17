@@ -20,6 +20,7 @@ export const keys = {
   summary: (period: string) => ["derived", "summary", period] as const,
   weekSummary: ["derived", "summary", "week"] as const,
   habits: ["derived", "habits"] as const,
+  survey: ["survey"] as const,
   weeklyDigest: ["derived", "weekly-digest"] as const,
   recaps: ["derived", "recaps"] as const,
   recap: (period: string) => ["derived", "recaps", period] as const,

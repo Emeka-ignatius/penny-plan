@@ -14,8 +14,8 @@ const noticeFor = (error?: string): "link" | "google" | null => {
 };
 
 /** Where `next` is any in-app page the person was heading to; anything else falls back to the diary. */
-export default async function SignInPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
-  const { next, error } = await searchParams;
+export default async function SignInPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; email?: string }> }) {
+  const { next, error, email } = await searchParams;
   const target = safeNext(next);
 
   // A link works once. If it was opened a second time (a second tap, a mail app that opens links twice) the first
@@ -23,5 +23,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   const jar = await cookies();
   if (error && hasSessionCookie((name) => jar.get(name))) redirect(target);
 
-  return <SignInScreen next={target} notice={noticeFor(error)} />;
+  // `email` only fills the box (the survey sends people here with the one they left); it is never trusted for anything else.
+  const initialEmail = typeof email === "string" && email.length <= 254 ? email : "";
+  return <SignInScreen next={target} notice={noticeFor(error)} initialEmail={initialEmail} />;
 }
