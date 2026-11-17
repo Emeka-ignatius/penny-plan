@@ -143,6 +143,13 @@ export interface HomeCopy {
   wrapTipTopTitle: string;
   wrapFresh: string;
   wrapShare: string;
+  /** after the counts line when a wrap is shared: asks the friend to try PennyPlan */
+  wrapShareInvite: string;
+  /** the quiet line under the share buttons */
+  wrapInvite: string;
+  wrapShareImage: string;
+  wrapImageSaved: string;
+  wrapImageFailed: string;
   wrapShareText: string;
   wrapShareCopied: string;
   wrapStopShare: string;
@@ -517,6 +524,11 @@ const EN: HomeCopy = {
   wrapTipTopTitle: "Keep it in view",
   wrapFresh: "A fresh page",
   wrapShare: "Share my wrap",
+  wrapShareInvite: "Know someone whose salary disappears? Try PennyPlan.",
+  wrapInvite: "Know someone whose salary disappears? Share PennyPlan.",
+  wrapShareImage: "Share as a picture",
+  wrapImageSaved: "Picture saved. Post it on WhatsApp from your gallery.",
+  wrapImageFailed: "We could not make the picture just now. Try again.",
   wrapShareText: "I showed up on {n} of {days} days in {month} with PennyPlan.",
   wrapShareCopied: "Copied. Paste it anywhere.",
   wrapStopShare: "Stop sharing this wrap",

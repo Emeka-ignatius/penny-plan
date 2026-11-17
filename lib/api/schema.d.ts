@@ -861,6 +861,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * People and sign-ups
+         * @description Totals, new sign-ups by where they came from (?ref=) and how many of each logged something, and sign-ups per day. Counts only.
+         */
+        get: operations["AdminController_overview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/survey": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Survey results
+         * @description How many chose each answer to each question, the "very disappointed" share, and answers by source. Each person counts once, signed in or not.
+         */
+        get: operations["AdminController_survey"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/survey/responses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Survey answers, one person at a time
+         * @description Newest first, with the free-text answers and the name and email people chose to leave. Personal data: the read is logged (who, not what).
+         */
+        get: operations["AdminController_responses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/whatsapp/link": {
         parameters: {
             query?: never;
@@ -2111,6 +2171,115 @@ export interface components {
             guestId: string;
             /** @enum {string} */
             status: "started" | "done";
+        };
+        UsersBlock: {
+            total: number;
+            newInWindow: number;
+            /** @description People who logged at least one entry in the window */
+            activeInWindow: number;
+            /** @description People with a verified WhatsApp number */
+            whatsappLinked: number;
+        };
+        SourceRow: {
+            /**
+             * @description "direct" when the link carried no ref
+             * @example tiktok
+             */
+            source: string;
+            signups: number;
+            /** @description Of those, how many have logged at least one entry */
+            activated: number;
+        };
+        DayRow: {
+            /** @example 2026-11-17 */
+            date: string;
+            count: number;
+        };
+        SignupsBlock: {
+            bySource: components["schemas"]["SourceRow"][];
+            /** @description Oldest first, with a row for every day */
+            perDay: components["schemas"]["DayRow"][];
+        };
+        OverviewResponse: {
+            windowDays: number;
+            /** Format: date-time */
+            generatedAt: string;
+            users: components["schemas"]["UsersBlock"];
+            signups: components["schemas"]["SignupsBlock"];
+        };
+        RespondentsBlock: {
+            total: number;
+            done: number;
+            members: number;
+            guests: number;
+        };
+        EaseBlock: {
+            counts: {
+                [key: string]: number;
+            };
+            average: number | null;
+        };
+        QuestionsBlock: {
+            logHow: {
+                [key: string]: number;
+            };
+            ease: components["schemas"]["EaseBlock"];
+            features: {
+                [key: string]: number;
+            };
+            whatsapp: {
+                [key: string]: number;
+            };
+            whatsappIssues: {
+                [key: string]: number;
+            };
+            seeMoney: {
+                [key: string]: number;
+            };
+            disappointed: {
+                [key: string]: number;
+            };
+        };
+        PmfBlock: {
+            answered: number;
+            very: number;
+            somewhat: number;
+            not: number;
+            /** @description Percent who would be very disappointed, one decimal */
+            veryPercent: number | null;
+        };
+        SurveySourceRow: {
+            source: string;
+            total: number;
+            done: number;
+        };
+        StatsBlock: {
+            respondents: components["schemas"]["RespondentsBlock"];
+            questions: components["schemas"]["QuestionsBlock"];
+            pmf: components["schemas"]["PmfBlock"];
+            bySource: components["schemas"]["SurveySourceRow"][];
+        };
+        SurveyStatsResponse: {
+            /** @example founder-2026-11 */
+            survey: string;
+            stats: components["schemas"]["StatsBlock"];
+        };
+        ResponseItem: {
+            /** @enum {string} */
+            kind: "member" | "guest";
+            id: string;
+            name: string | null;
+            email: string | null;
+            source: string | null;
+            completed: boolean;
+            /** Format: date-time */
+            updatedAt: string;
+            answers: components["schemas"]["SurveyAnswers"];
+        };
+        ResponsesResponse: {
+            /** @description How many match, before limit and offset */
+            total: number;
+            items: components["schemas"]["ResponseItem"][];
         };
         PendingLinkResponse: {
             /**
@@ -4279,6 +4448,126 @@ export interface operations {
             };
             /** @description Too many answers from one place; try again later */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    AdminController_overview: {
+        parameters: {
+            query?: {
+                /** @description Window in days, 1 to 365 (default 30) */
+                days?: unknown;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OverviewResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Only an admin may read this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    AdminController_survey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyStatsResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Only an admin may read this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    AdminController_responses: {
+        parameters: {
+            query?: {
+                /** @description true: only people who wrote something */
+                onlyWithText?: unknown;
+                source?: unknown;
+                offset?: unknown;
+                limit?: unknown;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResponsesResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Only an admin may read this */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

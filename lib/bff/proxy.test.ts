@@ -142,6 +142,12 @@ describe("headers", () => {
     expect(out.get("x-user-id")).toBeNull();
   });
 
+  it("passes on where the first visit came from, and only from our own cookie value", () => {
+    const incoming = new Headers({ cookie: "pp_ref=tiktok", "x-signup-source": "forged" });
+    expect(buildUpstreamHeaders(incoming, { ...ctx, signupSource: "tiktok" }).get("x-signup-source")).toBe("tiktok");
+    expect(buildUpstreamHeaders(incoming, ctx).get("x-signup-source")).toBeNull(); // a header from the page is never forwarded
+  });
+
   it("takes the client address from the host's headers", () => {
     expect(clientIp(new Headers({ "x-real-ip": "1.1.1.1", "x-forwarded-for": "2.2.2.2" }))).toBe("1.1.1.1");
     expect(clientIp(new Headers({ "x-forwarded-for": "2.2.2.2, 10.0.0.1" }))).toBe("2.2.2.2");

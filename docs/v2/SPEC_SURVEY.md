@@ -1,6 +1,6 @@
 # SPEC: Help shape PennyPlan (the founder survey)
 
-Status: slice 1 built (17 Nov 2026): storage in the API, the seven-question flow (phone and wide screen), the Home card. Tap to talk on question 6 built 17 Nov 2026. Not built: the WhatsApp nudge, the admin view of results, sign-up source tracking (`?ref=`).
+Status: slice 1 built (17 Nov 2026): storage in the API, the seven-question flow (phone and wide screen), the Home card. Tap to talk, the owner dashboard, sign-up source tracking, the Wrap and email referral lines and the WhatsApp link are all built (see the sections below).
 
 ## Why on our own system, not Google Forms
 - People answer inside the app they are already signed in to: no second login, no copying a phone number.
@@ -55,3 +55,17 @@ A round microphone under the wish box. It uses the browser's own speech-to-text 
 - **Behaviour:** one sentence per tap (it stops at a pause; tap again to add more), stops by itself after 45 seconds, lets go of the microphone when the person moves on, never overwrites what was typed (it adds after it).
 - **Honest limits:** Chrome and Edge on Android and Chrome on desktop send the audio to the browser maker's speech service, and it needs a connection; Firefox desktop has none. Accuracy for Pidgin is untested. The screen says "Your phone turns your voice into words. PennyPlan only gets the words, never a recording."
 - **Later, if accuracy matters:** a server-side option for signed-in people who have agreed to AI processing, using the existing voice transcription and its limits.
+
+## Sign-up source and the owner's dashboard (18 Nov 2026)
+- **Source tracking.** A link with `?ref=tiktok` (also ig, fb, wrap, any short plain word) is remembered for 30 days in a small cookie of ours (`pp_ref`, first visit wins). The web proxy passes it to the API as `x-signup-source` (read from the cookie by our server, never from a header the page sends), and the API stores it once on the new person (`users.signup_source`) when their account is first made. People who came straight in have none ("direct"). The same word is the source of a survey answer.
+- **Dashboard at `/app/admin`, owner only** (`ADMIN` role, enforced by the API on every route; the page also shows nothing to anyone else). It shows people, new sign-ups and who logged something, sign-ups by source with how many of each logged something (the number that tells you which platform is worth it), sign-ups per day (with a table view), the survey results (the "very disappointed" share with a warning until about 40 answers, and every question as ranked bars), and what people wrote with the name and email they left.
+- **Counts only about the ledger.** No amounts, notes, categories or entries. The one personal thing shown is what people chose to tell us in the survey. Reading it is logged (who, never what). Rules in `penny-plan-backend/src/modules/admin/CLAUDE.md`.
+- **One person, one count.** An account's answers win over answers the same email gave before it had an account.
+- **Making someone an admin** has no route on purpose: `UPDATE users SET role = 'ADMIN' WHERE email = '...';` once, in the database.
+- **Privacy notice needs a line** for the small `pp_ref` cookie (one word, no personal data) as well as for the survey's name and email.
+
+## Passing PennyPlan on, and the survey in the chat (18 Nov 2026)
+- **The Wrap.** The last slide now says "Know someone whose salary disappears? Share PennyPlan." under the share buttons. "Share my wrap" sends the counts line plus "Know someone whose salary disappears? Try PennyPlan." and a link tagged `?ref=wrap`; the shared page's "Start your own" button is tagged too, so sign-ups from it show as "wrap" in the dashboard. New button **"Share as a picture"**: a tall 1080x1920 image (`/w/{token}/status`, made by the server from the same secret link, counts only, never cached so a stopped link stops giving it) handed to the phone's share sheet, where WhatsApp offers Status; on a computer it is saved instead.
+- **The emails.** The weekly digest and the monthly Wrap email end with "Know someone whose salary disappears? Share PennyPlan with them." and a link tagged `?ref=email`. It is a link to pass on, never a request for contacts.
+- **The chat.** After a typed entry is saved, rarely (3+ day old account, 5+ entries, not finished, at most twice, 14 days apart), one link button to `/survey?ref=whatsapp`. Details and rules in `penny-plan-backend/src/modules/whatsapp/CLAUDE.md`.
+- Pidgin lines (the emails and the chat) are first passes for a native speaker to check. Other languages show English until reviewed.

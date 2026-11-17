@@ -13,6 +13,7 @@ import {
   proxyErrors,
   type ProxyError,
 } from "@/lib/bff/proxy";
+import { refFromCookieHeader } from "@/lib/ref";
 
 /**
  * The only way the browser reaches the API (ADR 0005). The person's sign-in cookie belongs to THIS site; the proxy
@@ -59,7 +60,7 @@ async function handle(request: NextRequest, context: { params: Promise<{ path: s
   try {
     const upstream = await fetch(target, {
       method: request.method,
-      headers: buildUpstreamHeaders(request.headers, { clientIp: clientIp(request.headers), origin: appOrigin }),
+      headers: buildUpstreamHeaders(request.headers, { clientIp: clientIp(request.headers), origin: appOrigin, signupSource: refFromCookieHeader(request.headers.get("cookie")) }),
       body: body && body.byteLength > 0 ? body : undefined,
       redirect: "manual", // never follow a redirect to somewhere else
       signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),

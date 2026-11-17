@@ -77,7 +77,7 @@ export function clientIp(incoming: Headers): string | null {
  */
 const FORWARD_HEADERS = ["content-type", "accept", "accept-language", "idempotency-key", "cookie"];
 
-export function buildUpstreamHeaders(incoming: Headers, opts: { clientIp: string | null; origin: string }): Headers {
+export function buildUpstreamHeaders(incoming: Headers, opts: { clientIp: string | null; origin: string; signupSource?: string | null }): Headers {
   const out = new Headers();
   for (const name of FORWARD_HEADERS) {
     const value = incoming.get(name);
@@ -85,6 +85,8 @@ export function buildUpstreamHeaders(incoming: Headers, opts: { clientIp: string
   }
   if (opts.clientIp) out.set("x-forwarded-for", opts.clientIp);
   out.set("origin", opts.origin);
+  // Where the person's first visit came from. Read from OUR cookie by this server, never from a header the page could set.
+  if (opts.signupSource) out.set("x-signup-source", opts.signupSource);
   return out;
 }
 

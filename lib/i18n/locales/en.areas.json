@@ -1104,6 +1104,21 @@
   "home.wrapShare": {
     "v": "Share my wrap"
   },
+  "home.wrapShareInvite": {
+    "v": "Know someone whose salary disappears? Try PennyPlan."
+  },
+  "home.wrapInvite": {
+    "v": "Know someone whose salary disappears? Share PennyPlan."
+  },
+  "home.wrapShareImage": {
+    "v": "Share as a picture"
+  },
+  "home.wrapImageSaved": {
+    "v": "Picture saved. Post it on WhatsApp from your gallery."
+  },
+  "home.wrapImageFailed": {
+    "v": "We could not make the picture just now. Try again."
+  },
   "home.wrapShareText": {
     "v": "I showed up on {n} of {days} days in {month} with PennyPlan."
   },
