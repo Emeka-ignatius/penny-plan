@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono, Inter } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import { Analytics } from "@vercel/analytics/react"
+import { RefCapture } from "@/components/ref-capture";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -52,6 +53,7 @@ export default function RootLayout({
             <div className="relative  flex min-h-screen flex-col">
               <NextTopLoader color="var(--pp-brand)" showSpinner={false} />
               <Analytics />
+              <RefCapture />
               {children}
             </div>
           </ThemeProvider>

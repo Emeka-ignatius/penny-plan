@@ -817,6 +817,110 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/survey": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My answers to the "Help shape PennyPlan" survey
+         * @description Only your own. status is "none" until you open it.
+         */
+        get: operations["SurveyController_mine"];
+        /**
+         * Save my answers
+         * @description Saved as you go, so leaving halfway still counts. Any question can be skipped. Safe to repeat: the answers are added to what is already saved.
+         */
+        put: operations["SurveyController_save"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/survey": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Save a survey answer without an account
+         * @description Safe to repeat: with the guestId from the first save, answers are added to what is saved. Any question can be skipped. Name and email are optional. Nothing here creates an account.
+         */
+        post: operations["PublicSurveyController_save"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * People and sign-ups
+         * @description Totals, new sign-ups by where they came from (?ref=) and how many of each logged something, and sign-ups per day. Counts only.
+         */
+        get: operations["AdminController_overview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/survey": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Survey results
+         * @description How many chose each answer to each question, the "very disappointed" share, and answers by source. Each person counts once, signed in or not.
+         */
+        get: operations["AdminController_survey"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/survey/responses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Survey answers, one person at a time
+         * @description Newest first, with the free-text answers and the name and email people chose to leave. Personal data: the read is logged (who, not what).
+         */
+        get: operations["AdminController_responses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/whatsapp/link": {
         parameters: {
             query?: never;
@@ -2006,6 +2110,176 @@ export interface components {
             /** @description false: your sign-in is removed from our login provider as a separate step */
             loginRemoved: boolean;
             note: string;
+        };
+        SurveyAnswers: {
+            /** @enum {string} */
+            logHow?: "whatsapp_text" | "voice_note" | "receipt_alert" | "in_app" | "not_yet";
+            /** @description 1 is very hard, 5 is very easy */
+            ease?: number;
+            features?: ("budgets" | "safe_to_spend" | "whatsapp" | "voice_notes" | "receipts" | "debts" | "ask_penny" | "insights" | "wrap" | "undo")[];
+            /** @enum {string} */
+            whatsapp?: "great" | "misunderstands" | "not_tried";
+            /** @description Only kept while whatsapp is "misunderstands" */
+            whatsappIssues?: ("amount" | "category" | "joined" | "debt_as_spend" | "slow")[];
+            whatsappNote?: string;
+            /** @enum {string} */
+            seeMoney?: "a_lot" | "a_little" | "not_yet";
+            wish?: string;
+            /** @enum {string} */
+            disappointed?: "very" | "somewhat" | "not";
+        };
+        SurveyResponseBody: {
+            /** @example founder-2026-11 */
+            survey: string;
+            /** @enum {string} */
+            status: "none" | "started" | "done";
+            /** @description Only the questions answered; a skipped one is missing */
+            answers: components["schemas"]["SurveyAnswers"];
+        };
+        SaveSurveyRequest: {
+            /** @description Some answers; they are added to what is already saved. An empty text or list clears that answer */
+            answers: components["schemas"]["SurveyAnswers"];
+            /** @description true when the person has reached the end */
+            done?: boolean;
+        };
+        GuestContact: {
+            name?: string;
+            /** @example ada@example.com */
+            email?: string;
+        };
+        GuestSaveRequest: {
+            /**
+             * Format: uuid
+             * @description Given back by the first save; send it on every later one so they add to the same answers
+             */
+            guestId?: string;
+            /** @description The same questions and limits as PUT /v1/survey */
+            answers: components["schemas"]["SurveyAnswers"];
+            contact?: components["schemas"]["GuestContact"];
+            /**
+             * @description Where the link came from (?ref=)
+             * @example tiktok
+             */
+            source?: string;
+            /** @description true when the person has reached the end */
+            done?: boolean;
+            /** @description A box people never see. Leave it empty. */
+            website?: string;
+        };
+        GuestSaveResponse: {
+            /** Format: uuid */
+            guestId: string;
+            /** @enum {string} */
+            status: "started" | "done";
+        };
+        UsersBlock: {
+            total: number;
+            newInWindow: number;
+            /** @description People who logged at least one entry in the window */
+            activeInWindow: number;
+            /** @description People with a verified WhatsApp number */
+            whatsappLinked: number;
+        };
+        SourceRow: {
+            /**
+             * @description "direct" when the link carried no ref
+             * @example tiktok
+             */
+            source: string;
+            signups: number;
+            /** @description Of those, how many have logged at least one entry */
+            activated: number;
+        };
+        DayRow: {
+            /** @example 2026-11-17 */
+            date: string;
+            count: number;
+        };
+        SignupsBlock: {
+            bySource: components["schemas"]["SourceRow"][];
+            /** @description Oldest first, with a row for every day */
+            perDay: components["schemas"]["DayRow"][];
+        };
+        OverviewResponse: {
+            windowDays: number;
+            /** Format: date-time */
+            generatedAt: string;
+            users: components["schemas"]["UsersBlock"];
+            signups: components["schemas"]["SignupsBlock"];
+        };
+        RespondentsBlock: {
+            total: number;
+            done: number;
+            members: number;
+            guests: number;
+        };
+        EaseBlock: {
+            counts: {
+                [key: string]: number;
+            };
+            average: number | null;
+        };
+        QuestionsBlock: {
+            logHow: {
+                [key: string]: number;
+            };
+            ease: components["schemas"]["EaseBlock"];
+            features: {
+                [key: string]: number;
+            };
+            whatsapp: {
+                [key: string]: number;
+            };
+            whatsappIssues: {
+                [key: string]: number;
+            };
+            seeMoney: {
+                [key: string]: number;
+            };
+            disappointed: {
+                [key: string]: number;
+            };
+        };
+        PmfBlock: {
+            answered: number;
+            very: number;
+            somewhat: number;
+            not: number;
+            /** @description Percent who would be very disappointed, one decimal */
+            veryPercent: number | null;
+        };
+        SurveySourceRow: {
+            source: string;
+            total: number;
+            done: number;
+        };
+        StatsBlock: {
+            respondents: components["schemas"]["RespondentsBlock"];
+            questions: components["schemas"]["QuestionsBlock"];
+            pmf: components["schemas"]["PmfBlock"];
+            bySource: components["schemas"]["SurveySourceRow"][];
+        };
+        SurveyStatsResponse: {
+            /** @example founder-2026-11 */
+            survey: string;
+            stats: components["schemas"]["StatsBlock"];
+        };
+        ResponseItem: {
+            /** @enum {string} */
+            kind: "member" | "guest";
+            id: string;
+            name: string | null;
+            email: string | null;
+            source: string | null;
+            completed: boolean;
+            /** Format: date-time */
+            updatedAt: string;
+            answers: components["schemas"]["SurveyAnswers"];
+        };
+        ResponsesResponse: {
+            /** @description How many match, before limit and offset */
+            total: number;
+            items: components["schemas"]["ResponseItem"][];
         };
         PendingLinkResponse: {
             /**
@@ -4065,6 +4339,235 @@ export interface operations {
             };
             /** @description Missing, invalid or expired token */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SurveyController_mine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyResponseBody"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SurveyController_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveSurveyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyResponseBody"];
+                };
+            };
+            /** @description An answer that is not one of the choices, or a text that is too long */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PublicSurveyController_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuestSaveRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuestSaveResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too many answers from one place; try again later */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    AdminController_overview: {
+        parameters: {
+            query?: {
+                /** @description Window in days, 1 to 365 (default 30) */
+                days?: unknown;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OverviewResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Only an admin may read this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    AdminController_survey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SurveyStatsResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Only an admin may read this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    AdminController_responses: {
+        parameters: {
+            query?: {
+                /** @description true: only people who wrote something */
+                onlyWithText?: unknown;
+                source?: unknown;
+                offset?: unknown;
+                limit?: unknown;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResponsesResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Only an admin may read this */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -48,7 +48,7 @@ export default async function SharedWrapPage({ params }: { params: Promise<{ tok
           </p>
         </div>
         <div className="space-y-3">
-          <Link href="/sign-in" className="flex h-14 w-full items-center justify-center rounded-2xl text-base font-bold" style={{ background: "#FB923C", color: "#0F172A" }}>
+          <Link href="/sign-in?ref=wrap" className="flex h-14 w-full items-center justify-center rounded-2xl text-base font-bold" style={{ background: "#FB923C", color: "#0F172A" }}>
             Start your own
           </Link>
           <Link href="/" className="inline-flex min-h-touch items-center text-sm underline underline-offset-4" style={{ color: "#B4BFD3" }}>

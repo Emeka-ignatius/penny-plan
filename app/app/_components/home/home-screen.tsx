@@ -18,6 +18,8 @@ import { SpendingPaceCard } from "./spending-pace-card";
 const WhatsAppHint = dynamic(() => import("./whatsapp-hint").then((m) => m.WhatsAppHint), { ssr: false });
 const HomePrompts = dynamic(() => import("./home-prompts").then((m) => m.HomePrompts), { ssr: false });
 // One line about debts, only when something is still to clear: its own chunk, so Home's first load does not carry it.
+// The "Help shape PennyPlan" card: its own chunk, only once someone has used the app a little.
+const SurveyCard = dynamic(() => import("./survey-card").then((m) => m.SurveyCard), { ssr: false });
 const DebtsHomeRow = dynamic(() => import("./debts-row"), { ssr: false });
 // The one-time "Clear my debts is new" pop-up: its own chunk, fetched only after Home has drawn.
 const DebtsAnnouncement = dynamic(() => import("../announce/debts-announcement"), { ssr: false });
@@ -55,6 +57,9 @@ export function HomeScreen() {
           </div>
           <QuickLogs />
           <NeedsALook />
+          <CardGuard name="survey">
+            <SurveyCard />
+          </CardGuard>
 
           <section aria-labelledby="today-title" className="space-y-2">
             <div className="flex items-baseline justify-between">

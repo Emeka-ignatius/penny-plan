@@ -30,7 +30,9 @@ export function AppFrame({ children }: { children: ReactNode }) {
     if (entryId) setEntryWanted(true);
   }, [entryId]);
   const router = useRouter();
-  const onboarding = usePathname().startsWith("/app/onboarding");
+  const pathname = usePathname();
+  const onboarding = pathname.startsWith("/app/onboarding");
+  const survey = pathname.startsWith("/app/survey"); // full screen like setup: nothing of the app around it
 
   // Sheets and toasts render outside this tree, so the PennyPlan theme must also be on <body> for them to match.
   useEffect(() => {
@@ -72,9 +74,9 @@ export function AppFrame({ children }: { children: ReactNode }) {
     );
   }
 
-  // Setup is its own full-screen flow on the deep blue background, with none of the app's navigation around it.
+  // Setup and the survey are their own full-screen flows on the deep blue background, with none of the app's navigation around it.
   if (needsOnboarding && !onboarding) return null;
-  if (onboarding) {
+  if (onboarding || survey) {
     return (
       <>
         <div className="pp-app min-h-dvh bg-pp-stage text-pp-on-hero">

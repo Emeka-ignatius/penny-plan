@@ -1,0 +1,63 @@
+/**
+ * The owner's dashboard. Only the owner ever sees these screens (the API refuses everyone else), so this is plain English with no
+ * Pidgin. Still kept here, not inline, like every other screen.
+ */
+export const adminCopy = {
+  title: "How PennyPlan is doing",
+  intro: "Counts only. Nobody's entries, amounts or notes are ever shown here.",
+  notAdmin: "This page isn't available.",
+  notAdminBody: "Only the owner can open it.",
+  loadFailed: "We couldn't load this just now. Try again in a moment.",
+  retry: "Try again",
+  range: "Show the last",
+  days: (n: number) => `${n} days`,
+  // the numbers at the top
+  people: "People",
+  newPeople: (days: number) => `New in ${days} days`,
+  active: (days: number) => `Logged something in ${days} days`,
+  whatsapp: "On WhatsApp",
+  // sign-ups by source
+  sourcesTitle: "Where sign-ups come from",
+  sourcesHelp: 'Add ?ref=tiktok, ?ref=ig or ?ref=fb to the link in each bio. "Direct" means the link carried no ref.',
+  sourcesEmpty: "No sign-ups in this time yet.",
+  signups: "Sign-ups",
+  loggedSomething: "Logged something",
+  rate: "Rate",
+  source: "Source",
+  direct: "Direct",
+  // per day
+  perDayTitle: "Sign-ups each day",
+  perDayTotal: (n: number) => `${n} in total`,
+  perDayBusiest: (date: string, n: number) => `Busiest: ${date}, ${n}`,
+  viewTable: "View as a table",
+  viewChart: "View as a chart",
+  date: "Date",
+  signUpsOn: (date: string, n: number) => `${date}: ${n} ${n === 1 ? "sign-up" : "sign-ups"}`,
+  // the survey
+  surveyTitle: "Survey: Help shape PennyPlan",
+  surveyEmpty: "Nobody has answered yet.",
+  answered: (n: number) => `${n} ${n === 1 ? "person has" : "people have"} answered`,
+  finished: (n: number) => `${n} finished`,
+  inApp: (n: number) => `${n} signed in`,
+  visitors: (n: number) => `${n} with no account`,
+  pmfTitle: "Would be very disappointed",
+  pmfBenchmark: "About 40% or more is the usual sign that people really need it.",
+  pmfSmall: (n: number) => `Only ${n} answered this so far. Wait for about 40 before trusting the number.`,
+  pmfNone: "Not enough answers yet.",
+  easeAverage: (n: number) => `Average ${n} out of 5`,
+  nobody: "No answers yet",
+  // the answers
+  answersTitle: "What people wrote",
+  onlyWithText: "Only people who wrote something",
+  allSources: "All sources",
+  noAnswers: "Nobody matches that yet.",
+  loadMore: "Show more",
+  member: "Signed in",
+  guest: "No account",
+  unfinished: "Not finished",
+  anonymous: "No name left",
+  wish: "Wish",
+  whatsappNote: "About WhatsApp",
+  chosen: "Said",
+  total: (shown: number, all: number) => `Showing ${shown} of ${all}`,
+} as const;

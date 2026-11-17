@@ -1,6 +1,6 @@
 "use client";
 
-import { Share, X } from "lucide-react";
+import { Image as ImageIcon, Share, X } from "lucide-react";
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useState, type CSSProperties, type ReactNode, type TouchEvent } from "react";
 import { toast } from "sonner";
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { formatNaira } from "@/lib/money";
 import { fill } from "@/lib/messages/fill";
 import { useRecap, useRefreshRecap, useShareWrap, useStopSharingWrap } from "@/lib/queries/recaps";
+import { saveFile, shareMessage, shareOrSavePicture, shareUrl, statusImagePath } from "@/lib/wrap-share";
 import { BAR_DOTS, SceneBars, SceneBigDay, SceneBulb, SceneCalendar, SceneFresh, SceneSpent, SceneStreak } from "./wrap-art";
 import { dayName, dayOfMonth, monthOf, nextPeriod, nextStreakKeys, shortDay, templateParts, weekdayOf } from "./wrap-format";
 
@@ -129,7 +130,24 @@ export function WrapStory({ period }: { period: string }) {
     shareLink.mutate(period, {
       onSuccess: ({ token }) => {
         setShared(true);
-        void shareLine(fill(copy.wrapShareText, { n: r.daysLogged, days: r.daysInMonth, month }), `${window.location.origin}/w/${token}`, copy.wrapShareCopied);
+        void shareLine(shareMessage(fill(copy.wrapShareText, { n: r.daysLogged, days: r.daysInMonth, month }), copy.wrapShareInvite), shareUrl(window.location.origin, token), copy.wrapShareCopied);
+      },
+      onError: () => toast(copy.wrapShareFailed, { duration: 3000 }),
+    });
+  // The tall picture for a Status: made by the server from the same secret link, then handed to the share sheet (or saved on a computer).
+  const sharePicture = () =>
+    shareLink.mutate(period, {
+      onSuccess: async ({ token }) => {
+        setShared(true);
+        try {
+          const res = await fetch(statusImagePath(token), { cache: "no-store" });
+          if (!res.ok) throw new Error("picture");
+          const file = new File([await res.blob()], `pennyplan-wrap-${period}.png`, { type: "image/png" });
+          const outcome = await shareOrSavePicture(file, shareMessage(fill(copy.wrapShareText, { n: r.daysLogged, days: r.daysInMonth, month }), copy.wrapShareInvite), navigator as never, saveFile);
+          if (outcome === "saved") toast(copy.wrapImageSaved, { duration: 3500 });
+        } catch {
+          toast(copy.wrapImageFailed, { duration: 3000 });
+        }
       },
       onError: () => toast(copy.wrapShareFailed, { duration: 3000 }),
     });
@@ -289,6 +307,11 @@ export function WrapStory({ period }: { period: string }) {
               </button>
             </div>
             </div>
+            <button type="button" disabled={shareLink.isPending} onClick={sharePicture} className={`flex h-14 items-center justify-center gap-2 rounded-2xl border px-6 text-base font-semibold disabled:opacity-60 ${wide ? "" : "w-full"}`} style={{ borderColor: "rgba(255,255,255,0.2)", background: "rgba(255,255,255,0.06)" }}>
+              <ImageIcon aria-hidden size={18} strokeWidth={1.75} style={{ color: "#FB923C" }} />
+              {copy.wrapShareImage}
+            </button>
+            <p className="text-sm" style={{ color: LOOKS.close.muted }}>{copy.wrapInvite}</p>
             {shared && (
               <button type="button" disabled={stopLink.isPending} onClick={stopSharing} className="min-h-touch text-sm underline underline-offset-4 disabled:opacity-60" style={{ color: LOOKS.close.muted }}>
                 {copy.wrapStopShare}

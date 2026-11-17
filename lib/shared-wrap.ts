@@ -20,6 +20,17 @@ export function sharedWords(card: SharedWrap) {
   };
 }
 
+/** The words on the tall picture made to post to a Status: first person, because the person posts it as their own. Counts only. */
+export function statusWords(card: SharedWrap) {
+  const month = monthName(card.period);
+  return {
+    month,
+    line: `I showed up on ${card.daysLogged} of ${card.daysInMonth} days in ${month}`,
+    streak: card.bestStreak >= 2 ? `${card.bestStreak} days in a row` : null,
+    milestones: card.milestones > 0 ? `${card.milestones} ${card.milestones === 1 ? "milestone" : "milestones"}` : null,
+  };
+}
+
 /**
  * Opens a shared wrap by its secret link, from the server, with no sign-in. Null for a link that is badly formed, stopped,
  * or never existed (the API answers the same for all three). Asked once per request even when the page, its title and its

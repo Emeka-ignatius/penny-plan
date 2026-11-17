@@ -19,9 +19,9 @@ const RESEND_SECONDS = 30;
 type Problem = keyof Pick<SignInCopy, "needEmail" | "linkNotSent" | "linkTooMany" | "googleNotOpened" | "passkeyNone" | "passkeyStopped" | "linkExpired">;
 
 /** The sign-in page: Google, fingerprint or face, or a one-time link by email. Same page for new and returning people. */
-export function SignInScreen({ next, notice }: { next: string; notice: "link" | "google" | null }) {
+export function SignInScreen({ next, notice, initialEmail = "" }: { next: string; notice: "link" | "google" | null; initialEmail?: string }) {
   const copy = useCopy(signInArea);
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(initialEmail);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [busy, setBusy] = useState<"email" | "google" | "passkey" | null>(null);
   const [problem, setProblem] = useState<Problem | null>(notice === "link" ? "linkExpired" : notice === "google" ? "googleNotOpened" : null);
