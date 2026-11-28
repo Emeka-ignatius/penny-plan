@@ -519,7 +519,7 @@ const EN: HomeCopy = {
   wrapTapContinue: "Tap to continue",
   wrapTipMoreTitle: "Log a few more days in {month}",
   wrapTipMoreBody: "The more days you log, the more next month's wrap can show you.",
-  wrapTipMoreBox: "Tip: turn on a daily reminder at your usual time",
+  wrapTipMoreBox: "Tip: turn on a daily reminder for each evening",
   wrapTipKeepTitle: "Keep it going",
   wrapTipTopTitle: "Keep it in view",
   wrapFresh: "A fresh page",

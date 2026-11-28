@@ -55,6 +55,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/entries/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What changed in my entries
+         * @description Entries added, edited or deleted at or after `since` (all of them without it), oldest change first. Deleted entries ARE included, with `deletedAt` set, so a device can remove them. Use this to catch a device up; use the list to browse by date.
+         */
+        get: operations["EntriesController_changes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/entries/sync": {
         parameters: {
             query?: never;
@@ -944,6 +964,26 @@ export interface paths {
          * @description Safe to repeat.
          */
         delete: operations["WhatsAppController_unlink"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/statements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Email me a spending statement
+         * @description A PDF of the signed-in person's own entries for a period, sent to the address on their account. At most five a day. Days are in the person's time zone.
+         */
+        post: operations["StatementController_request"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -2306,6 +2346,33 @@ export interface components {
             /** @description A code waiting to be sent from WhatsApp. Null once linked or after it expires */
             pending?: components["schemas"]["PendingLinkResponse"] | null;
         };
+        StatementRequestBody: {
+            /** @enum {string} */
+            period: "THIS_WEEK" | "LAST_WEEK" | "THIS_MONTH" | "LAST_MONTH" | "CUSTOM";
+            /**
+             * @description CUSTOM only: the first day
+             * @example 2026-11-01
+             */
+            from?: string;
+            /**
+             * @description CUSTOM only: the last day
+             * @example 2026-11-15
+             */
+            to?: string;
+        };
+        StatementResponse: {
+            /** @description false when there was nothing in the period, so nothing was sent */
+            sent: boolean;
+            /** @description The days covered, in words */
+            period: string;
+            entries: number;
+            /** @description Whole kobo */
+            spentKobo: number;
+            /** @description Whole kobo */
+            receivedKobo: number;
+            /** @example a***@gmail.com */
+            emailedTo: string | null;
+        };
     };
     responses: never;
     parameters: never;
@@ -2506,6 +2573,48 @@ export interface operations {
                 };
             };
             /** @description Invalid amount, date, category or account */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    EntriesController_changes: {
+        parameters: {
+            query?: {
+                /** @description 1 to 100, default 100 */
+                limit?: unknown;
+                cursor?: unknown;
+                /** @description ISO date-time; changes on or after */
+                since?: unknown;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryPage"];
+                };
+            };
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -4677,6 +4786,45 @@ export interface operations {
             };
             /** @description Missing, invalid or expired token */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    StatementController_request: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StatementRequestBody"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatementResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

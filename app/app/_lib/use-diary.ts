@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fetchDebts } from "@/lib/queries/debts";
-import { listEntries } from "@/lib/queries/entries";
+import { listEntries, listEntryChanges } from "@/lib/queries/entries";
 import { sendDebtsViaProxy, sendViaProxy } from "@/lib/offline-sync/api";
 import { getDb } from "@/lib/offline-sync/db";
 import type { LocalEntry } from "@/lib/offline-sync/db";
@@ -10,6 +10,7 @@ import { mergeServerDebts, snapshotSynced } from "@/lib/offline-sync/debts-serve
 import { mergeServerEntries } from "@/lib/offline-sync/hydrate";
 import { outboxCounts, recentEntries, unsyncedCount, type OutboxCounts } from "@/lib/offline-sync/outbox";
 import { bindOwner, clearLocalData, switchOwner } from "@/lib/offline-sync/owner";
+import { pullChanges } from "@/lib/offline-sync/pull";
 import { syncOutbox, type SyncOutcome } from "@/lib/offline-sync/sync";
 
 export type SyncState = "idle" | "syncing" | SyncOutcome["state"];
@@ -49,10 +50,15 @@ export function useDiary(userId: string | undefined) {
     if (result.state === "nothing") {
       const before = await snapshotSynced(db); // what was already safely sent before we ask, so a debt sent meanwhile is never mistaken for a deleted one
       try {
-        const page = await listEntries({ limit: 50 });
-        await mergeServerEntries(db, page.items);
+        // Everything that changed, whatever day it is dated: a WhatsApp receipt for last week must arrive too.
+        await pullChanges(db, listEntryChanges);
       } catch {
-        // no signal for the second call: the first part already worked, and the list refreshes next time
+        try {
+          // An API that does not have the changes route yet (the web was released first): at least take the newest.
+          await mergeServerEntries(db, (await listEntries({ limit: 50 })).items);
+        } catch {
+          // no signal for the second call: the first part already worked, and the list refreshes next time
+        }
       }
       try {
         const debts = await fetchDebts();

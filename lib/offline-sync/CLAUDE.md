@@ -33,6 +33,9 @@ Debts (docs/v2/SPEC_DEBTS.md) must work with no signal, so this module now also 
 - if the signing-in person parked work earlier, it is copied back, and the parked copy is deleted only after that copy succeeded.
 Every step is safe to stop halfway (copy out, clear, copy in, delete). The "never drop an unsynced entry" rule still holds: unsent work is moved, not deleted. The old screen stays only as a fallback if the switch itself throws (storage error). `clearLocalData` is unchanged and is still only for that fallback.
 
+## Catching up (Nov 28 2026): what changed, and why
+Entries logged on WhatsApp could be missing from the phone for good: the phone only asked for the 50 newest **by the day the money moved**, so a receipt dated earlier was never among them, and "load older" only looks before the oldest entry the phone holds. **Data handling change, stated per the STRICT rule:** `pull.ts` now asks `GET /v1/entries/changes` for everything added, edited or deleted since the last time, and merges it with the same rules as before (`mergeServerEntries`: unsent and newer local work wins). Deletions made elsewhere now reach the phone too. One new `meta` row, `entriesPulledUntil` (no schema change); it is cleared, parked and restored with the rest of the diary. The first pull after this release brings the whole diary, which is what recovers entries already missing.
+
 ## Never
 - **Never drop an unsynced entry.** Not on error, not on schema change, not on logout.
 - Never clear the outbox or local store without confirming everything in it has been acknowledged by the server.

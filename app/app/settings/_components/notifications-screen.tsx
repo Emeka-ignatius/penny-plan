@@ -22,7 +22,7 @@ import { PageHeader, ReadProblem, SwitchRow, useSettingsCopy } from "./parts";
 
 type Pref = NonNullable<ReturnType<typeof useNotificationPrefs>["data"]>[number];
 
-/** The daily reminder's time: a clock between 8am and 9pm, or "use my usual time" to let PennyPlan follow when they normally log. */
+/** The daily reminder's time: a clock between 8am and 9pm, or back to the default of 8pm. */
 function ReminderTime({ current, onSave }: { current: string | null; onSave: (time: string | null) => Promise<void> }) {
   const t = useSettingsCopy();
   const { copy } = useApp();
