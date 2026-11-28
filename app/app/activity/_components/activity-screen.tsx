@@ -2,9 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { FileDown, Search, X } from "lucide-react";
-import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { toast } from "sonner";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CategoryTile } from "@/components/category-icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -13,15 +12,14 @@ import { Label } from "@/components/ui/label";
 import { SegmentedControl } from "@/components/segmented-control";
 import { useCategories } from "@/lib/queries/categories";
 import { listEntries } from "@/lib/queries/entries";
-import { downloadEntriesCsv } from "@/lib/queries/privacy";
-import { friendlyError } from "@/lib/messages/messages";
+import { statementArea } from "@/lib/i18n/areas/statement";
 import { formatNaira } from "@/lib/money";
 import type { LocalEntry } from "@/lib/offline-sync/db";
 import { mergeServerEntries } from "@/lib/offline-sync/hydrate";
 import { recentEntries } from "@/lib/offline-sync/outbox";
 import { cn } from "@/lib/utils";
 import { ensureCovered } from "../../_lib/ensure-covered";
-import { saveFile } from "../../_lib/save-file";
+import { useCopy } from "../../_lib/use-t";
 import { useRemoveEntry } from "../../_components/entries/use-remove-entry";
 import { EntryCard, EntryRow } from "../../_components/entry-row";
 import { useApp } from "../../_components/app-provider";
@@ -42,6 +40,9 @@ import {
 // Loaded on its own: only people with nothing logged yet ever see it.
 const WhatsAppHint = dynamic(() => import("@/app/app/_components/home/whatsapp-hint").then((m) => m.WhatsAppHint), { ssr: false });
 
+// Loaded when first opened: most visits never ask for one.
+const StatementSheet = dynamic(() => import("./statement-sheet"), { ssr: false });
+
 const PAGE = 100;
 const hideScrollbar = "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
@@ -50,7 +51,10 @@ const hideScrollbar = "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
  * kept on this phone, so it works offline; with a connection it also asks the server, so older entries turn up too.
  */
 export function ActivityScreen() {
-  const { copy, lang, diary, openEntry } = useApp();
+  const { copy, diary, openEntry } = useApp();
+  const statement = useCopy(statementArea);
+  const router = useRouter();
+  const pathname = usePathname();
   const { nameOf } = useCategories();
   const removeWithUndo = useRemoveEntry();
   const [all, setAll] = useState<LocalEntry[]>([]);
@@ -62,7 +66,18 @@ export function ActivityScreen() {
   const [loadingOlder, setLoadingOlder] = useState(false);
   const [noMore, setNoMore] = useState(false);
   const [searching, setSearching] = useState(false);
-  const [exporting, setExporting] = useState(false);
+  // The sheet lives in the address, so the phone's Back button closes it.
+  const statementOpen = params.get("statement") === "1";
+  const openedHere = useRef(false);
+  const openStatement = () => {
+    openedHere.current = true;
+    router.push(`${pathname}?statement=1`, { scroll: false });
+  };
+  const closeStatement = () => (openedHere.current ? router.back() : router.replace(pathname, { scroll: false }));
+  const [statementSeen, setStatementSeen] = useState(statementOpen);
+  useEffect(() => {
+    if (statementOpen) setStatementSeen(true);
+  }, [statementOpen]);
 
   const reload = useCallback(
     async () => setAll(await recentEntries(diary.db, 1000)),
@@ -132,20 +147,6 @@ export function ActivityScreen() {
     }
   }
 
-  async function exportCsv() {
-    setExporting(true);
-    try {
-      const { blob, filename } = await downloadEntriesCsv();
-      saveFile(blob, filename);
-      toast(copy.exportReady);
-    } catch (error) {
-      const message = friendlyError(error, lang);
-      toast(message.title, { description: message.body });
-    } finally {
-      setExporting(false);
-    }
-  }
-
   return (
     <main className="space-y-4">
       <div className="flex items-start justify-between gap-3">
@@ -160,10 +161,9 @@ export function ActivityScreen() {
           variant="outline"
           data-tour="activity-export"
           className="h-11 shrink-0 gap-2"
-          loading={exporting}
-          onClick={() => void exportCsv()}>
+          onClick={openStatement}>
           <FileDown aria-hidden strokeWidth={1.75} />
-          {copy.exportLabel}
+          {statement.open}
         </Button>
       </div>
 
@@ -371,6 +371,8 @@ export function ActivityScreen() {
             {copy.moreOlder}
           </Button>
         ))}
+
+      {statementSeen && <StatementSheet open={statementOpen} onClose={closeStatement} />}
     </main>
   );
 }

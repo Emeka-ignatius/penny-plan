@@ -558,7 +558,7 @@
     "v": "Keep a copy"
   },
   "tour.tours.activity.1.body": {
-    "v": "Download everything as a spreadsheet whenever you like."
+    "v": "Get a statement by email, or a spreadsheet of everything."
   },
   "tour.tours.budgets.0.title": {
     "v": "Set a limit that fits you"
@@ -1090,7 +1090,7 @@
     "v": "The more days you log, the more next month's wrap can show you."
   },
   "home.wrapTipMoreBox": {
-    "v": "Tip: turn on a daily reminder at your usual time"
+    "v": "Tip: turn on a daily reminder for each evening"
   },
   "home.wrapTipKeepTitle": {
     "v": "Keep it going"
@@ -2409,10 +2409,10 @@
     "v": "One short look back at your week."
   },
   "settings.notifTypes.MONTHLY_RECAP.name": {
-    "v": "Monthly wrap"
+    "v": "Monthly statement and wrap"
   },
   "settings.notifTypes.MONTHLY_RECAP.hint": {
-    "v": "On the 1st, a look back at the month that just ended."
+    "v": "On the 1st: last month's statement by email, and a look back at it."
   },
   "settings.notifTypes.DEBT_DUE.name": {
     "v": "Payment due dates"
@@ -2475,10 +2475,10 @@
     "v": "Remind me at"
   },
   "settings.remindAtHint": {
-    "v": "Pick a time between 8am and 9pm. Until you do, we use the time you usually log."
+    "v": "Pick a time between 8am and 9pm. Until you do, we remind you at 8pm."
   },
   "settings.remindAtUsual": {
-    "v": "Use my usual time"
+    "v": "Use 8pm"
   },
   "settings.remindAtSave": {
     "v": "Save time"
@@ -3167,5 +3167,86 @@
   },
   "debts.problems.date": {
     "v": "Pick a real day, like the 1st of December."
+  },
+  "statement.open": {
+    "v": "Statement"
+  },
+  "statement.title": {
+    "v": "Spending statement"
+  },
+  "statement.intro": {
+    "v": "A PDF of what you spent and received, sent to your email."
+  },
+  "statement.periodLabel": {
+    "v": "Which period?"
+  },
+  "statement.thisWeek": {
+    "v": "This week"
+  },
+  "statement.lastWeek": {
+    "v": "Last week"
+  },
+  "statement.thisMonth": {
+    "v": "This month"
+  },
+  "statement.lastMonth": {
+    "v": "Last month"
+  },
+  "statement.custom": {
+    "v": "My own dates"
+  },
+  "statement.from": {
+    "v": "From"
+  },
+  "statement.to": {
+    "v": "To"
+  },
+  "statement.pickDates": {
+    "v": "Pick the first and last day."
+  },
+  "statement.datesOrder": {
+    "v": "The last day comes after the first one, and a statement covers at most a year."
+  },
+  "statement.send": {
+    "v": "Email my statement"
+  },
+  "statement.sending": {
+    "v": "Sending…"
+  },
+  "statement.sent": {
+    "v": "Sent to {email}. Check your inbox.",
+    "args": [
+      "email"
+    ]
+  },
+  "statement.empty": {
+    "v": "Nothing is logged in that period, so there is nothing to send."
+  },
+  "statement.waiting": {
+    "v": "Entries still waiting to be sent from this phone are not in it yet."
+  },
+  "statement.needsSignal": {
+    "v": "Connect to the internet to get a statement."
+  },
+  "statement.whatsapp": {
+    "v": "You can also send “statement last week” to PennyPlan on WhatsApp."
+  },
+  "statement.tooSoon": {
+    "v": "A statement was sent a moment ago. Give it a minute."
+  },
+  "statement.limit": {
+    "v": "That is all the statements for today. You can ask again tomorrow."
+  },
+  "statement.noEmail": {
+    "v": "Add an email address to your account to get statements by email."
+  },
+  "statement.notReady": {
+    "v": "We couldn't send the email just now. Try again in a little while."
+  },
+  "statement.tooBig": {
+    "v": "That is a lot of entries for one statement. Pick a shorter period."
+  },
+  "statement.spreadsheet": {
+    "v": "Download everything as a spreadsheet"
   }
 }

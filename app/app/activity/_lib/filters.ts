@@ -82,7 +82,9 @@ export function groupByDay(entries: LocalEntry[], now = new Date()): DayGroup[] 
     let g = groups.get(key);
     if (!g) {
       const diff = Math.round((today - day.getTime()) / 86_400_000);
-      const label = diff === 0 ? "Today" : diff === 1 ? "Yesterday" : day.toLocaleDateString("en-NG", { weekday: "short", day: "numeric", month: "short" });
+      // A day from another year says so: "Tue, 25 Feb" alone cannot be told from this year's.
+      const otherYear = day.getFullYear() !== now.getFullYear();
+      const label = diff === 0 ? "Today" : diff === 1 ? "Yesterday" : day.toLocaleDateString("en-NG", { weekday: "short", day: "numeric", month: "short", ...(otherYear && { year: "numeric" }) });
       g = { key, label, rows: [], spentKobo: 0, receivedKobo: 0, count: 0 };
       groups.set(key, g);
     }

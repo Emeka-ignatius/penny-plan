@@ -35,7 +35,7 @@ export const tourCopy = {
     ],
     activity: [
       { target: "activity-filters", title: "Find anything", body: "Search, or narrow it down by period, type or category." },
-      { target: "activity-export", title: "Keep a copy", body: "Download everything as a spreadsheet whenever you like." },
+      { target: "activity-export", title: "Keep a copy", body: "Get a statement by email, or a spreadsheet of everything." },
     ],
     budgets: [
       { target: "budgets-main", title: "Set a limit that fits you", body: "Pick a weekly or monthly limit. Your safe-to-spend number on Home is worked out from it." },
