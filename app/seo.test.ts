@@ -15,6 +15,38 @@ describe("search engines", () => {
   });
 });
 
+describe("AI answer engines", () => {
+  it("are let in by name, and kept out of the same private paths as everyone else", async () => {
+    const { AI_CRAWLERS } = await import("./robots");
+    const rules = [robots().rules].flat();
+    const ai = rules.find((r) => [r.userAgent].flat().includes("OAI-SearchBot"));
+    expect([ai?.userAgent].flat()).toEqual(AI_CRAWLERS);
+    expect(ai?.disallow).toEqual(rules[0].disallow);
+  });
+
+  it("get an llms.txt that links every guide and the full-text version", async () => {
+    const { llmsTxt, llmsFullTxt } = await import("@/lib/llms");
+    const { GUIDES } = await import("@/lib/guides");
+    const txt = llmsTxt();
+    expect(txt.startsWith("# PennyPlan\n\n> ")).toBe(true);
+    for (const g of GUIDES) expect(txt).toContain(`/guides/${g.slug})`);
+    expect(txt).toContain("/llms-full.txt");
+    expect(txt).toMatch(/never holds, moves, collects, saves or lends money/);
+    const full = llmsFullTxt();
+    for (const g of GUIDES) expect(full).toContain(`# ${g.title}`);
+    expect(full).toContain("### Is PennyPlan free?");
+  });
+});
+
+describe("the sitemap dates", () => {
+  it("give each guide its last real change, and leave pages without a known date undated", async () => {
+    const { GUIDES } = await import("@/lib/guides");
+    const byPath = new Map(sitemap().map((p) => [new URL(p.url).pathname, p]));
+    for (const g of GUIDES) expect(byPath.get(`/guides/${g.slug}`)?.lastModified).toBe(g.updated ?? g.published);
+    expect(byPath.get("/privacy")?.lastModified).toBeUndefined();
+  });
+});
+
 describe("the guides", () => {
   it("are all in the sitemap, so none is published without being found", async () => {
     const { GUIDES } = await import("@/lib/guides");

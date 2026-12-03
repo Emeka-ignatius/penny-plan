@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: guide.metaTitle,
     description: guide.description,
     alternates: { canonical: url },
-    openGraph: { type: "article", title: guide.metaTitle, description: guide.description, url, publishedTime: guide.published },
+    openGraph: { type: "article", title: guide.metaTitle, description: guide.description, url, publishedTime: guide.published, modifiedTime: guide.updated ?? guide.published },
   };
 }
 
@@ -27,17 +27,31 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const guide = guideBySlug((await params).slug);
   if (!guide) notFound();
   const origin = siteUrl().origin;
+  const pageUrl = `${origin}/guides/${guide.slug}`;
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: guide.title,
-    description: guide.description,
-    datePublished: guide.published,
-    dateModified: guide.published,
-    inLanguage: "en-NG",
-    mainEntityOfPage: `${origin}/guides/${guide.slug}`,
-    author: { "@type": "Organization", name: SITE_NAME },
-    publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${origin}/icons/android-chrome-512x512.png` } },
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: guide.title,
+        description: guide.description,
+        datePublished: guide.published,
+        dateModified: guide.updated ?? guide.published,
+        inLanguage: "en-NG",
+        mainEntityOfPage: pageUrl,
+        about: { "@type": "Thing", name: "Personal finance in Nigeria" },
+        author: { "@type": "Organization", name: SITE_NAME, url: origin },
+        publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${origin}/icons/android-chrome-512x512.png` } },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE_NAME, item: origin },
+          { "@type": "ListItem", position: 2, name: "Money guides", item: `${origin}/guides` },
+          { "@type": "ListItem", position: 3, name: guide.title, item: pageUrl },
+        ],
+      },
+    ],
   };
   return (
     <>

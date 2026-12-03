@@ -18,6 +18,8 @@ export interface Guide {
   /** one line under the headline */
   intro: string;
   published: string;
+  /** set (YYYY-MM-DD) whenever the guide is meaningfully revised; search engines and AI assistants favour fresh, dated pages */
+  updated?: string;
   blocks: GuideBlock[];
   related: string[];
 }
