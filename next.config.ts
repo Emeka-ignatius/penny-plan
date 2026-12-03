@@ -18,6 +18,14 @@ const nextConfig: NextConfig = {
             key: "Referrer-Policy",
             value: "strict-origin-when-cross-origin",
           },
+          {
+            // The browser features this app may use, and the long list it may not. `microphone=(self)` is required by
+            // voice capture and the survey's speech-to-text; camera, geolocation, payment and the rest are switched off so
+            // a compromised script (or an embedded frame, though framing is already denied) cannot reach them.
+            key: "Permissions-Policy",
+            value:
+              "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(self), midi=(), payment=(), usb=(), bluetooth=(), interest-cohort=(), browsing-topics=()",
+          },
         ],
       },
       {
