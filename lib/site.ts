@@ -1,3 +1,5 @@
+import { GUIDES } from "@/lib/guides";
+
 /**
  * The public address of the website, for share previews, the sitemap and search engines. Set NEXT_PUBLIC_SITE_URL in production
  * (for example https://pennyplan.app); otherwise it falls back to the app's own base address, Vercel's production address, then local.
@@ -12,8 +14,20 @@ export function siteUrl(): URL {
   }
 }
 
-/** Pages anyone (and any search engine) may see. Everything else is private or personal and stays out of search. */
-export const PUBLIC_PATHS = ["/", "/faq", "/guides", "/guides/track-ajo-esusu", "/guides/budget-on-a-daily-income", "/guides/track-and-pay-off-debt", "/guides/stop-running-out-of-money-before-month-end", "/privacy", "/terms"] as const;
+/**
+ * Pages anyone (and any search engine) may see. Everything else is private or personal and stays out of search.
+ * Guide pages come from GUIDES, so publishing a guide puts it in the sitemap and llms.txt with no second list to update.
+ */
+export const PUBLIC_PATHS: string[] = ["/", "/faq", "/guides", ...GUIDES.map((g) => `/guides/${g.slug}`), "/privacy", "/terms"];
+
+/**
+ * Public profiles that belong to PennyPlan (X, Instagram, TikTok, LinkedIn, YouTube, Facebook, Wikidata...). They go into the
+ * Organization data as `sameAs`, which is how search engines and AI assistants confirm that these accounts and this site are the
+ * same brand. Add a full https URL only for an account PennyPlan actually runs.
+ */
+export const SOCIAL_PROFILES: string[] = [];
+
+export const SUPPORT_EMAIL = "support@pennyplan.com.ng";
 
 export const SITE_NAME = "PennyPlan";
 export const SITE_TITLE = "PennyPlan: the money diary app that listens";
