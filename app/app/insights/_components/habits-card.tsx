@@ -24,7 +24,8 @@ interface Props {
 export function HabitsCard({ period, chargesTotalKobo, chargesCount, logging, pace }: Props) {
   const { copy } = useApp();
   const { nameOf } = useCategories();
-  const entries = useLocalEntries();
+  // Personal: these are spending observations. (Logged days and streaks come from the server and count business entries too.)
+  const entries = useLocalEntries("personal");
   const { start, end } = boundsOf(period);
   const inPeriod = entries.filter((e) => !e.deleted && Date.parse(e.occurredAt) >= start.getTime() && Date.parse(e.occurredAt) < end.getTime());
   const items = buildHabits({ copy, period, entriesInPeriod: inPeriod, nameOf, chargesTotalKobo, chargesCount, logging, pace });

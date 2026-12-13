@@ -26,6 +26,13 @@ function useNav(): NavItem[] {
   ];
 }
 
+/** The big Add button adds to the business while a business screen is open, and to the person's own money everywhere else. */
+function useAddAction(): () => void {
+  const pathname = usePathname();
+  const { openAdd, openBusinessAdd } = useApp();
+  return () => (pathname.startsWith("/app/business") ? openBusinessAdd() : openAdd());
+}
+
 const isActive = (pathname: string, href: string) => (href === "/app" ? pathname === "/app" : pathname.startsWith(href));
 
 /** A small, honest sign of where the entries stand. Never blocks anything. */
@@ -71,7 +78,8 @@ function TopBar() {
 
 function BottomNav() {
   const pathname = usePathname();
-  const { copy, openAdd } = useApp();
+  const { copy } = useApp();
+  const add = useAddAction();
   const items = useNav();
   const [home, activity, insights, budgets] = items;
   const link = (item: NavItem) => {
@@ -90,7 +98,7 @@ function BottomNav() {
       {link(home)}
       {link(activity)}
       <div className="relative flex flex-1 items-start justify-center">
-        <button type="button" data-tour="add" onClick={() => openAdd()} aria-label={copy.addTitle} className="pp-motion -mt-3 flex h-[60px] w-[60px] flex-col items-center justify-center rounded-full bg-pp-brand text-pp-on-brand shadow-pp-2 transition duration-150 ease-pp hover:bg-pp-brand-hover active:scale-95 active:bg-pp-brand-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand focus-visible:ring-offset-2 focus-visible:ring-offset-pp-surface">
+        <button type="button" data-tour="add" onClick={add} aria-label={copy.addTitle} className="pp-motion -mt-3 flex h-[60px] w-[60px] flex-col items-center justify-center rounded-full bg-pp-brand text-pp-on-brand shadow-pp-2 transition duration-150 ease-pp hover:bg-pp-brand-hover active:scale-95 active:bg-pp-brand-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand focus-visible:ring-offset-2 focus-visible:ring-offset-pp-surface">
           <Plus aria-hidden size={28} strokeWidth={2} />
         </button>
         <span className="pointer-events-none absolute bottom-2 text-label-sm text-pp-ink-muted">{copy.navAdd}</span>
@@ -103,14 +111,15 @@ function BottomNav() {
 
 function SideRail() {
   const pathname = usePathname();
-  const { copy, openAdd } = useApp();
+  const { copy } = useApp();
+  const add = useAddAction();
   const items = useNav();
   return (
     <aside className="fixed inset-y-0 left-0 hidden w-rail flex-col gap-2 bg-pp-hero p-4 text-pp-on-hero lg:flex">
       <Link href="/app" className="mb-2 flex items-center px-2 py-3" aria-label="PennyPlan">
         <Image width={120} height={120} src="/assets/penny-plan-trans.png" alt="" className="h-8 w-auto brightness-0 invert" />
       </Link>
-      <button type="button" data-tour="add" onClick={() => openAdd()} className={cn(buttonVariants({ size: "app", block: true }), "bg-pp-brand text-pp-on-brand")}>
+      <button type="button" data-tour="add" onClick={add} className={cn(buttonVariants({ size: "app", block: true }), "bg-pp-brand text-pp-on-brand")}>
         <Plus aria-hidden size={22} strokeWidth={2} />
         {copy.addTitle}
       </button>

@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { EntryCard, EntryRow } from "@/app/app/_components/entry-row";
 import { useApp } from "@/app/app/_components/app-provider";
+import { ModeSwitch } from "@/app/app/_components/mode-switch";
 import { useCategories } from "@/lib/queries/categories";
 import { formatNaira } from "@/lib/money";
 import { CardGuard } from "./card-guard";
@@ -34,6 +35,7 @@ export function HomeScreen() {
 
   return (
     <main className="mx-auto max-w-content space-y-5">
+      <ModeSwitch current="personal" />
       <h1 className="text-headline-lg">{copy.hello(name)}</h1>
 
       {/* Wide screens: the Penny Bar is pinned across the top. On a phone it sits under the hero card, in thumb reach. */}

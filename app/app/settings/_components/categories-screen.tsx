@@ -14,6 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { friendlyError } from "@/lib/messages/messages";
 import { useCategoryActions, useCategoryList } from "@/lib/queries/categories";
 import { useApp } from "../../_components/app-provider";
+import { FROM_MY_BUSINESS_CATEGORY_ID } from "@/lib/business/business-fields";
 import { nameTaken } from "../_lib/settings";
 import { useSheetParam } from "../_lib/use-sheet-param";
 import { ChoiceTile, PageHeader, ReadProblem, selectClass, useSettingsCopy } from "./parts";
@@ -37,7 +38,8 @@ export function CategoriesScreen() {
   if (categories.isPending) return <Skeleton aria-busy="true" aria-label="Loading" className="h-96 rounded-pp-lg" />;
   if (categories.isError) return <ReadProblem error={categories.error} onRetry={() => void categories.refetch()} retrying={categories.isFetching} />;
 
-  const all = categories.data;
+  // (the category of a business withdrawal's personal side is not one the person manages)
+  const all = categories.data.filter((c) => c.id !== FROM_MY_BUSINESS_CATEGORY_ID);
   const own = all.filter((c) => !c.isDefault);
   const builtIn = (kind: Kind) => all.filter((c) => c.isDefault && c.kind === kind);
   const editing = sheet.value && sheet.value !== "new" ? (own.find((c) => c.id === sheet.value) ?? null) : null;

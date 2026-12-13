@@ -14,6 +14,8 @@ PennyPlan is a **money diary**: a tool for recording, organising and understandi
 
 **PennyPlan does not give financial, investment, tax or legal advice.** Insights and tips, including those written by AI, are general information to help you think about your spending. Decisions about your money are yours.
 
+**Business mode is a record of what you logged, not accounting or tax advice.** If you use it, its figures (sales, costs, profit, margin and the cash the business should have) and your business statement are worked out only from what you log. They are not your real cash or bank balance, and they do not replace an accountant or any records the law requires you to keep.
+
 ## 2. Who can use PennyPlan
 
 You must be **18 or older** and able to enter a binding contract.
@@ -35,7 +37,7 @@ Only log information you have the right to share. If you record details about ot
 
 ## 5. Automatic reading and accuracy
 
-PennyPlan uses automated tools and AI to turn your text, voice, receipts and bank alerts into entries. **These tools can make mistakes**, for example reading the wrong amount, date or category. That is why every entry made this way is shown to you to confirm or edit. Please check entries before you rely on them. PennyPlan's totals are only as accurate as what you log.
+PennyPlan uses automated tools and AI to turn your text, voice, receipts and bank alerts into entries. **These tools can make mistakes**, for example reading the wrong amount, date or category. That is why every entry made this way is shown to you to confirm or edit. Please check entries before you rely on them. PennyPlan's totals, including your business figures, are only as complete and accurate as what you log.
 
 ## 6. Notifications and WhatsApp
 
