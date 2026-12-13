@@ -38,6 +38,9 @@ export interface AppState {
   /** a voice note already read by the API: the Add sheet opens straight on its card */
   addCapture: CaptureResponse | null;
   openAdd: (seed?: string | { capture: CaptureResponse }) => void;
+  /** the business Add sheet (Sale / Cost / Capital / Taken out), opened from the business screens */
+  businessAddOpen: boolean;
+  openBusinessAdd: () => void;
   entryId: string | null;
   openEntry: (id: string) => void;
   closeSheet: () => void;
@@ -97,6 +100,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [diary, queryClient]);
 
   const addOpen = params.get("sheet") === "add";
+  const businessAddOpen = params.get("sheet") === "business-add";
   const entryId = params.get("entry");
   const [addSeed, setAddSeed] = useState("");
   const [addCapture, setAddCapture] = useState<CaptureResponse | null>(null);
@@ -117,6 +121,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     },
     [go],
   );
+  const openBusinessAdd = useCallback(() => go("sheet=business-add"), [go]);
   const openEntry = useCallback((id: string) => go(`entry=${encodeURIComponent(id)}`), [go]);
   const closeSheet = useCallback(() => {
     // Opened from inside the app: go Back so history stays tidy. Opened from a link or reload: just drop the query.
@@ -134,7 +139,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const value: AppState = {
     lang, language, copy, name, signedIn: !!(me.data || saved?.ownerId), needsOnboarding: needsOnboarding(me.data), diary, rejected, syncAndRefresh,
-    addOpen, addSeed, addCapture, openAdd, entryId, openEntry, closeSheet, overlayOpen: overlays > 0, holdOverlay,
+    addOpen, addSeed, addCapture, openAdd, businessAddOpen, openBusinessAdd, entryId, openEntry, closeSheet, overlayOpen: overlays > 0, holdOverlay,
   };
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

@@ -3248,5 +3248,377 @@
   },
   "statement.spreadsheet": {
     "v": "Download everything as a spreadsheet"
+  },
+  "business.rowTitle": {
+    "v": "I run a business"
+  },
+  "business.rowHintOff": {
+    "v": "Keep your business money apart from your own."
+  },
+  "business.rowHintPaused": {
+    "v": "Turned off. Your business entries are kept."
+  },
+  "business.title": {
+    "v": "My business"
+  },
+  "business.intro": {
+    "v": "Keep what your business earns and spends apart from your own money. PennyPlan only keeps the record."
+  },
+  "business.nameLabel": {
+    "v": "Business name"
+  },
+  "business.namePlaceholder": {
+    "v": "Ike's Kitchen"
+  },
+  "business.startedLabel": {
+    "v": "Started on"
+  },
+  "business.startedHint": {
+    "v": "The day you began logging it."
+  },
+  "business.cashLabel": {
+    "v": "Cash the business has now"
+  },
+  "business.cashPlaceholder": {
+    "v": "Optional"
+  },
+  "business.cashHint": {
+    "v": "It helps work out the cash your business should have. It is worked out from what you log. It isn't a bank balance."
+  },
+  "business.turnOn": {
+    "v": "Turn on Business mode"
+  },
+  "business.turningOn": {
+    "v": "Turning on…"
+  },
+  "business.save": {
+    "v": "Save changes"
+  },
+  "business.saving": {
+    "v": "Saving…"
+  },
+  "business.turnOff": {
+    "v": "Turn off Business mode"
+  },
+  "business.turningOff": {
+    "v": "Turning off…"
+  },
+  "business.turnOnAgain": {
+    "v": "Turn it on again"
+  },
+  "business.turningOnAgain": {
+    "v": "Turning on…"
+  },
+  "business.turnedOn": {
+    "v": "Business mode is on."
+  },
+  "business.saved": {
+    "v": "Saved"
+  },
+  "business.turnedOffNote": {
+    "v": "Business screens are hidden. Your business entries are kept, and come back when you turn it on."
+  },
+  "business.turnedOnAgain": {
+    "v": "Business screens are back, with all your entries."
+  },
+  "business.personalUnchanged": {
+    "v": "Your own money, budgets and Insights never include business entries."
+  },
+  "business.nameShort": {
+    "v": "Give your business a name with at least 2 letters."
+  },
+  "business.nameLong": {
+    "v": "Please keep the name to 40 letters or fewer."
+  },
+  "business.dayMissing": {
+    "v": "Pick the day you started."
+  },
+  "business.dayFuture": {
+    "v": "Pick a day that has already come."
+  },
+  "business.cashUnreadable": {
+    "v": "We couldn't read that amount. Try \"50000\" or \"50k\"."
+  },
+  "business.cashZero": {
+    "v": "Leave it empty, or enter more than ₦0."
+  },
+  "business.cashTooBig": {
+    "v": "That amount is too large for us to keep. Please check it."
+  },
+  "business.addTitle": {
+    "v": "Add to your business"
+  },
+  "business.tabSale": {
+    "v": "Sale"
+  },
+  "business.tabCost": {
+    "v": "Cost"
+  },
+  "business.tabCapital": {
+    "v": "Capital"
+  },
+  "business.tabTakenOut": {
+    "v": "Taken out"
+  },
+  "business.tabsLabel": {
+    "v": "What kind of entry"
+  },
+  "business.hintSale": {
+    "v": "Money your customers paid you."
+  },
+  "business.hintCost": {
+    "v": "Money the business spent."
+  },
+  "business.hintCapital": {
+    "v": "Capital is your own money you put into the business. It isn't profit."
+  },
+  "business.hintTakenOut": {
+    "v": "Money you took out of the business for yourself. It is also added to your own money, as money you received."
+  },
+  "business.typeLabel": {
+    "v": "Type it the way you say it"
+  },
+  "business.typePlaceholder": {
+    "v": "sold 15000"
+  },
+  "business.typeButton": {
+    "v": "Fill it in"
+  },
+  "business.filledAll": {
+    "v": "Filled in from your words. Check it, then log it."
+  },
+  "business.filledSome": {
+    "v": "Filled in what we could read. Check the rest, then log it."
+  },
+  "business.filledNothing": {
+    "v": "We couldn't read an amount from that. Type it in the box below."
+  },
+  "business.costForLabel": {
+    "v": "What was it for?"
+  },
+  "business.costForProblem": {
+    "v": "Pick what this cost was for."
+  },
+  "business.categoryStock": {
+    "v": "Stock"
+  },
+  "business.categoryPackaging": {
+    "v": "Packaging"
+  },
+  "business.categoryTransport": {
+    "v": "Transport"
+  },
+  "business.categoryRent": {
+    "v": "Rent"
+  },
+  "business.categoryStaff": {
+    "v": "Staff"
+  },
+  "business.categoryUtilities": {
+    "v": "Utilities"
+  },
+  "business.categoryEquipment": {
+    "v": "Equipment"
+  },
+  "business.categoryMarketing": {
+    "v": "Marketing"
+  },
+  "business.categoryFees": {
+    "v": "Fees"
+  },
+  "business.categoryOther": {
+    "v": "Other costs"
+  },
+  "business.savedTakenOut": {
+    "v": "Saved on your phone. It also shows as money you received."
+  },
+  "business.couldNotSave": {
+    "v": "We couldn't save that. Please check the amount and try again."
+  },
+  "business.logIt": {
+    "v": "Log it"
+  },
+  "business.logItAnother": {
+    "v": "Log it and add another"
+  },
+  "business.startAgain": {
+    "v": "Start again"
+  },
+  "business.modeLabel": {
+    "v": "Personal or business"
+  },
+  "business.modePersonal": {
+    "v": "Personal"
+  },
+  "business.modeBusiness": {
+    "v": "Business"
+  },
+  "business.thisMonth": {
+    "v": "This month"
+  },
+  "business.netProfit": {
+    "v": "Net profit this month"
+  },
+  "business.cardSales": {
+    "v": "Sales"
+  },
+  "business.cardCosts": {
+    "v": "Costs"
+  },
+  "business.cardMargin": {
+    "v": "Margin"
+  },
+  "business.marginNone": {
+    "v": "–"
+  },
+  "business.capitalIn": {
+    "v": "Capital in"
+  },
+  "business.earnedBack": {
+    "v": "Earned back"
+  },
+  "business.cashShould": {
+    "v": "Cash the business should have"
+  },
+  "business.cashNote": {
+    "v": "Worked out from what you logged. It isn't a bank balance."
+  },
+  "business.emptyHome": {
+    "v": "Log your first sale or cost to see how the business is doing."
+  },
+  "business.lossMonth": {
+    "v": "Costs were higher than sales this month. Here's where it went."
+  },
+  "business.costsTitle": {
+    "v": "Where the money went"
+  },
+  "business.costsNone": {
+    "v": "No costs logged this month."
+  },
+  "business.chartTitle": {
+    "v": "Daily profit, last 30 days"
+  },
+  "business.chartProfit": {
+    "v": "profit"
+  },
+  "business.chartLoss": {
+    "v": "loss"
+  },
+  "business.recentTitle": {
+    "v": "Recent entries"
+  },
+  "business.showMore": {
+    "v": "Show more"
+  },
+  "business.kindSale": {
+    "v": "Sale"
+  },
+  "business.kindCapital": {
+    "v": "Capital put in"
+  },
+  "business.kindTakenOut": {
+    "v": "Taken out"
+  },
+  "business.waitingToSend": {
+    "v": "waiting to send"
+  },
+  "business.addToBusiness": {
+    "v": "Add to your business"
+  },
+  "business.pausedTitle": {
+    "v": "Business mode is turned off"
+  },
+  "business.pausedAction": {
+    "v": "Turn it on in Settings"
+  },
+  "business.loadingLabel": {
+    "v": "Loading your business"
+  },
+  "business.reportOpen": {
+    "v": "Full report"
+  },
+  "business.reportTitle": {
+    "v": "Business report"
+  },
+  "business.reportIntro": {
+    "v": "Pick the days you want to look at."
+  },
+  "business.reportBack": {
+    "v": "Back to your business"
+  },
+  "business.reportNone": {
+    "v": "Nothing is logged for the business on those days."
+  },
+  "business.reportShort": {
+    "v": "This phone doesn't hold every older entry, so these figures may be short. The emailed PDF has all of them."
+  },
+  "business.futureStart": {
+    "v": "The first day can't be in the future."
+  },
+  "business.rowSales": {
+    "v": "Sales"
+  },
+  "business.rowCostOfGoods": {
+    "v": "Cost of goods"
+  },
+  "business.rowCostOfGoodsHint": {
+    "v": "Stock and packaging"
+  },
+  "business.rowGross": {
+    "v": "Gross profit"
+  },
+  "business.rowGrossHint": {
+    "v": "Sales less the cost of goods"
+  },
+  "business.rowRunning": {
+    "v": "Running costs"
+  },
+  "business.rowRunningHint": {
+    "v": "Every other cost"
+  },
+  "business.rowNet": {
+    "v": "Net profit"
+  },
+  "business.rowMargin": {
+    "v": "Margin"
+  },
+  "business.rowCapital": {
+    "v": "Capital put in"
+  },
+  "business.rowTakenOut": {
+    "v": "Taken out"
+  },
+  "business.bestDay": {
+    "v": "Best day"
+  },
+  "business.lowestDay": {
+    "v": "Lowest day"
+  },
+  "business.dayByDay": {
+    "v": "Day by day"
+  },
+  "business.rightNow": {
+    "v": "Right now"
+  },
+  "business.emailPdf": {
+    "v": "Email me the PDF"
+  },
+  "business.emailing": {
+    "v": "Sending…"
+  },
+  "business.emailNote": {
+    "v": "The PDF goes to the email address on your account. It is a record of what you logged, not accounting or tax advice."
+  },
+  "business.emailQuiet": {
+    "v": "Entries from this phone that are still waiting to be sent are not in the PDF yet."
+  },
+  "business.twinTitle": {
+    "v": "From your business"
+  },
+  "business.twinBody": {
+    "v": "You took this money out of your business, so it counts as money you received. It follows the withdrawal it came from: change or delete the withdrawal and this changes with it."
+  },
+  "business.twinClose": {
+    "v": "Close"
   }
 }

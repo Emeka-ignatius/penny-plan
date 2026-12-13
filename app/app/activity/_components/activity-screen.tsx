@@ -16,6 +16,7 @@ import { statementArea } from "@/lib/i18n/areas/statement";
 import { formatNaira } from "@/lib/money";
 import type { LocalEntry } from "@/lib/offline-sync/db";
 import { mergeServerEntries } from "@/lib/offline-sync/hydrate";
+import { isDrawTwin } from "@/lib/business/business-fields";
 import { recentEntries } from "@/lib/offline-sync/outbox";
 import { cn } from "@/lib/utils";
 import { ensureCovered } from "../../_lib/ensure-covered";
@@ -80,7 +81,7 @@ export function ActivityScreen() {
   }, [statementOpen]);
 
   const reload = useCallback(
-    async () => setAll(await recentEntries(diary.db, 1000)),
+    async () => setAll(await recentEntries(diary.db, 1000, "personal")),
     [diary.db],
   );
   const set = (patch: Partial<Filters>) =>
@@ -132,10 +133,13 @@ export function ActivityScreen() {
   const used = useMemo(() => categoriesUsed(all), [all]);
 
   async function loadOlder() {
-    const oldest = all.at(-1);
-    if (!oldest || loadingOlder) return;
+    if (loadingOlder) return;
     setLoadingOlder(true);
     try {
+      // Carry on from the oldest entry of ANY kind on this phone: the server's page holds business entries too, and counting from the oldest
+      // personal one would see a page of business entries this phone already holds as "nothing more".
+      const oldest = (await recentEntries(diary.db, 1000, "all")).at(-1);
+      if (!oldest) return;
       const page = await listEntries({ limit: PAGE, to: oldest.occurredAt });
       if ((await mergeServerEntries(diary.db, page.items)) === 0)
         setNoMore(true);
@@ -345,7 +349,8 @@ export function ActivityScreen() {
                   entry={e}
                   categoryName={nameOf(e.categoryId)}
                   onOpen={openEntry}
-                  onDelete={(id) => void removeWithUndo(id)}
+                  // the personal side of a business withdrawal follows the withdrawal: it opens (read-only) but has no delete
+                  onDelete={isDrawTwin(e) ? undefined : (id) => void removeWithUndo(id)}
                 />
               ))}
             </EntryCard>

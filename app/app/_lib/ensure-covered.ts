@@ -12,7 +12,8 @@ const MAX_PAGES = 5;
  * entries were added. Safe to call when offline: it throws, and the caller carries on with what the phone has.
  */
 export async function ensureCovered(db: PennyPlanDb, start: Date, isCancelled: () => boolean = () => false): Promise<number> {
-  const oldest = (await recentEntries(db, 1000)).at(-1);
+  // "all": how far back the PHONE reaches, whatever kind of entry it is (the server's list holds both kinds, so counting only personal ones would fetch pages again and again)
+  const oldest = (await recentEntries(db, 1000, "all")).at(-1);
   if (oldest && Date.parse(oldest.occurredAt) <= start.getTime()) return 0;
   let added = 0;
   let to = oldest?.occurredAt;

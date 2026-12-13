@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { api, unwrap } from "@/lib/query/api";
 import { keys } from "@/lib/query/keys";
+import { FROM_MY_BUSINESS_CATEGORY_ID } from "@/lib/business/business-fields";
 import { getDb } from "@/lib/offline-sync/db";
 
 export interface CategoryInfo {
@@ -46,8 +47,10 @@ export function useCategories() {
     retry: 1,
   });
 
-  const list = query.data ?? saved ?? [];
-  const nameOf = (id: string | null | undefined) => list.find((c) => c.id === id)?.name ?? null;
+  const everything = query.data ?? saved ?? [];
+  // "From my business" belongs to the personal side of a business withdrawal: it is named wherever that entry shows, but never offered to pick.
+  const list = everything.filter((c) => c.id !== FROM_MY_BUSINESS_CATEGORY_ID);
+  const nameOf = (id: string | null | undefined) => everything.find((c) => c.id === id)?.name ?? null;
   return { list, nameOf, ready: list.length > 0 };
 }
 

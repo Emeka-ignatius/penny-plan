@@ -22,6 +22,7 @@ We handle your data under the **Nigeria Data Protection Act 2023 (NDPA)**.
 - **Account details:** your name and email address, and how you sign in. If you use Google, we receive your name and email from Google. If you use a passkey, your phone or computer keeps the secret; we only store the public part that lets it prove it is you.
 - **Your choices:** your language, how your income usually comes in (daily, weekly, monthly or it varies), the places your money sits (for example OPay, GTBank, cash), the names of your own accounts that you add so we can recognise your bank alerts, and your notification and privacy settings.
 - **Your diary entries:** amounts, categories, dates, notes, which place the money moved through, and your budgets.
+- **Your business, if you turn Business mode on:** its name, the day it started and, if you add it, the cash it had to begin with. For each entry we also keep whether it is a business one (a sale, a cost, money you put in, or money you took out) and, for a cost, what it was for (for example stock or rent). If you turn Business mode off, we keep all of this and only hide the business screens.
 - **Things you give PennyPlan to read:** text you type, voice recordings, receipt photos, and bank alert messages you paste in.
 - **WhatsApp, if you use it:** your WhatsApp phone number, and the messages, receipt photos, PDFs and voice notes you send to PennyPlan's WhatsApp number, and our replies. We keep your number so we know whose diary a message belongs to.
 - **Notification details:** if you turn on notifications on a phone, the address your phone's browser gives us so we can send to it; and the email address you signed up with, which we use for the reminder, weekly summary and monthly statement emails described below.
@@ -40,10 +41,11 @@ We handle your data under the **Nigeria Data Protection Act 2023 (NDPA)**.
 
 - **To create and secure your account and sign you in.** (Contract)
 - **To save, sort and show your entries, budgets and your safe-to-spend figure.** (Contract)
+- **To show your business numbers, and to make your business statement.** Business mode shows sales, costs, profit, margin and an estimate of the cash the business should have, worked out only from what you log. Business entries are kept apart from your personal numbers. When you log money you took out of the business, we also add it to your own diary as money you received. (Contract)
 - **To turn what you type, say, photograph or paste into entries you can check.** (Contract, and your consent for the AI steps below)
 - **To log what you send on WhatsApp, and reply to you there.** Only after you link your number and agree to WhatsApp messages. We reply to your messages. We message you first only with the reminders you choose to get on WhatsApp, and nothing else. (Consent)
 - **To send reminders, budget alerts and weekly summaries.** The daily reminder and the weekly summary are sent to the email address you signed up with and, once you allow notifications, to your phone. Budget alerts go to your phone. WhatsApp is only used if you switch it on. We keep reminders quiet between 10pm and 7am unless you choose other hours. Every email has a "Stop these emails" link that stops them with one tap, and you can change or stop any of it anytime in Settings. (Consent, which you can withdraw at any time)
-- **To send your monthly statement.** At the start of each month, if you recorded anything in the month before, we email you a statement of those entries as a PDF file, with a short look back at the month when there is enough to show one. It goes only to the email address on your account, and only once that address has been confirmed as yours. It is your own record from PennyPlan, not a bank statement. It is on unless you switch it off, using "Stop these emails" in the email or in Settings. You can also ask for a statement yourself: in the app we email it to you, and on WhatsApp we send it in the chat and to your email. (Legitimate interests, which you can object to by switching it off)
+- **To send your monthly statement.** At the start of each month, if you recorded anything in the month before, we email you a statement of those entries as a PDF file, with a short look back at the month when there is enough to show one. If you use Business mode and logged business entries that month, your business statement is attached to the same email as a second PDF. It goes only to the email address on your account, and only once that address has been confirmed as yours. It is your own record from PennyPlan, not a bank statement. It is on unless you switch it off, using "Stop these emails" in the email or in Settings. You can also ask for a statement yourself, for your spending or for your business: in the app we email it to you, and on WhatsApp we send it in the chat and to your email. (Legitimate interests, which you can object to by switching it off)
 - **To answer your questions in "Ask Penny".** (Contract)
 - **To keep PennyPlan safe, prevent abuse and fix problems.** (Legitimate interests)
 - **To understand, in a combined way, how PennyPlan is used so we can improve it.** (Legitimate interests)
@@ -89,7 +91,8 @@ The services above may store or process data outside Nigeria. When that happens 
 
 - **Voice recordings and receipt photos:** not stored.
 - **Diary entries, budgets and settings:** while your account is open.
-- **After you delete your account:** your entries, budgets, settings and sign-in are removed. Copies in database backups disappear when those backups expire, which is a short time. We keep a minimal record that an account was deleted, with no diary content.
+- **Your business and its entries:** while your account is open. Turning Business mode off hides them and keeps them.
+- **After you delete your account:** your entries, budgets, your business, settings and sign-in are removed. Copies in database backups disappear when those backups expire, which is a short time. We keep a minimal record that an account was deleted, with no diary content.
 - **WhatsApp:** your linked number, until you unlink it or delete your account. We keep a short record of each message's ID (not what it said), so the same message is never logged twice. The words of a text message you send are kept with the record of the entry they made (a bank alert is kept without its balance). Receipt photos, PDFs and voice recordings you send are not kept.
 - **Security and system logs:** for a limited time, only as long as we need them to keep PennyPlan safe and working.
 
@@ -108,7 +111,7 @@ No system is perfectly secure, but we work hard to protect your data and will te
 
 Under the NDPA you can:
 
-- **Access** a copy of your personal data and **take it with you.** In Settings under Privacy you can download your entries as a spreadsheet, or a full copy of everything we hold.
+- **Access** a copy of your personal data and **take it with you.** In Settings under Privacy you can download your entries as a spreadsheet, or a full copy of everything we hold, which includes your business and the business details on your entries.
 - **Correct** anything that is wrong. You can edit your entries and your profile.
 - **Delete** your account and data, in Settings under Privacy.
 - **Withdraw consent** at any time, for example for AI, notifications, WhatsApp or product news. To stop WhatsApp, send STOP to the WhatsApp number, or unlink it in Settings under WhatsApp. This does not affect what happened before.
