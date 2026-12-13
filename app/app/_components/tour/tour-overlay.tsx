@@ -37,7 +37,8 @@ export function TourOverlay({ tourId, steps: all, onFinish, onGiveUp }: { tourId
     let tries = 0;
     const timer = setInterval(() => {
       const found = all.filter((s) => findTarget(s.target));
-      if (found.length > 0) {
+      // Wait for the first stop: the navigation is drawn before the page's data, and starting early would skip what matters.
+      if (found.length > 0 && (found[0] === all[0] || tries >= 16)) {
         clearInterval(timer);
         setSteps(found);
       } else if (++tries > 16) {

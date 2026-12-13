@@ -22,7 +22,7 @@ const files = [...sourceFiles(join(ROOT, "app")), ...sourceFiles(join(ROOT, "lib
 /** The only places that read every entry on the phone, and why. Anywhere else must read "personal". */
 const MAY_READ_ALL: Record<string, string> = {
   "app/app/_lib/ensure-covered.ts": "how far back the phone reaches, whatever kind of entry (the server's list holds both kinds)",
-  "app/app/activity/_components/activity-screen.tsx": "where to carry on from when loading older entries (the server's page holds both kinds); what is shown is personal",
+  "app/app/_lib/load-older.ts": "where to carry on from when loading older entries (the server's page holds both kinds); it shows nothing",
 };
 /** The only places that read business entries: the business screens. */
 const MAY_READ_BUSINESS: Record<string, string> = {

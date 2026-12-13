@@ -1,6 +1,6 @@
 # PennyPlan Terms of Service
 
-**Effective date:** 24 October 2026
+**Effective date:** 1 February 2027
 
 These terms are the agreement between you and **Penny Plan Technologies** (Business Name Registration No. 9963067) ("PennyPlan", "we", "us"), a business registered in Nigeria. They cover the PennyPlan website and app (the "Service"). By creating an account or using the Service, you agree to these terms and to our [Privacy Policy](/privacy). If you do not agree, please do not use PennyPlan.
 

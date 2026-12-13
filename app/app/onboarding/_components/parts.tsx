@@ -30,13 +30,24 @@ export function Header({ step, total, onBack }: { step: number; total: number; o
   );
 }
 
-/** A large tap target the person picks one of (a language, how money comes in). */
-export function Tile({ selected, onClick, children, className }: { selected: boolean; onClick: () => void; children: ReactNode; className?: string }) {
+/**
+ * The bottom of a screen with its main button. On a phone it stays in view while the screen scrolls under it, so Continue is
+ * never off screen; on a wide screen it sits in the page as usual.
+ */
+export function ActionBar({ children }: { children: ReactNode }) {
+  return <div className="sticky bottom-0 z-20 -mx-4 -mb-6 mt-auto space-y-3 bg-pp-stage px-4 pb-6 pt-3 lg:static lg:mx-0 lg:mb-0 lg:mt-2 lg:bg-transparent lg:px-0 lg:pb-0 lg:pt-0">{children}</div>;
+}
+
+/**
+ * A large tap target the person picks one of (a language, how money comes in). `compact` is for screens that ask several
+ * things at once on a small phone: shorter, with the tick on the corner so it never covers the words.
+ */
+export function Tile({ selected, onClick, children, className, compact }: { selected: boolean; onClick: () => void; children: ReactNode; className?: string; compact?: boolean }) {
   return (
-    <button type="button" aria-pressed={selected} onClick={onClick} className={cn("pp-motion relative min-h-[72px] rounded-pp-lg border-2 p-4 text-left transition duration-150 active:scale-[0.98]", FOCUS, selected ? "border-pp-brand-on-dark bg-pp-hero" : "border-white/10 bg-pp-hero", className)}>
+    <button type="button" aria-pressed={selected} onClick={onClick} className={cn("pp-motion relative rounded-pp-lg border-2 text-left transition duration-150 active:scale-[0.98]", compact ? "min-h-12 px-2 py-2 lg:min-h-[72px] lg:p-4" : "min-h-[72px] p-4", FOCUS, selected ? "border-pp-brand-on-dark bg-pp-hero" : "border-white/10 bg-pp-hero", className)}>
       {children}
       {selected && (
-        <span aria-hidden className="absolute right-3 top-3 grid size-6 place-items-center rounded-full bg-pp-brand-on-dark text-pp-hero">
+        <span aria-hidden className={cn("absolute grid place-items-center rounded-full bg-pp-brand-on-dark text-pp-hero", compact ? "-right-1.5 -top-1.5 size-5 lg:right-3 lg:top-3 lg:size-6" : "right-3 top-3 size-6")}>
           <Check size={14} strokeWidth={3} />
         </span>
       )}

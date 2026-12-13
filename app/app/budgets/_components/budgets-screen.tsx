@@ -15,6 +15,7 @@ import { friendlyError } from "@/lib/messages/messages";
 import { keys } from "@/lib/query/keys";
 import { cn } from "@/lib/utils";
 import { useApp } from "../../_components/app-provider";
+import { OwnMoneyLine } from "../../_components/own-money-line";
 import { activityById, countFilters, groupBudgets, matchesFilter, perDayKobo, plannedInCategories, tipFor, usualOn, weekdayNumber, type Budget, type BudgetFilter, type BudgetPeriod } from "../_lib/budgets";
 import { useBudgetSheet } from "../_lib/use-budget-sheet";
 import { BudgetCard } from "./budget-card";
@@ -121,7 +122,10 @@ export function BudgetsScreen() {
         <>
           <div data-tour="budgets-main" className="space-y-3 rounded-pp-lg border border-dashed border-pp-outline-strong p-6 text-center">
             <p className="text-title-md">{copy.budgetsEmptyTitle}</p>
-            <p className="text-body-md text-pp-ink-muted">{copy.budgetsEmptyBody}</p>
+            <p className="text-body-md text-pp-ink-muted">
+              {copy.budgetsEmptyBody}
+              <OwnMoneyLine />
+            </p>
             <p className="text-body-sm text-pp-ink-muted">{copy.budgetNoSalary}</p>
             {add}
           </div>

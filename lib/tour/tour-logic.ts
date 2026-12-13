@@ -2,7 +2,7 @@
  * The guided tours' rules, with nothing on screen in them: which page has which tour, which tours a person has already
  * seen (on this phone and on their account), and where the explaining card goes next to the thing it points at.
  */
-export type TourId = "home" | "activity" | "budgets";
+export type TourId = "home" | "activity" | "budgets" | "business";
 
 /** The page a tour belongs to. Other pages (Insights, Settings, sheets) have none yet. */
 export function tourForPath(pathname: string): TourId | null {
@@ -10,6 +10,7 @@ export function tourForPath(pathname: string): TourId | null {
   if (path === "/app") return "home";
   if (path === "/app/activity") return "activity";
   if (path === "/app/budgets") return "budgets";
+  if (path === "/app/business") return "business";
   return null;
 }
 

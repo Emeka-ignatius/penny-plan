@@ -156,6 +156,114 @@
   "onboarding.languageHint": {
     "v": "You can talk to PennyPlan in it. Change it anytime."
   },
+  "onboarding.useTitle": {
+    "v": "What will you use PennyPlan for?"
+  },
+  "onboarding.useHint": {
+    "v": "You can change this later in Settings."
+  },
+  "onboarding.useNeeded": {
+    "v": "Pick one to carry on."
+  },
+  "onboarding.uses.PERSONAL.label": {
+    "v": "My spending"
+  },
+  "onboarding.uses.PERSONAL.hint": {
+    "v": "My own money"
+  },
+  "onboarding.uses.BUSINESS.label": {
+    "v": "My business"
+  },
+  "onboarding.uses.BUSINESS.hint": {
+    "v": "What I sell and spend"
+  },
+  "onboarding.uses.BOTH.label": {
+    "v": "Both"
+  },
+  "onboarding.uses.BOTH.hint": {
+    "v": "Kept apart"
+  },
+  "onboarding.bizTitle": {
+    "v": "Tell us about your business."
+  },
+  "onboarding.bizHint": {
+    "v": "Just a name to start. You can change these later in Settings."
+  },
+  "onboarding.bizName": {
+    "v": "Business name"
+  },
+  "onboarding.bizNamePlaceholder": {
+    "v": "Ike's Kitchen"
+  },
+  "onboarding.bizStarted": {
+    "v": "When did you start?"
+  },
+  "onboarding.bizMoney": {
+    "v": "Money you put in to start"
+  },
+  "onboarding.bizMoneyHint": {
+    "v": "Your own money that went into the business. Leave it empty to add it later."
+  },
+  "onboarding.bizMoneyPlaceholder": {
+    "v": "Optional"
+  },
+  "onboarding.bizTrust": {
+    "v": "PennyPlan only keeps the record. It never holds your money."
+  },
+  "onboarding.bizNeedsConnection": {
+    "v": "We need a connection to set up your business. Your answers are kept."
+  },
+  "onboarding.bizAlready": {
+    "v": "{name} is set up."
+  },
+  "onboarding.bizAlreadyNoName": {
+    "v": "Your business is set up."
+  },
+  "onboarding.moneyTitle": {
+    "v": "Now your own money."
+  },
+  "onboarding.moneyHint": {
+    "v": "Kept apart from the business. Pick how it comes in."
+  },
+  "onboarding.moneyWhere": {
+    "v": "Where it lives (optional)"
+  },
+  "onboarding.moneyMore": {
+    "v": "Show more places"
+  },
+  "onboarding.saleTitleLead": {
+    "v": "Now log your "
+  },
+  "onboarding.saleTitleAccent": {
+    "v": "first sale."
+  },
+  "onboarding.saleHint": {
+    "v": "Something you sold today, or a cost. Type it or just say it."
+  },
+  "onboarding.saleKind": {
+    "v": "Sale or cost"
+  },
+  "onboarding.saleTab": {
+    "v": "Sale"
+  },
+  "onboarding.costTab": {
+    "v": "Cost"
+  },
+  "onboarding.saleLabel": {
+    "v": "What did you sell?"
+  },
+  "onboarding.costLabel": {
+    "v": "What did you spend on?"
+  },
+  "onboarding.costFor": {
+    "v": "What was it for?"
+  },
+  "onboarding.costForNeeded": {
+    "v": "Pick what this cost was for."
+  },
+  "onboarding.saleNeedsAmount": {
+    "v": "Add one amount, like sold 15000."
+  },
   "onboarding.incomeTitle": {
     "v": "How does money come in, {name}?"
   },
@@ -319,6 +427,24 @@
     "v": "First log"
   },
   "firstRun.steps.3.hint": {
+    "v": "Under a minute"
+  },
+  "firstRun.stepBusiness.title": {
+    "v": "Your business"
+  },
+  "firstRun.stepBusiness.hint": {
+    "v": "Name and start date"
+  },
+  "firstRun.stepMoney.title": {
+    "v": "Your own money"
+  },
+  "firstRun.stepMoney.hint": {
+    "v": "How it comes in"
+  },
+  "firstRun.stepSale.title": {
+    "v": "First sale"
+  },
+  "firstRun.stepSale.hint": {
     "v": "Under a minute"
   },
   "firstRun.stepEyebrow": {
@@ -560,6 +686,30 @@
   "tour.tours.activity.1.body": {
     "v": "Get a statement by email, or a spreadsheet of everything."
   },
+  "tour.tours.business.0.title": {
+    "v": "Your business, on its own"
+  },
+  "tour.tours.business.0.body": {
+    "v": "Everything here is the business only. Your own spending stays on the Personal side."
+  },
+  "tour.tours.business.1.title": {
+    "v": "This month's profit"
+  },
+  "tour.tours.business.1.body": {
+    "v": "Sales less costs, this month. It changes as soon as you log."
+  },
+  "tour.tours.business.2.title": {
+    "v": "Log a sale or a cost"
+  },
+  "tour.tours.business.2.body": {
+    "v": "Tap Add for a sale, a cost, money you put in or money you took out."
+  },
+  "tour.tours.business.3.title": {
+    "v": "Find your way around"
+  },
+  "tour.tours.business.3.body": {
+    "v": "Activity lists your business entries. Report shows the month. Personal is your own money."
+  },
   "tour.tours.budgets.0.title": {
     "v": "Set a limit that fits you"
   },
@@ -700,6 +850,12 @@
   },
   "home.navActivity": {
     "v": "Activity"
+  },
+  "home.navReport": {
+    "v": "Report"
+  },
+  "home.navPersonal": {
+    "v": "Personal"
   },
   "home.navInsights": {
     "v": "Insights"
@@ -3283,7 +3439,7 @@
     "v": "Optional"
   },
   "business.cashHint": {
-    "v": "It helps work out the cash your business should have. It is worked out from what you log. It isn't a bank balance."
+    "v": "For cash the business already had. Money you put in is better logged as an entry, so it counts towards earned back. The cash figure is worked out from what you log. It isn't a bank balance."
   },
   "business.turnOn": {
     "v": "Turn on Business mode"
@@ -3510,6 +3666,54 @@
   "business.showMore": {
     "v": "Show more"
   },
+  "business.navReport": {
+    "v": "Report"
+  },
+  "business.useLabel": {
+    "v": "What I use PennyPlan for"
+  },
+  "business.useOffTitle": {
+    "v": "Turn off Business mode too?"
+  },
+  "business.useOffBody": {
+    "v": "Your business entries are kept either way."
+  },
+  "business.useOffYes": {
+    "v": "Turn it off"
+  },
+  "business.useOffKeep": {
+    "v": "Keep it on"
+  },
+  "business.useResumeTitle": {
+    "v": "Turn Business mode on again?"
+  },
+  "business.useResumeYes": {
+    "v": "Turn it on"
+  },
+  "business.useCancel": {
+    "v": "Not now"
+  },
+  "business.ownEmpty": {
+    "v": "Track your own spending too. Tap Add. On WhatsApp, start the message with “me”, like “me lunch 2000”."
+  },
+  "business.ownEmptyPlain": {
+    "v": "Track your own spending too. Tap Add."
+  },
+  "business.ownWhatsAppPrompt": {
+    "v": "Send “sold 15000”, a receipt photo or a voice note to PennyPlan on WhatsApp. Start with “me” for your own money."
+  },
+  "business.ownWhatsAppNote": {
+    "v": "A plain message is logged to your business. Start with “me” for your own money."
+  },
+  "business.activityTitle": {
+    "v": "Business activity"
+  },
+  "business.activitySubtitle": {
+    "v": "Everything your business has logged, newest first."
+  },
+  "business.activitySearch": {
+    "v": "Search notes, categories or amounts"
+  },
   "business.kindSale": {
     "v": "Sale"
   },
@@ -3619,6 +3823,45 @@
     "v": "You took this money out of your business, so it counts as money you received. It follows the withdrawal it came from: change or delete the withdrawal and this changes with it."
   },
   "business.twinClose": {
+    "v": "Close"
+  },
+  "business.announceBadge": {
+    "v": "New"
+  },
+  "business.announceTitle": {
+    "v": "Business mode"
+  },
+  "business.announceIntro": {
+    "v": "Keep your sales and costs apart from your own money, and see your profit every day."
+  },
+  "business.announceStep1": {
+    "v": "Log a sale or a cost."
+  },
+  "business.announceStep1Body": {
+    "v": "In the app, or start with b on WhatsApp: \"b sold 12500\"."
+  },
+  "business.announceStep2": {
+    "v": "See your profit."
+  },
+  "business.announceStep2Body": {
+    "v": "Today, this week and this month, worked out for you."
+  },
+  "business.announceStep3": {
+    "v": "Know when it pays you back."
+  },
+  "business.announceStep3Body": {
+    "v": "Add what you put in and watch it come back."
+  },
+  "business.announcePrivate": {
+    "v": "Only you can see it. PennyPlan never holds or moves your money."
+  },
+  "business.announceCta": {
+    "v": "Set up my business"
+  },
+  "business.announceLater": {
+    "v": "Maybe later"
+  },
+  "business.announceClose": {
     "v": "Close"
   }
 }

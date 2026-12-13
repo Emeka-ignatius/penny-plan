@@ -7,7 +7,9 @@ const memory = () => {
 };
 
 describe("tourForPath", () => {
-  it("has a tour for Home, Activity and Budgets, and for nothing else", () => {
+  it("has a tour for Home, Activity, Budgets and the Business home, and for nothing else", () => {
+    expect(tourForPath("/app/business")).toBe("business");
+    expect(tourForPath("/app/business/report")).toBeNull();
     expect(tourForPath("/app")).toBe("home");
     expect(tourForPath("/app/")).toBe("home");
     expect(tourForPath("/app/activity")).toBe("activity");

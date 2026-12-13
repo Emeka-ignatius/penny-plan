@@ -1,6 +1,7 @@
 "use client";
 
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { components } from "@/lib/api/schema";
 import { api, unwrap } from "@/lib/query/api";
 import { keys } from "@/lib/query/keys";
 
@@ -23,6 +24,31 @@ export const useAdminSurvey = (enabled = true) =>
     retry: 1,
     staleTime: 60_000,
   });
+
+export type AdminNotice = components["schemas"]["NoticeStatusResponse"];
+
+/** GET /v1/admin/notice: the Terms and Privacy Policy notice, its words and how far it has gone. Owner only. */
+export const useAdminNotice = (enabled = true) =>
+  useQuery({
+    queryKey: keys.adminNotice,
+    queryFn: () => unwrap(api.GET("/v1/admin/notice")),
+    enabled,
+    retry: 1,
+    // while it is going out, the count is read again each minute
+    refetchInterval: (query) => (query.state.data?.state === "SENDING" ? 60_000 : false),
+  });
+
+/** POST /v1/admin/notice/test, /send and /stop. Send only queues it: the API sends in batches. Owner only. */
+export const useNoticeActions = () => {
+  const queryClient = useQueryClient();
+  const keep = (notice: AdminNotice) => queryClient.setQueryData(keys.adminNotice, notice);
+  const readAgain = () => queryClient.invalidateQueries({ queryKey: keys.adminNotice });
+  return {
+    test: useMutation({ mutationFn: () => unwrap(api.POST("/v1/admin/notice/test")) }),
+    send: useMutation({ mutationFn: (key: string) => unwrap(api.POST("/v1/admin/notice/send", { body: { key } })), onSuccess: keep, onError: readAgain }),
+    stop: useMutation({ mutationFn: () => unwrap(api.POST("/v1/admin/notice/stop")), onSuccess: keep, onError: readAgain }),
+  };
+};
 
 const PAGE = 25;
 

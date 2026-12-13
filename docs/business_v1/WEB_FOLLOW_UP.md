@@ -156,3 +156,28 @@ Original brief:
 
 ## Not in v1
 Moving old "Business stock / Business sales" personal entries into the business: offered in a later slice, never automatically.
+
+## W8. "Business mode is new" announcement (BUILT Dec 13 2026)
+A one-time pop-up on Home, copied from the My Debts one (bottom sheet on a phone, two-column dialog on a wide screen).
+- **Files:** `app/app/_components/announce/business-announcement.tsx` and `business-art.tsx`; mounted (own chunk) in `home-screen.tsx`; gate `showBusinessAnnouncement` in `app/app/_lib/announcements.ts`; copy `announce*` in `lib/messages/business-copy.ts`.
+- **Shows only when:** signed in, set up, past the Home tour, nothing else open, the server has Business mode, the person has no business (on or turned off), and they have not seen it. Seen = closed, "Maybe later" or "Set up my business". Remembered per account on the phone (`pp-announce-business:<userId>`).
+- **Never with the debts pop-up:** it waits until the debts one was already gone when the visit began (seen, or they keep debts), so the two never come back to back.
+- **"Set up my business"** goes to `/app/settings/business`.
+- **Tests:** `announcements.test.ts` (gate and memory). Proven by dropping the "has a business" and "debts first" rules: 2 tests failed.
+- **Not checked in a browser.** Needs a signed-in session on a server with `BUSINESS_MODE=on`, a person with no business, and the Home tour done. To see it again, clear `pp-announce-business:<userId>` in localStorage.
+- The onboarding spec (`SPEC_BUSINESS_ONBOARDING.md`) comes next; this pop-up still serves existing users after it ships.
+
+## W9. Business navigation and Activity (BUILT Dec 13 2026)
+On the business side the bar and side rail show **Home, Activity, Report, Personal**, and Add adds to the business. Settings keeps the side you came from.
+- **Files:** `_lib/nav-side.ts`, `_components/app-shell.tsx`, `business/activity/`, `business/_components/business-activity.tsx`, `business-entry-line.tsx`, `business/_lib/activity.ts`, `_lib/load-older.ts`.
+- **Why:** `/app/activity` from Business mode showed personal entries.
+
+## W10. Business in setup (BUILT Dec 13 2026)
+Spec and notes: `SPEC_BUSINESS_ONBOARDING.md` sections 3 to 7 and 14.
+- **Files:** `_lib/onboarding-path.ts` (screens, resume, effective use), `_lib/business-setup.ts` (the guard: no business entry before the business exists), `onboarding/_components/business-setup.tsx`, `first-sale.tsx`, `onboarding-flow.tsx`, `setup-panel.tsx`.
+- **Needs** the API with `useFor` and `onboardedAt`, and its migration applied.
+
+## W11. Business tour, empty states and Settings (BUILT Dec 13 2026)
+- `TourId` "business" on `/app/business`. A tour now waits for its first stop (up to four seconds) before starting.
+- `_components/own-money-line.tsx` on empty Personal screens, for business only.
+- `settings/_components/use-for-card.tsx` on Profile; rules in `_lib/use-for-change.ts`.

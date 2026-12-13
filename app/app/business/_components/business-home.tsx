@@ -1,35 +1,28 @@
 "use client";
 
-import { CloudOff, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { businessArea } from "@/lib/i18n/areas/business";
-import type { LocalEntry } from "@/lib/offline-sync/db";
 import { formatNaira } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { ModeSwitch } from "../../_components/mode-switch";
 import { useApp } from "../../_components/app-provider";
-import { categoryName } from "../../_lib/business-category-name";
 import { useMyBusiness } from "../../_lib/use-my-business";
 import { useCopy } from "../../_lib/use-t";
-import { RECENT_COUNT, homeFigures } from "../_lib/business-home";
+import { homeFigures } from "../_lib/business-home";
 import { useBusinessEntries } from "../_lib/use-business-entries";
+import { BusinessEntryLine } from "./business-entry-line";
 import { CostBars } from "./cost-bars";
 import { ProfitBars } from "./profit-bars";
-
-type Words = ReturnType<typeof useBusinessCopy>;
-const useBusinessCopy = () => useCopy(businessArea);
 
 const time = (iso: string) => new Date(iso).toLocaleTimeString("en-NG", { hour: "numeric", minute: "2-digit" });
 const isToday = (iso: string) => new Date(iso).toDateString() === new Date().toDateString();
 const when = (iso: string) => (isToday(iso) ? time(iso) : new Date(iso).toLocaleDateString("en-NG", { day: "numeric", month: "short" }));
-
-const kindTitle = (b: Words, e: LocalEntry): string =>
-  e.businessKind === "COST" ? categoryName(b, e.businessCategory ?? "OTHER") : e.businessKind === "SALE" ? b.kindSale : e.businessKind === "CAPITAL_IN" ? b.kindCapital : b.kindTakenOut;
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
@@ -40,46 +33,16 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** One entry in the list. Tapping it opens the sheet that changes or deletes it. */
-function EntryLine({ entry, b, onOpen }: { entry: LocalEntry; b: Words; onOpen: (id: string) => void }) {
-  const money = entry.type === "INCOME";
-  const title = kindTitle(b, entry);
-  const amount = formatNaira(entry.amountKobo);
-  return (
-    <li>
-      <button
-        type="button"
-        onClick={() => onOpen(entry.id)}
-        aria-haspopup="dialog"
-        aria-label={`${title}, ${amount}${entry.synced ? "" : `, ${b.waitingToSend}`}`}
-        className="flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-pp-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-pp-brand"
-      >
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-body-md font-semibold">{title}</span>
-          <span className="flex items-center gap-1.5 text-body-sm text-pp-ink-muted">
-            <span className="truncate">{[entry.note, when(entry.occurredAt)].filter(Boolean).join(" · ")}</span>
-            {!entry.synced && <CloudOff aria-hidden size={14} strokeWidth={1.75} className="shrink-0 text-pp-warning" />}
-          </span>
-        </span>
-        <span className={cn("pp-num shrink-0 text-amount-md", money ? "text-pp-income" : "text-pp-ink")}>
-          {money ? "+" : ""}
-          {amount}
-        </span>
-      </button>
-    </li>
-  );
-}
-
 /**
  * The Business home (docs/business_v1/SPEC_BUSINESS.md section 9): this month's profit, the figures behind it, where the money went,
  * the last 30 days, and the newest entries. Every number is worked out on the phone from the business entries it holds, with the same
  * maths as the API, so it works with no signal and counts an entry the moment it is logged. It never calls anything a balance.
  */
 export function BusinessHome() {
-  const b = useBusinessCopy();
+  const b = useCopy(businessArea);
+  const { copy } = useApp();
   const router = useRouter();
   const { openBusinessAdd, openEntry } = useApp();
-  const [shown, setShown] = useState(RECENT_COUNT);
   const my = useMyBusiness();
   const { entries, ready } = useBusinessEntries();
 
@@ -121,7 +84,7 @@ export function BusinessHome() {
     <main className="mx-auto max-w-content space-y-5">
       <ModeSwitch current="business" />
 
-      <header className="flex items-start justify-between gap-3">
+      <header data-tour="biz-head" className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h1 className="truncate text-headline-lg">{my.business.name}</h1>
           <p className="text-body-sm text-pp-ink-muted">{b.thisMonth} · {f.monthName}</p>
@@ -141,7 +104,7 @@ export function BusinessHome() {
         </section>
       ) : (
         <>
-          <Card aria-labelledby="profit-title" role="region" className="space-y-1 rounded-pp-xl p-5 shadow-none">
+          <Card data-tour="biz-profit" aria-labelledby="profit-title" role="region" className="space-y-1 rounded-pp-xl p-5 shadow-none">
             <h2 id="profit-title" className="text-overline uppercase text-pp-ink-muted">
               {b.netProfit}
             </h2>
@@ -198,21 +161,21 @@ export function BusinessHome() {
           </section>
 
           <section aria-labelledby="recent-title" className="space-y-2">
-            <h2 id="recent-title" className="text-title-md">
-              {b.recentTitle}
-            </h2>
+            <div className="flex items-baseline justify-between">
+              <h2 id="recent-title" className="text-title-md">
+                {b.recentTitle}
+              </h2>
+              <Link href="/app/business/activity" className="flex min-h-touch items-center text-label-md text-pp-brand">
+                {copy.seeAll}
+              </Link>
+            </div>
             <Card className="overflow-hidden rounded-pp-lg shadow-none">
               <ul className="divide-y">
-                {f.list.slice(0, shown).map((e) => (
-                  <EntryLine key={e.id} entry={e} b={b} onOpen={openEntry} />
+                {f.recent.map((e) => (
+                  <BusinessEntryLine key={e.id} entry={e} b={b} when={when(e.occurredAt)} onOpen={openEntry} />
                 ))}
               </ul>
             </Card>
-            {f.list.length > shown && (
-              <Button type="button" variant="ghost" size="app" block onClick={() => setShown((n) => n + 25)}>
-                {b.showMore}
-              </Button>
-            )}
           </section>
         </>
       )}

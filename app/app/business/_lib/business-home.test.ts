@@ -93,17 +93,14 @@ describe("what the Business home works out on the phone", () => {
   });
 });
 
-describe("the list behind Show more", () => {
-  it("holds every business entry that is not deleted, newest first, and never a personal one", () => {
+describe("the recent entries", () => {
+  it("shows the newest few that are not deleted, and never a personal one", () => {
     const entries = [
       entry({ amountKobo: 300 }),
       entry({ amountKobo: 200, businessKind: null, businessCategory: null }), // personal
       entry({ amountKobo: 400, deleted: true }),
       ...Array.from({ length: 12 }, (_, i) => entry({ amountKobo: 1000 + i })),
     ];
-    const f = homeFigures(entries, null, NOW);
-    expect(f.list.map((e) => e.amountKobo)).toEqual([300, ...Array.from({ length: 12 }, (_, i) => 1000 + i)]);
-    expect(f.recent).toHaveLength(8); // the first screen still shows a few
-    expect(f.recent).toEqual(f.list.slice(0, 8));
+    expect(homeFigures(entries, null, NOW).recent.map((e) => e.amountKobo)).toEqual([300, ...Array.from({ length: 7 }, (_, i) => 1000 + i)]);
   });
 });

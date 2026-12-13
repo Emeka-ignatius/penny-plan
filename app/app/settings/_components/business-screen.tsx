@@ -11,6 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { businessArea } from "@/lib/i18n/areas/business";
 import { friendlyError } from "@/lib/messages/messages";
 import { useBusiness, useCreateBusiness, useUpdateBusiness } from "@/lib/queries/business";
+import { useUpdateMe } from "@/lib/queries/me";
 import { useApp } from "../../_components/app-provider";
 import { useCopy } from "../../_lib/use-t";
 import { checkBusinessForm, NAME_MAX, todayLocal, type BusinessFormProblem } from "../_lib/business-form";
@@ -36,6 +37,7 @@ export function BusinessScreen() {
   const state = useBusiness();
   const create = useCreateBusiness();
   const update = useUpdateBusiness();
+  const updateMe = useUpdateMe();
   const business = state.data?.business ?? null;
 
   const [name, setName] = useState("");
@@ -84,6 +86,9 @@ export function BusinessScreen() {
       } else {
         await create.mutateAsync({ name: checked.value.name, startedOn: checked.value.startedOn, ...(checked.value.openingCashKobo !== null && { openingCashKobo: checked.value.openingCashKobo }) });
         toast(b.turnedOn, { duration: 3000 });
+        // They came from "What I use PennyPlan for": the answer is saved now that the business exists.
+        const use = new URLSearchParams(window.location.search).get("use");
+        if (use === "BUSINESS" || use === "BOTH") await updateMe.mutateAsync({ useFor: use });
       }
     } catch (error) {
       problem(error);

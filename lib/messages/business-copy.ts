@@ -20,7 +20,7 @@ export const businessCopy = {
   startedHint: "The day you began logging it.",
   cashLabel: "Cash the business has now",
   cashPlaceholder: "Optional",
-  cashHint: "It helps work out the cash your business should have. It is worked out from what you log. It isn't a bank balance.",
+  cashHint: "For cash the business already had. Money you put in is better logged as an entry, so it counts towards earned back. The cash figure is worked out from what you log. It isn't a bank balance.",
 
   // The buttons
   turnOn: "Turn on Business mode",
@@ -106,6 +106,26 @@ export const businessCopy = {
   chartLoss: "loss",
   recentTitle: "Recent entries",
   showMore: "Show more",
+  navReport: "Report",
+
+  // Settings: "What I use PennyPlan for"
+  useLabel: "What I use PennyPlan for",
+  useOffTitle: "Turn off Business mode too?",
+  useOffBody: "Your business entries are kept either way.",
+  useOffYes: "Turn it off",
+  useOffKeep: "Keep it on",
+  useResumeTitle: "Turn Business mode on again?",
+  useResumeYes: "Turn it on",
+  useCancel: "Not now",
+
+  // For someone who uses PennyPlan for their business only: what is said on the Personal side
+  ownEmpty: "Track your own spending too. Tap Add. On WhatsApp, start the message with “me”, like “me lunch 2000”.",
+  ownEmptyPlain: "Track your own spending too. Tap Add.",
+  ownWhatsAppPrompt: "Send “sold 15000”, a receipt photo or a voice note to PennyPlan on WhatsApp. Start with “me” for your own money.",
+  ownWhatsAppNote: "A plain message is logged to your business. Start with “me” for your own money.",
+  activityTitle: "Business activity",
+  activitySubtitle: "Everything your business has logged, newest first.",
+  activitySearch: "Search notes, categories or amounts",
   kindSale: "Sale",
   kindCapital: "Capital put in",
   kindTakenOut: "Taken out",
@@ -147,4 +167,19 @@ export const businessCopy = {
   twinTitle: "From your business",
   twinBody: "You took this money out of your business, so it counts as money you received. It follows the withdrawal it came from: change or delete the withdrawal and this changes with it.",
   twinClose: "Close",
+
+  // The "new feature" announcement shown once on Home. Each step says only what the app does today.
+  announceBadge: "New",
+  announceTitle: "Business mode",
+  announceIntro: "Keep your sales and costs apart from your own money, and see your profit every day.",
+  announceStep1: "Log a sale or a cost.",
+  announceStep1Body: 'In the app, or start with b on WhatsApp: "b sold 12500".',
+  announceStep2: "See your profit.",
+  announceStep2Body: "Today, this week and this month, worked out for you.",
+  announceStep3: "Know when it pays you back.",
+  announceStep3Body: "Add what you put in and watch it come back.",
+  announcePrivate: "Only you can see it. PennyPlan never holds or moves your money.",
+  announceCta: "Set up my business",
+  announceLater: "Maybe later",
+  announceClose: "Close",
 };

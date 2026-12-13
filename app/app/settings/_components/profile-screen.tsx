@@ -14,6 +14,7 @@ import { useApp } from "../../_components/app-provider";
 import { useT } from "../../_lib/use-t";
 import { allZones, deviceZone, zoneChoices, zoneName } from "../_lib/settings";
 import { ChoiceTile, PageHeader, ReadProblem, selectClass, useSettingsCopy } from "./parts";
+import { UseForCard } from "./use-for-card";
 
 const INCOME = ["DAILY", "WEEKLY", "MONTHLY", "IRREGULAR"] as const;
 
@@ -126,6 +127,8 @@ export function ProfileScreen() {
           ))}
         </div>
       </Card>
+
+      <UseForCard />
 
       <Card className="space-y-3 rounded-pp-lg p-4 shadow-none">
         <h2 className="text-label-md">{t.languageLabel}</h2>
