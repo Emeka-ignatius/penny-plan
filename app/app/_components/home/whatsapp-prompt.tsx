@@ -3,8 +3,11 @@
 import { MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
+import { businessArea } from "@/lib/i18n/areas/business";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useEffectiveUse } from "../../_lib/use-effective-use";
+import { useCopy } from "../../_lib/use-t";
 import { finishWhatsappPrompt, snoozeWhatsappPrompt } from "../../_lib/whatsapp-prompt";
 import { useApp } from "../app-provider";
 
@@ -15,6 +18,8 @@ import { useApp } from "../app-provider";
  */
 export function WhatsAppPrompt({ linked, onHide }: { linked: boolean; onHide: () => void }) {
   const { copy } = useApp();
+  const b = useCopy(businessArea);
+  const use = useEffectiveUse();
 
   useEffect(() => {
     if (linked) finishWhatsappPrompt(localStorage);
@@ -28,7 +33,7 @@ export function WhatsAppPrompt({ linked, onHide }: { linked: boolean; onHide: ()
           <h2 id="whatsapp-prompt-title" className="text-title-md">
             {copy.whatsappPromptTitle}
           </h2>
-          <p className="text-body-md">{copy.whatsappPromptBody}</p>
+          <p className="text-body-md">{use === "business" ? b.ownWhatsAppPrompt : copy.whatsappPromptBody}</p>
         </div>
       </div>
       <div className="grid grid-cols-2 gap-2">

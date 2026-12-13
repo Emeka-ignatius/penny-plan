@@ -28,6 +28,7 @@ export const keys = {
   survey: ["survey"] as const,
   adminOverview: (days: number) => ["admin", "overview", days] as const,
   adminSurvey: ["admin", "survey"] as const,
+  adminNotice: ["admin", "notice"] as const,
   adminResponses: (source: string, onlyWithText: boolean) => ["admin", "responses", source, onlyWithText] as const,
   weeklyDigest: ["derived", "weekly-digest"] as const,
   recaps: ["derived", "recaps"] as const,

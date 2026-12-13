@@ -17,6 +17,7 @@ import { useSafeToSpend } from "@/lib/queries/budgets";
 import { formatNaira } from "@/lib/money";
 import { paceOf } from "@/app/app/_lib/home/pace";
 import { useApp } from "../../_components/app-provider";
+import { OwnMoneyLine } from "../../_components/own-money-line";
 import { AskPenny } from "./ask-penny";
 import { HabitsCard } from "./habits-card";
 import { breakdown, busiestDay, changeFor, isFinished, leftOver, rangeLabel, sameWeekday, topShare, unitOf, type InsightsPeriod } from "../_lib/insights";
@@ -91,7 +92,10 @@ export function InsightsScreen() {
       {data && data.totals.entryCount === 0 && (
         <Card className="space-y-1 rounded-pp-lg border-dashed p-6 text-center shadow-none">
           <p className="text-title-md">{copy.insightsNoneTitle}</p>
-          <p className="text-body-md text-muted-foreground">{copy.insightsNoneBody}</p>
+          <p className="text-body-md text-muted-foreground">
+            {copy.insightsNoneBody}
+            <OwnMoneyLine />
+          </p>
         </Card>
       )}
 

@@ -21,8 +21,6 @@ export interface HomeFigures {
   /** null when the phone may not hold every entry (then the lines that need all of them are hidden, not guessed) */
   allTime: AllTimeFigures | null;
   recent: LocalEntry[];
-  /** every business entry on the phone that is not deleted, newest first: what "Show more" walks through */
-  list: LocalEntry[];
   /** nothing logged yet */
   isEmpty: boolean;
   /** this month's costs are higher than its sales */
@@ -46,14 +44,12 @@ export function homeFigures(entries: LocalEntry[], openingCashKobo: number | nul
   const month = periodFigures(math, monthStart, today);
   const thirtyDays = periodFigures(math, dayKey(daysBefore(now, 29)), today).daily;
   const complete = entries.length < BUSINESS_READ_LIMIT;
-  const list = entries.filter((e) => e.businessKind && !e.deleted);
   return {
     monthName: now.toLocaleDateString("en-NG", { month: "long" }),
     month,
     thirtyDays,
     allTime: complete ? allTimeFigures(totalsOf(math), openingCashKobo) : null,
-    recent: list.slice(0, RECENT_COUNT),
-    list,
+    recent: entries.filter((e) => e.businessKind && !e.deleted).slice(0, RECENT_COUNT),
     isEmpty: math.length === 0,
     lossMonth: month.netProfitKobo < 0,
   };

@@ -11,6 +11,9 @@ import { useSetConsent } from "@/lib/queries/consents";
 import { useWhatsAppActions, useWhatsAppLink } from "@/lib/queries/whatsapp";
 import { cn } from "@/lib/utils";
 import { useApp } from "../../_components/app-provider";
+import { businessArea } from "@/lib/i18n/areas/business";
+import { useEffectiveUse } from "../../_lib/use-effective-use";
+import { useCopy } from "../../_lib/use-t";
 import { PageHeader, ReadProblem, SwitchRow, useSettingsCopy } from "./parts";
 
 const clock = (iso: string) => new Date(iso).toLocaleTimeString("en-NG", { hour: "numeric", minute: "2-digit" });
@@ -25,6 +28,8 @@ export function WhatsAppScreen() {
   const status = useWhatsAppLink();
   const actions = useWhatsAppActions();
   const setConsent = useSetConsent();
+  const b = useCopy(businessArea);
+  const use = useEffectiveUse();
 
   // Say so once when a waiting code turns into a linked number.
   const wasWaiting = useRef(false);
@@ -120,6 +125,7 @@ export function WhatsAppScreen() {
                   <MessageCircle aria-hidden size={20} strokeWidth={1.75} className="text-pp-income" />
                   {t.whatsappLinkedLine(data.phoneMasked ?? "")}
                 </p>
+                {use === "business" && <p className="text-body-md">{b.ownWhatsAppNote}</p>}
                 <h2 className="text-label-md">{t.whatsappTryTitle}</h2>
                 <ul className="space-y-2">
                   {t.whatsappExamples.map((e) => (

@@ -20,6 +20,7 @@ import { isDrawTwin } from "@/lib/business/business-fields";
 import { recentEntries } from "@/lib/offline-sync/outbox";
 import { cn } from "@/lib/utils";
 import { ensureCovered } from "../../_lib/ensure-covered";
+import { loadOlderEntries } from "../../_lib/load-older";
 import { useCopy } from "../../_lib/use-t";
 import { useRemoveEntry } from "../../_components/entries/use-remove-entry";
 import { EntryCard, EntryRow } from "../../_components/entry-row";
@@ -136,13 +137,7 @@ export function ActivityScreen() {
     if (loadingOlder) return;
     setLoadingOlder(true);
     try {
-      // Carry on from the oldest entry of ANY kind on this phone: the server's page holds business entries too, and counting from the oldest
-      // personal one would see a page of business entries this phone already holds as "nothing more".
-      const oldest = (await recentEntries(diary.db, 1000, "all")).at(-1);
-      if (!oldest) return;
-      const page = await listEntries({ limit: PAGE, to: oldest.occurredAt });
-      if ((await mergeServerEntries(diary.db, page.items)) === 0)
-        setNoMore(true);
+      if ((await loadOlderEntries(diary.db, PAGE)) === 0) setNoMore(true);
       await reload();
     } catch {
       // no signal: the button stays, and trying again later is safe

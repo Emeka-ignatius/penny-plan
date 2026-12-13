@@ -12,9 +12,9 @@ export const useMe = () =>
     retry: 1,
   });
 
-export type MeChanges = { name?: string; bankNames?: string[]; toursSeen?: string[]; language?: "EN" | "PCM" | "YO" | "IG" | "HA"; incomePattern?: "DAILY" | "WEEKLY" | "MONTHLY" | "IRREGULAR"; timezone?: string };
+export type MeChanges = { name?: string; bankNames?: string[]; toursSeen?: string[]; language?: "EN" | "PCM" | "YO" | "IG" | "HA"; incomePattern?: "DAILY" | "WEEKLY" | "MONTHLY" | "IRREGULAR"; useFor?: "PERSONAL" | "BUSINESS" | "BOTH"; onboarded?: true; timezone?: string };
 
-/** PATCH /v1/me: change the name, language, how money comes in, or time zone. Anything else is refused by the API. */
+/** PATCH /v1/me: change the name, language, how money comes in, what they use it for, or time zone, or mark setup as finished. Anything else is refused. */
 export const useUpdateMe = () => {
   const queryClient = useQueryClient();
   return useMutation({

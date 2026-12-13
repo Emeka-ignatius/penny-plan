@@ -1,6 +1,6 @@
 # PennyPlan Privacy Policy
 
-**Effective date:** 28 November 2026
+**Effective date:** 1 February 2027
 
 PennyPlan is a money diary. You tell us what you spent or received, and we help you see where your money goes. This policy explains what personal data we collect, why, who helps us handle it, and the choices you have.
 
@@ -23,6 +23,7 @@ We handle your data under the **Nigeria Data Protection Act 2023 (NDPA)**.
 - **Your choices:** your language, how your income usually comes in (daily, weekly, monthly or it varies), the places your money sits (for example OPay, GTBank, cash), the names of your own accounts that you add so we can recognise your bank alerts, and your notification and privacy settings.
 - **Your diary entries:** amounts, categories, dates, notes, which place the money moved through, and your budgets.
 - **Your business, if you turn Business mode on:** its name, the day it started and, if you add it, the cash it had to begin with. For each entry we also keep whether it is a business one (a sale, a cost, money you put in, or money you took out) and, for a cost, what it was for (for example stock or rent). If you turn Business mode off, we keep all of this and only hide the business screens.
+- **What you use PennyPlan for** (your own spending, your business, or both), if you told us when setting up or in Settings. We use it to decide which screens you set up and where the app opens and, if it is your business only, to log your WhatsApp messages to your business. We may count how many people pick each, without saying who.
 - **Things you give PennyPlan to read:** text you type, voice recordings, receipt photos, and bank alert messages you paste in.
 - **WhatsApp, if you use it:** your WhatsApp phone number, and the messages, receipt photos, PDFs and voice notes you send to PennyPlan's WhatsApp number, and our replies. We keep your number so we know whose diary a message belongs to.
 - **Notification details:** if you turn on notifications on a phone, the address your phone's browser gives us so we can send to it; and the email address you signed up with, which we use for the reminder, weekly summary and monthly statement emails described below.

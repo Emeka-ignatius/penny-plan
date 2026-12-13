@@ -26,7 +26,7 @@ export interface paths {
         head?: never;
         /**
          * Update my profile
-         * @description Only name, bankNames, toursSeen, language, incomePattern and timezone can be changed. Any other field (role, email, id) is rejected.
+         * @description Only name, bankNames, toursSeen, language, incomePattern, useFor, onboarded and timezone can be changed. Any other field (role, email, id, onboardedAt) is rejected.
          */
         patch: operations["UsersController_update"];
         trace?: never;
@@ -845,6 +845,83 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/notice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The waiting notice and how far it has gone
+         * @description Counts only: no names and no addresses.
+         */
+        get: operations["NoticesController_status"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/notice/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Email the notice to yourself only */
+        post: operations["NoticesController_test"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/notice/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send the notice to everyone
+         * @description Queues it; the reminder pass sends it in batches. Also carries on after a stop. Nobody is sent it twice.
+         */
+        post: operations["NoticesController_send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/notice/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Stop sending
+         * @description Those already sent stay sent. Send carries on from where it stopped.
+         */
+        post: operations["NoticesController_stop"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/consents": {
         parameters: {
             query?: never;
@@ -1148,6 +1225,16 @@ export interface components {
             language: "EN" | "PCM" | "YO" | "IG" | "HA";
             /** @enum {string|null} */
             incomePattern: "DAILY" | "WEEKLY" | "MONTHLY" | "IRREGULAR" | null;
+            /**
+             * @description What they said they will use PennyPlan for. null: never asked
+             * @enum {string|null}
+             */
+            useFor: "PERSONAL" | "BUSINESS" | "BOTH" | null;
+            /**
+             * Format: date-time
+             * @description When first-run setup was finished. null: not finished
+             */
+            onboardedAt: string | null;
             /** @example Africa/Lagos */
             timezone: string;
             /** Format: date-time */
@@ -1162,6 +1249,13 @@ export interface components {
             language?: "EN" | "PCM" | "YO" | "IG" | "HA";
             /** @enum {string} */
             incomePattern?: "DAILY" | "WEEKLY" | "MONTHLY" | "IRREGULAR";
+            /** @enum {string} */
+            useFor?: "PERSONAL" | "BUSINESS" | "BOTH";
+            /**
+             * @description Send true when setup is finished; the server records the time
+             * @enum {boolean}
+             */
+            onboarded?: true;
             /** @example Africa/Lagos */
             timezone?: string;
         };
@@ -2348,6 +2442,37 @@ export interface components {
             email: "sent" | "no_email" | "not_set_up" | "failed";
             /** @description How many phones have notifications switched on */
             phones: number;
+        };
+        NoticeStatusResponse: {
+            /** @example legal-2027-02-01 */
+            key: string;
+            subject: string;
+            /** @description The email as plain words */
+            preview: string;
+            /** @example 2027-02-01 */
+            effectiveOn: string;
+            /** @enum {string} */
+            state: "NOT_SENT" | "SENDING" | "STOPPED" | "SENT";
+            /** @enum {string|null} */
+            blocked: "EMAIL_OFF" | "TOO_LATE" | null;
+            recipients: number;
+            sent: number;
+            /** @description Addresses given up on */
+            failed: number;
+            /** @description Accounts with no email address */
+            withoutEmail: number;
+            /** @description At most this many go out in 24 hours */
+            perDay: number;
+        };
+        NoticeTestResponse: {
+            sent: boolean;
+        };
+        NoticeSendRequest: {
+            /**
+             * @description The key of the notice that was read
+             * @example legal-2027-02-01
+             */
+            key: string;
         };
         ConsentResponse: {
             /** @enum {string} */
@@ -4837,6 +4962,176 @@ export interface operations {
             };
             /** @description A test was sent a moment ago */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    NoticesController_status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoticeStatusResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Only an admin may do this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    NoticesController_test: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoticeTestResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Only an admin may do this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Email is not set up, or you have no address */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    NoticesController_send: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoticeSendRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoticeStatusResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Only an admin may do this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Already sent, email off, or too close to the date it applies */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    NoticesController_stop: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoticeStatusResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Only an admin may do this */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

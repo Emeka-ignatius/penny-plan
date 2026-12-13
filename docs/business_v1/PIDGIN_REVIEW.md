@@ -90,6 +90,14 @@ Nothing here is live in Pidgin until the owner has read it (the owner's rule: no
 | Could not attach | I could not attach the file here, but I emailed the {business} statement for {period} to {email}. | I no fit drop the file here, but I don email the {business} statement ({period}) give {email}. |
 | Nothing in the period | Nothing is logged for {business} for {period}, so there is no statement to send. | Nothing dey for {business} for {period}, so no statement to send. |
 
+## Added with business onboarding (Dec 13 2026)
+
+| Where it shows | English | Pidgin now |
+| --- | --- | --- |
+| Business-only person types "personal mode" | Business mode is off. What you type still goes to {business}. For your own money, start with "me", like "me lunch 2000". | Business mode don off. Wetin you type still dey go {business}. For your own money, start with "me", like "me lunch 2000". |
+
+The app's new setup, Settings, tour and Business Activity lines (`onboarding-copy.ts`, `business-copy.ts`, `tour-copy.ts`) have **no Pidgin yet**, so English shows. The first setup screen appears right after the language is picked: draft and review its question and three answers first.
+
 ## The monthly email (recap-email.ts)
 
 | Where it shows | English | Pidgin now |

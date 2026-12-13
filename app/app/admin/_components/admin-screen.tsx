@@ -10,6 +10,7 @@ import { useMe } from "@/lib/queries/me";
 import { cn } from "@/lib/utils";
 import { percent, pmfNote, rowsFor, sourceLabel } from "../_lib/format";
 import { DailyColumns, RankedBars, StatTile } from "./charts";
+import { NoticeCard } from "./notice-card";
 import { ResponsesList } from "./responses-list";
 
 const RANGES = [7, 30, 90] as const;
@@ -65,6 +66,10 @@ function Dashboard() {
         <h1 className="text-headline-lg">{adminCopy.title}</h1>
         <p className="text-body-md text-pp-ink-muted">{adminCopy.intro}</p>
       </header>
+
+      <Section title={adminCopy.notice.title} help={adminCopy.notice.help}>
+        <NoticeCard />
+      </Section>
 
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label={adminCopy.range}>
         <span className="text-body-md text-pp-ink-muted">{adminCopy.range}</span>

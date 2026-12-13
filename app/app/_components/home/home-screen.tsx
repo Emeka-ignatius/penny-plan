@@ -24,6 +24,8 @@ const SurveyCard = dynamic(() => import("./survey-card").then((m) => m.SurveyCar
 const DebtsHomeRow = dynamic(() => import("./debts-row"), { ssr: false });
 // The one-time "Clear my debts is new" pop-up: its own chunk, fetched only after Home has drawn.
 const DebtsAnnouncement = dynamic(() => import("../announce/debts-announcement"), { ssr: false });
+// The one-time "Business mode is new" pop-up: its own chunk too. It waits for the debts one, so the two never share a visit.
+const BusinessAnnouncement = dynamic(() => import("../announce/business-announcement"), { ssr: false });
 
 const isToday = (iso: string) => new Date(iso).toDateString() === new Date().toDateString();
 
@@ -105,6 +107,7 @@ export function HomeScreen() {
 
       <p className="pb-2 text-center text-body-sm text-pp-ink-subtle">{copy.trustLine}</p>
       <DebtsAnnouncement />
+      <BusinessAnnouncement />
     </main>
   );
 }

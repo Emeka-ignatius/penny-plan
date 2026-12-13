@@ -37,6 +37,12 @@ export const tourCopy = {
       { target: "activity-filters", title: "Find anything", body: "Search, or narrow it down by period, type or category." },
       { target: "activity-export", title: "Keep a copy", body: "Get a statement by email, or a spreadsheet of everything." },
     ],
+    business: [
+      { target: "biz-head", title: "Your business, on its own", body: "Everything here is the business only. Your own spending stays on the Personal side." },
+      { target: "biz-profit", title: "This month's profit", body: "Sales less costs, this month. It changes as soon as you log." },
+      { target: "add", title: "Log a sale or a cost", body: "Tap Add for a sale, a cost, money you put in or money you took out." },
+      { target: "nav", title: "Find your way around", body: "Activity lists your business entries. Report shows the month. Personal is your own money." },
+    ],
     budgets: [
       { target: "budgets-main", title: "Set a limit that fits you", body: "Pick a weekly or monthly limit. Your safe-to-spend number on Home is worked out from it." },
       { target: "budgets-add", title: "Add more limits", body: "Give a category its own limit, like food or transport." },

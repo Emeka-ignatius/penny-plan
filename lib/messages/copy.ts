@@ -46,6 +46,8 @@ export interface HomeCopy {
   otherPersonHelp: string;
   navHome: string;
   navActivity: string;
+  navReport: string;
+  navPersonal: string;
   navInsights: string;
   navBudgets: string;
   navAdd: string;
@@ -405,6 +407,8 @@ const EN: HomeCopy = {
   otherPersonClear: "Clear and start fresh",
   navHome: "Home",
   navActivity: "Activity",
+  navReport: "Report",
+  navPersonal: "Personal",
   navInsights: "Insights",
   navBudgets: "Budgets",
   navAdd: "Add",
