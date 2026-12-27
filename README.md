@@ -7,6 +7,7 @@ Originally bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api
 This project uses **pnpm**. The version is pinned in `package.json` via the
 `packageManager` field, so pnpm will use the right version automatically.
 
+ 
 If you don't have pnpm yet:
 
 ```bash
