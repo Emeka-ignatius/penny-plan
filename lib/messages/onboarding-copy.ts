@@ -24,6 +24,50 @@ export const onboardingCopy = {
     HA: { name: "Hausa", sample: "Me ka kashe?" },
   },
 
+  // Screen 1: what they will use it for (asked only where the server has Business mode)
+  useTitle: "What will you use PennyPlan for?",
+  useHint: "You can change this later in Settings.",
+  useNeeded: "Pick one to carry on.",
+  uses: {
+    PERSONAL: { label: "My spending", hint: "My own money" },
+    BUSINESS: { label: "My business", hint: "What I sell and spend" },
+    BOTH: { label: "Both", hint: "Kept apart" },
+  },
+
+  // Screen 2 on the business paths
+  bizTitle: "Tell us about your business.",
+  bizHint: "Just a name to start. You can change these later in Settings.",
+  bizName: "Business name",
+  bizNamePlaceholder: "Ike's Kitchen",
+  bizStarted: "When did you start?",
+  bizMoney: "Money you put in to start",
+  bizMoneyHint: "Your own money that went into the business. Leave it empty to add it later.",
+  bizMoneyPlaceholder: "Optional",
+  bizTrust: "PennyPlan only keeps the record. It never holds your money.",
+  bizNeedsConnection: "We need a connection to set up your business. Your answers are kept.",
+  bizAlready: (name: string | null) => (name ? `${name} is set up.` : "Your business is set up."),
+
+  // Screen 3 for Both: their own money on one screen
+  moneyTitle: "Now your own money.",
+  moneyHint: "Kept apart from the business. Pick how it comes in.",
+  moneyWhere: "Where it lives (optional)",
+  moneyMore: "Show more places",
+
+  // The last screen on the business paths: the first sale or cost
+  saleTitleLead: "Now log your ",
+  saleTitleAccent: "first sale.",
+  saleHint: "Something you sold today, or a cost. Type it or just say it.",
+  saleKind: "Sale or cost",
+  saleTab: "Sale",
+  costTab: "Cost",
+  saleLabel: "What did you sell?",
+  costLabel: "What did you spend on?",
+  salePlaceholder: "sold 15000",
+  costPlaceholder: "gas 6000",
+  costFor: "What was it for?",
+  costForNeeded: "Pick what this cost was for.",
+  saleNeedsAmount: "Add one amount, like sold 15000.",
+
   incomeTitle: (name: string | null) => (name ? `How does money come in, ${name}?` : "How does money come in?"),
   incomeHint: "This sets how we work out what's safe to spend. Pick what's closest. You can change it later.",
   income: {

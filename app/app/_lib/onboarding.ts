@@ -57,8 +57,12 @@ export const isPicked = (picked: Channel[], name: string): boolean => picked.som
 /** What still has to be created: skips any the person already has, so finishing twice (a retry) never duplicates one. */
 export const channelsToCreate = (picked: Channel[], existing: { name: string }[]): Channel[] => picked.filter((c) => !existing.some((e) => same(e.name, c.name)));
 
-/** Someone who has not yet said how money comes in has not finished setting up. */
-export const needsOnboarding = (me: { incomePattern: string | null } | null | undefined): boolean => !!me && me.incomePattern === null;
+/**
+ * Has this person still to finish setting up? The server stamps `onboardedAt` when they do. Having said how money comes in also
+ * counts (the old marker), so nobody is sent back through setup if the app is newer than the server. A business-only person is
+ * never asked that, so for them only the stamp counts.
+ */
+export const needsOnboarding = (me: { incomePattern: string | null; onboardedAt?: string | null } | null | undefined): boolean => !!me && !me.onboardedAt && me.incomePattern === null;
 
 export type StepState = "done" | "active" | "pending";
 

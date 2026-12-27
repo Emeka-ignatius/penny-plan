@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from "dexie";
 import type { components } from "@/lib/api/schema";
+import type { BusinessCategory, BusinessKind } from "@/lib/business/business-fields";
 
 /** The entry as the API's sync endpoint wants it. Generated from the API contract, never hand-written. */
 export type SyncPayload = components["schemas"]["SyncEntryRequest"];
@@ -27,6 +28,12 @@ export interface LocalEntry {
   confidence: number | null;
   /** The debt this entry repays, or null. Rows saved before debts existed have none. A linked expense always has the debt repayment category. */
   debtId?: string | null;
+  /**
+   * Set only on a business entry (Business mode). The kind decides money in or out; a business COST also has a category. A business
+   * entry has no personal category and no debt. Rows saved before Business mode have neither field, and show as personal.
+   */
+  businessKind?: BusinessKind | null;
+  businessCategory?: BusinessCategory | null;
   /** when this device last edited it: drives last-write-wins on the server */
   clientUpdatedAt: string;
   deleted: boolean;
@@ -127,6 +134,12 @@ export class PennyPlanDb extends Dexie {
       debts: "id",
       debtIncreases: "id, debtId",
       debtOutbox: "++seq, itemId, status",
+    });
+    // Version 3 (Business mode) only ADDS an index on entries, so personal and business entries can be told apart without reading every row.
+    // The two new fields on an entry need no migration (IndexedDB stores whatever an object has); every row from version 2 is carried
+    // forward untouched, and a row with no businessKind is a personal entry.
+    this.version(3).stores({
+      entries: "id, occurredAt, debtId, businessKind",
     });
   }
 }

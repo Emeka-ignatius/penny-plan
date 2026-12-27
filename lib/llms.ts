@@ -47,7 +47,7 @@ export function llmsTxt(): string {
     ...GUIDES.map((g) => `- [${g.title}](${base}/guides/${g.slug}): ${g.description}`),
     "",
     "## About",
-    `- [Frequently asked questions](${base}/faq): what PennyPlan is, cost, privacy, WhatsApp, offline use, ajo and debts`,
+    `- [Frequently asked questions](${base}/faq): what PennyPlan is, cost, privacy, WhatsApp, offline use, ajo, debts and Business mode`,
     `- [Privacy policy](${base}/privacy)`,
     `- [Terms of service](${base}/terms)`,
     "",

@@ -20,9 +20,15 @@ export const keys = {
   summary: (period: string) => ["derived", "summary", period] as const,
   weekSummary: ["derived", "summary", "week"] as const,
   habits: ["derived", "habits"] as const,
+  /** the business itself (its name and whether it is turned on): a setting, not worked out from entries */
+  business: ["business"] as const,
+  /** the business's numbers are worked out from entries, so they sit under "derived" and refresh with everything else */
+  businessSummary: (period: string) => ["derived", "business", "summary", period] as const,
+  businessEntries: (period: string, kind: string | null) => ["derived", "business", "entries", period, kind] as const,
   survey: ["survey"] as const,
   adminOverview: (days: number) => ["admin", "overview", days] as const,
   adminSurvey: ["admin", "survey"] as const,
+  adminNotice: ["admin", "notice"] as const,
   adminResponses: (source: string, onlyWithText: boolean) => ["admin", "responses", source, onlyWithText] as const,
   weeklyDigest: ["derived", "weekly-digest"] as const,
   recaps: ["derived", "recaps"] as const,

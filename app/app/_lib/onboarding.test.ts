@@ -72,6 +72,9 @@ describe("needsOnboarding", () => {
     expect(needsOnboarding(null)).toBe(false);
     expect(needsOnboarding({ incomePattern: null })).toBe(true);
     expect(needsOnboarding({ incomePattern: "DAILY" })).toBe(false);
+    // a business-only person is never asked how money comes in: the server's stamp is what finishes them
+    expect(needsOnboarding({ incomePattern: null, onboardedAt: null })).toBe(true);
+    expect(needsOnboarding({ incomePattern: null, onboardedAt: "2026-12-13T10:00:00.000Z" })).toBe(false);
   });
 });
 

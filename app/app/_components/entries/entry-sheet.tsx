@@ -6,6 +6,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ResponsiveSheet } from "@/components/shared/responsive-sheet";
 import { useApp } from "@/app/app/_components/app-provider";
+import { businessArea } from "@/lib/i18n/areas/business";
+import { isDrawTwin } from "@/lib/business/business-fields";
 import { useCategories } from "@/lib/queries/categories";
 import type { LocalEntry } from "@/lib/offline-sync/db";
 import { editEntry } from "@/lib/offline-sync/outbox";
@@ -13,16 +15,19 @@ import { parseNairaInput } from "@/lib/money";
 import { CategoryGrid } from "./category-grid";
 import { AmountField, CategoryChip, NoteField, TypeToggle } from "./entry-fields";
 import { useRemoveEntry } from "./use-remove-entry";
+import { useCopy } from "@/app/app/_lib/use-t";
 
 type Step = "edit" | "category";
 
 // Loaded only when such an entry is opened.
 const LinkedToDebt = dynamic(() => import("./linked-to-debt"), { ssr: false });
+const DrawTwinView = dynamic(() => import("./draw-twin-view"), { ssr: false });
 
 /** `?entry=<id>`: change or delete one entry. A delete can be undone for ten seconds. */
 export function EntrySheet() {
   const { copy, diary, entryId, closeSheet, syncAndRefresh } = useApp();
   const removeWithUndo = useRemoveEntry();
+  const businessCopy = useCopy(businessArea);
   const { list, nameOf } = useCategories();
   const [entry, setEntry] = useState<LocalEntry | null>(null);
   const [step, setStep] = useState<Step>("edit");
@@ -38,7 +43,8 @@ export function EntrySheet() {
     setAmountProblem(null);
     if (!entryId) return setEntry(null);
     void diary.db.entries.get(entryId).then((e) => {
-      if (!e || e.deleted) return setEntry(null);
+      // This sheet is for personal entries: a business entry is opened from the business screens, never here.
+      if (!e || e.deleted || e.businessKind) return setEntry(null);
       setEntry(e);
       setAmountText(String(e.amountKobo / 100));
       setType(e.type);
@@ -77,8 +83,10 @@ export function EntrySheet() {
   }
 
   return (
-    <ResponsiveSheet open={!!entryId && !!entry} onClose={closeSheet} title={step === "category" ? copy.chooseCategory : copy.editTitle}>
-      {entry && step === "edit" && (
+    <ResponsiveSheet open={!!entryId && !!entry} onClose={closeSheet} title={entry && isDrawTwin(entry) ? businessCopy.twinTitle : step === "category" ? copy.chooseCategory : copy.editTitle}>
+      {/* the personal side of a business withdrawal follows the withdrawal: shown, never edited here */}
+      {entry && isDrawTwin(entry) && <DrawTwinView entry={entry} onClose={closeSheet} />}
+      {entry && !isDrawTwin(entry) && step === "edit" && (
         <form onSubmit={save} className="space-y-4 pt-2">
           <TypeToggle value={type} onChange={changeType} />
           <AmountField value={amountText} onChange={setAmountText} problem={amountProblem} />
@@ -94,7 +102,7 @@ export function EntrySheet() {
           </div>
         </form>
       )}
-      {entry && step === "category" && (
+      {entry && !isDrawTwin(entry) && step === "category" && (
         <div className="space-y-3 pt-2">
           <CategoryGrid
             type={type}

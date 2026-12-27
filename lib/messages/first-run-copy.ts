@@ -20,6 +20,10 @@ export const firstRunCopy = {
     { title: "Money channels", hint: "Where your money lives" },
     { title: "First log", hint: "Under a minute" },
   ],
+  // the step list on the business paths
+  stepBusiness: { title: "Your business", hint: "Name and start date" },
+  stepMoney: { title: "Your own money", hint: "How it comes in" },
+  stepSale: { title: "First sale", hint: "Under a minute" },
   stepEyebrow: (n: number, total: number) => `Step ${n} of ${total}`,
   channelsDone: (n: number) => (n === 0 ? "None added yet" : `${n} added`),
 

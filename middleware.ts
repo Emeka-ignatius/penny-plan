@@ -35,11 +35,14 @@ function makeNonce(): string {
 const THEME_SCRIPT_HASH = "'sha256-n46vPwSWuMC0W703pBofImv82Z26xo4LXymv0E9caPk='";
 
 function contentSecurityPolicy(nonce: string): string {
+  // `next dev` runs every module through eval(); without this no script runs on localhost and no button works.
+  // Only ever in development: a built app does not use eval, and allowing it there would weaken the policy.
+  const devEval = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
   return [
     "default-src 'self'",
     // 'self' covers Next's /_next chunks; the nonce covers Next's inline scripts (stamped automatically); the hash covers
     // next-themes' inline script; va.vercel-scripts.com is the analytics script when not served from Vercel's own origin.
-    `script-src 'self' 'nonce-${nonce}' ${THEME_SCRIPT_HASH} https://va.vercel-scripts.com`,
+    `script-src 'self' 'nonce-${nonce}' ${THEME_SCRIPT_HASH} https://va.vercel-scripts.com${devEval}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self' data:",

@@ -72,6 +72,39 @@ export const FAQ_GROUPS: FaqGroup[] = [
       { q: "Can I track money I owe?", a: "Yes. Add who you owe and how much, record each payment as you make it, and see what is left. You can add several people at once, and you can also add a debt by sending a message on WhatsApp." },
     ],
   },
+  {
+    title: "Business mode",
+    items: [
+      {
+        q: "Can I track my business in PennyPlan?",
+        a: "Yes. Turn on Business mode in Settings, then log your sales, your costs, money you put in and money you take out. PennyPlan keeps them apart from your own money and shows your profit, your margin and where the money went.",
+      },
+      {
+        q: "Does business money mix with my personal budget?",
+        a: "No. Business entries never count toward your personal budget, safe to spend or insights. The one link is money you take out of the business: it also shows in your own diary as money you received.",
+      },
+      {
+        q: "Is the business cash figure my bank balance?",
+        a: "No. “Cash the business should have” is worked out from what you logged, as an estimate. PennyPlan never sees your bank, so it cannot know your real balance.",
+      },
+      {
+        q: "Is PennyPlan accounting or tax software?",
+        a: "No. Your business figures are a record of what you logged. They are not accounting or tax advice, and they do not replace an accountant.",
+      },
+      {
+        q: "Can I get a business statement?",
+        a: "Yes. Ask for it in the app and a PDF is emailed to you. On WhatsApp it comes in the chat and to your email. At the start of each month, if you logged business entries, it is attached to the same email as your monthly statement.",
+      },
+      {
+        q: "Can I log business sales on WhatsApp?",
+        a: "Yes. Start a message with b, like “b sold 15000”, or send BUSINESS MODE and everything you log goes to the business until midnight. Send PERSONAL MODE to stop.",
+      },
+      {
+        q: "What happens if I turn Business mode off?",
+        a: "The business screens are hidden. Your business entries are kept, and come back when you turn it on again.",
+      },
+    ],
+  },
 ];
 
 export const ALL_FAQ: Faq[] = FAQ_GROUPS.flatMap((g) => g.items);

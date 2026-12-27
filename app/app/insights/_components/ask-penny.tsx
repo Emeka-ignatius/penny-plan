@@ -61,7 +61,7 @@ export function useAskPenny() {
       const intent = understand(question, categories);
       // The answer reads this phone's entries, so first make sure the phone holds that whole period.
       if ("period" in intent && diary.online) await ensureCovered(diary.db, boundsOf(intent.period).start).catch(() => undefined);
-      const entries = await recentEntries(diary.db, 1000);
+      const entries = await recentEntries(diary.db, 1000, "personal");
       // Only a debt question reads the debts on this phone.
       const debts = intent.kind === "debts" ? await listDebts(diary.db) : null;
       const result = answer(intent, { entries, categories, copy, safeMessage: context.safeMessage, streakDays: context.streakDays, debts, debtCopy, question });

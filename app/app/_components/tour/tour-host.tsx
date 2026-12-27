@@ -2,11 +2,12 @@
 
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCopy } from "../../_lib/use-t";
 import { tourArea } from "@/lib/i18n/areas/tour";
 import { useMe, useSaveToursSeen } from "@/lib/queries/me";
 import { isTourSeen, needsSync, readDeviceSeen, rememberSeenOnDevice, tourForPath, unionSeen, type TourId } from "@/lib/tour/tour-logic";
+import { useEffectiveUse } from "../../_lib/use-effective-use";
 import { useApp } from "../app-provider";
 
 // The tour's screen is only loaded when a tour is about to run, so it costs nothing for everyone who has seen them all.
@@ -74,5 +75,9 @@ export function TourHost() {
   );
   const giveUp = useCallback(() => setActive(null), []);
 
-  return active ? <TourOverlay tourId={active} steps={tourCopy.tours[active]} onFinish={finish} onGiveUp={giveUp} /> : null;
+  // For a business-only person a plain WhatsApp message goes to the business, so the Home stop that says "send bus 300" is left out.
+  const use = useEffectiveUse();
+  const steps = useMemo(() => (active ? tourCopy.tours[active].filter((s) => !(use === "business" && active === "home" && s.target === "whatsapp")) : []), [tourCopy, active, use]);
+
+  return active ? <TourOverlay tourId={active} steps={steps} onFinish={finish} onGiveUp={giveUp} /> : null;
 }

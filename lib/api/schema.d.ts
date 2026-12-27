@@ -26,7 +26,7 @@ export interface paths {
         head?: never;
         /**
          * Update my profile
-         * @description Only name, bankNames, toursSeen, language, incomePattern and timezone can be changed. Any other field (role, email, id) is rejected.
+         * @description Only name, bankNames, toursSeen, language, incomePattern, useFor, onboarded and timezone can be changed. Any other field (role, email, id, onboardedAt) is rejected.
          */
         patch: operations["UsersController_update"];
         trace?: never;
@@ -241,6 +241,74 @@ export interface paths {
          * @description Send debts and "borrowed more" rows saved offline, oldest first (up to 200). Each is handled on its own; one bad item does not block the rest. Last write wins by `clientUpdatedAt`. A result of `stale` means the server already had a newer edit. Safe to retry. Nothing the person really did is refused: an overpayment, a second debt with the same name, or a repayment for a debt that was deleted are all kept.
          */
         post: operations["DebtsController_sync"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/business": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My business
+         * @description 404 when Business mode was never turned on. A paused business is returned with `paused: true`.
+         */
+        get: operations["BusinessController_get"];
+        put?: never;
+        /**
+         * Turn on Business mode
+         * @description Creates the person’s one business. Their entries stay personal unless they are logged as business entries.
+         */
+        post: operations["BusinessController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Change my business
+         * @description Rename it, change its start date or opening cash, or turn Business mode off (`paused: true`) and on again. Turning it off keeps every entry.
+         */
+        patch: operations["BusinessController_update"];
+        trace?: never;
+    };
+    "/v1/business/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How the business is doing
+         * @description Sales, costs (by category), gross and net profit, margin, capital in and withdrawals for the days asked, with a row for every day; and, for all time, the cash the business should have (an estimate from what was logged) and how much of the capital has been earned back. Days are the person’s own, in their time zone. Nothing is stored: it is worked out from the entries each time.
+         */
+        get: operations["BusinessController_summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/business/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My business entries
+         * @description Newest first, a page at a time. Every day when no period or range is asked.
+         */
+        get: operations["BusinessController_entries"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -777,6 +845,83 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/notice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The waiting notice and how far it has gone
+         * @description Counts only: no names and no addresses.
+         */
+        get: operations["NoticesController_status"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/notice/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Email the notice to yourself only */
+        post: operations["NoticesController_test"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/notice/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send the notice to everyone
+         * @description Queues it; the reminder pass sends it in batches. Also carries on after a stop. Nobody is sent it twice.
+         */
+        post: operations["NoticesController_send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/notice/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Stop sending
+         * @description Those already sent stay sent. Send carries on from where it stopped.
+         */
+        post: operations["NoticesController_stop"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/consents": {
         parameters: {
             query?: never;
@@ -989,6 +1134,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/business/statements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Email me my business statement
+         * @description A PDF of the signed-in person's own business for a period (sales, costs by category, gross and net profit, margin, capital, withdrawals, the cash it should have, and every entry), sent to the address on their account. Its totals are the summary’s for the same days. Shares the limit of five statements a day with the spending statement. Days are in the person’s time zone.
+         */
+        post: operations["BusinessStatementController_request"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/health": {
         parameters: {
             query?: never;
@@ -1060,6 +1225,16 @@ export interface components {
             language: "EN" | "PCM" | "YO" | "IG" | "HA";
             /** @enum {string|null} */
             incomePattern: "DAILY" | "WEEKLY" | "MONTHLY" | "IRREGULAR" | null;
+            /**
+             * @description What they said they will use PennyPlan for. null: never asked
+             * @enum {string|null}
+             */
+            useFor: "PERSONAL" | "BUSINESS" | "BOTH" | null;
+            /**
+             * Format: date-time
+             * @description When first-run setup was finished. null: not finished
+             */
+            onboardedAt: string | null;
             /** @example Africa/Lagos */
             timezone: string;
             /** Format: date-time */
@@ -1074,6 +1249,13 @@ export interface components {
             language?: "EN" | "PCM" | "YO" | "IG" | "HA";
             /** @enum {string} */
             incomePattern?: "DAILY" | "WEEKLY" | "MONTHLY" | "IRREGULAR";
+            /** @enum {string} */
+            useFor?: "PERSONAL" | "BUSINESS" | "BOTH";
+            /**
+             * @description Send true when setup is finished; the server records the time
+             * @enum {boolean}
+             */
+            onboarded?: true;
             /** @example Africa/Lagos */
             timezone?: string;
         };
@@ -1107,6 +1289,16 @@ export interface components {
             confidence: number | null;
             /** @description The debt this entry repays, or null. A linked expense always has the debt repayment category */
             debtId: string | null;
+            /**
+             * @description Null for a personal entry. A business entry has no categoryId and no debtId
+             * @enum {string|null}
+             */
+            businessKind: "SALE" | "COST" | "CAPITAL_IN" | "OWNER_DRAW" | null;
+            /**
+             * @description Set on a business COST only
+             * @enum {string|null}
+             */
+            businessCategory: "STOCK" | "PACKAGING" | "TRANSPORT" | "RENT" | "STAFF" | "UTILITIES" | "EQUIPMENT" | "MARKETING" | "FEES" | "OTHER" | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -1160,6 +1352,16 @@ export interface components {
             /** @description The debt this entry repays. Never refused: if the debt is unknown or does not fit, the entry is saved without the link */
             debtId?: string | null;
             /**
+             * @description Set only on a business entry (Business mode). SALE and CAPITAL_IN are INCOME; COST and OWNER_DRAW are EXPENSE. The business is always the signed-in person’s own, decided by the server. From someone with no business it is ignored and the entry is saved as personal
+             * @enum {string|null}
+             */
+            businessKind?: "SALE" | "COST" | "CAPITAL_IN" | "OWNER_DRAW" | null;
+            /**
+             * @description Required for a business COST, absent otherwise
+             * @enum {string|null}
+             */
+            businessCategory?: "STOCK" | "PACKAGING" | "TRANSPORT" | "RENT" | "STAFF" | "UTILITIES" | "EQUIPMENT" | "MARKETING" | "FEES" | "OTHER" | null;
+            /**
              * Format: date-time
              * @description Defaults to now
              */
@@ -1197,6 +1399,16 @@ export interface components {
             confidence?: number | null;
             /** @description The debt this entry repays. Never refused: if the debt is unknown or does not fit, the entry is saved without the link */
             debtId?: string | null;
+            /**
+             * @description Set only on a business entry (Business mode). SALE and CAPITAL_IN are INCOME; COST and OWNER_DRAW are EXPENSE. The business is always the signed-in person’s own, decided by the server. From someone with no business it is ignored and the entry is saved as personal
+             * @enum {string|null}
+             */
+            businessKind?: "SALE" | "COST" | "CAPITAL_IN" | "OWNER_DRAW" | null;
+            /**
+             * @description Required for a business COST, absent otherwise
+             * @enum {string|null}
+             */
+            businessCategory?: "STOCK" | "PACKAGING" | "TRANSPORT" | "RENT" | "STAFF" | "UTILITIES" | "EQUIPMENT" | "MARKETING" | "FEES" | "OTHER" | null;
             /**
              * Format: date-time
              * @description Required for sync: when the client last edited this entry
@@ -1244,6 +1456,16 @@ export interface components {
             counterparty?: string | null;
             /** @description Link to, change or remove (null) the debt this entry repays */
             debtId?: string | null;
+            /**
+             * @description Set only on a business entry (Business mode). SALE and CAPITAL_IN are INCOME; COST and OWNER_DRAW are EXPENSE. The business is always the signed-in person’s own, decided by the server. From someone with no business it is ignored and the entry is saved as personal. null moves the entry back to personal; a new kind alone also sets the type
+             * @enum {string|null}
+             */
+            businessKind?: "SALE" | "COST" | "CAPITAL_IN" | "OWNER_DRAW" | null;
+            /**
+             * @description Required for a business COST, absent otherwise
+             * @enum {string|null}
+             */
+            businessCategory?: "STOCK" | "PACKAGING" | "TRANSPORT" | "RENT" | "STAFF" | "UTILITIES" | "EQUIPMENT" | "MARKETING" | "FEES" | "OTHER" | null;
             /** Format: date-time */
             clientUpdatedAt?: string;
         };
@@ -1548,6 +1770,109 @@ export interface components {
         DebtSyncResponse: {
             /** @description One result per submitted item, in the same order */
             results: components["schemas"]["DebtSyncResultResponse"][];
+        };
+        CreateBusinessRequest: {
+            /** @example Ike's Kitchen */
+            name: string;
+            /**
+             * @description A calendar day, not in the future
+             * @example 2026-09-01
+             */
+            startedOn: string;
+            /** @description Whole kobo, optional */
+            openingCashKobo?: number | null;
+        };
+        BusinessResponse: {
+            /** @example Ike's Kitchen */
+            name: string;
+            /**
+             * @description A calendar day
+             * @example 2026-09-01
+             */
+            startedOn: string;
+            /** @description Whole kobo. Cash the business had when the person started logging it */
+            openingCashKobo: number | null;
+            /** @description true when Business mode is turned off. The data is kept */
+            paused: boolean;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        UpdateBusinessRequest: {
+            name?: string;
+            /** @example 2026-09-01 */
+            startedOn?: string;
+            /** @description Whole kobo; null clears it */
+            openingCashKobo?: number | null;
+            /** @description true turns Business mode off (the data is kept); false turns it back on */
+            paused?: boolean;
+        };
+        CategoryCost: {
+            /** @enum {string} */
+            category: "STOCK" | "PACKAGING" | "TRANSPORT" | "RENT" | "STAFF" | "UTILITIES" | "EQUIPMENT" | "MARKETING" | "FEES" | "OTHER";
+            /** @description Whole kobo */
+            amountKobo: number;
+        };
+        BusinessDayNet: {
+            /** @example 2026-12-06 */
+            day: string;
+            /** @description Whole kobo; can be below zero */
+            netProfitKobo: number;
+        };
+        BusinessDayRow: {
+            /** @example 2026-12-06 */
+            day: string;
+            salesKobo: number;
+            costsKobo: number;
+            /** @description Can be below zero */
+            netProfitKobo: number;
+        };
+        PeriodFiguresResponse: {
+            salesKobo: number;
+            /** @description Stock and packaging */
+            costOfGoodsKobo: number;
+            /** @description Every other cost */
+            operatingCostsKobo: number;
+            /** @description Sales minus cost of goods */
+            grossProfitKobo: number;
+            /** @description Sales minus all costs. Capital and withdrawals are not part of it */
+            netProfitKobo: number;
+            /** @description Whole percent of sales, rounded toward zero; null with no sales */
+            marginPercent: number | null;
+            capitalInKobo: number;
+            withdrawalsKobo: number;
+            /** @description Biggest first */
+            costsByCategory: components["schemas"]["CategoryCost"][];
+            /** @description Among days with a sale or a cost; a tie goes to the earlier day */
+            bestDay: components["schemas"]["BusinessDayNet"] | null;
+            worstDay: components["schemas"]["BusinessDayNet"] | null;
+            /** @description One row for every day, zeros included */
+            daily: components["schemas"]["BusinessDayRow"][];
+        };
+        AllTimeFiguresResponse: {
+            capitalInKobo: number;
+            withdrawalsKobo: number;
+            netProfitKobo: number;
+            /** @description Opening cash + capital + sales - costs - withdrawals. An estimate from what was logged, not a balance */
+            cashEstimateKobo: number;
+            /** @description All-time net profit, never below 0; null when no capital was put in */
+            earnedBackKobo: number | null;
+        };
+        BusinessSummaryResponse: {
+            /** @example Ike's Kitchen */
+            name: string;
+            /**
+             * @description First day covered
+             * @example 2026-12-01
+             */
+            from: string;
+            /**
+             * @description Last day covered (never after today)
+             * @example 2026-12-06
+             */
+            to: string;
+            period: components["schemas"]["PeriodFiguresResponse"];
+            /** @description Since the business started being logged, whatever days were asked */
+            allTime: components["schemas"]["AllTimeFiguresResponse"];
         };
         AskRequest: {
             /** @example How much did I spend on food this month? */
@@ -2118,6 +2443,37 @@ export interface components {
             /** @description How many phones have notifications switched on */
             phones: number;
         };
+        NoticeStatusResponse: {
+            /** @example legal-2027-02-01 */
+            key: string;
+            subject: string;
+            /** @description The email as plain words */
+            preview: string;
+            /** @example 2027-02-01 */
+            effectiveOn: string;
+            /** @enum {string} */
+            state: "NOT_SENT" | "SENDING" | "STOPPED" | "SENT";
+            /** @enum {string|null} */
+            blocked: "EMAIL_OFF" | "TOO_LATE" | null;
+            recipients: number;
+            sent: number;
+            /** @description Addresses given up on */
+            failed: number;
+            /** @description Accounts with no email address */
+            withoutEmail: number;
+            /** @description At most this many go out in 24 hours */
+            perDay: number;
+        };
+        NoticeTestResponse: {
+            sent: boolean;
+        };
+        NoticeSendRequest: {
+            /**
+             * @description The key of the notice that was read
+             * @example legal-2027-02-01
+             */
+            key: string;
+        };
         ConsentResponse: {
             /** @enum {string} */
             purpose: "TERMS" | "PRIVACY" | "MARKETING" | "AI_PROCESSING" | "WHATSAPP_MESSAGING" | "ORG_SHARING";
@@ -2370,6 +2726,23 @@ export interface components {
             spentKobo: number;
             /** @description Whole kobo */
             receivedKobo: number;
+            /** @example a***@gmail.com */
+            emailedTo: string | null;
+        };
+        BusinessStatementResponse: {
+            /** @description false when the business had nothing in the period, so nothing was sent */
+            sent: boolean;
+            /** @description The days covered, in words */
+            period: string;
+            entries: number;
+            /** @description Whole kobo */
+            salesKobo: number;
+            /** @description Whole kobo: cost of goods and operating costs together */
+            costsKobo: number;
+            /** @description Whole kobo; below zero when costs were higher than sales */
+            netProfitKobo: number;
+            /** @description Whole percent of sales; null with no sales */
+            marginPercent: number | null;
             /** @example a***@gmail.com */
             emailedTo: string | null;
         };
@@ -3172,6 +3545,255 @@ export interface operations {
             };
             /** @description Missing, invalid or expired token */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    BusinessController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Business mode is not turned on for this person (`details.reason` is `NOT_TURNED_ON`, so the app can offer to turn it on), or not available on this server yet (no reason: the app shows nothing) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    BusinessController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateBusinessRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Business mode is not turned on for this person (`details.reason` is `NOT_TURNED_ON`, so the app can offer to turn it on), or not available on this server yet (no reason: the app shows nothing) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Business mode is already on */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    BusinessController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateBusinessRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Business mode is not turned on for this person (`details.reason` is `NOT_TURNED_ON`, so the app can offer to turn it on), or not available on this server yet (no reason: the app shows nothing) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    BusinessController_summary: {
+        parameters: {
+            query?: {
+                to?: unknown;
+                from?: unknown;
+                /** @description One of THIS_WEEK, LAST_WEEK, THIS_MONTH, LAST_MONTH; or send from and to (calendar days, at most a year). Neither means this month */
+                period?: "THIS_WEEK" | "LAST_WEEK" | "THIS_MONTH" | "LAST_MONTH";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessSummaryResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Business mode is not turned on for this person (`details.reason` is `NOT_TURNED_ON`, so the app can offer to turn it on), or not available on this server yet (no reason: the app shows nothing) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    BusinessController_entries: {
+        parameters: {
+            query?: {
+                /** @description nextCursor from the previous page */
+                cursor?: unknown;
+                /** @description 1 to 100 */
+                limit?: unknown;
+                kind?: "SALE" | "COST" | "CAPITAL_IN" | "OWNER_DRAW";
+                to?: unknown;
+                from?: unknown;
+                /** @description One of THIS_WEEK, LAST_WEEK, THIS_MONTH, LAST_MONTH; or send from and to (calendar days, at most a year). Neither means this month */
+                period?: "THIS_WEEK" | "LAST_WEEK" | "THIS_MONTH" | "LAST_MONTH";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryPage"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Business mode is not turned on for this person (`details.reason` is `NOT_TURNED_ON`, so the app can offer to turn it on), or not available on this server yet (no reason: the app shows nothing) */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -4349,6 +4971,176 @@ export interface operations {
             };
         };
     };
+    NoticesController_status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoticeStatusResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Only an admin may do this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    NoticesController_test: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoticeTestResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Only an admin may do this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Email is not set up, or you have no address */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    NoticesController_send: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoticeSendRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoticeStatusResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Only an admin may do this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Already sent, email off, or too close to the date it applies */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    NoticesController_stop: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoticeStatusResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Only an admin may do this */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     PrivacyController_consents: {
         parameters: {
             query?: never;
@@ -4817,6 +5609,54 @@ export interface operations {
                 };
             };
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    BusinessStatementController_request: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StatementRequestBody"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessStatementResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Business mode is not turned on for this person, or not available on this server yet */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

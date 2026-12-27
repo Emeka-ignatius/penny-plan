@@ -1,0 +1,519 @@
+{
+  "version": 1,
+  "about": "Business maths (docs/business_v1/SPEC_BUSINESS.md section 6). Shared by the API and the web app. Amounts are whole kobo; days are the person's local calendar days. Never edit this file once published; add business-math.v2.json.",
+  "periods": [
+    {
+      "name": "the spec's day: sales 45,000, stock 20,000, packaging 3,000, transport 4,000",
+      "from": "2026-12-06",
+      "to": "2026-12-06",
+      "entries": [
+        {
+          "kind": "SALE",
+          "category": null,
+          "amountKobo": 4500000,
+          "day": "2026-12-06"
+        },
+        {
+          "kind": "COST",
+          "category": "STOCK",
+          "amountKobo": 2000000,
+          "day": "2026-12-06"
+        },
+        {
+          "kind": "COST",
+          "category": "PACKAGING",
+          "amountKobo": 300000,
+          "day": "2026-12-06"
+        },
+        {
+          "kind": "COST",
+          "category": "TRANSPORT",
+          "amountKobo": 400000,
+          "day": "2026-12-06"
+        }
+      ],
+      "expect": {
+        "salesKobo": 4500000,
+        "costOfGoodsKobo": 2300000,
+        "operatingCostsKobo": 400000,
+        "grossProfitKobo": 2200000,
+        "netProfitKobo": 1800000,
+        "marginPercent": 40,
+        "capitalInKobo": 0,
+        "withdrawalsKobo": 0,
+        "costsByCategory": [
+          {
+            "category": "STOCK",
+            "amountKobo": 2000000
+          },
+          {
+            "category": "TRANSPORT",
+            "amountKobo": 400000
+          },
+          {
+            "category": "PACKAGING",
+            "amountKobo": 300000
+          }
+        ],
+        "bestDay": {
+          "day": "2026-12-06",
+          "netProfitKobo": 1800000
+        },
+        "worstDay": {
+          "day": "2026-12-06",
+          "netProfitKobo": 1800000
+        },
+        "daily": [
+          {
+            "day": "2026-12-06",
+            "salesKobo": 4500000,
+            "costsKobo": 2700000,
+            "netProfitKobo": 1800000
+          }
+        ]
+      }
+    },
+    {
+      "name": "no sales: margin is null, never a division by zero",
+      "from": "2026-12-01",
+      "to": "2026-12-02",
+      "entries": [
+        {
+          "kind": "COST",
+          "category": "RENT",
+          "amountKobo": 1000000,
+          "day": "2026-12-01"
+        }
+      ],
+      "expect": {
+        "salesKobo": 0,
+        "costOfGoodsKobo": 0,
+        "operatingCostsKobo": 1000000,
+        "grossProfitKobo": 0,
+        "netProfitKobo": -1000000,
+        "marginPercent": null,
+        "capitalInKobo": 0,
+        "withdrawalsKobo": 0,
+        "costsByCategory": [
+          {
+            "category": "RENT",
+            "amountKobo": 1000000
+          }
+        ],
+        "bestDay": {
+          "day": "2026-12-01",
+          "netProfitKobo": -1000000
+        },
+        "worstDay": {
+          "day": "2026-12-01",
+          "netProfitKobo": -1000000
+        },
+        "daily": [
+          {
+            "day": "2026-12-01",
+            "salesKobo": 0,
+            "costsKobo": 1000000,
+            "netProfitKobo": -1000000
+          },
+          {
+            "day": "2026-12-02",
+            "salesKobo": 0,
+            "costsKobo": 0,
+            "netProfitKobo": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "capital and withdrawals are not profit, and a day with only them is never the best or worst day",
+      "from": "2026-12-01",
+      "to": "2026-12-03",
+      "entries": [
+        {
+          "kind": "CAPITAL_IN",
+          "category": null,
+          "amountKobo": 20000000,
+          "day": "2026-12-01"
+        },
+        {
+          "kind": "SALE",
+          "category": null,
+          "amountKobo": 1000000,
+          "day": "2026-12-02"
+        },
+        {
+          "kind": "COST",
+          "category": "STOCK",
+          "amountKobo": 1500000,
+          "day": "2026-12-03"
+        },
+        {
+          "kind": "OWNER_DRAW",
+          "category": null,
+          "amountKobo": 500000,
+          "day": "2026-12-03"
+        }
+      ],
+      "expect": {
+        "salesKobo": 1000000,
+        "costOfGoodsKobo": 1500000,
+        "operatingCostsKobo": 0,
+        "grossProfitKobo": -500000,
+        "netProfitKobo": -500000,
+        "marginPercent": -50,
+        "capitalInKobo": 20000000,
+        "withdrawalsKobo": 500000,
+        "costsByCategory": [
+          {
+            "category": "STOCK",
+            "amountKobo": 1500000
+          }
+        ],
+        "bestDay": {
+          "day": "2026-12-02",
+          "netProfitKobo": 1000000
+        },
+        "worstDay": {
+          "day": "2026-12-03",
+          "netProfitKobo": -1500000
+        },
+        "daily": [
+          {
+            "day": "2026-12-01",
+            "salesKobo": 0,
+            "costsKobo": 0,
+            "netProfitKobo": 0
+          },
+          {
+            "day": "2026-12-02",
+            "salesKobo": 1000000,
+            "costsKobo": 0,
+            "netProfitKobo": 1000000
+          },
+          {
+            "day": "2026-12-03",
+            "salesKobo": 0,
+            "costsKobo": 1500000,
+            "netProfitKobo": -1500000
+          }
+        ]
+      }
+    },
+    {
+      "name": "margin rounds toward zero (66.7% is 66)",
+      "from": "2026-12-05",
+      "to": "2026-12-05",
+      "entries": [
+        {
+          "kind": "SALE",
+          "category": null,
+          "amountKobo": 300000,
+          "day": "2026-12-05"
+        },
+        {
+          "kind": "COST",
+          "category": "OTHER",
+          "amountKobo": 100000,
+          "day": "2026-12-05"
+        }
+      ],
+      "expect": {
+        "salesKobo": 300000,
+        "costOfGoodsKobo": 0,
+        "operatingCostsKobo": 100000,
+        "grossProfitKobo": 300000,
+        "netProfitKobo": 200000,
+        "marginPercent": 66,
+        "capitalInKobo": 0,
+        "withdrawalsKobo": 0,
+        "costsByCategory": [
+          {
+            "category": "OTHER",
+            "amountKobo": 100000
+          }
+        ],
+        "bestDay": {
+          "day": "2026-12-05",
+          "netProfitKobo": 200000
+        },
+        "worstDay": {
+          "day": "2026-12-05",
+          "netProfitKobo": 200000
+        },
+        "daily": [
+          {
+            "day": "2026-12-05",
+            "salesKobo": 300000,
+            "costsKobo": 100000,
+            "netProfitKobo": 200000
+          }
+        ]
+      }
+    },
+    {
+      "name": "a negative margin also rounds toward zero (-33.3% is -33)",
+      "from": "2026-12-05",
+      "to": "2026-12-05",
+      "entries": [
+        {
+          "kind": "SALE",
+          "category": null,
+          "amountKobo": 300000,
+          "day": "2026-12-05"
+        },
+        {
+          "kind": "COST",
+          "category": "OTHER",
+          "amountKobo": 400000,
+          "day": "2026-12-05"
+        }
+      ],
+      "expect": {
+        "salesKobo": 300000,
+        "costOfGoodsKobo": 0,
+        "operatingCostsKobo": 400000,
+        "grossProfitKobo": 300000,
+        "netProfitKobo": -100000,
+        "marginPercent": -33,
+        "capitalInKobo": 0,
+        "withdrawalsKobo": 0,
+        "costsByCategory": [
+          {
+            "category": "OTHER",
+            "amountKobo": 400000
+          }
+        ],
+        "bestDay": {
+          "day": "2026-12-05",
+          "netProfitKobo": -100000
+        },
+        "worstDay": {
+          "day": "2026-12-05",
+          "netProfitKobo": -100000
+        },
+        "daily": [
+          {
+            "day": "2026-12-05",
+            "salesKobo": 300000,
+            "costsKobo": 400000,
+            "netProfitKobo": -100000
+          }
+        ]
+      }
+    },
+    {
+      "name": "entries outside the days are left out; a tie goes to the earlier day; equal costs keep the category order",
+      "from": "2026-12-02",
+      "to": "2026-12-03",
+      "entries": [
+        {
+          "kind": "SALE",
+          "category": null,
+          "amountKobo": 500000,
+          "day": "2026-12-01"
+        },
+        {
+          "kind": "SALE",
+          "category": null,
+          "amountKobo": 500000,
+          "day": "2026-12-02"
+        },
+        {
+          "kind": "SALE",
+          "category": null,
+          "amountKobo": 500000,
+          "day": "2026-12-03"
+        },
+        {
+          "kind": "COST",
+          "category": "FEES",
+          "amountKobo": 100000,
+          "day": "2026-12-02"
+        },
+        {
+          "kind": "COST",
+          "category": "UTILITIES",
+          "amountKobo": 100000,
+          "day": "2026-12-03"
+        },
+        {
+          "kind": "COST",
+          "category": "TRANSPORT",
+          "amountKobo": 100000,
+          "day": "2026-12-04"
+        }
+      ],
+      "expect": {
+        "salesKobo": 1000000,
+        "costOfGoodsKobo": 0,
+        "operatingCostsKobo": 200000,
+        "grossProfitKobo": 1000000,
+        "netProfitKobo": 800000,
+        "marginPercent": 80,
+        "capitalInKobo": 0,
+        "withdrawalsKobo": 0,
+        "costsByCategory": [
+          {
+            "category": "UTILITIES",
+            "amountKobo": 100000
+          },
+          {
+            "category": "FEES",
+            "amountKobo": 100000
+          }
+        ],
+        "bestDay": {
+          "day": "2026-12-02",
+          "netProfitKobo": 400000
+        },
+        "worstDay": {
+          "day": "2026-12-02",
+          "netProfitKobo": 400000
+        },
+        "daily": [
+          {
+            "day": "2026-12-02",
+            "salesKobo": 500000,
+            "costsKobo": 100000,
+            "netProfitKobo": 400000
+          },
+          {
+            "day": "2026-12-03",
+            "salesKobo": 500000,
+            "costsKobo": 100000,
+            "netProfitKobo": 400000
+          }
+        ]
+      }
+    },
+    {
+      "name": "nothing logged, across the end of a month",
+      "from": "2026-11-30",
+      "to": "2026-12-01",
+      "entries": [],
+      "expect": {
+        "salesKobo": 0,
+        "costOfGoodsKobo": 0,
+        "operatingCostsKobo": 0,
+        "grossProfitKobo": 0,
+        "netProfitKobo": 0,
+        "marginPercent": null,
+        "capitalInKobo": 0,
+        "withdrawalsKobo": 0,
+        "costsByCategory": [],
+        "bestDay": null,
+        "worstDay": null,
+        "daily": [
+          {
+            "day": "2026-11-30",
+            "salesKobo": 0,
+            "costsKobo": 0,
+            "netProfitKobo": 0
+          },
+          {
+            "day": "2026-12-01",
+            "salesKobo": 0,
+            "costsKobo": 0,
+            "netProfitKobo": 0
+          }
+        ]
+      }
+    }
+  ],
+  "allTime": [
+    {
+      "name": "the spec's cash example: opening 50,000, capital 200,000, sales 45,000, costs 27,000, withdrawals 10,000",
+      "totals": {
+        "salesKobo": 4500000,
+        "costsKobo": 2700000,
+        "capitalInKobo": 20000000,
+        "withdrawalsKobo": 1000000
+      },
+      "openingCashKobo": 5000000,
+      "expect": {
+        "capitalInKobo": 20000000,
+        "withdrawalsKobo": 1000000,
+        "netProfitKobo": 1800000,
+        "cashEstimateKobo": 25800000,
+        "earnedBackKobo": 1800000
+      }
+    },
+    {
+      "name": "no capital put in: nothing to earn back",
+      "totals": {
+        "salesKobo": 100000,
+        "costsKobo": 50000,
+        "capitalInKobo": 0,
+        "withdrawalsKobo": 0
+      },
+      "openingCashKobo": null,
+      "expect": {
+        "capitalInKobo": 0,
+        "withdrawalsKobo": 0,
+        "netProfitKobo": 50000,
+        "cashEstimateKobo": 50000,
+        "earnedBackKobo": null
+      }
+    },
+    {
+      "name": "a loss so far: earned back stays at zero",
+      "totals": {
+        "salesKobo": 1000000,
+        "costsKobo": 3000000,
+        "capitalInKobo": 10000000,
+        "withdrawalsKobo": 2000000
+      },
+      "openingCashKobo": 0,
+      "expect": {
+        "capitalInKobo": 10000000,
+        "withdrawalsKobo": 2000000,
+        "netProfitKobo": -2000000,
+        "cashEstimateKobo": 6000000,
+        "earnedBackKobo": 0
+      }
+    }
+  ],
+  "totals": [
+    {
+      "name": "sums each kind",
+      "entries": [
+        {
+          "kind": "SALE",
+          "category": null,
+          "amountKobo": 10000,
+          "day": "2026-12-01"
+        },
+        {
+          "kind": "COST",
+          "category": "STOCK",
+          "amountKobo": 4000,
+          "day": "2026-12-01"
+        },
+        {
+          "kind": "CAPITAL_IN",
+          "category": null,
+          "amountKobo": 100000,
+          "day": "2026-12-01"
+        },
+        {
+          "kind": "OWNER_DRAW",
+          "category": null,
+          "amountKobo": 1000,
+          "day": "2026-12-02"
+        },
+        {
+          "kind": "SALE",
+          "category": null,
+          "amountKobo": 5000,
+          "day": "2026-12-02"
+        }
+      ],
+      "expect": {
+        "salesKobo": 15000,
+        "costsKobo": 4000,
+        "capitalInKobo": 100000,
+        "withdrawalsKobo": 1000
+      }
+    }
+  ]
+}

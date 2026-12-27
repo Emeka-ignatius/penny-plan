@@ -1,0 +1,412 @@
+{
+  "version": 1,
+  "about": "Business words on WhatsApp and in voice notes (docs/business_v1/SPEC_BUSINESS.md section 8). Shared by the API and the web app. `type` is what the personal parser made of the same words. Never edit this file once published; add business-phrases.v2.json.",
+  "readings": [
+    {
+      "text": "b sold 15000",
+      "type": "INCOME",
+      "expect": {
+        "prefixed": true,
+        "text": "sold 15000",
+        "names": false,
+        "words": true,
+        "kind": "SALE",
+        "category": null
+      }
+    },
+    {
+      "text": "biz ingredients 8500",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": true,
+        "text": "ingredients 8500",
+        "names": false,
+        "words": true,
+        "kind": "COST",
+        "category": "STOCK"
+      }
+    },
+    {
+      "text": "b gas 3000",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": true,
+        "text": "gas 3000",
+        "names": false,
+        "words": false,
+        "kind": "COST",
+        "category": "UTILITIES"
+      }
+    },
+    {
+      "text": "b rice 30000",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": true,
+        "text": "rice 30000",
+        "names": false,
+        "words": false,
+        "kind": "COST",
+        "category": "STOCK"
+      }
+    },
+    {
+      "text": "B tomatoes and pepper 6500",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": true,
+        "text": "tomatoes and pepper 6500",
+        "names": false,
+        "words": false,
+        "kind": "COST",
+        "category": "STOCK"
+      }
+    },
+    {
+      "text": "Business, sold 20,000 naira",
+      "type": "INCOME",
+      "expect": {
+        "prefixed": true,
+        "text": "sold 20,000 naira",
+        "names": false,
+        "words": true,
+        "kind": "SALE",
+        "category": null
+      }
+    },
+    {
+      "text": "biz light bill 10000",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": true,
+        "text": "light bill 10000",
+        "names": false,
+        "words": false,
+        "kind": "COST",
+        "category": "UTILITIES"
+      }
+    },
+    {
+      "text": "b 5000",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": true,
+        "text": "5000",
+        "names": false,
+        "words": false,
+        "kind": "COST",
+        "category": "OTHER"
+      }
+    },
+    {
+      "text": "invested 200k",
+      "type": null,
+      "expect": {
+        "prefixed": false,
+        "text": "invested 200k",
+        "names": false,
+        "words": true,
+        "kind": "CAPITAL_IN",
+        "category": null
+      }
+    },
+    {
+      "text": "put 50k into the business",
+      "type": null,
+      "expect": {
+        "prefixed": false,
+        "text": "put 50k into the business",
+        "names": true,
+        "words": false,
+        "kind": "CAPITAL_IN",
+        "category": null
+      }
+    },
+    {
+      "text": "took 10k from business",
+      "type": null,
+      "expect": {
+        "prefixed": false,
+        "text": "took 10k from business",
+        "names": true,
+        "words": false,
+        "kind": "OWNER_DRAW",
+        "category": null
+      }
+    },
+    {
+      "text": "withdrew 5k for myself",
+      "type": null,
+      "expect": {
+        "prefixed": false,
+        "text": "withdrew 5k for myself",
+        "names": false,
+        "words": true,
+        "kind": "OWNER_DRAW",
+        "category": null
+      }
+    },
+    {
+      "text": "paid myself 30k",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": false,
+        "text": "paid myself 30k",
+        "names": false,
+        "words": false,
+        "kind": "OWNER_DRAW",
+        "category": null
+      }
+    },
+    {
+      "text": "gas 3000",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": false,
+        "text": "gas 3000",
+        "names": false,
+        "words": false,
+        "kind": "COST",
+        "category": "UTILITIES"
+      }
+    },
+    {
+      "text": "bus 300",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": false,
+        "text": "bus 300",
+        "names": false,
+        "words": false,
+        "kind": "COST",
+        "category": "TRANSPORT"
+      }
+    },
+    {
+      "text": "bread 1500",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": false,
+        "text": "bread 1500",
+        "names": false,
+        "words": false,
+        "kind": "COST",
+        "category": "STOCK"
+      }
+    },
+    {
+      "text": "sold 3 plates of rice 4500",
+      "type": "INCOME",
+      "expect": {
+        "prefixed": false,
+        "text": "sold 3 plates of rice 4500",
+        "names": false,
+        "words": true,
+        "kind": "SALE",
+        "category": null
+      }
+    },
+    {
+      "text": "customers paid 12000",
+      "type": "INCOME",
+      "expect": {
+        "prefixed": false,
+        "text": "customers paid 12000",
+        "names": false,
+        "words": true,
+        "kind": "SALE",
+        "category": null
+      }
+    },
+    {
+      "text": "Sales today 45000",
+      "type": "INCOME",
+      "expect": {
+        "prefixed": false,
+        "text": "Sales today 45000",
+        "names": false,
+        "words": true,
+        "kind": "SALE",
+        "category": null
+      }
+    },
+    {
+      "text": "received 20k from Ada",
+      "type": "INCOME",
+      "expect": {
+        "prefixed": false,
+        "text": "received 20k from Ada",
+        "names": false,
+        "words": false,
+        "kind": "SALE",
+        "category": null
+      }
+    },
+    {
+      "text": "fuel for delivery bike 2000",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": false,
+        "text": "fuel for delivery bike 2000",
+        "names": false,
+        "words": false,
+        "kind": "COST",
+        "category": "TRANSPORT"
+      }
+    },
+    {
+      "text": "nylon 1500",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": false,
+        "text": "nylon 1500",
+        "names": false,
+        "words": false,
+        "kind": "COST",
+        "category": "PACKAGING"
+      }
+    },
+    {
+      "text": "paid staff 20k",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": false,
+        "text": "paid staff 20k",
+        "names": false,
+        "words": false,
+        "kind": "COST",
+        "category": "STAFF"
+      }
+    },
+    {
+      "text": "salary for my sales girl 25000",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": false,
+        "text": "salary for my sales girl 25000",
+        "names": false,
+        "words": true,
+        "kind": "COST",
+        "category": "STAFF"
+      }
+    },
+    {
+      "text": "shop rent 50k",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": false,
+        "text": "shop rent 50k",
+        "names": false,
+        "words": true,
+        "kind": "COST",
+        "category": "RENT"
+      }
+    },
+    {
+      "text": "pos charges 200",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": false,
+        "text": "pos charges 200",
+        "names": false,
+        "words": false,
+        "kind": "COST",
+        "category": "FEES"
+      }
+    },
+    {
+      "text": "instagram ads 5000",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": false,
+        "text": "instagram ads 5000",
+        "names": false,
+        "words": false,
+        "kind": "COST",
+        "category": "MARKETING"
+      }
+    },
+    {
+      "text": "bought freezer 250k",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": false,
+        "text": "bought freezer 250k",
+        "names": false,
+        "words": false,
+        "kind": "COST",
+        "category": "EQUIPMENT"
+      }
+    },
+    {
+      "text": "took keke to market 800",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": false,
+        "text": "took keke to market 800",
+        "names": false,
+        "words": false,
+        "kind": "COST",
+        "category": "TRANSPORT"
+      }
+    },
+    {
+      "text": "restocked drinks 45000",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": false,
+        "text": "restocked drinks 45000",
+        "names": false,
+        "words": true,
+        "kind": "COST",
+        "category": "STOCK"
+      }
+    },
+    {
+      "text": "ingredients for the shop 8000",
+      "type": "EXPENSE",
+      "expect": {
+        "prefixed": false,
+        "text": "ingredients for the shop 8000",
+        "names": false,
+        "words": true,
+        "kind": "COST",
+        "category": "STOCK"
+      }
+    }
+  ],
+  "modes": [
+    {
+      "text": "business mode",
+      "expect": "business"
+    },
+    {
+      "text": "Business Mode on",
+      "expect": "business"
+    },
+    {
+      "text": "biz mode",
+      "expect": "business"
+    },
+    {
+      "text": "personal mode",
+      "expect": "personal"
+    },
+    {
+      "text": "business mode off",
+      "expect": "personal"
+    },
+    {
+      "text": "business mode 5000",
+      "expect": null
+    },
+    {
+      "text": "personal",
+      "expect": null
+    },
+    {
+      "text": "business",
+      "expect": null
+    }
+  ]
+}

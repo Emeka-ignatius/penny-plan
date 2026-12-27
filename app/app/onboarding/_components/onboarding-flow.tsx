@@ -1,6 +1,7 @@
 "use client";
 
 import { Banknote, CalendarDays, Check, ChevronLeft, Plus, ShieldCheck, Sun, TrendingUp, type LucideIcon } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { FirstRunShell } from "@/components/first-run/shell";
@@ -12,14 +13,20 @@ import { firstRunArea } from "@/lib/i18n/areas/first-run";
 import { onboardingArea } from "@/lib/i18n/areas/onboarding";
 import { friendlyError } from "@/lib/messages/messages";
 import { useAccountActions, useAccounts } from "@/lib/queries/accounts";
+import { useBusiness } from "@/lib/queries/business";
 import { useMe, useUpdateMe, type MeChanges } from "@/lib/queries/me";
 import { cn } from "@/lib/utils";
 import { useApp } from "../../_components/app-provider";
+import { resumeAt, setupScreens, type SetupScreen, type UseFor } from "../../_lib/onboarding-path";
 import { CHANNELS, channelsToCreate, customChannel, isCustom, isPicked, needsOnboarding, withChannel, withoutChannel, type Channel } from "../../_lib/onboarding";
 import { FirstSpend } from "./first-spend";
 import { HomePreview, type LandingEntry } from "./home-preview";
-import { FOCUS, Header, Pill, Problem, Tile } from "./parts";
+import { ActionBar, FOCUS, Header, Pill, Problem, Tile } from "./parts";
 import { SetupPanel } from "./setup-panel";
+
+// Only fetched on the business paths, so a personal setup (most people's first screen) does not carry them.
+const BusinessSetup = dynamic(() => import("./business-setup").then((m) => m.BusinessSetup));
+const FirstSale = dynamic(() => import("./first-sale").then((m) => m.FirstSale));
 
 type Language = NonNullable<MeChanges["language"]>;
 type Income = NonNullable<MeChanges["incomePattern"]>;
@@ -36,23 +43,27 @@ const GROUPS = [
   { group: "BANK", title: "groupBanks" },
   { group: "OFF", title: "groupOff" },
 ] as const;
-const STEPS = 3;
+const USES = ["PERSONAL", "BUSINESS", "BOTH"] as const satisfies readonly UseFor[];
+/** The places offered first on the one-screen money step (Both); the rest open with "Show more places". */
+const QUICK_CHANNELS = CHANNELS.filter((c) => c.group === "WALLET" || c.name === "Cash");
 
-/** How wide the form is on a wide screen, by step: steps 1 to 3 share one width so everything lines up as you move through. (A phone is always one 440px column.) */
-const WIDTH: Record<number, string> = { 1: "lg:max-w-[800px]", 2: "lg:max-w-[800px]", 3: "lg:max-w-[800px]", 4: "lg:max-w-[960px]" };
-const DECOR = ["name", "income", "channels", "first"] as const;
+/** How wide the form is on a wide screen: the question screens share one width so everything lines up as you move through. (A phone is always one 440px column.) */
+const WIDTH: Record<SetupScreen, string> = { name: "lg:max-w-[800px]", income: "lg:max-w-[800px]", channels: "lg:max-w-[800px]", business: "lg:max-w-[800px]", money: "lg:max-w-[800px]", first: "lg:max-w-[960px]", sale: "lg:max-w-[560px]" };
+const DECOR = { name: "name", income: "income", channels: "channels", first: "first", business: "income", money: "channels", sale: "income" } as const;
 
 /** The "Step 2 of 3" label above each title: wide screens only (a phone has the progress bar). */
-function Eyebrow({ step }: { step: number }) {
+function Eyebrow({ step, total }: { step: number; total: number }) {
   const firstRunCopy = useCopy(firstRunArea);
-  return <p className="hidden text-label-md text-pp-brand-on-dark lg:mb-2 lg:block">{firstRunCopy.stepEyebrow(step, STEPS)}</p>;
+  return <p className="hidden text-label-md text-pp-brand-on-dark lg:mb-2 lg:block">{firstRunCopy.stepEyebrow(step, total)}</p>;
 }
 
 /**
- * First-run setup, four short screens (DESIGN.md: never more than four): name and language, how money comes in,
- * where it lives, then logging a first spend. Each screen has its own address (?step=2) so the phone's Back button
- * works. Name and language save as soon as they are chosen; "how money comes in" is saved LAST, with the accounts, because
- * it is what marks setup as finished (leave halfway and you are asked again, not skipped).
+ * First-run setup, never more than four screens (DESIGN.md). Screen 1 asks name, language and, where Business mode is on, what
+ * they will use PennyPlan for; that answer picks the screens (_lib/onboarding-path.ts): personal (how money comes in, where it
+ * lives, first spend), business (your business, first sale) or both (your business, your own money, first sale). Each screen has
+ * its own address (?step=2) so the phone's Back button works. Name, language and the answer save as soon as they are chosen.
+ * Setup is marked finished LAST: with "how money comes in" and the accounts, or, for business only, once the business exists.
+ * Leave halfway and you come back to where you were.
  *
  * Phone: one column (the last step is a sheet rising from the bottom). Wide screen: a left panel with the step list and a
  * live preview, the form on the right, and a Home picture beside the last step.
@@ -62,12 +73,12 @@ export function OnboardingFlow() {
   const firstRunCopy = useCopy(firstRunArea);
   const router = useRouter();
   const params = useSearchParams();
-  const step = Math.min(4, Math.max(1, Number(params.get("step")) || 1));
   const { lang } = useApp();
   const me = useMe();
   const update = useUpdateMe();
   const accounts = useAccounts();
   const { create } = useAccountActions();
+  const business = useBusiness();
 
   const [name, setName] = useState("");
   const [language, setLanguage] = useState<Language>("EN");
@@ -78,8 +89,21 @@ export function OnboardingFlow() {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [landing, setLanding] = useState<LandingEntry | null>(null); // the spend being typed on the last step
+  const [answer, setAnswer] = useState<UseFor | null>(null); // "what will you use PennyPlan for?", once tapped
+  const [typedBusiness, setTypedBusiness] = useState(""); // for the preview on a wide screen
+  const [allPlaces, setAllPlaces] = useState(false);
   const seeded = useRef(false);
   const finished = useRef(false);
+  const resumed = useRef(false);
+
+  const useFor = answer ?? me.data?.useFor ?? null;
+  // Business mode can be switched off on the server: then nobody is asked, and everyone gets the personal screens.
+  const bizAvailable = business.data ? business.data.available : !!useFor && useFor !== "PERSONAL";
+  const screens = setupScreens(bizAvailable ? useFor : "PERSONAL");
+  const step = Math.min(screens.length, Math.max(1, Number(params.get("step")) || 1));
+  const screen = screens[step - 1]!;
+  const last = screen === "first" || screen === "sale";
+  const total = screens.length - 1;
 
   // Start from what we already know (a returning v1 person has a name), once.
   useEffect(() => {
@@ -92,8 +116,32 @@ export function OnboardingFlow() {
 
   // Already set up: there is nothing to do here (the last screen is allowed, it is where they land after finishing).
   useEffect(() => {
-    if (me.data && !needsOnboarding(me.data) && step < 4 && !finished.current) router.replace("/app");
-  }, [me.data, step, router]);
+    if (me.data && !needsOnboarding(me.data) && !last && !finished.current) router.replace("/app");
+  }, [me.data, last, router]);
+
+  // Coming back to unfinished setup on a business path: open where they left off, not at the start.
+  const stepParam = params.get("step");
+  const businessExists = !!business.data?.business;
+  const onBusinessPath = screens.includes("business");
+  const waitingToResume = !stepParam && !!me.data && needsOnboarding(me.data) && !!me.data.useFor && me.data.useFor !== "PERSONAL" && business.isLoading;
+  useEffect(() => {
+    if (resumed.current || !me.data || business.isLoading) return;
+    resumed.current = true;
+    if (stepParam || !needsOnboarding(me.data) || !onBusinessPath) return;
+    const at = resumeAt({ useFor: me.data.useFor, hasBusiness: businessExists });
+    if (at.stamp) {
+      finished.current = true;
+      // If this does not reach the server they are simply brought back here next time.
+      void update.mutateAsync({ onboarded: true }).catch(() => undefined);
+    }
+    if (at.step > 1) router.replace(`/app/onboarding?step=${at.step}`);
+  }, [me.data, business.isLoading, businessExists, onBusinessPath, stepParam, update, router]);
+
+  // The screens after "your business" need one. Nothing is ever logged to a business that is not there.
+  const missingBusiness = (screen === "money" || screen === "sale") && !!business.data && !business.data.business;
+  useEffect(() => {
+    if (missingBusiness) router.replace("/app/onboarding?step=2");
+  }, [missingBusiness, router]);
 
   const go = (n: number) => {
     setProblem(null);
@@ -108,10 +156,11 @@ export function OnboardingFlow() {
     e.preventDefault();
     const first = name.trim();
     if (!first) return setProblem(copy.nameNeeded);
+    if (bizAvailable && !useFor) return setProblem(copy.useNeeded);
     setBusy(true);
     setProblem(null);
     try {
-      await update.mutateAsync({ name: first, language });
+      await update.mutateAsync({ name: first, language, ...(bizAvailable && useFor && { useFor }) });
       go(2);
     } catch (error) {
       fail(error);
@@ -129,7 +178,7 @@ export function OnboardingFlow() {
       const existing = (await accounts.refetch()).data ?? [];
       for (const channel of channelsToCreate(picked, existing)) await create.mutateAsync({ name: channel.name, type: channel.type });
       await update.mutateAsync({ incomePattern: income });
-      go(4);
+      go(screens.length);
     } catch (error) {
       finished.current = false;
       fail(error); // what they chose is still on screen; they can try again
@@ -151,7 +200,18 @@ export function OnboardingFlow() {
 
   const toggle = (channel: Channel) => setPicked((p) => (isPicked(p, channel.name) ? withoutChannel(p, channel.name) : withChannel(p, channel)));
 
-  if (me.isPending) return <div aria-busy="true" className="min-h-dvh" />;
+  /** For business only, the business existing is what finishes setup. */
+  async function markOnboarded() {
+    finished.current = true;
+    try {
+      await update.mutateAsync({ onboarded: true });
+    } catch (error) {
+      finished.current = false;
+      throw error;
+    }
+  }
+
+  if (me.isPending || waitingToResume) return <div aria-busy="true" className="min-h-dvh" />;
 
   const first = (me.data?.name ?? name).trim() || null;
 
@@ -163,20 +223,50 @@ export function OnboardingFlow() {
     </Button>
   );
 
+  const welcomeChip = (
+    <span className="flex w-fit items-center gap-2 rounded-full border border-white/10 bg-pp-hero py-1.5 pl-1.5 pr-4 text-label-md">
+      <span aria-hidden className="grid size-8 place-items-center rounded-full bg-pp-income text-pp-stage">
+        <Check size={18} strokeWidth={3} />
+      </span>
+      {copy.welcome(first)}
+    </span>
+  );
+
+  const incomeTiles = (
+    <div role="group" aria-label={screen === "money" ? copy.moneyTitle : copy.incomeTitle(first)} className={cn("grid gap-3 lg:grid-cols-2 lg:gap-4", screen === "money" && "grid-cols-2")}>
+      {screen === "money" && INCOME.map(({ value }) => (
+        <Tile key={value} selected={income === value} onClick={() => setIncome(value)} compact className="flex items-center justify-center text-center lg:justify-start lg:text-left">
+          <span className="text-label-lg">{copy.income[value].label}</span>
+        </Tile>
+      ))}
+      {screen !== "money" && INCOME.map(({ value, icon: Icon }) => (
+        <Tile key={value} selected={income === value} onClick={() => setIncome(value)} className="flex items-center gap-4 pr-12 lg:flex-col lg:items-start lg:gap-4 lg:p-6 lg:pr-6">
+          <span aria-hidden className={cn("grid size-12 shrink-0 place-items-center rounded-pp-md", income === value ? "bg-pp-brand text-pp-on-brand" : "bg-pp-stage text-pp-brand-on-dark")}>
+            <Icon size={22} strokeWidth={1.75} />
+          </span>
+          <span>
+            <span className="block text-label-lg">{copy.income[value].label}</span>
+            <span className={cn("block text-body-sm", income === value ? "text-pp-brand-on-dark" : "text-white/60")}>{copy.income[value].hint}</span>
+          </span>
+        </Tile>
+      ))}
+    </div>
+  );
+
   return (
-    <FirstRunShell bare={step === 4} decor={DECOR[step - 1]} left={<SetupPanel step={step} name={name} language={language} income={income} picked={picked} />}>
-      <div className={cn("mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-4 pb-6 pt-6 lg:min-h-0 lg:px-0 lg:pb-0 lg:pt-0", WIDTH[step])}>
-        {step < 4 ? (
+    <FirstRunShell bare={last} decor={DECOR[screen]} left={<SetupPanel screens={screens} step={step} name={name} language={language} income={income} picked={picked} businessName={business.data?.business?.name ?? typedBusiness} />}>
+      <div className={cn("mx-auto flex min-h-dvh w-full max-w-[440px] flex-col px-4 pb-6 pt-6 lg:min-h-0 lg:px-0 lg:pb-0 lg:pt-0", WIDTH[screen])}>
+        {!last ? (
           <div className="lg:hidden">
-            <Header step={step} total={STEPS} onBack={step > 1 ? () => router.back() : undefined} />
+            <Header step={step} total={total} onBack={step > 1 ? () => router.back() : undefined} />
           </div>
         ) : null}
 
-        {step === 1 && (
-          <form onSubmit={(e) => void saveNameAndLanguage(e)} className="flex flex-1 flex-col gap-6 pt-6 lg:pt-0">
+        {screen === "name" && (
+          <form onSubmit={(e) => void saveNameAndLanguage(e)} className={cn("flex flex-1 flex-col pt-6 lg:gap-6 lg:pt-0", bizAvailable ? "gap-4" : "gap-6")}>
             <div>
-              <Eyebrow step={step} />
-              <h1 className="font-display text-display-lg">{copy.nameTitle}</h1>
+              <Eyebrow step={step} total={total} />
+              <h1 className={bizAvailable ? "font-display text-headline-lg lg:text-display-lg" : "font-display text-display-lg"}>{copy.nameTitle}</h1>
             </div>
             <div className="space-y-2">
               <Label htmlFor="first-name" className="text-label-md text-white/80">
@@ -187,50 +277,64 @@ export function OnboardingFlow() {
 
             <fieldset className="space-y-3">
               <legend className="text-title-md">{copy.languageTitle}</legend>
-              <p className="text-body-md text-white/70">{copy.languageHint}</p>
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+              <p className={cn("text-body-md text-white/70", bizAvailable && "hidden lg:block")}>{copy.languageHint}</p>
+              <div className={cn("grid grid-cols-2 gap-3 lg:grid-cols-3", bizAvailable && "grid-cols-3 gap-2")}>
                 {LANGUAGES.map((value) => (
-                  <Tile key={value} selected={language === value} onClick={() => setLanguage(value)}>
+                  // with the question below, the tiles are smaller so Continue stays on a small phone's screen
+                  <Tile key={value} selected={language === value} onClick={() => setLanguage(value)} compact={bizAvailable}>
                     <span className="block text-label-lg">{copy.languages[value].name}</span>
-                    <span className={cn("block text-body-sm", language === value ? "text-pp-brand-on-dark" : "text-white/60")}>{copy.languages[value].sample}</span>
+                    <span className={cn("block text-body-sm", bizAvailable && "hidden lg:block", language === value ? "text-pp-brand-on-dark" : "text-white/60")}>{copy.languages[value].sample}</span>
                   </Tile>
                 ))}
               </div>
             </fieldset>
 
-            <div className="mt-auto space-y-3 pt-4 lg:mt-2">
+            {bizAvailable && (
+              <fieldset className="space-y-3">
+                <legend className="text-title-md">{copy.useTitle}</legend>
+                <div className="grid grid-cols-3 gap-2 lg:gap-3">
+                  {USES.map((value) => (
+                    <Tile key={value} selected={useFor === value} onClick={() => setAnswer(value)} compact className="flex flex-col items-center justify-center text-center lg:items-start lg:text-left">
+                      <span className="block text-label-md lg:text-label-lg">{copy.uses[value].label}</span>
+                      <span className={cn("hidden text-body-sm lg:block", useFor === value ? "text-pp-brand-on-dark" : "text-white/60")}>{copy.uses[value].hint}</span>
+                    </Tile>
+                  ))}
+                </div>
+                <p className="text-body-sm text-white/60">{copy.useHint}</p>
+              </fieldset>
+            )}
+
+            <ActionBar>
               {problem && <Problem text={problem} />}
               <div className="lg:flex lg:justify-end">
-                <Button size="app" block type="submit" loading={busy} className="lg:w-auto lg:px-10">
+                <Button size="app" block type="submit" loading={busy || business.isLoading} className="lg:w-auto lg:px-10">
                   {busy ? copy.saving : copy.continue}
                 </Button>
               </div>
-            </div>
+            </ActionBar>
           </form>
         )}
 
-        {step === 2 && (
+        {screen === "business" && (
+          <BusinessSetup
+            eyebrow={<Eyebrow step={step} total={total} />}
+            back={back}
+            stamp={useFor === "BUSINESS" ? markOnboarded : null}
+            onName={setTypedBusiness}
+            onDone={() => go(3)}
+          />
+        )}
+
+        {screen === "income" && (
           <div className="flex flex-1 flex-col gap-6 pt-6 lg:pt-0">
             <div className="space-y-3">
               <div>
-                <Eyebrow step={step} />
+                <Eyebrow step={step} total={total} />
                 <h1 className="font-display text-display-lg">{copy.incomeTitle(first)}</h1>
               </div>
               <p className="text-body-lg text-white/80">{copy.incomeHint}</p>
             </div>
-            <div role="group" aria-label={copy.incomeTitle(first)} className="grid gap-3 lg:grid-cols-2 lg:gap-4">
-              {INCOME.map(({ value, icon: Icon }) => (
-                <Tile key={value} selected={income === value} onClick={() => setIncome(value)} className="flex items-center gap-4 pr-12 lg:flex-col lg:items-start lg:gap-4 lg:p-6 lg:pr-6">
-                  <span aria-hidden className={cn("grid size-12 shrink-0 place-items-center rounded-pp-md", income === value ? "bg-pp-brand text-pp-on-brand" : "bg-pp-stage text-pp-brand-on-dark")}>
-                    <Icon size={22} strokeWidth={1.75} />
-                  </span>
-                  <span>
-                    <span className="block text-label-lg">{copy.income[value].label}</span>
-                    <span className={cn("block text-body-sm", income === value ? "text-pp-brand-on-dark" : "text-white/60")}>{copy.income[value].hint}</span>
-                  </span>
-                </Tile>
-              ))}
-            </div>
+            {incomeTiles}
             <div className="mt-auto pt-4 lg:mt-2 lg:flex lg:items-center lg:justify-between lg:pt-0">
               {back}
               <Button size="app" block disabled={!income} onClick={() => go(3)} className="lg:w-auto lg:px-10">
@@ -240,11 +344,49 @@ export function OnboardingFlow() {
           </div>
         )}
 
-        {step === 3 && (
+        {screen === "money" && (
+          <div className="flex flex-1 flex-col gap-4 pt-6 lg:gap-6 lg:pt-0">
+            <div className="space-y-2 lg:space-y-3">
+              <div>
+                <Eyebrow step={step} total={total} />
+                <h1 className="font-display text-headline-lg lg:text-display-lg">{copy.moneyTitle}</h1>
+              </div>
+              <p className="text-body-md text-white/80 lg:text-body-lg">{copy.moneyHint}</p>
+            </div>
+            {incomeTiles}
+            <fieldset className="space-y-3">
+              <legend className="text-label-md text-white/70">{copy.moneyWhere}</legend>
+              <div className="flex flex-wrap gap-2">
+                {(allPlaces ? CHANNELS : QUICK_CHANNELS).map((channel) => (
+                  <Pill key={channel.name} selected={isPicked(picked, channel.name)} onClick={() => toggle(channel)}>
+                    {channel.label}
+                  </Pill>
+                ))}
+                {!allPlaces && (
+                  <button type="button" onClick={() => setAllPlaces(true)} className={cn("flex h-12 items-center gap-2 rounded-full border border-dashed border-white/30 px-5 text-label-lg text-white/80", FOCUS)}>
+                    <Plus aria-hidden size={18} strokeWidth={2} />
+                    {copy.moneyMore}
+                  </button>
+                )}
+              </div>
+            </fieldset>
+            <ActionBar>
+              {problem && <Problem text={problem} />}
+              <div className="lg:flex lg:items-center lg:justify-between">
+                {back}
+                <Button size="app" block disabled={!income} loading={busy} onClick={() => void finish()} className="lg:w-auto lg:px-10">
+                  {busy ? copy.saving : copy.continue}
+                </Button>
+              </div>
+            </ActionBar>
+          </div>
+        )}
+
+        {screen === "channels" && (
           <div className="flex flex-1 flex-col gap-6 pt-6 lg:pt-0">
             <div className="space-y-3">
               <div>
-                <Eyebrow step={step} />
+                <Eyebrow step={step} total={total} />
                 <h1 className="font-display text-display-lg">{copy.channelsTitle}</h1>
               </div>
               <p className="text-body-lg text-white/80">{copy.channelsHint}</p>
@@ -316,15 +458,17 @@ export function OnboardingFlow() {
           </div>
         )}
 
-        {step === 4 && (
+        {screen === "sale" && !missingBusiness && (
+          <div className="flex flex-1 flex-col gap-4 pt-2 lg:pt-0">
+            {welcomeChip}
+            <FirstSale onNoBusiness={() => router.replace("/app/onboarding?step=2")} />
+          </div>
+        )}
+
+        {screen === "first" && (
           <div className="flex flex-1 flex-col lg:grid lg:flex-none lg:grid-cols-[minmax(0,540px)_340px] lg:items-start lg:justify-center lg:gap-16">
             <div className="flex flex-1 flex-col gap-6 pt-6 lg:gap-5 lg:pt-0">
-              <span className="flex w-fit items-center gap-2 rounded-full border border-white/10 bg-pp-hero py-1.5 pl-1.5 pr-4 text-label-md">
-                <span aria-hidden className="grid size-8 place-items-center rounded-full bg-pp-income text-pp-stage">
-                  <Check size={18} strokeWidth={3} />
-                </span>
-                {copy.welcome(first)}
-              </span>
+              {welcomeChip}
               <div className="space-y-3">
                 <h1 className="font-display text-display-lg">
                   {copy.firstTitleLead}

@@ -36,7 +36,7 @@ export function useDiary(userId: string | undefined) {
 
   const refresh = useCallback(async () => {
     if (!ownerOk.current) return;
-    const [list, c] = await Promise.all([recentEntries(db, 30), outboxCounts(db)]);
+    const [list, c] = await Promise.all([recentEntries(db, 30, "personal"), outboxCounts(db)]);
     setEntries(list);
     setCounts(c);
   }, [db]);

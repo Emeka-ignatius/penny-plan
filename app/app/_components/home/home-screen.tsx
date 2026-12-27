@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { EntryCard, EntryRow } from "@/app/app/_components/entry-row";
 import { useApp } from "@/app/app/_components/app-provider";
+import { ModeSwitch } from "@/app/app/_components/mode-switch";
 import { useCategories } from "@/lib/queries/categories";
 import { formatNaira } from "@/lib/money";
 import { CardGuard } from "./card-guard";
@@ -23,6 +24,8 @@ const SurveyCard = dynamic(() => import("./survey-card").then((m) => m.SurveyCar
 const DebtsHomeRow = dynamic(() => import("./debts-row"), { ssr: false });
 // The one-time "Clear my debts is new" pop-up: its own chunk, fetched only after Home has drawn.
 const DebtsAnnouncement = dynamic(() => import("../announce/debts-announcement"), { ssr: false });
+// The one-time "Business mode is new" pop-up: its own chunk too. It waits for the debts one, so the two never share a visit.
+const BusinessAnnouncement = dynamic(() => import("../announce/business-announcement"), { ssr: false });
 
 const isToday = (iso: string) => new Date(iso).toDateString() === new Date().toDateString();
 
@@ -34,6 +37,7 @@ export function HomeScreen() {
 
   return (
     <main className="mx-auto max-w-content space-y-5">
+      <ModeSwitch current="personal" />
       <h1 className="text-headline-lg">{copy.hello(name)}</h1>
 
       {/* Wide screens: the Penny Bar is pinned across the top. On a phone it sits under the hero card, in thumb reach. */}
@@ -103,6 +107,7 @@ export function HomeScreen() {
 
       <p className="pb-2 text-center text-body-sm text-pp-ink-subtle">{copy.trustLine}</p>
       <DebtsAnnouncement />
+      <BusinessAnnouncement />
     </main>
   );
 }

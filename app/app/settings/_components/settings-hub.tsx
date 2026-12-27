@@ -1,12 +1,14 @@
 "use client";
 
-import { BellRing, CircleUserRound, Compass, Fingerprint, Info, LogOut, MessageCircle, Shapes, ShieldCheck, SunMoon, TabletSmartphone, Wallet } from "lucide-react";
+import { BellRing, CircleUserRound, Compass, Fingerprint, Info, LogOut, MessageCircle, Shapes, ShieldCheck, Store, SunMoon, TabletSmartphone, Wallet } from "lucide-react";
 import { useTheme } from "next-themes";
 import { SegmentedControl } from "@/components/segmented-control";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { businessArea } from "@/lib/i18n/areas/business";
 import { useAccounts } from "@/lib/queries/accounts";
+import { useBusiness } from "@/lib/queries/business";
 import { useMe } from "@/lib/queries/me";
 import { useNotificationPrefs } from "@/lib/queries/notifications";
 import { useWhatsAppLink } from "@/lib/queries/whatsapp";
@@ -29,12 +31,14 @@ type Theme = "system" | "light" | "dark";
 export function SettingsHub() {
   const passkeyCopy = useCopy(passkeyArea);
   const tourCopy = useCopy(tourArea);
+  const businessCopy = useCopy(businessArea);
   const { copy, name: savedName } = useApp();
   const t = useSettingsCopy();
   const me = useMe();
   const accounts = useAccounts();
   const prefs = useNotificationPrefs();
   const whatsapp = useWhatsAppLink();
+  const business = useBusiness();
   const { theme, setTheme } = useTheme();
   const tours = useRestartTours();
 
@@ -74,6 +78,8 @@ export function SettingsHub() {
       <Section title={t.sectionMoney} id="money">
         <LinkRow href="/app/settings/channels" icon={Wallet} title={t.rowChannels} hint={accounts.data ? t.rowChannelsHint(accounts.data.length) : undefined} />
         <LinkRow href="/app/settings/categories" icon={Shapes} title={t.rowCategories} hint={t.rowCategoriesHint} />
+        {/* only where the server has Business mode: a row that leads to "not available" helps no one */}
+        {business.data?.available && <LinkRow href="/app/settings/business" icon={Store} title={businessCopy.rowTitle} hint={business.data.business ? (business.data.business.paused ? businessCopy.rowHintPaused : business.data.business.name) : businessCopy.rowHintOff} />}
       </Section>
 
       <Section title={t.sectionApp} id="app">

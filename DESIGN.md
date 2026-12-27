@@ -394,6 +394,7 @@ One family, **Inter**, self-hosted, subset to Latin plus the Naira sign **₦ (U
 **App shell (signed in):**
 - Compact/Medium bottom nav, 64px + safe-area: **Home · Activity · [＋ Add] · Insights · Budgets**. Settings, profile, groups and help sit behind the avatar on Home (top right).
 - Expanded: side rail with the same items plus Settings, Help and the logo at top; a persistent "＋ Add expense" orange button at the top of the rail.
+- **Business mode has its own navigation.** The bar follows the side you are on. On business screens it reads **Home · Activity · [＋ Add] · Report · Personal**, where Home and Activity are the business's own, the ＋ adds a business entry and "Personal" is the way back. Settings belongs to both sides and keeps the one you came from. A personal screen never shows business entries, and a business screen never shows personal ones.
 - A slim offline/sync banner sits directly under the top bar when needed (see States).
 
 **Density:** generous on Home (glanceable), denser on Activity (scan many rows). Entry rows are 64px; every tap target is at least 48 × 48px with 8px between targets.
@@ -513,11 +514,16 @@ PennyPlan keeps the number of pages small for speed, while still giving search e
 1. Landing — hero with the Penny Bar demo ("Type 'rice 4500' and watch"), the three capture ways (type, speak, WhatsApp), channel badges showing "all your money in one place", privacy promise ("We never hold your money"), install/start CTA.
 2. Features, Pricing (Free vs Premium), For organisations (cooperatives, employers, MFBs), Help centre (article list + article page), Blog, Privacy, Terms, Contact.
 
-**Auth and onboarding (full-screen flow, deep blue background, max 4 steps):**
+**Auth and onboarding (full-screen flow, deep blue background, at most 4 setup screens; sign-in is its own page before them):**
 1. Sign in — phone number (OTP) primary, Google secondary.
 2. Name + language (English, Pidgin, Yoruba, Igbo, Hausa as large tiles).
 3. "How does money come in?" — Daily · Weekly · Monthly · It varies (tiles with icons).
 4. "Where does your money live?" — multi-select channel chips (OPay, PalmPay, Moniepoint, Kuda, GTBank, Access, Zenith, First Bank, UBA, Cash, Ajo, Other).
+**Business paths.** Screen 1 (name + language) also asks "What will you use PennyPlan for?" with three large tiles, one choice, none preselected: **My spending · My business · Both** (the same tile as the language tiles).
+- My spending: the screens above, unchanged.
+- My business (3 screens): name + use · your business (name, start date, optional money put in) · log a first sale. Lands on the Business home.
+- Both (4 screens): name + use · your business · your own money (income tiles, with places money lives as an optional row) · log a first sale. Lands on the Business home.
+
 Then land on Home with the Penny Bar focused and a coach-mark: "Log your first spend. Try 'airtime 500'." Goal: first entry in under 60 seconds.
 
 **App:**

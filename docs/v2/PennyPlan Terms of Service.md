@@ -1,6 +1,6 @@
 # PennyPlan Terms of Service
 
-**Effective date:** 24 October 2026
+**Effective date:** 1 February 2027
 
 These terms are the agreement between you and **Penny Plan Technologies** (Business Name Registration No. 9963067) ("PennyPlan", "we", "us"), a business registered in Nigeria. They cover the PennyPlan website and app (the "Service"). By creating an account or using the Service, you agree to these terms and to our [Privacy Policy](/privacy). If you do not agree, please do not use PennyPlan.
 
@@ -13,6 +13,8 @@ PennyPlan is a **money diary**: a tool for recording, organising and understandi
 **PennyPlan is not a bank, wallet, payment service, lender, savings or investment product.** We do not hold, move, collect, save or lend money, and nothing you do in PennyPlan moves real money. Budgets and "safe to spend" figures are worked out only from what you log. They are not your real bank balance.
 
 **PennyPlan does not give financial, investment, tax or legal advice.** Insights and tips, including those written by AI, are general information to help you think about your spending. Decisions about your money are yours.
+
+**Business mode is a record of what you logged, not accounting or tax advice.** If you use it, its figures (sales, costs, profit, margin and the cash the business should have) and your business statement are worked out only from what you log. They are not your real cash or bank balance, and they do not replace an accountant or any records the law requires you to keep.
 
 ## 2. Who can use PennyPlan
 
@@ -35,7 +37,7 @@ Only log information you have the right to share. If you record details about ot
 
 ## 5. Automatic reading and accuracy
 
-PennyPlan uses automated tools and AI to turn your text, voice, receipts and bank alerts into entries. **These tools can make mistakes**, for example reading the wrong amount, date or category. That is why every entry made this way is shown to you to confirm or edit. Please check entries before you rely on them. PennyPlan's totals are only as accurate as what you log.
+PennyPlan uses automated tools and AI to turn your text, voice, receipts and bank alerts into entries. **These tools can make mistakes**, for example reading the wrong amount, date or category. That is why every entry made this way is shown to you to confirm or edit. Please check entries before you rely on them. PennyPlan's totals, including your business figures, are only as complete and accurate as what you log.
 
 ## 6. Notifications and WhatsApp
 
