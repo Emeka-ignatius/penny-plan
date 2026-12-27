@@ -15,7 +15,7 @@ import { deleteMyAccount, downloadEntriesCsv, downloadFullCopy } from "@/lib/que
 import { clearLocalData } from "@/lib/offline-sync/owner";
 import { useApp } from "../../_components/app-provider";
 import { saveFile } from "../../_lib/save-file";
-import { DELETE_PHRASE, phraseMatches } from "../_lib/settings";
+import { agreementLines, DELETE_PHRASE, phraseMatches } from "../_lib/settings";
 import { PageHeader, ReadProblem, SwitchRow, useSettingsCopy } from "./parts";
 
 const when = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-NG", { day: "numeric", month: "long", year: "numeric" }) : "");
@@ -87,8 +87,7 @@ export function PrivacyScreen() {
 
   const of = (purpose: ConsentPurpose) => consents.data.find((c) => c.purpose === purpose);
   const granted = (purpose: ConsentPurpose) => shown[purpose] ?? of(purpose)?.granted ?? false;
-  const terms = of("TERMS");
-  const privacy = of("PRIVACY");
+  const agreed = agreementLines(consents.data, t, when);
 
   return (
     <main className="space-y-5">
@@ -101,10 +100,13 @@ export function PrivacyScreen() {
         <Card className="divide-y divide-pp-outline overflow-hidden rounded-pp-lg p-0 shadow-none">
           <SwitchRow id="consent-ai" title={t.aiLabel} hint={t.aiHint} checked={granted("AI_PROCESSING")} onChange={(on) => void choose("AI_PROCESSING", on)} />
           <SwitchRow id="consent-marketing" title={t.marketingLabel} hint={t.marketingHint} checked={granted("MARKETING")} onChange={(on) => void choose("MARKETING", on)} />
-          <div className="space-y-1 px-4 py-3 text-body-sm text-pp-ink-muted">
-            <p>{terms?.recorded && terms.granted ? t.agreedTerms(when(terms.at)) : t.notAgreedYet}</p>
-            <p>{privacy?.recorded && privacy.granted ? t.agreedPrivacy(when(privacy.at)) : t.notAgreedYet}</p>
-          </div>
+          {agreed.length > 0 && (
+            <div className="space-y-1 px-4 py-3 text-body-sm text-pp-ink-muted">
+              {agreed.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
+          )}
         </Card>
       </section>
 

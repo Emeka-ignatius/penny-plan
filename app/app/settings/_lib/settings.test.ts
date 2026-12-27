@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ACCOUNT_PRESETS, DELETE_PHRASE, initials, nameTaken, phraseMatches, presetsLeft, reminderTimeOk, sharedQuiet, validQuiet, withChannel, zoneChoices, zoneName } from "./settings";
+import { ACCOUNT_PRESETS, agreementLines, DELETE_PHRASE, initials, nameTaken, phraseMatches, presetsLeft, reminderTimeOk, sharedQuiet, validQuiet, withChannel, zoneChoices, zoneName } from "./settings";
 
 describe("money channels", () => {
   it("offers a one-tap list with the right kind for each", () => {
@@ -94,5 +94,33 @@ describe("the daily reminder time", () => {
   it("is a clock time between 8am and 9pm, the same window the server keeps to", () => {
     for (const ok of ["08:00", "19:30", "21:00"]) expect(reminderTimeOk(ok)).toBe(true);
     for (const bad of ["07:59", "21:01", "23:30", "00:15", "7pm", ""]) expect(reminderTimeOk(bad)).toBe(false);
+  });
+});
+
+describe("what the person agreed to", () => {
+  const words = { agreedTerms: (w: string) => `terms ${w}`, agreedPrivacy: (w: string) => `privacy ${w}` };
+  const when = (iso: string | null) => iso ?? "";
+  const rec = (purpose: string, granted = true, recorded = true) => ({ purpose, granted, recorded, at: `${purpose}-day` });
+
+  it("shows nothing when there is no agreement on record (no bare 'not answered')", () => {
+    expect(agreementLines([], words, when)).toEqual([]);
+    expect(agreementLines([{ purpose: "TERMS", granted: false, recorded: false, at: null }, { purpose: "PRIVACY", granted: false, recorded: false, at: null }], words, when)).toEqual([]);
+    expect(agreementLines([rec("MARKETING"), rec("AI_PROCESSING")], words, when)).toEqual([]);
+  });
+
+  it("shows only the terms line when only the terms are on record", () => {
+    expect(agreementLines([rec("TERMS"), rec("PRIVACY", false, false)], words, when)).toEqual(["terms TERMS-day"]);
+  });
+
+  it("shows only the privacy line when only the privacy notice is on record", () => {
+    expect(agreementLines([rec("PRIVACY")], words, when)).toEqual(["privacy PRIVACY-day"]);
+  });
+
+  it("shows both, terms first, when both are on record", () => {
+    expect(agreementLines([rec("PRIVACY"), rec("TERMS")], words, when)).toEqual(["terms TERMS-day", "privacy PRIVACY-day"]);
+  });
+
+  it("does not show a line for an agreement that was said no to", () => {
+    expect(agreementLines([rec("TERMS", false), rec("PRIVACY")], words, when)).toEqual(["privacy PRIVACY-day"]);
   });
 });
