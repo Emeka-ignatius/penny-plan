@@ -88,6 +88,20 @@ export const zoneName = (zone: string): string => zone.split("/").slice(1).join(
 export const DELETE_PHRASE = "DELETE MY ACCOUNT";
 export const phraseMatches = (typed: string): boolean => typed.trim() === DELETE_PHRASE;
 
+type Agreement = { purpose: string; recorded?: boolean; granted?: boolean; at?: string | null };
+
+/**
+ * The lines under the privacy choices: one for the terms and one for the privacy notice, each only when that agreement is
+ * on record and was given, with its date. Nothing otherwise (no bare "Not answered yet" naming nothing); an empty list
+ * means the box is not drawn at all. Same rule as the Android app.
+ */
+export function agreementLines(consents: readonly Agreement[], words: { agreedTerms: (when: string) => string; agreedPrivacy: (when: string) => string }, when: (iso: string | null) => string): string[] {
+  const given = (purpose: "TERMS" | "PRIVACY") => consents.find((c) => c.purpose === purpose && c.recorded && c.granted);
+  const terms = given("TERMS");
+  const privacy = given("PRIVACY");
+  return [...(terms ? [words.agreedTerms(when(terms.at ?? null))] : []), ...(privacy ? [words.agreedPrivacy(when(privacy.at ?? null))] : [])];
+}
+
 /** Two letters for the round picture: first letters of the first two words of the name, else of the email. */
 export function initials(name: string | null, email: string | null): string {
   const words = (name ?? "").trim().split(/\s+/).filter(Boolean);
