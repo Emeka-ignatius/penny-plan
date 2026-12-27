@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ng.com.pennyplan.app",
+      "sha256_cert_fingerprints": [
+        "91:90:64:DA:10:89:EC:D5:8B:9B:29:4D:78:BC:86:A0:4A:C7:07:5D:02:D4:5B:57:8F:5F:D4:59:3F:B1:8C:75"
+      ]
+    }
+  }
+]
