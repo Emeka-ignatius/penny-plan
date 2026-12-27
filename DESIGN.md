@@ -555,6 +555,7 @@ Then land on Home with the Penny Bar focused and a coach-mark: "Log your first s
 - Streak: a coin drops onto the stack once per day, never more.
 - Respect `prefers-reduced-motion`: replace movement with fades.
 - No looping animations on idle screens (battery and data).
+- **One exception: the opening intro** (mobile P1-Splash, owner decision 27 Dec 2026). It may run about 2 s as one choreographed sequence (chips drift in, the mark's coins pop, a ripple, the wordmark rises), because it is the brand moment, not a response to a tap. Its rules: it plays only on a cold start from the launcher, never when a link, share, widget or notification opened the app; a tap anywhere skips it; it never adds more than about 2 s before the app is ready; it never loops; under reduced motion it shows the final frame at once with no wait. Every other animation, including the onboarding Setting up screen, keeps the 300 ms limit per piece (pieces may be staggered).
 
 ## Content and voice
 
