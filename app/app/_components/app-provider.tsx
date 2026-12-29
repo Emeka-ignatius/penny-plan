@@ -40,13 +40,21 @@ export interface AppState {
   openAdd: (seed?: string | { capture: CaptureResponse }) => void;
   /** the business Add sheet (Sale / Cost / Capital / Taken out), opened from the business screens */
   businessAddOpen: boolean;
-  openBusinessAdd: () => void;
+  /** what the business sheet was opened with: words typed in the Home's box, or the mic tapped there (B1-BusinessHome). A count makes each opening new. */
+  businessAddSeed: BusinessAddSeed;
+  openBusinessAdd: (seed?: { text?: string; speak?: boolean }) => void;
   entryId: string | null;
   openEntry: (id: string) => void;
   closeSheet: () => void;
   /** a full-screen ask is open: the guided tours wait. Call it from an effect; the returned function lets go. */
   overlayOpen: boolean;
   holdOverlay: () => () => void;
+}
+
+export interface BusinessAddSeed {
+  text: string;
+  speak: boolean;
+  n: number;
 }
 
 export const useApp = () => {
@@ -121,7 +129,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
     },
     [go],
   );
-  const openBusinessAdd = useCallback(() => go("sheet=business-add"), [go]);
+  const [businessAddSeed, setBusinessAddSeed] = useState<BusinessAddSeed>({ text: "", speak: false, n: 0 });
+  // Also used straight as an onClick, so anything that is not a seed (a click event) opens it plain.
+  const openBusinessAdd = useCallback(
+    (seed?: { text?: string; speak?: boolean }) => {
+      const real = seed && typeof seed === "object" && ("text" in seed || "speak" in seed) ? seed : {};
+      setBusinessAddSeed((s) => ({ text: typeof real.text === "string" ? real.text : "", speak: real.speak === true, n: s.n + 1 }));
+      go("sheet=business-add");
+    },
+    [go],
+  );
   const openEntry = useCallback((id: string) => go(`entry=${encodeURIComponent(id)}`), [go]);
   const closeSheet = useCallback(() => {
     // Opened from inside the app: go Back so history stays tidy. Opened from a link or reload: just drop the query.
@@ -139,7 +156,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const value: AppState = {
     lang, language, copy, name, signedIn: !!(me.data || saved?.ownerId), needsOnboarding: needsOnboarding(me.data), diary, rejected, syncAndRefresh,
-    addOpen, addSeed, addCapture, openAdd, businessAddOpen, openBusinessAdd, entryId, openEntry, closeSheet, overlayOpen: overlays > 0, holdOverlay,
+    addOpen, addSeed, addCapture, openAdd, businessAddOpen, businessAddSeed, openBusinessAdd, entryId, openEntry, closeSheet, overlayOpen: overlays > 0, holdOverlay,
   };
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

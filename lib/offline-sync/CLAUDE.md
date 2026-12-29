@@ -48,6 +48,9 @@ Business mode, web slice W1 (`docs/business_v1/WEB_FOLLOW_UP.md`). **Stored form
 ## The business the phone remembers (Dec 9 2026): what changed, and why
 Business mode, web slice W4. **Data handling change, stated per the STRICT rule:** one new `meta` row, `business` (`saved-business.ts`: the business's name, start day, opening cash and whether it is turned off), written whenever the server answers `GET /v1/business`. Why: with no signal the business screens could not tell an owner from anyone else and would have to hide themselves. No schema change. It is written only for the person the phone belongs to (`bindOwner` check, like `saveProfile`), and it is cleared by `clearLocalData` and by `switchOwner`, so a different person on the same phone never sees it, even offline. The server's answer always wins over it. Tests: `saved-business.test.ts`.
 
+## What the business sells, remembered too (Dec 29 2026): what changed, and why
+**Data handling change, stated per the STRICT rule:** the `business` meta row (`saved-business.ts`) may also carry `sells` (FOOD, FASHION, BEAUTY, PHONES_GADGETS, PROVISIONS, SERVICES, OTHER), the answer to "What you sell". Why: the business Add sheet suggests what was sold from it, and must do so with no signal from a cold start. No schema change and no migration: the field is optional, a row written before it (or with a value the phone does not know) reads as "not said", exactly as before. It is the person's own detail, so the existing owner check, `clearLocalData` and `switchOwner` rules cover it. Tests: `saved-business.test.ts`.
+
 ## Never
 - **Never drop an unsynced entry.** Not on error, not on schema change, not on logout.
 - Never clear the outbox or local store without confirming everything in it has been acknowledged by the server.

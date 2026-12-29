@@ -825,6 +825,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/push/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Allow notifications in the PennyPlan app on this phone
+         * @description Call after sign-in once notifications are allowed, and again when the token changes or the app is updated. Safe to repeat. A token registered by another account on this phone moves to you; it is never shared. Notices go to the phone the same way as web push: same settings, same quiet hours, once each.
+         */
+        put: operations["PushDevicesController_register"];
+        post?: never;
+        /**
+         * Stop notifications in the PennyPlan app on this phone
+         * @description Call BEFORE signing out (it needs the session). Only your own phones are affected. Safe to repeat.
+         */
+        delete: operations["PushDevicesController_unregister"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/notifications/test": {
         parameters: {
             query?: never;
@@ -836,7 +860,7 @@ export interface paths {
         put?: never;
         /**
          * Send myself a test notification
-         * @description Sends one test push to each of the signed-in person's phones and one test email, right now, and says for each whether it worked. For checking a setup; it never counts as a reminder.
+         * @description Sends one test push to each of the signed-in person's phones (browser and PennyPlan app) and one test email, right now, and says for each whether it worked. For checking a setup; it never counts as a reminder.
          */
         post: operations["NotificationTestController_send"];
         delete?: never;
@@ -1178,6 +1202,26 @@ export interface paths {
             cookie?: never;
         };
         get: operations["HealthController_ready"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/app/version": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Is this app version still supported?
+         * @description The minimum and latest app versions, and, given `current`, whether the app must or may update.
+         */
+        get: operations["AppVersionController_version"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1781,6 +1825,11 @@ export interface components {
             startedOn: string;
             /** @description Whole kobo, optional */
             openingCashKobo?: number | null;
+            /**
+             * @description What the business sells. Required; OTHER when none fits
+             * @enum {string}
+             */
+            sells: "FOOD" | "FASHION" | "BEAUTY" | "PHONES_GADGETS" | "PROVISIONS" | "SERVICES" | "OTHER";
         };
         BusinessResponse: {
             /** @example Ike's Kitchen */
@@ -1792,6 +1841,11 @@ export interface components {
             startedOn: string;
             /** @description Whole kobo. Cash the business had when the person started logging it */
             openingCashKobo: number | null;
+            /**
+             * @description What the business sells, for sale suggestions. null for a business set up before it was asked
+             * @enum {string|null}
+             */
+            sells: "FOOD" | "FASHION" | "BEAUTY" | "PHONES_GADGETS" | "PROVISIONS" | "SERVICES" | "OTHER" | null;
             /** @description true when Business mode is turned off. The data is kept */
             paused: boolean;
             /** Format: date-time */
@@ -1803,6 +1857,11 @@ export interface components {
             startedOn?: string;
             /** @description Whole kobo; null clears it */
             openingCashKobo?: number | null;
+            /**
+             * @description What the business sells. Can be changed, not cleared
+             * @enum {string}
+             */
+            sells?: "FOOD" | "FASHION" | "BEAUTY" | "PHONES_GADGETS" | "PROVISIONS" | "SERVICES" | "OTHER";
             /** @description true turns Business mode off (the data is kept); false turns it back on */
             paused?: boolean;
         };
@@ -2432,6 +2491,36 @@ export interface components {
         PushUnsubscribeRequest: {
             endpoint: string;
         };
+        RegisterDeviceRequest: {
+            /**
+             * @description The push token the phone gave the app
+             * @example ExponentPushToken[xxxxxxxxxxxxxxxxxxxxxx]
+             */
+            token: string;
+            /**
+             * @description Which push service issued the token
+             * @enum {string}
+             */
+            provider: "EXPO";
+            /** @enum {string} */
+            platform: "ANDROID" | "IOS";
+            /**
+             * @description A random id the app makes once per install (8 to 64 letters, digits, - or _). A new token from the same install replaces the old one
+             * @example 0b6f2c1e-6a4b-4a43-9a51-0d2f4c7e9b11
+             */
+            deviceId: string;
+            /**
+             * @description The app version, plain numbers
+             * @example 1.0.0
+             */
+            appVersion?: string;
+        };
+        UnregisterDeviceRequest: {
+            /** @description The push token to stop. Give this or deviceId, not both */
+            token?: string;
+            /** @description The install id given at registration. Give this or token, not both */
+            deviceId?: string;
+        };
         NotificationTestResponse: {
             /**
              * @description sent: it was handed to the phone. no_phone: no phone has notifications switched on. not_set_up: push is not switched on at our end. gone: the phone has forgotten us. failed: the push service did not accept it.
@@ -2440,8 +2529,15 @@ export interface components {
             push: "sent" | "no_phone" | "not_set_up" | "gone" | "failed";
             /** @enum {string} */
             email: "sent" | "no_email" | "not_set_up" | "failed";
-            /** @description How many phones have notifications switched on */
+            /** @description How many browsers have web push switched on */
             phones: number;
+            /**
+             * @description The PennyPlan app on your phones, same meanings as push. no_phone: no app install has notifications allowed. gone: every app install has forgotten us (they are removed).
+             * @enum {string}
+             */
+            app: "sent" | "no_phone" | "not_set_up" | "gone" | "failed";
+            /** @description How many app installs have notifications allowed */
+            appDevices: number;
         };
         NoticeStatusResponse: {
             /** @example legal-2027-02-01 */
@@ -2745,6 +2841,27 @@ export interface components {
             marginPercent: number | null;
             /** @example a***@gmail.com */
             emailedTo: string | null;
+        };
+        AppVersionResponse: {
+            /** @enum {string} */
+            platform: "android";
+            /**
+             * @description Older than this: block with "Update required" (never touch unsent entries)
+             * @example 1.0.0
+             */
+            minimumVersion: string;
+            /**
+             * @description Older than this: a soft "Update available"
+             * @example 1.2.0
+             */
+            latestVersion: string;
+            /** @example https://play.google.com/store/apps/details?id=ng.com.pennyplan.app */
+            storeUrl: string;
+            /**
+             * @description What the asking app should do; null when `current` was not sent
+             * @enum {string|null}
+             */
+            update: "none" | "available" | "required" | null;
         };
     };
     responses: never;
@@ -4943,6 +5060,82 @@ export interface operations {
             };
         };
     };
+    PushDevicesController_register: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterDeviceRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PushDevicesController_unregister: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UnregisterDeviceRequest"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing, invalid or expired token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     NotificationTestController_send: {
         parameters: {
             query?: never;
@@ -5707,6 +5900,36 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    AppVersionController_version: {
+        parameters: {
+            query: {
+                current?: unknown;
+                platform: "android";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppVersionResponse"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
             };
         };
     };

@@ -1,3 +1,4 @@
+import { isBusinessSells, type BusinessSells } from "@/lib/business/business-sells";
 import { PennyPlanDb } from "./db";
 import { bindOwner } from "./owner";
 
@@ -11,6 +12,8 @@ export interface SavedBusiness {
   openingCashKobo: number | null;
   /** Business mode turned off: the entries are kept, the screens are hidden */
   paused: boolean;
+  /** what the business sells, for the sale suggestions with no signal; null or missing when it has not said (an older row too) */
+  sells?: BusinessSells | null;
 }
 
 /** What was last heard: a business, or "this person has none". Nothing at all (null) means the phone has not been told yet. */
@@ -35,7 +38,7 @@ export async function savedBusiness(db: PennyPlanDb): Promise<SavedBusinessAnswe
     const b = parsed.business;
     if (b === null) return { business: null };
     if (!b || typeof b.name !== "string" || typeof b.startedOn !== "string") return null;
-    return { business: { name: b.name, startedOn: b.startedOn, openingCashKobo: typeof b.openingCashKobo === "number" ? b.openingCashKobo : null, paused: b.paused === true } };
+    return { business: { name: b.name, startedOn: b.startedOn, openingCashKobo: typeof b.openingCashKobo === "number" ? b.openingCashKobo : null, paused: b.paused === true, ...(isBusinessSells(b.sells) && { sells: b.sells }) } };
   } catch {
     return null; // an unreadable row is the same as never having been told
   }

@@ -187,7 +187,22 @@
     "v": "Tell us about your business."
   },
   "onboarding.bizHint": {
-    "v": "Just a name to start. You can change these later in Settings."
+    "v": "A name and what you sell to start. Change them later in Settings."
+  },
+  "onboarding.bizSells": {
+    "v": "What you sell"
+  },
+  "onboarding.bizSellsNeeded": {
+    "v": "Pick what you sell to carry on. Not here? Pick Other."
+  },
+  "onboarding.bizMoneySkip": {
+    "v": "Skip, add it later"
+  },
+  "onboarding.bizChannelsTitle": {
+    "v": "Where do your sales and costs go?"
+  },
+  "onboarding.bizChannelsHint": {
+    "v": "Where customers pay you, and where you pay suppliers from. We won't connect to them, it just helps you tag each sale and cost."
   },
   "onboarding.bizName": {
     "v": "Business name"
@@ -220,16 +235,52 @@
     "v": "Your business is set up."
   },
   "onboarding.moneyTitle": {
-    "v": "Now your own money."
+    "v": "Money in, and where it lives"
+  },
+  "onboarding.moneyIncome": {
+    "v": "How money comes in"
   },
   "onboarding.moneyHint": {
-    "v": "Kept apart from the business. Pick how it comes in."
+    "v": "This sets what's safe for you to spend."
   },
   "onboarding.moneyWhere": {
-    "v": "Where it lives (optional)"
+    "v": "Where your money lives"
+  },
+  "onboarding.moneyWhereHint": {
+    "v": "Pick all that apply, business and personal."
   },
   "onboarding.moneyMore": {
     "v": "Show more places"
+  },
+  "onboarding.setupTitle": {
+    "v": "Getting {business} ready, {name}"
+  },
+  "onboarding.setupTitleNoName": {
+    "v": "Getting {business} ready"
+  },
+  "onboarding.setupTitleNoBusiness": {
+    "v": "Getting your business ready"
+  },
+  "onboarding.setupBody": {
+    "v": "Putting your sales places and business categories in place."
+  },
+  "onboarding.setupPlaces": {
+    "v": "Adding {names}"
+  },
+  "onboarding.setupPlacesNone": {
+    "v": "Adding your sales places"
+  },
+  "onboarding.setupCategories": {
+    "v": "Setting up your business categories"
+  },
+  "onboarding.setupHome": {
+    "v": "Building your business home"
+  },
+  "onboarding.setupDone": {
+    "v": "You're set. Log your first sale"
+  },
+  "onboarding.setupOffline": {
+    "v": "Saved on your phone first, so this works with no signal."
   },
   "onboarding.saleTitleLead": {
     "v": "Now log your "
@@ -263,6 +314,12 @@
   },
   "onboarding.saleNeedsAmount": {
     "v": "Add one amount, like sold 15000."
+  },
+  "onboarding.saleRead": {
+    "v": "We read"
+  },
+  "onboarding.saleSkip": {
+    "v": "Skip for now"
   },
   "onboarding.incomeTitle": {
     "v": "How does money come in, {name}?"
@@ -693,21 +750,27 @@
     "v": "Everything here is the business only. Your own spending stays on the Personal side."
   },
   "tour.tours.business.1.title": {
-    "v": "This month's profit"
+    "v": "Your profit"
   },
   "tour.tours.business.1.body": {
-    "v": "Sales less costs, this month. It changes as soon as you log."
+    "v": "Sales less costs. It changes as soon as you log."
   },
   "tour.tours.business.2.title": {
-    "v": "Log a sale or a cost"
+    "v": "Log a sale the way you'd say it."
   },
   "tour.tours.business.2.body": {
-    "v": "Tap Add for a sale, a cost, money you put in or money you took out."
+    "v": "Try “sold 5 packs 12500”. You check it before it saves."
   },
   "tour.tours.business.3.title": {
-    "v": "Find your way around"
+    "v": "Log a sale or a cost"
   },
   "tour.tours.business.3.body": {
+    "v": "Tap Add for a sale, a cost, money you put in or money you took out."
+  },
+  "tour.tours.business.4.title": {
+    "v": "Find your way around"
+  },
+  "tour.tours.business.4.body": {
     "v": "Activity lists your business entries. Report shows the month. Personal is your own money."
   },
   "tour.tours.budgets.0.title": {

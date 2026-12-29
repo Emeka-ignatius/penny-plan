@@ -2,12 +2,20 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { components } from "@/lib/api/schema";
+import { isBusinessSells, type BusinessSells } from "@/lib/business/business-sells";
 import { ApiProblem, api, unwrap } from "@/lib/query/api";
 import { keys } from "@/lib/query/keys";
 
 export type BusinessPeriod = "THIS_WEEK" | "LAST_WEEK" | "THIS_MONTH" | "LAST_MONTH";
+/** What a business sells (owner, 29 Dec 2026) is REQUIRED when one is set up (`sells` on create) and can be changed, never cleared. */
 export type NewBusiness = components["schemas"]["CreateBusinessRequest"];
 export type BusinessChanges = components["schemas"]["UpdateBusinessRequest"];
+
+/** What the business sells, from the server's answer; null for a business set up before it was asked. */
+export const businessSells = (business: { sells?: unknown } | null | undefined): BusinessSells | null => {
+  const sells = business?.sells;
+  return isBusinessSells(sells) ? sells : null;
+};
 export type BusinessStatementRequest = components["schemas"]["StatementRequestBody"];
 
 export type BusinessState = {

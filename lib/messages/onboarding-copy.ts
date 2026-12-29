@@ -36,7 +36,14 @@ export const onboardingCopy = {
 
   // Screen 2 on the business paths
   bizTitle: "Tell us about your business.",
-  bizHint: "Just a name to start. You can change these later in Settings.",
+  bizHint: "A name and what you sell to start. Change them later in Settings.",
+  // What you sell (B2-SetupBusiness). REQUIRED (owner, 29 Dec 2026): Continue waits for one; Other is the way out.
+  bizSells: "What you sell",
+  bizSellsNeeded: "Pick what you sell to carry on. Not here? Pick Other.",
+  bizMoneySkip: "Skip, add it later",
+  // Screen 3 for business only (B3-Channels)
+  bizChannelsTitle: "Where do your sales and costs go?",
+  bizChannelsHint: "Where customers pay you, and where you pay suppliers from. We won't connect to them, it just helps you tag each sale and cost.",
   bizName: "Business name",
   bizNamePlaceholder: "Ike's Kitchen",
   bizStarted: "When did you start?",
@@ -48,10 +55,21 @@ export const onboardingCopy = {
   bizAlready: (name: string | null) => (name ? `${name} is set up.` : "Your business is set up."),
 
   // Screen 3 for Both: their own money on one screen
-  moneyTitle: "Now your own money.",
-  moneyHint: "Kept apart from the business. Pick how it comes in.",
-  moneyWhere: "Where it lives (optional)",
+  moneyTitle: "Money in, and where it lives",
+  moneyIncome: "How money comes in",
+  moneyHint: "This sets what's safe for you to spend.",
+  moneyWhere: "Where your money lives",
+  moneyWhereHint: "Pick all that apply, business and personal.",
   moneyMore: "Show more places",
+
+  // Getting the business ready (B3-SettingUp), between the last question and the first sale
+  setupTitle: (business: string | null, name?: string | null) => (business && name ? `Getting ${business} ready, ${name}` : business ? `Getting ${business} ready` : "Getting your business ready"),
+  setupBody: "Putting your sales places and business categories in place.",
+  setupPlaces: (names: string | null) => (names ? `Adding ${names}` : "Adding your sales places"),
+  setupCategories: "Setting up your business categories",
+  setupHome: "Building your business home",
+  setupDone: "You're set. Log your first sale",
+  setupOffline: "Saved on your phone first, so this works with no signal.",
 
   // The last screen on the business paths: the first sale or cost
   saleTitleLead: "Now log your ",
@@ -67,6 +85,8 @@ export const onboardingCopy = {
   costFor: "What was it for?",
   costForNeeded: "Pick what this cost was for.",
   saleNeedsAmount: "Add one amount, like sold 15000.",
+  saleRead: "We read",
+  saleSkip: "Skip for now",
 
   incomeTitle: (name: string | null) => (name ? `How does money come in, ${name}?` : "How does money come in?"),
   incomeHint: "This sets how we work out what's safe to spend. Pick what's closest. You can change it later.",

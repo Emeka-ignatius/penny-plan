@@ -8,6 +8,13 @@
 export const selectedTileClass =
   "border-pp-brand bg-pp-brand-container text-pp-on-brand-container dark:border-2 dark:border-pp-selected-border dark:bg-pp-navy dark:text-pp-on-navy dark:[--pp-cat-tile-fg:var(--pp-on-navy)]";
 
+/**
+ * A selected business cost tile (B1-AddCost, as the phone app draws it): a 2px navy edge on the sunken grey in light; the navy block
+ * with the 2px selected border in dark, the icon on-navy.
+ */
+export const selectedCostTileClass =
+  "border-2 border-pp-navy bg-pp-sunken dark:border-pp-selected-border dark:bg-pp-navy dark:text-pp-on-navy dark:[--pp-cat-tile-fg:var(--pp-on-navy)]";
+
 /** A selected small choice tile (settings): as the tile, with the 1px selected border in dark. */
 export const selectedChoiceClass =
   "border-pp-brand bg-pp-brand-container text-pp-on-brand-container dark:border-pp-selected-border dark:bg-pp-navy dark:text-pp-on-navy";
