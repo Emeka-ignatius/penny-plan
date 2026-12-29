@@ -1,5 +1,5 @@
 import { TYPE_FOR_KIND, type BusinessCategory, type BusinessKind } from "@/lib/business/business-fields";
-import { hasSignal, readBusinessWords } from "@/lib/business/business-words";
+import { costCategoryFromWords, hasSignal, readBusinessWords } from "@/lib/business/business-words";
 import { parseNairaInput } from "@/lib/money";
 import type { LocalEntry } from "@/lib/offline-sync/db";
 import type { EntryChanges, NewEntry } from "@/lib/offline-sync/outbox";
@@ -13,6 +13,8 @@ export interface BusinessForm {
   category: BusinessCategory | null;
   when: When;
   note: string;
+  /** where the money went in or out ("How they paid"); none when left out */
+  accountId?: string | null;
 }
 
 export const blankBusinessForm = (kind: BusinessKind = "SALE"): BusinessForm => ({ kind, amountText: "", category: null, when: "today", note: "" });
@@ -30,6 +32,7 @@ export const formFromEntry = (e: LocalEntry & { businessKind: BusinessKind }, no
   category: e.businessKind === "COST" ? (e.businessCategory ?? null) : null,
   when: whenFromIso(e.occurredAt, now),
   note: e.note ?? "",
+  accountId: e.accountId ?? null,
 });
 
 export type BusinessEditCheck = { ok: true; changes: EntryChanges } | { ok: false; problem: BusinessFormProblem };
@@ -51,6 +54,7 @@ export function checkBusinessEdit(entry: LocalEntry, form: BusinessForm, now: Da
       note: next.note,
       businessKind: next.businessKind,
       businessCategory: next.businessCategory,
+      ...(form.accountId !== undefined && form.accountId !== (entry.accountId ?? null) && { accountId: form.accountId }),
       ...(sameDay ? {} : { occurredAt: next.occurredAt }),
     },
   };
@@ -114,6 +118,44 @@ export function checkBusinessForm(form: BusinessForm, now: Date = new Date()): B
       note: form.note,
       businessKind: form.kind,
       businessCategory: form.kind === "COST" ? form.category : null,
+      ...(form.accountId && { accountId: form.accountId }),
     },
+  };
+}
+
+const AMOUNT_TOKEN = /\d(?:[\d,]*\d)?(?:\.\d{1,2})?(?:\s?[km]\b)?/gi;
+
+/** The amount in some words, as a token: the one amount, or with several numbers ("sold 5 packs 12500") the biggest, which is the money. */
+function amountToken(text: string): { text: string; index: number; length: number } | null {
+  let best: { text: string; index: number; length: number; kobo: number } | null = null;
+  for (const m of text.matchAll(AMOUNT_TOKEN)) {
+    const t = m[0].replace(/\s/g, "");
+    const read = parseNairaInput(t);
+    if (read.ok && (!best || read.kobo > best.kobo)) best = { text: t, index: m.index ?? 0, length: m[0].length, kobo: read.kobo };
+  }
+  return best;
+}
+
+/** The amount in some words as typed, or null. With several numbers the biggest is the money; the small ones are counts. */
+export const wordsAmount = (text: string): string | null => amountToken(text)?.text ?? null;
+
+/**
+ * The words box fills the card as the person types (B1-AddSale: "✓ Filled in from your words"), as the phone app does. Each change
+ * reads the words again from the card as it was before the words touched it (`base`), so deleting a word undoes what it filled. The
+ * amount comes from the words; the kind changes only when the words say sale, money put in or money taken out outright, or name a cost
+ * while on the Sale tab ("rice and oil 20000"), so "took 15k for rent" on the Took out tab stays there. The note is the words without
+ * the amount, unless the person picked an item or wrote one. Works with no signal; nothing is saved.
+ */
+export function applyWords(base: BusinessForm, typed: string): { form: BusinessForm; filledAmount: boolean } {
+  if (!typed.trim()) return { form: base, filledAmount: false };
+  const reading = readBusinessWords(typed, null);
+  const named = reading.category ?? costCategoryFromWords(reading.text);
+  const kind: BusinessKind = reading.kind !== "COST" ? reading.kind : base.kind === "SALE" && named ? "COST" : base.kind;
+  const token = amountToken(reading.text);
+  let words = token ? reading.text.slice(0, token.index) + " " + reading.text.slice(token.index + token.length) : reading.text;
+  words = words.replace(/^\s*(sold|sell|selling)\b/i, "").replace(/\s+/g, " ").trim();
+  return {
+    form: { ...base, kind, category: kind === "COST" ? (named ?? base.category) : null, amountText: token?.text ?? base.amountText, note: base.note.trim() ? base.note : words },
+    filledAmount: token !== null,
   };
 }

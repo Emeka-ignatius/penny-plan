@@ -8,6 +8,7 @@ import { useApp } from "@/app/app/_components/app-provider";
 import { formatNaira } from "@/lib/money";
 import { useBudgets, useSafeToSpend } from "@/lib/queries/budgets";
 import { paceOf } from "@/app/app/_lib/home/pace";
+import { safeTodayKobo, wholeNaira } from "@/app/app/_lib/whole-naira";
 
 /** A thin arc: how much of this period's budget is left. Light orange so it shows on the deep blue card. */
 function Ring({ fraction, label }: { fraction: number; label: string }) {
@@ -49,10 +50,12 @@ export function SafeToSpendCard() {
   const overall = budgets.data?.find((b) => b.categoryId === null && b.period === d.period);
   const fraction = overall && overall.amountKobo > 0 ? overall.remainingKobo / overall.amountKobo : null;
   const pace = overall ? paceOf({ amountKobo: overall.amountKobo, remainingKobo: overall.remainingKobo, periodStart: overall.periodStart, periodEnd: overall.periodEnd }) : null;
-  const left = d.leftTodayKobo !== null ? Math.max(0, d.leftTodayKobo) : null;
+  // Daily figures in whole naira, rounded down; what is left for the period stays exact.
+  const left = safeTodayKobo(d.leftTodayKobo);
+  const daily = d.dailyAllowanceKobo !== null ? wholeNaira(d.dailyAllowanceKobo) : null;
 
   return (
-    <section aria-labelledby="safe-title" className="rounded-pp-xl bg-pp-hero p-5 text-pp-on-hero">
+    <section aria-labelledby="safe-title" className="rounded-pp-xl bg-pp-hero p-5 text-pp-on-hero dark:border dark:border-pp-outline">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
@@ -64,7 +67,7 @@ export function SafeToSpendCard() {
           {left !== null && (
             <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
               <span className="pp-num text-amount-hero">{formatNaira(left)}</span>
-              {d.dailyAllowanceKobo !== null && <span className="pp-num text-body-sm opacity-80">of {formatNaira(d.dailyAllowanceKobo)} a day</span>}
+              {daily !== null && <span className="pp-num text-body-sm opacity-80">of {formatNaira(daily)} a day</span>}
             </p>
           )}
         </div>
@@ -75,7 +78,7 @@ export function SafeToSpendCard() {
       <p className="mt-1 text-body-sm opacity-80">{d.message}</p>
 
       <dl className="mt-4 grid grid-cols-3 gap-3 rounded-pp-md bg-pp-on-hero/10 p-3">
-        <Stat label={copy.dailyLimit} value={d.dailyAllowanceKobo !== null ? formatNaira(d.dailyAllowanceKobo) : "–"} />
+        <Stat label={copy.dailyLimit} value={daily !== null ? formatNaira(daily) : "–"} />
         <Stat label={copy.spentToday} value={formatNaira(d.spentTodayKobo)} />
         <Stat label={copy.leftThisPeriod(d.period)} value={d.remainingInPeriodKobo !== null ? formatNaira(Math.max(0, d.remainingInPeriodKobo)) : "–"} />
       </dl>

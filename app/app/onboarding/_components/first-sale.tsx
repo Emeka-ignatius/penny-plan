@@ -126,7 +126,9 @@ export function FirstSale({ onNoBusiness }: { onNoBusiness: () => void }) {
           </p>
         )}
         {speak.problem && <Problem text={`${speak.problem.title}. ${speak.problem.body}`} />}
+        {/* B2-FirstSale: "We read" and what the words came to, so they can check it before saving */}
         <p role="status" className="min-h-6 text-label-lg tabular-nums">
+          {amount.ok && <span className="mr-2 text-label-md font-normal text-white/60">{copy.saleRead}</span>}
           {amount.ok ? [formatNaira(amount.kobo), kindWord, category ? categoryName(b, category) : null].filter(Boolean).join(" · ") : ""}
         </p>
       </div>
@@ -151,7 +153,7 @@ export function FirstSale({ onNoBusiness }: { onNoBusiness: () => void }) {
             {saving ? copy.logging : copy.logIt}
           </Button>
           <Button size="app" block type="button" variant="ghost" disabled={saving} onClick={done} className="text-pp-on-hero hover:bg-white/10 hover:text-pp-on-hero">
-            {copy.later}
+            {copy.saleSkip}
           </Button>
         </div>
         <p className="flex items-center justify-center gap-2 text-center text-body-sm text-white/60">

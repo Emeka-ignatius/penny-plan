@@ -8,7 +8,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useApp } from "@/app/app/_components/app-provider";
 import { cn } from "@/lib/utils";
 
-const input = "h-[52px] rounded-lg border-input px-[14px] text-base aria-[invalid=true]:border-pp-error aria-[invalid=true]:bg-pp-error-container";
+const input = "h-[52px] rounded-lg border-pp-input-border px-[14px] text-base aria-[invalid=true]:border-pp-error aria-[invalid=true]:bg-pp-error-container";
 
 /** Spent / Received. Two big buttons, one always chosen. */
 export function TypeToggle({ value, onChange }: { value: "EXPENSE" | "INCOME"; onChange: (t: "EXPENSE" | "INCOME") => void }) {
@@ -16,7 +16,7 @@ export function TypeToggle({ value, onChange }: { value: "EXPENSE" | "INCOME"; o
   return (
     <ToggleGroup type="single" value={value} onValueChange={(v) => v && onChange(v as "EXPENSE" | "INCOME")} aria-label="Type" className="grid grid-cols-2 gap-2">
       {(["EXPENSE", "INCOME"] as const).map((t) => (
-        <ToggleGroupItem key={t} value={t} className="h-12 rounded-lg bg-muted text-base font-semibold data-[state=on]:bg-secondary data-[state=on]:text-secondary-foreground data-[state=on]:ring-2 data-[state=on]:ring-primary">
+        <ToggleGroupItem key={t} value={t} className="h-12 rounded-lg bg-muted text-base font-semibold dark:border dark:border-pp-outline dark:data-[state=on]:border-pp-selected-border data-[state=on]:bg-secondary data-[state=on]:text-secondary-foreground data-[state=on]:ring-2 data-[state=on]:ring-primary dark:data-[state=on]:ring-0">
           {t === "EXPENSE" ? copy.spent : copy.received}
         </ToggleGroupItem>
       ))}

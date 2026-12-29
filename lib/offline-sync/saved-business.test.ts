@@ -43,6 +43,13 @@ describe("the business the phone remembers", () => {
     expect(await savedBusiness(db)).toBeNull(); // Tunde never sees Ada's business, even with no signal
   });
 
+  it("remembers what the business sells, and reads an older row (or an unknown answer) as not said", async () => {
+    await saveBusiness(db, "ada", { ...ikes, sells: "FOOD" });
+    expect(await savedBusiness(db)).toEqual({ business: { ...ikes, sells: "FOOD" } });
+    await db.meta.put({ key: "business", value: JSON.stringify({ business: { ...ikes, sells: "CARS" } }) });
+    expect(await savedBusiness(db)).toEqual({ business: ikes });
+  });
+
   it("reads a damaged row as 'not told yet'", async () => {
     await db.meta.put({ key: "business", value: "{oops" });
     expect(await savedBusiness(db)).toBeNull();

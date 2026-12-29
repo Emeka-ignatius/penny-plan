@@ -187,7 +187,22 @@
     "v": "Tell us about your business."
   },
   "onboarding.bizHint": {
-    "v": "Just a name to start. You can change these later in Settings."
+    "v": "A name and what you sell to start. Change them later in Settings."
+  },
+  "onboarding.bizSells": {
+    "v": "What you sell"
+  },
+  "onboarding.bizSellsNeeded": {
+    "v": "Pick what you sell to carry on. Not here? Pick Other."
+  },
+  "onboarding.bizMoneySkip": {
+    "v": "Skip, add it later"
+  },
+  "onboarding.bizChannelsTitle": {
+    "v": "Where do your sales and costs go?"
+  },
+  "onboarding.bizChannelsHint": {
+    "v": "Where customers pay you, and where you pay suppliers from. We won't connect to them, it just helps you tag each sale and cost."
   },
   "onboarding.bizName": {
     "v": "Business name"
@@ -220,16 +235,52 @@
     "v": "Your business is set up."
   },
   "onboarding.moneyTitle": {
-    "v": "Now your own money."
+    "v": "Money in, and where it lives"
+  },
+  "onboarding.moneyIncome": {
+    "v": "How money comes in"
   },
   "onboarding.moneyHint": {
-    "v": "Kept apart from the business. Pick how it comes in."
+    "v": "This sets what's safe for you to spend."
   },
   "onboarding.moneyWhere": {
-    "v": "Where it lives (optional)"
+    "v": "Where your money lives"
+  },
+  "onboarding.moneyWhereHint": {
+    "v": "Pick all that apply, business and personal."
   },
   "onboarding.moneyMore": {
     "v": "Show more places"
+  },
+  "onboarding.setupTitle": {
+    "v": "Getting {business} ready, {name}"
+  },
+  "onboarding.setupTitleNoName": {
+    "v": "Getting {business} ready"
+  },
+  "onboarding.setupTitleNoBusiness": {
+    "v": "Getting your business ready"
+  },
+  "onboarding.setupBody": {
+    "v": "Putting your sales places and business categories in place."
+  },
+  "onboarding.setupPlaces": {
+    "v": "Adding {names}"
+  },
+  "onboarding.setupPlacesNone": {
+    "v": "Adding your sales places"
+  },
+  "onboarding.setupCategories": {
+    "v": "Setting up your business categories"
+  },
+  "onboarding.setupHome": {
+    "v": "Building your business home"
+  },
+  "onboarding.setupDone": {
+    "v": "You're set. Log your first sale"
+  },
+  "onboarding.setupOffline": {
+    "v": "Saved on your phone first, so this works with no signal."
   },
   "onboarding.saleTitleLead": {
     "v": "Now log your "
@@ -263,6 +314,12 @@
   },
   "onboarding.saleNeedsAmount": {
     "v": "Add one amount, like sold 15000."
+  },
+  "onboarding.saleRead": {
+    "v": "We read"
+  },
+  "onboarding.saleSkip": {
+    "v": "Skip for now"
   },
   "onboarding.incomeTitle": {
     "v": "How does money come in, {name}?"
@@ -693,21 +750,27 @@
     "v": "Everything here is the business only. Your own spending stays on the Personal side."
   },
   "tour.tours.business.1.title": {
-    "v": "This month's profit"
+    "v": "Your profit"
   },
   "tour.tours.business.1.body": {
-    "v": "Sales less costs, this month. It changes as soon as you log."
+    "v": "Sales less costs. It changes as soon as you log."
   },
   "tour.tours.business.2.title": {
-    "v": "Log a sale or a cost"
+    "v": "Log a sale the way you'd say it."
   },
   "tour.tours.business.2.body": {
-    "v": "Tap Add for a sale, a cost, money you put in or money you took out."
+    "v": "Try “sold 5 packs 12500”. You check it before it saves."
   },
   "tour.tours.business.3.title": {
-    "v": "Find your way around"
+    "v": "Log a sale or a cost"
   },
   "tour.tours.business.3.body": {
+    "v": "Tap Add for a sale, a cost, money you put in or money you took out."
+  },
+  "tour.tours.business.4.title": {
+    "v": "Find your way around"
+  },
+  "tour.tours.business.4.body": {
     "v": "Activity lists your business entries. Report shows the month. Personal is your own money."
   },
   "tour.tours.budgets.0.title": {
@@ -3415,7 +3478,7 @@
     "v": "Turned off. Your business entries are kept."
   },
   "business.title": {
-    "v": "My business"
+    "v": "Your business"
   },
   "business.intro": {
     "v": "Keep what your business earns and spends apart from your own money. PennyPlan only keeps the record."
@@ -3511,10 +3574,10 @@
     "v": "Cost"
   },
   "business.tabCapital": {
-    "v": "Capital"
+    "v": "Put in"
   },
   "business.tabTakenOut": {
-    "v": "Taken out"
+    "v": "Took out"
   },
   "business.tabsLabel": {
     "v": "What kind of entry"
@@ -3526,10 +3589,10 @@
     "v": "Money the business spent."
   },
   "business.hintCapital": {
-    "v": "Capital is your own money you put into the business. It isn't profit."
+    "v": "Money you put in from your own pocket."
   },
   "business.hintTakenOut": {
-    "v": "Money you took out of the business for yourself. It is also added to your own money, as money you received."
+    "v": "Money you took out of the business for yourself."
   },
   "business.typeLabel": {
     "v": "Type it the way you say it"
@@ -3571,7 +3634,7 @@
     "v": "Staff"
   },
   "business.categoryUtilities": {
-    "v": "Utilities"
+    "v": "Gas & fuel"
   },
   "business.categoryEquipment": {
     "v": "Equipment"
@@ -3583,7 +3646,7 @@
     "v": "Fees"
   },
   "business.categoryOther": {
-    "v": "Other costs"
+    "v": "Other"
   },
   "business.savedTakenOut": {
     "v": "Saved on your phone. It also shows as money you received."
@@ -3628,7 +3691,7 @@
     "v": "–"
   },
   "business.capitalIn": {
-    "v": "Capital in"
+    "v": "Money put in"
   },
   "business.earnedBack": {
     "v": "Earned back"
@@ -3718,10 +3781,10 @@
     "v": "Sale"
   },
   "business.kindCapital": {
-    "v": "Capital put in"
+    "v": "Money put in"
   },
   "business.kindTakenOut": {
-    "v": "Taken out"
+    "v": "Took out"
   },
   "business.waitingToSend": {
     "v": "waiting to send"
@@ -3778,7 +3841,7 @@
     "v": "Running costs"
   },
   "business.rowRunningHint": {
-    "v": "Every other cost"
+    "v": "Gas, transport and the rest"
   },
   "business.rowNet": {
     "v": "Net profit"
@@ -3787,10 +3850,10 @@
     "v": "Margin"
   },
   "business.rowCapital": {
-    "v": "Capital put in"
+    "v": "Money put in"
   },
   "business.rowTakenOut": {
-    "v": "Taken out"
+    "v": "Money taken out"
   },
   "business.bestDay": {
     "v": "Best day"
@@ -3805,13 +3868,13 @@
     "v": "Right now"
   },
   "business.emailPdf": {
-    "v": "Email me the PDF"
+    "v": "Email me the PDF statement"
   },
   "business.emailing": {
     "v": "Sending…"
   },
   "business.emailNote": {
-    "v": "The PDF goes to the email address on your account. It is a record of what you logged, not accounting or tax advice."
+    "v": "It goes to the email on your account. A record of what you logged, not accounting or tax advice."
   },
   "business.emailQuiet": {
     "v": "Entries from this phone that are still waiting to be sent are not in the PDF yet."
@@ -3863,5 +3926,504 @@
   },
   "business.announceClose": {
     "v": "Close"
+  },
+  "business.sellsLabel": {
+    "v": "What you sell"
+  },
+  "business.sellsHint": {
+    "v": "So we can suggest what you sold when you log a sale. Not here? Pick Other."
+  },
+  "business.sellsNeeded": {
+    "v": "Pick what you sell to carry on. Not here? Pick Other."
+  },
+  "business.sellsNames.FOOD": {
+    "v": "Food"
+  },
+  "business.sellsNames.FASHION": {
+    "v": "Fashion"
+  },
+  "business.sellsNames.BEAUTY": {
+    "v": "Beauty"
+  },
+  "business.sellsNames.PHONES_GADGETS": {
+    "v": "Phones & gadgets"
+  },
+  "business.sellsNames.PROVISIONS": {
+    "v": "Provisions"
+  },
+  "business.sellsNames.SERVICES": {
+    "v": "Services"
+  },
+  "business.sellsNames.OTHER": {
+    "v": "Other"
+  },
+  "business.sellsAskTitle": {
+    "v": "What does {business} sell?",
+    "args": [
+      "business"
+    ]
+  },
+  "business.sellsAskBody": {
+    "v": "Pick one, and logging a sale gets quicker: we suggest what you sold. You can change it in Business settings."
+  },
+  "business.sellsAskSave": {
+    "v": "Save"
+  },
+  "business.sellsAskLater": {
+    "v": "Not now"
+  },
+  "business.sellsSaved": {
+    "v": "Saved. Your sale suggestions are ready."
+  },
+  "business.rangeLabel": {
+    "v": "Show profit for"
+  },
+  "business.rangeToday": {
+    "v": "Today"
+  },
+  "business.rangeWeek": {
+    "v": "This week"
+  },
+  "business.rangeMonth": {
+    "v": "Month"
+  },
+  "business.heroToday": {
+    "v": "Profit today"
+  },
+  "business.heroWeek": {
+    "v": "Profit this week"
+  },
+  "business.heroMonth": {
+    "v": "Profit in {month}",
+    "args": [
+      "month"
+    ]
+  },
+  "business.heroThisMonth": {
+    "v": "Profit this month"
+  },
+  "business.underBy": {
+    "v": "Under by {amount}",
+    "args": [
+      "amount"
+    ]
+  },
+  "business.soldFrom": {
+    "v": "from {amount} sold",
+    "args": [
+      "amount"
+    ]
+  },
+  "business.paidBack": {
+    "v": "{percent}% paid back",
+    "args": [
+      "percent"
+    ]
+  },
+  "business.paidBackLabel": {
+    "v": "paid back"
+  },
+  "business.weekTitle": {
+    "v": "Profit this week"
+  },
+  "business.weekUnder": {
+    "v": "under"
+  },
+  "business.weekClosed": {
+    "v": "closed"
+  },
+  "business.weekBarsLabel": {
+    "v": "Days with a profit: {profit}. Days under: {under}.",
+    "args": [
+      "profit",
+      "under"
+    ]
+  },
+  "business.putInTitle": {
+    "v": "Money you put in"
+  },
+  "business.putInOf": {
+    "v": "{earned} of {total}",
+    "args": [
+      "earned",
+      "total"
+    ]
+  },
+  "business.earnedBackPercent": {
+    "v": "{percent}% earned back",
+    "args": [
+      "percent"
+    ]
+  },
+  "business.tipLabel": {
+    "v": "Penny's tip:"
+  },
+  "business.tipBackBy": {
+    "v": "at this pace it's all back by {when}.",
+    "args": [
+      "when"
+    ]
+  },
+  "business.paceEarly": {
+    "v": "early {month}",
+    "args": [
+      "month"
+    ]
+  },
+  "business.paceMid": {
+    "v": "mid-{month}",
+    "args": [
+      "month"
+    ]
+  },
+  "business.paceLate": {
+    "v": "late {month}",
+    "args": [
+      "month"
+    ]
+  },
+  "business.tipAllBack": {
+    "v": "everything you put in has come back."
+  },
+  "business.todaySold": {
+    "v": "Today · sold {amount}",
+    "args": [
+      "amount"
+    ]
+  },
+  "business.seeAllCount": {
+    "v": "See all {count}",
+    "args": [
+      "count"
+    ]
+  },
+  "business.seeAll": {
+    "v": "See all"
+  },
+  "business.todayEmpty": {
+    "v": "Nothing logged for the business today."
+  },
+  "business.firstTitle": {
+    "v": "Log your first sale"
+  },
+  "business.firstBody": {
+    "v": "Something you sold today, or a cost. Type it or just say it, and your profit shows here."
+  },
+  "business.sold": {
+    "v": "Sold"
+  },
+  "business.keepOf100": {
+    "v": "You keep {amount} of every ₦100 you sell",
+    "args": [
+      "amount"
+    ]
+  },
+  "business.barLabel": {
+    "v": "Add a sale or cost"
+  },
+  "business.speakSaleOrCost": {
+    "v": "Speak a sale or cost"
+  },
+  "business.speakInstead": {
+    "v": "Speak it instead"
+  },
+  "business.stopSpeaking": {
+    "v": "Done speaking"
+  },
+  "business.filledFromWords": {
+    "v": "Filled in from your words"
+  },
+  "business.amountLabel": {
+    "v": "Amount (₦)"
+  },
+  "business.putInAmountLabel": {
+    "v": "Money you put in (₦)"
+  },
+  "business.whatSold": {
+    "v": "What was sold"
+  },
+  "business.newItem": {
+    "v": "New item"
+  },
+  "business.newItemLabel": {
+    "v": "What did you sell?"
+  },
+  "business.newItemAdd": {
+    "v": "Add"
+  },
+  "business.howTheyPaid": {
+    "v": "How they paid"
+  },
+  "business.howYouPaid": {
+    "v": "How you paid"
+  },
+  "business.cogsLead": {
+    "v": "Cost of goods."
+  },
+  "business.cogsBody": {
+    "v": "Stock and packaging come off your sales first, so you see your gross profit."
+  },
+  "business.runningLead": {
+    "v": "Running cost."
+  },
+  "business.runningBody": {
+    "v": "It comes off your profit, but not off the cost of what you sold."
+  },
+  "business.sourceLabel": {
+    "v": "Where did it come from?"
+  },
+  "business.sources.0": {
+    "v": "My savings"
+  },
+  "business.sources.1": {
+    "v": "Salary"
+  },
+  "business.sources.2": {
+    "v": "Family loan"
+  },
+  "business.sources.3": {
+    "v": "Ajo payout"
+  },
+  "business.sources.4": {
+    "v": "Other"
+  },
+  "business.putInLead": {
+    "v": "This is not profit."
+  },
+  "business.putInBody": {
+    "v": "It isn't a sale either. It adds to what the business has to earn back: {after} after this.",
+    "args": [
+      "after"
+    ]
+  },
+  "business.putInBodyPlain": {
+    "v": "It isn't a sale either. It adds to what the business has to earn back."
+  },
+  "business.drawWhyLabel": {
+    "v": "What was it for? (optional)"
+  },
+  "business.drawWhy.0": {
+    "v": "For myself"
+  },
+  "business.drawWhy.1": {
+    "v": "Rent"
+  },
+  "business.drawWhy.2": {
+    "v": "Family"
+  },
+  "business.drawAlsoTitle": {
+    "v": "It also shows on your personal side"
+  },
+  "business.drawTwinTitle": {
+    "v": "From my business"
+  },
+  "business.drawTwinChannel": {
+    "v": "Personal"
+  },
+  "business.drawNote": {
+    "v": "Your profit stays the same. Only the cash the business should have goes down."
+  },
+  "business.whenLabel": {
+    "v": "When"
+  },
+  "business.whenToday": {
+    "v": "Today, {time}",
+    "args": [
+      "time"
+    ]
+  },
+  "business.whenYesterday": {
+    "v": "Yesterday, {time}",
+    "args": [
+      "time"
+    ]
+  },
+  "business.whenDay": {
+    "v": "{day}, {time}",
+    "args": [
+      "day",
+      "time"
+    ]
+  },
+  "business.change": {
+    "v": "Change"
+  },
+  "business.saveSale": {
+    "v": "Save sale"
+  },
+  "business.saveCost": {
+    "v": "Save cost"
+  },
+  "business.savePutIn": {
+    "v": "Save money put in"
+  },
+  "business.saveTookOut": {
+    "v": "Save money taken out"
+  },
+  "business.onlyYou": {
+    "v": "Only you can see your entries."
+  },
+  "business.savedToast": {
+    "v": "{what} {amount} saved",
+    "args": [
+      "what",
+      "amount"
+    ]
+  },
+  "business.editTitle": {
+    "v": "Change this entry"
+  },
+  "business.newestFirst": {
+    "v": "{business} · newest first",
+    "args": [
+      "business"
+    ]
+  },
+  "business.filterLabel": {
+    "v": "Show"
+  },
+  "business.filterAll": {
+    "v": "All"
+  },
+  "business.filterSales": {
+    "v": "Sales"
+  },
+  "business.filterCosts": {
+    "v": "Costs"
+  },
+  "business.filterIn": {
+    "v": "Money in"
+  },
+  "business.filterOut": {
+    "v": "Money out"
+  },
+  "business.dayProfit": {
+    "v": "+{amount} profit",
+    "args": [
+      "amount"
+    ]
+  },
+  "business.noMatch": {
+    "v": "Nothing like that yet. Pick another filter or tap Add."
+  },
+  "business.reportRangeLabel": {
+    "v": "Which days"
+  },
+  "business.rangeThisWeek": {
+    "v": "This week"
+  },
+  "business.rangeThisMonth": {
+    "v": "This month"
+  },
+  "business.rangeLastMonth": {
+    "v": "Last month"
+  },
+  "business.rangeAllTime": {
+    "v": "All time"
+  },
+  "business.leadWeek": {
+    "v": "This week, {business} made",
+    "args": [
+      "business"
+    ]
+  },
+  "business.leadMonthSoFar": {
+    "v": "In {month} so far, {business} made",
+    "args": [
+      "month",
+      "business"
+    ]
+  },
+  "business.leadMonth": {
+    "v": "In {month}, {business} made",
+    "args": [
+      "month",
+      "business"
+    ]
+  },
+  "business.leadSince": {
+    "v": "Since you started on {day}, {business} made",
+    "args": [
+      "day",
+      "business"
+    ]
+  },
+  "business.leadProfit": {
+    "v": "{amount} profit",
+    "args": [
+      "amount"
+    ]
+  },
+  "business.leadKeep": {
+    "v": "You kept {amount} of every ₦100 you sold.",
+    "args": [
+      "amount"
+    ]
+  },
+  "business.leadUnder": {
+    "v": "costs came to more than sales: under by {amount}.",
+    "args": [
+      "amount"
+    ]
+  },
+  "business.rowSold": {
+    "v": "Sold"
+  },
+  "business.rowStockUsed": {
+    "v": "Stock and packs used"
+  },
+  "business.rowProfit": {
+    "v": "Profit"
+  },
+  "business.rowKeep": {
+    "v": "You keep"
+  },
+  "business.keepOf": {
+    "v": "{amount} of every ₦100",
+    "args": [
+      "amount"
+    ]
+  },
+  "business.costsWent": {
+    "v": "Where the costs went"
+  },
+  "business.slowDay": {
+    "v": "Slowest day"
+  },
+  "business.dayProfitShort": {
+    "v": "{amount} profit",
+    "args": [
+      "amount"
+    ]
+  },
+  "business.soldMost": {
+    "v": "What sold most"
+  },
+  "business.soldMostNote": {
+    "v": "From the words in your sales, like “jollof packs”."
+  },
+  "business.tipLead": {
+    "v": "Penny's tip."
+  },
+  "business.tipStock": {
+    "v": "Stock and packs took {amount} of every ₦100 you sold. Buying in bigger lots could leave more for you.",
+    "args": [
+      "amount"
+    ]
+  },
+  "business.allTimeTooLong": {
+    "v": "A statement covers up to a year. Pick a shorter time to have it emailed."
+  },
+  "business.trackOwnToo": {
+    "v": "Track your own spending too"
+  },
+  "business.useNoteBoth": {
+    "v": "Your own money shows next to the business. Past money you took out is already there as income."
+  },
+  "business.useNotePersonal": {
+    "v": "Your business can be paused instead, so its entries stay saved. Nothing is deleted."
+  },
+  "business.turnOffHint": {
+    "v": "Hides the business. Entries are kept."
   }
 }

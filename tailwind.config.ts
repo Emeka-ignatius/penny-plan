@@ -20,6 +20,10 @@ export default {
   				'ink-subtle': 'var(--pp-ink-subtle)',
   				outline: 'var(--pp-outline)',
   				'outline-strong': 'var(--pp-outline-strong)',
+  				handle: 'var(--pp-handle)',
+  				'input-border': 'var(--pp-input-border)',
+  				'selected-border': 'var(--pp-selected-border)',
+  				'chart-bar': 'var(--pp-chart-bar)',
   				navy: 'var(--pp-navy)',
   				'on-navy': 'var(--pp-on-navy)',
   				hero: 'var(--pp-hero)',
@@ -121,8 +125,8 @@ export default {
   			reading: '680px'
   		},
   		boxShadow: {
-  			'pp-2': '0 2px 8px rgba(15,23,42,0.08)',
-  			'pp-3': '0 -8px 32px rgba(15,23,42,0.16)'
+  			'pp-2': 'var(--pp-shadow-2)',
+  			'pp-3': 'var(--pp-shadow-3)'
   		},
   		transitionTimingFunction: {
   			pp: 'cubic-bezier(0.2, 0, 0, 1)'

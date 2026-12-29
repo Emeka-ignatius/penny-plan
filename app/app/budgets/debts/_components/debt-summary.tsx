@@ -15,7 +15,7 @@ export function DebtSummary({ summary, planned }: { summary: PageSummary; planne
   const line = [d.peopleCount(summary.openCount), summary.clearedThisWeek > 0 ? d.clearedThisWeek(summary.clearedThisWeek) : null].filter(Boolean).join(" · ");
 
   return (
-    <section aria-labelledby="debt-summary" className="relative overflow-hidden rounded-pp-xl bg-pp-hero p-5 text-pp-on-hero">
+    <section aria-labelledby="debt-summary" className="relative overflow-hidden rounded-pp-xl bg-pp-hero p-5 text-pp-on-hero dark:border dark:border-pp-outline">
       <span aria-hidden className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-pp-on-hero/5" />
       <span aria-hidden className="pointer-events-none absolute -bottom-24 -right-8 size-56 rounded-full bg-pp-on-hero/5" />
       <div className="relative">

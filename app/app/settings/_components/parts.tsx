@@ -9,6 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { friendlyError } from "@/lib/messages/messages";
 import { settingsArea } from "@/lib/i18n/areas/settings";
 import { cn } from "@/lib/utils";
+import { selectedChoiceClass } from "@/lib/theme/selected";
 import { useApp } from "../../_components/app-provider";
 import { useCopy } from "../../_lib/use-t";
 
@@ -109,11 +110,11 @@ export function ReadProblem({ error, onRetry, retrying }: { error: unknown; onRe
 /** A small tile button for a short choice (income pattern, language, kind). One is always chosen. */
 export function ChoiceTile({ selected, onClick, children, disabled }: { selected: boolean; onClick: () => void; children: ReactNode; disabled?: boolean }) {
   return (
-    <button type="button" aria-pressed={selected} disabled={disabled} onClick={onClick} className={cn("pp-motion flex min-h-12 items-center justify-center rounded-pp-md border px-3 py-2 text-center text-label-md transition duration-150 active:scale-95 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand", selected ? "border-pp-brand bg-pp-brand-container text-pp-on-brand-container" : "border-pp-outline bg-pp-surface hover:bg-pp-sunken")}>
+    <button type="button" aria-pressed={selected} disabled={disabled} onClick={onClick} className={cn("pp-motion flex min-h-12 items-center justify-center rounded-pp-md border px-3 py-2 text-center text-label-md transition duration-150 active:scale-95 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand", selected ? selectedChoiceClass : "border-pp-outline bg-pp-surface hover:bg-pp-sunken")}>
       {children}
     </button>
   );
 }
 
 /** Native select, styled like our inputs (a real select is the lightest and works best on low-end phones). */
-export const selectClass = "h-[52px] w-full rounded-lg border border-input bg-pp-surface px-[14px] text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand";
+export const selectClass = "h-[52px] w-full rounded-lg border border-pp-input-border bg-pp-surface px-[14px] text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand";

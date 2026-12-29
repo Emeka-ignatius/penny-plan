@@ -1,8 +1,18 @@
 import { describe, expect, it } from "vitest";
+import { BUSINESS_SELLS, SELLS_NAME } from "@/lib/business/business-sells";
 import { businessCopy as c } from "./business-copy";
 import { BLAME, JARGON } from "./rules";
 
-const lines = Object.values(c);
+/** Every line, as a person reads it: plain words, the items of a list, and each function filled in with a sample. */
+const linesOf = (value: unknown): string[] =>
+  typeof value === "string"
+    ? [value]
+    : typeof value === "function"
+      ? [String((value as (...a: string[]) => unknown)("Ike's Kitchen", "₦5,000"))]
+      : value && typeof value === "object"
+        ? Object.values(value).flatMap(linesOf)
+        : [];
+const lines = linesOf(c);
 
 describe("business wording", () => {
   it("never shows technical words or blames", () => {
@@ -13,7 +23,9 @@ describe("business wording", () => {
   });
 
   it("never suggests PennyPlan holds, moves, pays or lends money", () => {
-    for (const line of lines) expect(line, line).not.toMatch(/\b(deposit|send money|fund your|balance in pennyplan|we will pay|we pay|loan|lend|wallet|account balance)\b/i);
+    // "Family loan" (where money put in came from, B1-AddCapital) is the person's own record, not PennyPlan lending
+    const own = linesOf(c.sources);
+    for (const line of lines.filter((l) => !own.includes(l))) expect(line, line).not.toMatch(/\b(deposit|send money|fund your|balance in pennyplan|we will pay|we pay|loan|lend|wallet|account balance)\b/i);
   });
 
   it("calls the cash an estimate worked out from what was logged, never a balance", () => {
@@ -33,16 +45,32 @@ describe("business wording", () => {
     expect(c.twinBody).toMatch(/counts as money you received/i);
     expect(c.twinBody).toMatch(/change or delete the withdrawal/i);
   });
-  it("uses the owner's capital words, and says taking money out is also money received", () => {
-    expect(c.hintCapital).toBe("Capital is your own money you put into the business. It isn't profit.");
-    expect(c.hintTakenOut).toMatch(/also added to your own money/i);
+  it("uses the app's words for money put in and taken out (owner, 29 Dec 2026): not profit, and also money received", () => {
+    expect(c.tabCapital).toBe("Put in");
+    expect(c.putInLead).toBe("This is not profit.");
+    expect(c.drawAlsoTitle).toMatch(/personal side/i);
     expect(c.savedTakenOut).toMatch(/money you received/i);
   });
 
   it("names all ten cost categories, and never calls the tab a withdraw button", () => {
     for (const key of ["Stock", "Packaging", "Transport", "Rent", "Staff", "Utilities", "Equipment", "Marketing", "Fees", "Other"]) expect(c[`category${key}` as keyof typeof c], key).toBeTruthy();
-    expect(c.tabTakenOut).toBe("Taken out");
+    expect(c.categoryUtilities).toBe("Gas & fuel");
+    expect(c.categoryOther).toBe("Other");
+    expect(c.tabTakenOut).toBe("Took out");
     for (const line of lines) expect(line, line).not.toMatch(/\bwithdraw\b/i); // "withdrawal" is fine; PennyPlan holds no money to withdraw
+  });
+});
+
+describe("what a business sells", () => {
+  it("names every choice the API knows, in the artboard's words", () => {
+    for (const v of BUSINESS_SELLS) expect(c.sellsNames[v]).toBe(SELLS_NAME[v]);
+  });
+});
+
+describe("one save button per kind", () => {
+  it("says what it saves", () => {
+    expect([c.saveSale, c.saveCost, c.savePutIn, c.saveTookOut]).toEqual(["Save sale", "Save cost", "Save money put in", "Save money taken out"]);
+    expect(c.savedToast("Sale", "₦12,500")).toBe("Sale ₦12,500 saved");
   });
 });
 

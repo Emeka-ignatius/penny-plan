@@ -19,7 +19,7 @@ import { amountProblemText, debtProblemText } from "../_lib/debt-problems";
 import { dueLabel, paidPercent, shortDay } from "../_lib/debt-view";
 
 type Step = "view" | "edit" | "more" | "forgive" | "delete";
-const field = "h-[52px] rounded-lg border-input px-[14px] text-base";
+const field = "h-[52px] rounded-lg border-pp-input-border px-[14px] text-base";
 const dayOf = (iso: string) => new Date(iso).toLocaleDateString("en-NG", { day: "numeric", month: "short" });
 
 /**

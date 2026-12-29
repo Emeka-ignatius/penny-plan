@@ -1,6 +1,7 @@
 "use client";
 
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { segmentClass } from "@/lib/theme/selected";
 import { cn } from "@/lib/utils";
 
 interface Props<T extends string> {
@@ -18,7 +19,7 @@ export function SegmentedControl<T extends string>({ value, onChange, options, l
   return (
     <ToggleGroup type="single" value={value} onValueChange={(v) => v && onChange(v as T)} aria-label={label} className={cn("flex w-fit max-w-full justify-start gap-1 overflow-x-auto rounded-lg bg-muted p-1", hideScrollbar, className)}>
       {options.map(([optionValue, text]) => (
-        <ToggleGroupItem key={optionValue} value={optionValue} className="h-9 shrink-0 rounded-md px-3 text-label-md font-semibold text-muted-foreground data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm">
+        <ToggleGroupItem key={optionValue} value={optionValue} className={cn("h-9 shrink-0 rounded-md px-3 text-label-md font-semibold", segmentClass)}>
           {text}
         </ToggleGroupItem>
       ))}

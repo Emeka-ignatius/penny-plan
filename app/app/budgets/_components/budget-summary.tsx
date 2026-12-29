@@ -35,7 +35,7 @@ export function BudgetSummary({ budget, onAdjust, onQuickRaise, busy }: Props) {
   const calm = !over && pace !== "ahead";
 
   return (
-    <section aria-labelledby="budget-summary" className="relative overflow-hidden rounded-pp-xl bg-pp-hero p-5 text-pp-on-hero">
+    <section aria-labelledby="budget-summary" className="relative overflow-hidden rounded-pp-xl bg-pp-hero p-5 text-pp-on-hero dark:border dark:border-pp-outline">
       <span aria-hidden className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-pp-on-hero/5" />
       <span aria-hidden className="pointer-events-none absolute -bottom-24 -right-8 size-56 rounded-full bg-pp-on-hero/5" />
 

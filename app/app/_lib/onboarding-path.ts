@@ -5,12 +5,12 @@
  */
 export type UseFor = "PERSONAL" | "BUSINESS" | "BOTH";
 
-/** name: name, language, the question · business: your business · money: your own money (Both) · first / sale: log the first one */
+/** name: name, language, the question · business: your business (and what it sells) · channels: where money lives (personal) or where sales and costs go (business only) · money: your own money (Both) · first / sale: log the first one */
 export type SetupScreen = "name" | "income" | "channels" | "first" | "business" | "money" | "sale";
 
 const SCREENS: Record<UseFor, SetupScreen[]> = {
   PERSONAL: ["name", "income", "channels", "first"],
-  BUSINESS: ["name", "business", "sale"],
+  BUSINESS: ["name", "business", "channels", "sale"],
   BOTH: ["name", "business", "money", "sale"],
 };
 
@@ -24,7 +24,7 @@ export const setupScreens = (useFor: UseFor | null | undefined): SetupScreen[] =
 export function resumeAt({ useFor, hasBusiness }: { useFor: UseFor | null | undefined; hasBusiness: boolean }): { step: number; stamp: boolean } {
   if (!useFor || useFor === "PERSONAL") return { step: 1, stamp: false };
   if (!hasBusiness) return { step: 2, stamp: false };
-  return { step: 3, stamp: useFor === "BUSINESS" }; // business only: the first sale · both: their own money
+  return { step: 3, stamp: useFor === "BUSINESS" }; // business only: where sales and costs go (then the first sale) · both: their own money
 }
 
 /** What to treat the person as. With no business on (never made, or turned off), everyone is personal. */

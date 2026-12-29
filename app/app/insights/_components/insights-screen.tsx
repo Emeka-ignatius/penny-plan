@@ -4,7 +4,7 @@ import { Lightbulb, Share2, Sparkle } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { CategoryTile, colourVarFor } from "@/components/category-icons";
-import { DayBars } from "@/components/day-bars";
+import { BAR_BEFORE, BAR_THIS, DayBars } from "@/components/day-bars";
 import { SegmentedControl } from "@/components/segmented-control";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -21,6 +21,7 @@ import { OwnMoneyLine } from "../../_components/own-money-line";
 import { AskPenny } from "./ask-penny";
 import { HabitsCard } from "./habits-card";
 import { breakdown, busiestDay, changeFor, isFinished, leftOver, rangeLabel, sameWeekday, topShare, unitOf, type InsightsPeriod } from "../_lib/insights";
+import { safeTodayKobo, wholeNaira } from "@/app/app/_lib/whole-naira";
 
 const BEFORE: Record<"week" | "month", { was: string; before: string }> = {
   week: { was: "Last week", before: "the week before" },
@@ -109,7 +110,7 @@ export function InsightsScreen() {
               return <Kpi label={copy.kpiLeft} value={formatNaira(Math.max(0, left.kobo))} hint={left.kobo < 0 ? copy.kpiLeftOver : left.percent !== null ? copy.kpiLeftHint(left.percent) : undefined} />;
             })()}
             {!finished && safe.data && safe.data.leftTodayKobo !== null ? (
-              <Kpi label={copy.safeTitle} value={formatNaira(Math.max(0, safe.data.leftTodayKobo))} hint={safe.data.dailyAllowanceKobo !== null ? copy.kpiSafeHint(safe.data.daysLeft, formatNaira(safe.data.dailyAllowanceKobo)) : undefined} accent />
+              <Kpi label={copy.safeTitle} value={formatNaira(safeTodayKobo(safe.data.leftTodayKobo) ?? 0)} hint={safe.data.dailyAllowanceKobo !== null ? copy.kpiSafeHint(safe.data.daysLeft, formatNaira(wholeNaira(safe.data.dailyAllowanceKobo))) : undefined} accent />
             ) : (
               <Kpi label={copy.daysLoggedLabel} value={`${data.daysLogged} / ${data.dailySpend.length}`} hint={copy.daysLoggedLine(data.daysLogged, data.dailySpend.length)} />
             )}
@@ -150,11 +151,11 @@ export function InsightsScreen() {
               {period === "week" && lastWeek.data && (
                 <p className="mt-2 flex items-center gap-4 text-label-sm text-muted-foreground">
                   <span className="flex items-center gap-1.5">
-                    <span aria-hidden className="size-2.5 rounded-sm" style={{ background: "color-mix(in srgb, var(--pp-navy) 55%, transparent)" }} />
+                    <span aria-hidden className={`size-2.5 rounded-sm ${BAR_THIS}`} />
                     {copy.periodWeek}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span aria-hidden className="size-2.5 rounded-sm" style={{ background: "color-mix(in srgb, var(--pp-navy) 14%, transparent)" }} />
+                    <span aria-hidden className={`size-2.5 rounded-sm ${BAR_BEFORE}`} />
                     {copy.periodLastWeek}
                   </span>
                 </p>

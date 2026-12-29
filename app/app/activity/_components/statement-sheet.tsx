@@ -90,9 +90,9 @@ export default function StatementSheet({ open, onClose }: { open: boolean; onClo
                 setMessage(null);
               }}
               className={cn(
-                "h-12 rounded-lg bg-muted text-label-md",
+                "h-12 rounded-lg bg-muted text-label-md dark:border dark:border-pp-outline",
                 value === "CUSTOM" && "col-span-2",
-                period === value && "bg-secondary text-secondary-foreground hover:bg-secondary",
+                period === value && "bg-secondary text-secondary-foreground hover:bg-secondary dark:border-pp-selected-border",
               )}>
               {label}
             </Button>

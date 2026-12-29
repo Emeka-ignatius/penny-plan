@@ -27,6 +27,7 @@ import { SetupPanel } from "./setup-panel";
 // Only fetched on the business paths, so a personal setup (most people's first screen) does not carry them.
 const BusinessSetup = dynamic(() => import("./business-setup").then((m) => m.BusinessSetup));
 const FirstSale = dynamic(() => import("./first-sale").then((m) => m.FirstSale));
+const SettingUp = dynamic(() => import("./setting-up").then((m) => m.SettingUp));
 
 type Language = NonNullable<MeChanges["language"]>;
 type Income = NonNullable<MeChanges["incomePattern"]>;
@@ -103,7 +104,12 @@ export function OnboardingFlow() {
   const step = Math.min(screens.length, Math.max(1, Number(params.get("step")) || 1));
   const screen = screens[step - 1]!;
   const last = screen === "first" || screen === "sale";
-  const total = screens.length - 1;
+  // The business paths count the first sale as a step ("1 of 4", B3-Start); the personal path keeps its "of 3".
+  const onBusinessPath = screens.includes("business");
+  const total = onBusinessPath ? screens.length : screens.length - 1;
+  // Arriving at the first sale straight from the last question: show the business being set up first (B3-SettingUp).
+  const [settingUp, setSettingUp] = useState(false);
+  const readyParam = params.get("ready") === "1";
 
   // Start from what we already know (a returning v1 person has a name), once.
   useEffect(() => {
@@ -122,7 +128,6 @@ export function OnboardingFlow() {
   // Coming back to unfinished setup on a business path: open where they left off, not at the start.
   const stepParam = params.get("step");
   const businessExists = !!business.data?.business;
-  const onBusinessPath = screens.includes("business");
   const waitingToResume = !stepParam && !!me.data && needsOnboarding(me.data) && !!me.data.useFor && me.data.useFor !== "PERSONAL" && business.isLoading;
   useEffect(() => {
     if (resumed.current || !me.data || business.isLoading) return;
@@ -143,9 +148,10 @@ export function OnboardingFlow() {
     if (missingBusiness) router.replace("/app/onboarding?step=2");
   }, [missingBusiness, router]);
 
-  const go = (n: number) => {
+  const go = (n: number, ready = false) => {
     setProblem(null);
-    router.push(`/app/onboarding?step=${n}`);
+    if (ready) setSettingUp(true);
+    router.push(`/app/onboarding?step=${n}${ready ? "&ready=1" : ""}`);
   };
   const fail = (error: unknown) => {
     const message = friendlyError(error, lang);
@@ -178,7 +184,7 @@ export function OnboardingFlow() {
       const existing = (await accounts.refetch()).data ?? [];
       for (const channel of channelsToCreate(picked, existing)) await create.mutateAsync({ name: channel.name, type: channel.type });
       await update.mutateAsync({ incomePattern: income });
-      go(screens.length);
+      go(screens.length, onBusinessPath);
     } catch (error) {
       finished.current = false;
       fail(error); // what they chose is still on screen; they can try again
@@ -199,6 +205,21 @@ export function OnboardingFlow() {
   }
 
   const toggle = (channel: Channel) => setPicked((p) => (isPicked(p, channel.name) ? withoutChannel(p, channel.name) : withChannel(p, channel)));
+
+  /** Business only (B3-Channels): where sales and costs go. Optional, like the personal places; then the business is set up. */
+  async function finishBusinessChannels() {
+    setBusy(true);
+    setProblem(null);
+    try {
+      const existing = (await accounts.refetch()).data ?? [];
+      for (const channel of channelsToCreate(picked, existing)) await create.mutateAsync({ name: channel.name, type: channel.type });
+      go(screens.length, true);
+    } catch (error) {
+      fail(error); // what they picked is still on screen
+    } finally {
+      setBusy(false);
+    }
+  }
 
   /** For business only, the business existing is what finishes setup. */
   async function markOnboarded() {
@@ -351,11 +372,15 @@ export function OnboardingFlow() {
                 <Eyebrow step={step} total={total} />
                 <h1 className="font-display text-headline-lg lg:text-display-lg">{copy.moneyTitle}</h1>
               </div>
-              <p className="text-body-md text-white/80 lg:text-body-lg">{copy.moneyHint}</p>
+            </div>
+            <div className="space-y-2">
+              <h2 className="text-title-md">{copy.moneyIncome}</h2>
+              <p className="text-body-md text-white/70">{copy.moneyHint}</p>
             </div>
             {incomeTiles}
             <fieldset className="space-y-3">
-              <legend className="text-label-md text-white/70">{copy.moneyWhere}</legend>
+              <legend className="text-title-md">{copy.moneyWhere}</legend>
+              <p className="text-body-md text-white/70">{copy.moneyWhereHint}</p>
               <div className="flex flex-wrap gap-2">
                 {(allPlaces ? CHANNELS : QUICK_CHANNELS).map((channel) => (
                   <Pill key={channel.name} selected={isPicked(picked, channel.name)} onClick={() => toggle(channel)}>
@@ -387,9 +412,9 @@ export function OnboardingFlow() {
             <div className="space-y-3">
               <div>
                 <Eyebrow step={step} total={total} />
-                <h1 className="font-display text-display-lg">{copy.channelsTitle}</h1>
+                <h1 className={onBusinessPath ? "font-display text-headline-lg lg:text-display-lg" : "font-display text-display-lg"}>{onBusinessPath ? copy.bizChannelsTitle : copy.channelsTitle}</h1>
               </div>
-              <p className="text-body-lg text-white/80">{copy.channelsHint}</p>
+              <p className="text-body-lg text-white/80">{onBusinessPath ? copy.bizChannelsHint : copy.channelsHint}</p>
             </div>
 
             {/* three columns on a wide screen: wallets, banks, off the app */}
@@ -450,17 +475,33 @@ export function OnboardingFlow() {
                 <span role="status" className="hidden text-label-lg lg:ml-auto lg:block">
                   {firstRunCopy.pickedCount(picked.length)}
                 </span>
-                <Button size="app" block loading={busy} onClick={() => void finish()} className="lg:w-auto lg:px-10">
-                  {busy ? copy.finishing : copy.finish}
+                <Button size="app" block loading={busy} onClick={() => void (onBusinessPath ? finishBusinessChannels() : finish())} className="lg:w-auto lg:px-10">
+                  {busy ? (onBusinessPath ? copy.saving : copy.finishing) : onBusinessPath ? copy.continue : copy.finish}
                 </Button>
               </div>
             </div>
           </div>
         )}
 
-        {screen === "sale" && !missingBusiness && (
+        {screen === "sale" && !missingBusiness && (settingUp || readyParam) && business.data?.business && (
+          <SettingUp
+            business={business.data.business.name}
+            name={first}
+            places={picked.map((c) => c.label)}
+            onDone={() => {
+              setSettingUp(false);
+              router.replace(`/app/onboarding?step=${step}`);
+            }}
+          />
+        )}
+        {screen === "sale" && !missingBusiness && !(settingUp || readyParam) && (
           <div className="flex flex-1 flex-col gap-4 pt-2 lg:pt-0">
-            {welcomeChip}
+            <span className="flex w-fit items-center gap-2 rounded-full border border-white/10 bg-pp-hero py-1.5 pl-1.5 pr-4 text-label-md">
+              <span aria-hidden className="grid size-8 place-items-center rounded-full bg-pp-income text-pp-stage">
+                <Check size={18} strokeWidth={3} />
+              </span>
+              {copy.bizAlready(business.data?.business?.name ?? null)}
+            </span>
             <FirstSale onNoBusiness={() => router.replace("/app/onboarding?step=2")} />
           </div>
         )}
