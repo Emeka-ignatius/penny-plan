@@ -4,6 +4,7 @@ import { Box, Ellipsis, Megaphone, Package, Receipt, House, Truck, UserCheck, Wr
 import { BUSINESS_CATEGORIES, type BusinessCategory, type BusinessKind } from "@/lib/business/business-fields";
 import { businessArea } from "@/lib/i18n/areas/business";
 import { cn } from "@/lib/utils";
+import { selectedTileClass } from "@/lib/theme/selected";
 import { categoryName } from "../../_lib/business-category-name";
 import { useCopy } from "../../_lib/use-t";
 
@@ -44,7 +45,7 @@ export function CostTiles({ value, onPick, missing, b }: { value: BusinessCatego
                 type="button"
                 aria-pressed={selected}
                 onClick={() => onPick(c)}
-                className={cn("flex min-h-[88px] w-full flex-col items-center justify-center gap-1.5 rounded-pp-md border p-2 text-center text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand", selected ? "border-pp-brand bg-pp-brand-container text-pp-on-brand-container dark:border-2 dark:border-pp-selected-border" : "border-pp-outline bg-pp-surface hover:bg-pp-sunken")}
+                className={cn("flex min-h-[88px] w-full flex-col items-center justify-center gap-1.5 rounded-pp-md border p-2 text-center text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand", selected ? selectedTileClass : "border-pp-outline bg-pp-surface hover:bg-pp-sunken")}
               >
                 <span aria-hidden className="inline-flex size-10 items-center justify-center rounded-pp-md bg-pp-sunken text-pp-ink">
                   <Icon size={24} strokeWidth={1.75} />
