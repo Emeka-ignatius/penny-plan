@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeftRight, ChartLine, ChartPie, CircleCheckBig, CircleUserRound, CloudOff, FileText, LayoutDashboard, LogOut, Plus, ReceiptText, RefreshCw, SlidersHorizontal, WifiOff, type LucideIcon } from "lucide-react";
+import { ArrowLeftRight, ChartNoAxesCombined, CircleCheckBig, CircleUserRound, CloudOff, FileText, LayoutDashboard, LogOut, NotebookText, Plus, RefreshCw, SlidersHorizontal, SquareChartGantt, TriangleAlert, WifiOff, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -28,22 +28,25 @@ function useNavSide(): NavSide {
   return side;
 }
 
-/** Four places around the Add button. The business has its own, so its "Activity" lists business entries and not the person's own. */
+/**
+ * Four places around the Add button. The business has its own, so its "Activity" lists business entries and not the person's own.
+ * Nav icons are closed shapes so the active tint fill reads cleanly (DESIGN.md, Iconography).
+ */
 function useNav(side: NavSide): NavItem[] {
   const { copy } = useApp();
   if (side === "business") {
     return [
       { href: "/app/business", label: copy.navHome, icon: LayoutDashboard },
-      { href: "/app/business/activity", label: copy.navActivity, icon: ReceiptText },
+      { href: "/app/business/activity", label: copy.navActivity, icon: NotebookText },
       { href: "/app/business/report", label: copy.navReport, icon: FileText },
       { href: "/app", label: copy.navPersonal, icon: ArrowLeftRight },
     ];
   }
   return [
     { href: "/app", label: copy.navHome, icon: LayoutDashboard },
-    { href: "/app/activity", label: copy.navActivity, icon: ReceiptText },
-    { href: "/app/insights", label: copy.navInsights, icon: ChartLine },
-    { href: "/app/budgets", label: copy.navBudgets, icon: ChartPie },
+    { href: "/app/activity", label: copy.navActivity, icon: NotebookText },
+    { href: "/app/insights", label: copy.navInsights, icon: ChartNoAxesCombined },
+    { href: "/app/budgets", label: copy.navBudgets, icon: SquareChartGantt },
   ];
 }
 
@@ -56,7 +59,10 @@ function useAddAction(side: NavSide): () => void {
 /** "Personal" in the business bar is the way back, never "you are here". */
 const isActive = (pathname: string, href: string, side: NavSide) => !(side === "business" && href === "/app") && isNavActive(pathname, href);
 
-/** A small, honest sign of where the entries stand. Never blocks anything. */
+/**
+ * A small, honest sign of where the entries stand. Never blocks anything. An entry the server refused shows the amber
+ * "Check this" mark and opens On this phone (DESIGN.md, States: Needs a look); never red.
+ */
 function SyncMark() {
   const { diary, copy } = useApp();
   const { online, sync, counts } = diary;
@@ -65,12 +71,23 @@ function SyncMark() {
   if (!online) {
     icon = <WifiOff aria-hidden size={20} strokeWidth={1.75} className="text-pp-warning" />;
     label = friendlyError({ offline: true }, "EN").title;
+  } else if (counts.rejected > 0) {
+    icon = <TriangleAlert aria-hidden size={20} strokeWidth={1.75} className="text-pp-warning" />;
+    label = copy.needLook(counts.rejected);
   } else if (sync === "syncing") {
     icon = <RefreshCw aria-hidden size={20} strokeWidth={1.75} className="animate-spin text-pp-ink-muted" />;
     label = copy.waitingToSend(Math.max(counts.pending, 1));
   } else if (counts.pending > 0) {
     icon = <CloudOff aria-hidden size={20} strokeWidth={1.75} className="text-pp-warning" />;
     label = copy.waitingToSend(counts.pending);
+  }
+  if (online && counts.rejected > 0) {
+    return (
+      <Link href="/app/settings/phone" className="flex h-touch w-touch items-center justify-center rounded-pp-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand" title={label}>
+        {icon}
+        <span className="sr-only">{label}</span>
+      </Link>
+    );
   }
   return (
     <span role="status" className="flex h-touch w-touch items-center justify-center" title={label}>
