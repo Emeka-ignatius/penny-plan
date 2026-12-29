@@ -38,7 +38,7 @@ export function QuickCategories({ type, selectedId, onPick, onMore }: Props) {
           const selected = c.id === selectedId;
           return (
             <li key={c.id}>
-              <button type="button" aria-pressed={selected} onClick={() => (selected ? onPick(null, null) : onPick(c.id, c.name))} className={cn("pp-motion flex min-h-[84px] w-full flex-col items-center justify-center gap-1 rounded-pp-md border p-1.5 text-center text-label-sm transition duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand", selected ? "border-pp-brand bg-pp-brand-container text-pp-on-brand-container" : "border-pp-outline bg-pp-surface hover:bg-pp-sunken")}>
+              <button type="button" aria-pressed={selected} onClick={() => (selected ? onPick(null, null) : onPick(c.id, c.name))} className={cn("pp-motion flex min-h-[84px] w-full flex-col items-center justify-center gap-1 rounded-pp-md border p-1.5 text-center text-label-sm transition duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand", selected ? "border-pp-brand bg-pp-brand-container text-pp-on-brand-container dark:border-2 dark:border-pp-selected-border" : "border-pp-outline bg-pp-surface hover:bg-pp-sunken")}>
                 <CategoryTile categoryId={c.id} type={type} size={36} />
                 <span className="line-clamp-2 leading-tight">{c.name}</span>
               </button>

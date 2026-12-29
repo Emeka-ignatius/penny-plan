@@ -140,7 +140,7 @@ export function BusinessReport() {
                 setChoice(value);
                 setMessage(null);
               }}
-              className={cn("h-12 rounded-lg bg-muted text-label-md", value === "CUSTOM" && "col-span-2", choice === value && "bg-secondary text-secondary-foreground hover:bg-secondary")}>
+              className={cn("h-12 rounded-lg bg-muted text-label-md dark:border dark:border-pp-outline", value === "CUSTOM" && "col-span-2", choice === value && "bg-secondary text-secondary-foreground hover:bg-secondary dark:border-pp-selected-border")}>
               {label}
             </Button>
           ))}

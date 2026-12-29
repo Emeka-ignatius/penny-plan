@@ -22,6 +22,9 @@ colors:
   on-surface-subtle: "#64748B"
   outline: "#E2E8F0"
   outline-strong: "#CBD5E1"
+  input-border: "#CBD5E1"
+  selected-border: "#00000000"
+  chart-bar: "#0F172A4D"
   scrim: "#0F172A99"
   income: "#15803D"
   income-container: "#DCFCE7"
@@ -41,6 +44,9 @@ colors:
   dark-on-surface-subtle: "#94A3B8"
   dark-outline: "#1E2A3D"
   dark-outline-strong: "#1E2A3D"
+  dark-input-border: "#64748B"
+  dark-selected-border: "#94A3B8"
+  dark-chart-bar: "#F1F5F959"
   dark-handle: "#334155"
   dark-primary: "#1A2B3D"
   dark-on-primary: "#F1F5F9"
@@ -399,7 +405,9 @@ The palette is the live brand, made systematic and checked for WCAG contrast.
 | surface | #FFFFFF | #111C2E | cards, top bar, bottom nav, sheets, dialogs |
 | sunken | #F1F5F9 | #070D18 | inputs, chips, segmented-control track, progress track, channel badges, toggle-off track |
 | outline | #E2E8F0 | #1E2A3D | card borders, dividers, top/bottom bar borders |
-| outline-strong | #CBD5E1 | #1E2A3D | input borders (the sunken fill carries the field in dark) |
+| outline-strong | #CBD5E1 | #1E2A3D | dashed empty-state boxes, outline buttons; no longer input borders (see input-border) |
+| input-border | #CBD5E1 | #64748B | text boxes, the search box, amount fields, selects, textareas; not cards, dividers or list separators. Owner decision 29 Dec 2026: dark 3.59:1 on surface #111C2E (4.09:1 on sunken); the drawn #1E2A3D was 1.18:1 |
+| selected-border | #00000000 | #94A3B8 | the border on every selected chip, segment, period switch and choice tile; light: none (transparent, the light selected look is unchanged). Dark 6.66:1 on surface, 5.62:1 on #1A2B3D. Owner decision 29 Dec 2026 |
 | handle | #CBD5E1 | #334155 | the grab handle on sheets |
 | ink | #0F172A | #F1F5F9 | text and amounts, 15.6:1 on surface |
 | ink-muted | #475569 | #94A3B8 | secondary text, inactive nav, 6.7:1 on surface |
@@ -409,6 +417,7 @@ The palette is the live brand, made systematic and checked for WCAG contrast.
 | hero | #1A2B3D | #1A2B3D | unchanged; gets a 1px outline in dark |
 | on-hero | #FFFFFF | #F1F5F9 | |
 | brand | #C2410C | #FB923C | buttons, FAB, links, active nav, chart highlight, progress fill |
+| chart-bar | #0F172A4D | #F1F5F959 | the plain (not highlighted) bars of a bar chart: navy at 30% in light, #F1F5F9 at 35% (rgba(241,245,249,0.35)) in dark. Owner decision 29 Dec 2026: dark 3.03:1 on surface; the drawn 25% was 2.17:1 |
 | brand-hover | #9A3412 | #FDBA74 | link and button hover |
 | brand-pressed | #7C2D12 | #FB923C | |
 | on-brand | #FFFFFF | #0F172A | text and icons on orange, 7.9:1 |
@@ -439,10 +448,13 @@ The palette is the live brand, made systematic and checked for WCAG contrast.
 - **No shadows.** The bottom nav, FAB, sheets and dialogs lose their shadow; depth comes from the surface step (canvas → surface → hero) and the 1px outline. Sheets are surface (#111C2E) with 28px top corners, a #334155 handle, over a black 60% scrim.
 - **The hero card stays Deep Blue (#1A2B3D)** with #F1F5F9 text, the #FDBA74 arc and sub-line, and gains a 1px #1E2A3D border so it still separates from the canvas. Light-mode navy blocks (announce cards, navy buttons, selected chips) become #1A2B3D too.
 - **Selected chips, segments and choice tiles** are #1A2B3D with #F1F5F9 text **and a 1px #94A3B8 border** (2px on large choice tiles), because #1A2B3D on surface alone is only 1.2:1. Unselected: surface or sunken with a #1E2A3D border.
-- **Inputs** are sunken (#070D18) or surface with a #1E2A3D border; the focused field takes a 2px #FB923C border.
+  - **Owner decision, 29 Dec 2026: always.** Every selected option in dark has the `selected-border` (#94A3B8, 6.66:1 on surface), whatever its fill (navy, orange or the tonal orange of a category tile), including screens where an artboard drew none (P4-BudgetNew's period and category options). 1px on chips, segments, period switches and small choice tiles; 2px on large choice tiles (category and "All spending" tiles, 84px and taller). Unselected chips take a 1px `outline` border in dark so selecting one does not shift the row; segments inside a track take a transparent 1px border. Light mode is unchanged (the token is transparent there).
+- **Inputs** are sunken (#070D18) or surface with an `input-border` border; the focused field takes a 2px #FB923C border.
+  - **Owner decision, 29 Dec 2026:** the input border in dark is **#64748B** (`input-border`, 3.59:1 on surface #111C2E, 4.09:1 on sunken), not the drawn #1E2A3D (1.18:1, below WCAG 1.4.11's 3:1 for the edge of a control). It applies to text boxes, the search box, amount fields, selects and textareas only; cards, dividers and list separators keep `outline`. Light keeps #CBD5E1 exactly as before.
 - **Toggles off:** sunken track with a 2px #94A3B8 border; on: orange track.
 - **Category tiles** use the dark category colour for the icon at full strength, on an 18% tint of that colour. The danger tile (Delete account, Privacy) is #F87171 on #F87171 at 16%.
-- **Charts:** the highlighted bar is #FB923C; other bars are #F1F5F9 at 25%; empty days are sunken; axis labels and values are ink-muted. Future/disabled day labels are #475569.
+- **Charts:** the highlighted bar is #FB923C; other bars are `chart-bar` (#F1F5F9 at 35%); empty days are sunken; axis labels and values are ink-muted. Future/disabled day labels are #475569.
+  - **Owner decision, 29 Dec 2026:** other bars are #F1F5F9 at **35%** (rgba(241,245,249,0.35), hex #F1F5F959: 3.03:1 on surface), not the drawn 25% (2.17:1). Used by the Insights day bars, the Home spending-pace bars and, in dark, the Business cost bars. With a week-vs-last-week comparison, dark draws this week as `chart-bar` and last week as `chart-bar` at 40%; light keeps navy at 55% and 14%.
 - **Illustrations keep their light colours** (the Penny mascot, the empty-state art, the receipt photo) — they are artwork, not UI, and read well on the dark canvas. Device chrome in mock-ups (notification shade, home screen) is not part of the palette.
 
 ## Typography
@@ -534,7 +546,7 @@ Rounded 36px chips for category, channel and period filters. Selected = navy wit
 Budget card: category icon, name, `₦7,200 of ₦10,000`, progress bar (8px, orange fill, amber when over 90%, amber text "Over by ₦800" when exceeded), period label (This week / This month). Create/edit happens in a bottom sheet with an amount keypad and Week/Month toggle — never asking for a monthly salary.
 
 ### Insights and charts
-- Week bar chart (7 bars, today highlighted orange, others navy at 30%).
+- Week bar chart (7 bars, today highlighted orange, others `chart-bar`: navy at 30%, #F1F5F9 at 35% in dark).
 - Category breakdown as a horizontal stacked bar plus a ranked list (no pie charts — hard to read on small screens).
 - One "Penny's tip" card per view in soft orange with a single actionable line.
 - Every chart has a text summary above it ("You spent ₦4,200 on transport, ₦800 more than last week").

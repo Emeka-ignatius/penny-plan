@@ -63,7 +63,7 @@ export function InputTabs({ text, onText, onRead, onCapture, reading }: Props) {
 
       {tab === "type" && (
         <form onSubmit={submit} className="space-y-3">
-          <div className="flex items-center gap-2 rounded-pp-lg border border-pp-outline bg-pp-surface px-4 focus-within:ring-2 focus-within:ring-pp-brand">
+          <div className="flex items-center gap-2 rounded-pp-lg border border-pp-outline bg-pp-surface px-4 focus-within:ring-2 dark:border-pp-input-border focus-within:ring-pp-brand">
             <Sparkle aria-hidden size={22} strokeWidth={1.75} className="shrink-0 text-pp-brand" fill="currentColor" fillOpacity={0.2} />
             <label htmlFor="add-text" className="sr-only">
               {copy.pennyLabel}
@@ -100,7 +100,7 @@ export function InputTabs({ text, onText, onRead, onCapture, reading }: Props) {
           <label htmlFor="add-paste" className="sr-only">
             {copy.pasteLabel}
           </label>
-          <textarea id="add-paste" ref={area} value={text} onChange={(e) => onText(e.target.value)} maxLength={MAX_CHARS} rows={3} placeholder={copy.pastePlaceholder} disabled={reading} className="min-h-24 w-full resize-none rounded-pp-lg border border-pp-outline bg-pp-surface p-4 text-body-lg outline-none placeholder:text-pp-ink-subtle focus-visible:ring-2 focus-visible:ring-pp-brand" />
+          <textarea id="add-paste" ref={area} value={text} onChange={(e) => onText(e.target.value)} maxLength={MAX_CHARS} rows={3} placeholder={copy.pastePlaceholder} disabled={reading} className="min-h-24 w-full resize-none rounded-pp-lg border border-pp-outline bg-pp-surface p-4 dark:border-pp-input-border text-body-lg outline-none placeholder:text-pp-ink-subtle focus-visible:ring-2 focus-visible:ring-pp-brand" />
           {pasteBlocked && (
             <p role="status" className="text-body-sm text-pp-warning">
               {copy.pasteBlocked}

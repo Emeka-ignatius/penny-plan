@@ -18,7 +18,7 @@ import { amountProblemText, debtProblemText } from "../_lib/debt-problems";
 import { findOpenSameName } from "../_lib/debt-view";
 import type { PrefillPerson } from "../_lib/use-debt-sheet";
 
-const field = "h-[52px] rounded-lg border-input px-[14px] text-base";
+const field = "h-[52px] rounded-lg border-pp-input-border px-[14px] text-base";
 /** Enough for a group (a family, a few friends) in one go; more can be added afterwards. */
 const MAX_ROWS = 20;
 

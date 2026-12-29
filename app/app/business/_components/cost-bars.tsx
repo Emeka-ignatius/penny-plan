@@ -17,7 +17,7 @@ export function CostBars({ costs, b }: { costs: { category: BusinessMathCategory
               <span className="pp-num font-semibold">{formatNaira(c.amountKobo)}</span>
             </div>
             <div aria-hidden className="h-2 rounded-full bg-pp-sunken">
-              <div className="h-2 rounded-full bg-pp-navy" style={{ width: `${Math.max(2, Math.round((c.amountKobo / biggest) * 100))}%` }} />
+              <div className="h-2 rounded-full bg-pp-navy dark:bg-pp-chart-bar" style={{ width: `${Math.max(2, Math.round((c.amountKobo / biggest) * 100))}%` }} />
             </div>
           </li>
         ))}

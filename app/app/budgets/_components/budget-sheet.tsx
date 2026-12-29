@@ -175,7 +175,7 @@ export function BudgetSheet({ target, budgets, onClose, onSwitch }: Props) {
               </p>
               <ToggleGroup type="single" value={period} onValueChange={(v) => v && changePeriod(v as BudgetPeriod)} aria-labelledby="budget-period-label" className="grid grid-cols-2 gap-2">
                 {(["WEEK", "MONTH"] as const).map((p) => (
-                  <ToggleGroupItem key={p} value={p} className="h-12 rounded-lg bg-muted text-base font-semibold data-[state=on]:bg-secondary data-[state=on]:text-secondary-foreground data-[state=on]:ring-2 data-[state=on]:ring-primary">
+                  <ToggleGroupItem key={p} value={p} className="h-12 rounded-lg bg-muted text-base font-semibold dark:border dark:border-pp-outline dark:data-[state=on]:border-pp-selected-border data-[state=on]:bg-secondary data-[state=on]:text-secondary-foreground data-[state=on]:ring-2 data-[state=on]:ring-primary">
                     {p === "WEEK" ? copy.budgetEveryWeek : copy.budgetEveryMonth}
                   </ToggleGroupItem>
                 ))}
@@ -201,7 +201,7 @@ export function BudgetSheet({ target, budgets, onClose, onSwitch }: Props) {
                 onPick={pickExisting}
                 leading={
                   <li>
-                    <button type="button" aria-pressed={allSelected} onClick={() => pickExisting(ALL)} className={cn("flex min-h-[88px] w-full flex-col items-center justify-center gap-1.5 rounded-pp-md border p-2 text-center text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand", allSelected ? "border-pp-brand bg-pp-brand-container text-pp-on-brand-container" : "border-pp-outline bg-pp-surface hover:bg-pp-sunken")}>
+                    <button type="button" aria-pressed={allSelected} onClick={() => pickExisting(ALL)} className={cn("flex min-h-[88px] w-full flex-col items-center justify-center gap-1.5 rounded-pp-md border p-2 text-center text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand", allSelected ? "border-pp-brand bg-pp-brand-container text-pp-on-brand-container dark:border-2 dark:border-pp-selected-border" : "border-pp-outline bg-pp-surface hover:bg-pp-sunken")}>
                       <Tile categoryId={null} />
                       <span className="line-clamp-2">{copy.budgetAllSpending}</span>
                       {allTaken && <span className="text-label-sm font-normal text-pp-ink-subtle">{copy.budgetAlreadySet}</span>}

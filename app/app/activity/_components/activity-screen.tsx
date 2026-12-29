@@ -237,9 +237,9 @@ export function ActivityScreen() {
               aria-pressed={filters.categoryId === null}
               onClick={() => set({ categoryId: null })}
               className={cn(
-                "h-9 shrink-0 rounded-full bg-muted px-3 text-label-md",
+                "h-9 shrink-0 rounded-full bg-muted px-3 text-label-md dark:border dark:border-pp-outline",
                 filters.categoryId === null &&
-                  "bg-secondary text-secondary-foreground hover:bg-secondary",
+                  "bg-secondary text-secondary-foreground hover:bg-secondary dark:border-pp-selected-border",
               )}>
               {copy.categoryAll}
             </Button>
@@ -255,9 +255,9 @@ export function ActivityScreen() {
                   aria-pressed={active}
                   onClick={() => set({ categoryId: active ? null : c.id })}
                   className={cn(
-                    "h-9 shrink-0 gap-2 rounded-full bg-muted py-0 pl-1.5 pr-3 text-label-md",
+                    "h-9 shrink-0 gap-2 rounded-full bg-muted py-0 pl-1.5 pr-3 text-label-md dark:border dark:border-pp-outline",
                     active &&
-                      "bg-secondary text-secondary-foreground hover:bg-secondary",
+                      "bg-secondary text-secondary-foreground hover:bg-secondary dark:border-pp-selected-border",
                   )}>
                   <CategoryTile categoryId={c.id} type={type} size={24} />
                   {nameOf(c.id) ?? "Other"}
