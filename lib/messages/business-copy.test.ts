@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { BUSINESS_SELLS, SELLS_NAME } from "@/lib/business/business-sells";
 import { businessCopy as c } from "./business-copy";
 import { BLAME, JARGON } from "./rules";
 
@@ -61,8 +62,7 @@ describe("business wording", () => {
 });
 
 describe("what a business sells", () => {
-  it("names every choice the API knows, in the artboard's words", async () => {
-    const { BUSINESS_SELLS, SELLS_NAME } = await import("@/lib/business/business-sells");
+  it("names every choice the API knows, in the artboard's words", () => {
     for (const v of BUSINESS_SELLS) expect(c.sellsNames[v]).toBe(SELLS_NAME[v]);
   });
 });
