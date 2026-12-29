@@ -130,6 +130,11 @@ describe("dark contrast tokens (owner decisions, 29 Dec 2026)", () => {
     expect(contrast(over(darkAll["pp-chart-bar"], surface), surface)).toBeGreaterThanOrEqual(3);
   });
 
+  it("selected options in dark are navy with on-navy text (owner decision, 29 Dec 2026)", () => {
+    expect(md).toContain("**Owner decision, 29 Dec 2026: the fill is always navy.**");
+    expect(contrast(darkAll["pp-on-navy"], darkAll["pp-navy"])).toBeGreaterThanOrEqual(4.5);
+  });
+
   it("light inputs keep today's border", () => {
     expect(lightAll["pp-input-border"]).toBe(lightAll["pp-outline-strong"]);
   });

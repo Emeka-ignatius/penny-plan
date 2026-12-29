@@ -2,6 +2,7 @@
 
 import { CalendarDays } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { selectedChipClass } from "@/lib/theme/selected";
 import { useApp } from "../../app-provider";
 import { dayKey, pickedLabel, type When } from "../../../_lib/add/when";
 
@@ -21,13 +22,13 @@ export function WhenPicker({ when, onChange }: { when: When; onChange: (when: Wh
         {copy.whenLabel}
       </h3>
       <div role="group" aria-labelledby="add-when" className="flex flex-wrap gap-2">
-        <button type="button" aria-pressed={when === "today"} onClick={() => onChange("today")} className={cn(chip, when === "today" ? "bg-primary text-primary-foreground dark:border-pp-selected-border" : "bg-muted")}>
+        <button type="button" aria-pressed={when === "today"} onClick={() => onChange("today")} className={cn(chip, when === "today" ? selectedChipClass : "bg-muted")}>
           {copy.dateToday}
         </button>
-        <button type="button" aria-pressed={when === "yesterday"} onClick={() => onChange("yesterday")} className={cn(chip, when === "yesterday" ? "bg-primary text-primary-foreground dark:border-pp-selected-border" : "bg-muted")}>
+        <button type="button" aria-pressed={when === "yesterday"} onClick={() => onChange("yesterday")} className={cn(chip, when === "yesterday" ? selectedChipClass : "bg-muted")}>
           {copy.dateYesterday}
         </button>
-        <span className={cn(chip, "relative", picked ? "bg-primary text-primary-foreground dark:border-pp-selected-border" : "bg-muted")}>
+        <span className={cn(chip, "relative", picked ? selectedChipClass : "bg-muted")}>
           <CalendarDays aria-hidden size={18} strokeWidth={1.75} />
           {picked ? pickedLabel(when) : copy.dateChoose}
           <input type="date" aria-label={copy.dateChoose} max={dayKey(new Date())} value={picked ? when : ""} onChange={(e) => e.target.value && onChange(e.target.value)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />

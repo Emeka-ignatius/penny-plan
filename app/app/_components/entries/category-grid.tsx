@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { CategoryTile } from "@/components/category-icons";
 import { useCategories } from "@/lib/queries/categories";
 import { cn } from "@/lib/utils";
+import { selectedTileClass } from "@/lib/theme/selected";
 
 interface Props {
   type: "EXPENSE" | "INCOME";
@@ -30,7 +31,7 @@ export function CategoryGrid({ type, selectedId, onPick, leading, topLevelOnly, 
         const marked = markedIds?.has(c.id) ?? false;
         return (
           <li key={c.id}>
-            <button type="button" aria-pressed={selected} onClick={() => onPick(c.id, c.name)} className={cn("flex min-h-[88px] w-full flex-col items-center justify-center gap-1.5 rounded-pp-md border p-2 text-center text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand", selected ? "border-pp-brand bg-pp-brand-container text-pp-on-brand-container dark:border-2 dark:border-pp-selected-border" : "border-pp-outline bg-pp-surface hover:bg-pp-sunken")}>
+            <button type="button" aria-pressed={selected} onClick={() => onPick(c.id, c.name)} className={cn("flex min-h-[88px] w-full flex-col items-center justify-center gap-1.5 rounded-pp-md border p-2 text-center text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand", selected ? selectedTileClass : "border-pp-outline bg-pp-surface hover:bg-pp-sunken")}>
               <CategoryTile categoryId={c.id} type={type} />
               <span className="line-clamp-2">{c.name}</span>
               {marked && markedNote && <span className="text-label-sm font-normal text-pp-ink-subtle">{markedNote}</span>}

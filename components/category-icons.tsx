@@ -96,7 +96,7 @@ export function CategoryTile({ categoryId, type, size = 40 }: { categoryId: stri
     <span
       aria-hidden="true"
       className="inline-flex shrink-0 items-center justify-center rounded-pp-md"
-      style={{ width: size, height: size, background: `color-mix(in srgb, ${c} var(--pp-cat-tile-mix), transparent)`, color: `color-mix(in srgb, ${c} var(--pp-cat-icon-mix), var(--pp-ink))` }}
+      style={{ width: size, height: size, background: `color-mix(in srgb, ${c} var(--pp-cat-tile-mix), transparent)`, color: `var(--pp-cat-tile-fg, color-mix(in srgb, ${c} var(--pp-cat-icon-mix), var(--pp-ink)))` }}
     >
       <Icon size={Math.round(size * 0.6)} strokeWidth={1.75} />
     </span>
