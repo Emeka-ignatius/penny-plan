@@ -39,7 +39,8 @@ export const tourCopy = {
     ],
     business: [
       { target: "biz-head", title: "Your business, on its own", body: "Everything here is the business only. Your own spending stays on the Personal side." },
-      { target: "biz-profit", title: "This month's profit", body: "Sales less costs, this month. It changes as soon as you log." },
+      { target: "biz-profit", title: "Your profit", body: "Sales less costs. It changes as soon as you log." },
+      { target: "biz-bar", title: "Log a sale the way you'd say it.", body: "Try “sold 5 packs 12500”. You check it before it saves." },
       { target: "add", title: "Log a sale or a cost", body: "Tap Add for a sale, a cost, money you put in or money you took out." },
       { target: "nav", title: "Find your way around", body: "Activity lists your business entries. Report shows the month. Personal is your own money." },
     ],

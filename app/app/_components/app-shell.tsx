@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { useApp } from "@/app/app/_components/app-provider";
 import { isNavActive, navSide, type NavSide } from "@/app/app/_lib/nav-side";
+import { useEffectiveUse } from "@/app/app/_lib/use-effective-use";
 import { useMyBusiness } from "@/app/app/_lib/use-my-business";
 import { friendlyError } from "@/lib/messages/messages";
 import { cn } from "@/lib/utils";
@@ -30,16 +31,19 @@ function useNavSide(): NavSide {
 
 /**
  * Four places around the Add button. The business has its own, so its "Activity" lists business entries and not the person's own.
- * Nav icons are closed shapes so the active tint fill reads cleanly (DESIGN.md, Iconography).
+ * Owner decision, 29 Dec 2026: on the business side someone with both sides gets Home · Activity · ＋ · Report · Personal (Personal is
+ * the way back to their own money); a business-only person gets Home · Activity · ＋ · Report · Settings, where Settings opens
+ * Business settings. Nav icons are closed shapes so the active tint fill reads cleanly (DESIGN.md, Iconography).
  */
 function useNav(side: NavSide): NavItem[] {
   const { copy } = useApp();
+  const use = useEffectiveUse();
   if (side === "business") {
     return [
       { href: "/app/business", label: copy.navHome, icon: LayoutDashboard },
       { href: "/app/business/activity", label: copy.navActivity, icon: NotebookText },
       { href: "/app/business/report", label: copy.navReport, icon: FileText },
-      { href: "/app", label: copy.navPersonal, icon: ArrowLeftRight },
+      use === "business" ? { href: "/app/settings/business", label: copy.navSettings, icon: SlidersHorizontal } : { href: "/app", label: copy.navPersonal, icon: ArrowLeftRight },
     ];
   }
   return [
@@ -161,7 +165,7 @@ function SideRail({ side }: { side: NavSide }) {
         {copy.addTitle}
       </button>
       <nav data-tour="nav" aria-label={copy.navMain} className="mt-2 flex flex-1 flex-col gap-1">
-        {[...items, { href: "/app/settings", label: copy.navSettings, icon: SlidersHorizontal }].map((item) => {
+        {[...items.filter((i) => i.href !== "/app/settings/business"), { href: "/app/settings", label: copy.navSettings, icon: SlidersHorizontal }].map((item) => {
           const active = isActive(pathname, item.href, side);
           const Icon = item.icon;
           return (

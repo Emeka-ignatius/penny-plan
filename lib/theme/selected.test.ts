@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { segmentClass, selectedChipClass, selectedChoiceClass, selectedTileClass } from "./selected";
+import { segmentClass, selectedChipClass, selectedChoiceClass, selectedCostTileClass, selectedTileClass } from "./selected";
 
 /**
  * Owner decision 29 Dec 2026 (DESIGN.md, Colors, Dark-mode rules): in dark every selected chip, segment and choice tile
@@ -15,6 +15,7 @@ describe("selected look (owner decision, 29 Dec 2026)", () => {
     ["tile", selectedTileClass],
     ["choice", selectedChoiceClass],
     ["chip", selectedChipClass],
+    ["cost tile", selectedCostTileClass],
   ])("a selected %s is navy with on-navy text and the selected border in dark", (_, cls) => {
     expect(dark(cls)).toEqual(expect.arrayContaining(["dark:bg-pp-navy", "dark:text-pp-on-navy", "dark:border-pp-selected-border"]));
   });
@@ -43,7 +44,7 @@ describe("selected look (owner decision, 29 Dec 2026)", () => {
   it.each([
     ["app/app/_components/entries/category-grid.tsx", "selectedTileClass"],
     ["app/app/_components/entries/add/quick-categories.tsx", "selectedTileClass"],
-    ["app/app/_components/entries/business-sheet-parts.tsx", "selectedTileClass"],
+    ["app/app/_components/entries/business-sheet-parts.tsx", "selectedCostTileClass"],
     ["app/app/budgets/_components/budget-sheet.tsx", "selectedTileClass"],
     ["app/app/settings/_components/parts.tsx", "selectedChoiceClass"],
     ["app/app/_components/entries/add/channel-chips.tsx", "selectedChipClass"],

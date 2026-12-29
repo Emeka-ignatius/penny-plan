@@ -5,8 +5,8 @@ describe("the setup screens", () => {
   it("My spending is the same four screens as before, and so is someone never asked", () => {
     for (const use of ["PERSONAL", null, undefined] as const) expect(setupScreens(use)).toEqual(["name", "income", "channels", "first"]);
   });
-  it("My business is three screens, with no question about personal money", () => {
-    expect(setupScreens("BUSINESS")).toEqual(["name", "business", "sale"]);
+  it("My business is four screens (B3-Start, B2-SetupBusiness, B3-Channels, B2-FirstSale), with no question about personal money", () => {
+    expect(setupScreens("BUSINESS")).toEqual(["name", "business", "channels", "sale"]);
   });
   it("Both is four screens: the business, then their own money on one screen", () => {
     expect(setupScreens("BOTH")).toEqual(["name", "business", "money", "sale"]);
@@ -28,7 +28,7 @@ describe("coming back to finish", () => {
   it("Both with a business carries on to their own money", () => {
     expect(resumeAt({ useFor: "BOTH", hasBusiness: true })).toEqual({ step: 3, stamp: false });
   });
-  it("business only with a business is finished: mark it and offer the first sale", () => {
+  it("business only with a business is finished: mark it and offer where sales and costs go, then the first sale", () => {
     expect(resumeAt({ useFor: "BUSINESS", hasBusiness: true })).toEqual({ step: 3, stamp: true });
   });
 });

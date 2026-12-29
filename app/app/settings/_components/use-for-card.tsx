@@ -72,10 +72,24 @@ export function UseForCard() {
       <div role="group" aria-label={b.useLabel} className="grid grid-cols-3 gap-2">
         {USES.map((value) => (
           <ChoiceTile key={value} selected={current === value} disabled={busy} onClick={() => choose(value)}>
-            {copy.uses[value].label}
+            <span className="flex min-h-[64px] w-full flex-col items-start justify-start text-left">
+              <span className="text-label-lg">{copy.uses[value].label}</span>
+              <span className="mt-0.5 text-body-sm font-normal opacity-80">{copy.uses[value].hint}</span>
+            </span>
           </ChoiceTile>
         ))}
       </div>
+      {/* B2-BusinessSettings: the way to add your own money from business only, and what the other two answers mean */}
+      {!asking && current === "BUSINESS" && (
+        <Button type="button" size="app" variant="ghost" block disabled={busy} onClick={() => choose("BOTH")}>
+          {b.trackOwnToo}
+        </Button>
+      )}
+      {!asking && current !== "BUSINESS" && found && (
+        <p role="status" className="text-body-sm text-pp-ink-muted">
+          {current === "BOTH" ? b.useNoteBoth : b.useNotePersonal}
+        </p>
+      )}
 
       {asking && (
         <div role="group" aria-label={asking.kind === "off" ? b.useOffTitle : b.useResumeTitle} className="space-y-2 rounded-pp-md bg-pp-sunken p-3">
