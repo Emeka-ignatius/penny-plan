@@ -36,7 +36,7 @@ describe("which entries the business sheet opens", () => {
 describe("an entry, opened as the card", () => {
   it("fills the card from the entry: kind, amount in naira, what the cost was for, the day, the note", () => {
     const form = formFromEntry(entry({ amountKobo: 855_000 }) as LocalEntry & { businessKind: "COST" }, NOW);
-    expect(form).toEqual({ kind: "COST", amountText: "8550", category: "STOCK", when: "2026-12-07", note: "ingredients" });
+    expect(form).toEqual({ kind: "COST", amountText: "8550", category: "STOCK", when: "2026-12-07", note: "ingredients", accountId: null });
   });
 
   it("says today and yesterday the way the picker does", () => {
