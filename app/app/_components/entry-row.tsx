@@ -1,7 +1,8 @@
 "use client";
 
-import { CloudOff } from "lucide-react";
+import { CloudOff, TriangleAlert } from "lucide-react";
 import dynamic from "next/dynamic";
+import { useApp } from "@/app/app/_components/app-provider";
 import { CategoryTile, categoryKeyFromId } from "@/components/category-icons";
 import { Card } from "@/components/ui/card";
 import { useMediaQuery } from "@/hooks/use-media-query";
@@ -24,20 +25,23 @@ interface Props {
 
 /**
  * DESIGN.md entry row: category tile, title, a quiet sub-line, the amount on the right. Expenses are ink (never red,
- * no minus sign); income is green with a plus. An entry still waiting to send shows a small cloud-off mark.
+ * no minus sign); income is green with a plus. An entry still waiting to send shows a small cloud-off mark; one the server
+ * refused shows the amber "Check this" mark instead (DESIGN.md, States: Needs a look), never red.
  *
  * The title says what the money was for. A specific category ("Food") leads, with your note beneath. A plain "Other"
  * would say nothing, so then your own words lead and the category follows.
  */
 export function EntryRow({ entry, categoryName, onOpen, onDelete }: Props) {
   const wide = useMediaQuery("(min-width: 768px)");
+  const { rejected, copy } = useApp();
+  const refused = !entry.synced && rejected.some((r) => r.entryId === entry.id);
   const key = categoryKeyFromId(entry.categoryId);
   const generic = !categoryName || key === "other_expense" || key === "other_income";
   const fallback = entry.type === "INCOME" ? "Money in" : "Spent";
   const title = generic ? entry.note || entry.counterparty || categoryName || fallback : categoryName;
   const detail = generic ? (categoryName && title !== categoryName ? categoryName : null) : entry.note || entry.counterparty;
   const amount = formatNaira(entry.amountKobo);
-  const spoken = `${entry.type === "INCOME" ? "Received" : "Spent"} ${amount}, ${title}${entry.synced ? "" : ", waiting to send"}`;
+  const spoken = `${entry.type === "INCOME" ? "Received" : "Spent"} ${amount}, ${title}${refused ? `, ${copy.checkThis}` : entry.synced ? "" : ", waiting to send"}`;
 
   return (
     <li className="group flex items-center transition-colors hover:bg-pp-sunken">
@@ -47,7 +51,7 @@ export function EntryRow({ entry, categoryName, onOpen, onDelete }: Props) {
           <span className="block truncate text-body-md font-semibold">{title}</span>
           <span className="flex items-center gap-1.5 text-body-sm text-pp-ink-muted">
             <span className="truncate">{[detail, time(entry.occurredAt)].filter(Boolean).join(" · ")}</span>
-            {!entry.synced && <CloudOff aria-hidden size={14} strokeWidth={1.75} className="shrink-0 text-pp-warning" />}
+            {refused ? <TriangleAlert aria-hidden size={14} strokeWidth={1.75} className="shrink-0 text-pp-warning" /> : !entry.synced && <CloudOff aria-hidden size={14} strokeWidth={1.75} className="shrink-0 text-pp-warning" />}
           </span>
         </span>
         <span className={cn("pp-num shrink-0 text-amount-md", entry.type === "INCOME" ? "text-pp-income" : "text-pp-ink")}>
