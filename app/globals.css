@@ -139,6 +139,9 @@
     --pp-outline: #E2E8F0;
     --pp-outline-strong: #CBD5E1;
     --pp-handle: #CBD5E1; /* the grab handle on sheets */
+    --pp-input-border: #CBD5E1; /* text boxes, search, amount fields, selects, textareas (not cards or dividers); focused = 2px brand */
+    --pp-selected-border: #00000000; /* light: none (selected chips/tiles keep their light look); dark: the 1px border on every selected option */
+    --pp-chart-bar: #0F172A4D; /* the plain (not highlighted) bars of a bar chart: navy at 30% */
     --pp-navy: #0F172A;
     --pp-on-navy: #FFFFFF;
     --pp-hero: #1A2B3D;
@@ -185,6 +188,9 @@
     --pp-outline: #1E2A3D;
     --pp-outline-strong: #1E2A3D;
     --pp-handle: #334155;
+    --pp-input-border: #64748B; /* owner decision 29 Dec 2026: 3.59:1 on surface (the drawn #1E2A3D was 1.18:1, below WCAG 1.4.11's 3:1) */
+    --pp-selected-border: #94A3B8; /* 6.66:1 on surface, 5.62:1 on #1A2B3D; 2px on large choice tiles */
+    --pp-chart-bar: #F1F5F959; /* owner decision 29 Dec 2026: #F1F5F9 at 35%, 3.03:1 on surface (25% was 2.17:1) */
     --pp-navy: #1A2B3D; /* navy chips and buttons lift to the hero blue; a selected one adds a 1px ink-muted border */
     --pp-on-navy: #F1F5F9;
     --pp-hero: #1A2B3D;

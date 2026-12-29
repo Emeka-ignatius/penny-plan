@@ -164,7 +164,7 @@ function Dashboard() {
             <input type="checkbox" checked={onlyWithText} onChange={(e) => setOnlyWithText(e.target.checked)} className="size-4 accent-[var(--pp-brand)]" />
             {adminCopy.onlyWithText}
           </label>
-          <select aria-label={adminCopy.source} value={source} onChange={(e) => setSource(e.target.value)} className={cn("min-h-11 rounded-pp-md border border-pp-outline bg-pp-surface px-3 text-body-md")}>
+          <select aria-label={adminCopy.source} value={source} onChange={(e) => setSource(e.target.value)} className={cn("min-h-11 rounded-pp-md border border-pp-outline bg-pp-surface px-3 text-body-md dark:border-pp-input-border")}>
             <option value="">{adminCopy.allSources}</option>
             {(stats?.bySource ?? []).map((s) => (
               <option key={s.source} value={s.source}>

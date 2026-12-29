@@ -24,7 +24,7 @@ export function ChannelChips({ accounts, selectedId, onPick }: Props) {
         {accounts.map((a) => {
           const selected = a.id === selectedId;
           return (
-            <button key={a.id} type="button" aria-pressed={selected} onClick={() => onPick(selected ? null : a.id)} className={cn("pp-motion flex h-12 items-center rounded-full px-4 text-label-md transition duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand", selected ? "bg-primary text-primary-foreground" : "bg-muted")}>
+            <button key={a.id} type="button" aria-pressed={selected} onClick={() => onPick(selected ? null : a.id)} className={cn("pp-motion flex h-12 items-center rounded-full px-4 text-label-md dark:border dark:border-pp-outline transition duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand", selected ? "bg-primary text-primary-foreground dark:border-pp-selected-border" : "bg-muted")}>
               {a.name}
             </button>
           );

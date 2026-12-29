@@ -17,11 +17,18 @@ interface Props {
   compare?: Day[];
 }
 
-const THIS = "var(--pp-navy)";
-const TODAY = "var(--pp-brand)";
+/**
+ * Bar fills (DESIGN.md, Colors, Dark mode, Charts). Plain bars use --pp-chart-bar (navy at 30% in light, #F1F5F9 at 35%
+ * in dark). With a comparison, light keeps navy at 55% (this period) and 14% (the one before); dark uses chart-bar and
+ * chart-bar at 40%. Exported so a legend can use the same swatches.
+ */
+export const BAR_PLAIN = "bg-pp-chart-bar";
+export const BAR_THIS = "bg-[color-mix(in_srgb,var(--pp-navy)_55%,transparent)] dark:bg-pp-chart-bar";
+export const BAR_BEFORE = "bg-[color-mix(in_srgb,var(--pp-navy)_14%,transparent)] dark:bg-[color-mix(in_srgb,var(--pp-chart-bar)_40%,transparent)]";
+const BAR_TODAY = "bg-pp-brand";
 
 /**
- * Spending by day, drawn as plain bars: today in orange, the rest in navy at 30%. With `compare`, last week's matching
+ * Spending by day, drawn as plain bars: today in orange, the rest in the plain chart-bar tone. With `compare`, last week's matching
  * day sits beside each bar in a lighter tone. It is decoration for sighted people; the list underneath says every
  * value in words, so nothing depends on seeing the bars.
  */
@@ -42,8 +49,8 @@ export function DayBars({ days, labels = "weekday", compare }: Props) {
             <div key={d.date} className="flex flex-1 flex-col items-center justify-end gap-1">
               {!dense && <span className="pp-num text-label-sm text-pp-ink-muted">{d.expenseKobo > 0 ? formatNairaShort(d.expenseKobo) : ""}</span>}
               <div className="flex w-full items-end justify-center gap-0.5">
-                {before && <span className="w-full rounded-t-pp-sm" style={{ height: height(before.expenseKobo), background: `color-mix(in srgb, ${THIS} 14%, transparent)` }} />}
-                <span className="w-full rounded-t-pp-sm" style={{ height: height(d.expenseKobo), background: isToday ? TODAY : `color-mix(in srgb, ${THIS} ${compare ? 55 : 30}%, transparent)` }} />
+                {before && <span className={`w-full rounded-t-pp-sm ${BAR_BEFORE}`} style={{ height: height(before.expenseKobo) }} />}
+                <span className={`w-full rounded-t-pp-sm ${isToday ? BAR_TODAY : compare ? BAR_THIS : BAR_PLAIN}`} style={{ height: height(d.expenseKobo) }} />
               </div>
               <span className={`h-4 text-label-sm ${isToday ? "text-pp-brand" : "text-pp-ink-muted"}`}>{showLabel ? (dense ? date.getDate() : WEEKDAY[date.getDay()]) : ""}</span>
             </div>

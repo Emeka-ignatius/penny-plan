@@ -179,7 +179,7 @@ export function BudgetsScreen() {
               </div>
               <div role="group" aria-label={copy.budgetsCategoryTitle} className="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {([["ALL", copy.budgetFilterAll], ["ON_TRACK", copy.budgetFilterOnTrack], ["LOOK", copy.budgetFilterLook]] as const).map(([value, label]) => (
-                  <Button key={value} type="button" variant="ghost" aria-pressed={filter === value} onClick={() => setFilter(value)} className={cn("h-9 shrink-0 rounded-full bg-muted px-3 text-label-md", filter === value && "bg-secondary text-secondary-foreground hover:bg-secondary")}>
+                  <Button key={value} type="button" variant="ghost" aria-pressed={filter === value} onClick={() => setFilter(value)} className={cn("h-9 shrink-0 rounded-full bg-muted px-3 text-label-md dark:border dark:border-pp-outline", filter === value && "bg-secondary text-secondary-foreground hover:bg-secondary dark:border-pp-selected-border")}>
                     {label} <span className="pp-num ml-1 font-normal">{counts[value]}</span>
                   </Button>
                 ))}
