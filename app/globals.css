@@ -125,8 +125,8 @@
 
 /*
  * PennyPlan design tokens. Source of truth: DESIGN.md. Never hard-code these values in components; use the
- * Tailwind names (bg-pp-surface, text-pp-ink-muted, ...). Dark values for the tokens DESIGN.md does not spell out
- * (marked "derived") are proposals awaiting review in DESIGN.md.
+ * Tailwind names (bg-pp-surface, text-pp-ink-muted, ...). The dark values are the ones in the designer's dark
+ * artboards (DESIGN.md, "Dark mode").
  */
 @layer base {
   :root {
@@ -138,6 +138,7 @@
     --pp-ink-subtle: #64748B;
     --pp-outline: #E2E8F0;
     --pp-outline-strong: #CBD5E1;
+    --pp-handle: #CBD5E1; /* the grab handle on sheets */
     --pp-navy: #0F172A;
     --pp-on-navy: #FFFFFF;
     --pp-hero: #1A2B3D;
@@ -167,8 +168,13 @@
     --pp-cat-ajo: #B45309;
     --pp-cat-shopping: #4338CA;
     --pp-cat-charges: #475569;
+    --pp-cat-tile-mix: 12%; /* category tile = the category colour at this strength over the surface */
+    --pp-cat-icon-mix: 70%; /* category icon = the category colour mixed with ink at this strength */
+    --pp-shadow-2: 0 2px 8px rgba(15,23,42,0.08);
+    --pp-shadow-3: 0 -8px 32px rgba(15,23,42,0.16);
   }
 
+  /* Confirmed from the designer's dark artboards (Dec 2026); see DESIGN.md, Colors, Dark mode. */
   .dark {
     --pp-canvas: #0B1220;
     --pp-surface: #111C2E;
@@ -178,22 +184,38 @@
     --pp-ink-subtle: #94A3B8;
     --pp-outline: #1E2A3D;
     --pp-outline-strong: #1E2A3D;
-    --pp-navy: #1A2B3D; /* derived: navy buttons lift to the hero blue so they stay visible on dark */
+    --pp-handle: #334155;
+    --pp-navy: #1A2B3D; /* navy chips and buttons lift to the hero blue; a selected one adds a 1px ink-muted border */
     --pp-on-navy: #F1F5F9;
+    --pp-hero: #1A2B3D;
+    --pp-on-hero: #F1F5F9;
     --pp-brand: #FB923C;
     --pp-brand-hover: #FDBA74;
     --pp-brand-pressed: #FB923C;
     --pp-on-brand: #0F172A;
-    --pp-brand-container: #7C2D12; /* derived */
-    --pp-on-brand-container: #FFEDD5; /* derived */
-    --pp-income: #4ADE80; /* derived: #15803D fails contrast on dark */
-    --pp-income-container: #052E16; /* derived */
-    --pp-warning: #FBBF24; /* derived */
-    --pp-warning-container: #422006; /* derived */
-    --pp-error: #F87171; /* derived */
-    --pp-error-container: #450A0A; /* derived */
-    --pp-info: #60A5FA; /* derived */
-    --pp-info-container: #172554; /* derived */
+    --pp-brand-container: #7C2D12;
+    --pp-on-brand-container: #FFEDD5;
+    --pp-income: #4ADE80;
+    --pp-income-container: #052E16;
+    --pp-warning: #FBBF24;
+    --pp-warning-container: #422006;
+    --pp-error: #F87171;
+    --pp-error-container: #450A0A;
+    --pp-info: #60A5FA;
+    --pp-info-container: #172554;
+    --pp-scrim: #00000099;
+    --pp-cat-food: #FB923C;
+    --pp-cat-transport: #60A5FA;
+    --pp-cat-airtime: #A78BFA;
+    --pp-cat-given: #F472B6;
+    --pp-cat-bills: #2DD4BF;
+    --pp-cat-ajo: #FBBF24;
+    --pp-cat-shopping: #818CF8;
+    --pp-cat-charges: #94A3B8;
+    --pp-cat-tile-mix: 18%;
+    --pp-cat-icon-mix: 100%;
+    --pp-shadow-2: none; /* dark mode has no shadows: surfaces lift by colour and a 1px outline */
+    --pp-shadow-3: none;
   }
 
   /* Money and numbers: tabular figures so amounts line up (DESIGN.md, Typography). */

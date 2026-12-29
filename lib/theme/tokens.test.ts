@@ -65,3 +65,20 @@ describe("DESIGN.md intent", () => {
     expect(light.find((v) => v.name === "secondary")?.token).toBe("pp-navy");
   });
 });
+
+describe("dark palette matches DESIGN.md", () => {
+  const md = readFileSync("DESIGN.md", "utf8").split("\r\n").join("\n");
+  const rows = [...md.matchAll(/^\| ([a-z-]+) \| (#[0-9A-Fa-f]{6,8}) \| (#[0-9A-Fa-f]{6,8}) \|/gm)].map((m) => ({ token: `pp-${m[1]}`, light: m[2], dark: m[3] }));
+  const all = (block: string) => Object.fromEntries([...block.matchAll(/--(pp-[a-z-]+):\s*(#[0-9A-Fa-f]{6,8})\b/g)].map((m) => [m[1], m[2]]));
+  const lightAll = all(between("  :root {\n    --pp-canvas"));
+  const darkAll = { ...lightAll, ...all(between("  .dark {\n    --pp-canvas")) }; // dark inherits what it does not override
+
+  it("lists the dark table", () => {
+    expect(rows.length).toBeGreaterThan(30);
+  });
+
+  it.each(rows.map((r) => [r.token, r] as const))("%s holds the DESIGN.md light and dark values", (_t, r) => {
+    expect(lightAll[r.token]?.toUpperCase(), `${r.token} light`).toBe(r.light.toUpperCase());
+    expect(darkAll[r.token]?.toUpperCase(), `${r.token} dark`).toBe(r.dark.toUpperCase());
+  });
+});
