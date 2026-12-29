@@ -38,8 +38,38 @@ colors:
   dark-surface-sunken: "#070D18"
   dark-on-surface: "#F1F5F9"
   dark-on-surface-muted: "#94A3B8"
+  dark-on-surface-subtle: "#94A3B8"
   dark-outline: "#1E2A3D"
+  dark-outline-strong: "#1E2A3D"
+  dark-handle: "#334155"
+  dark-primary: "#1A2B3D"
+  dark-on-primary: "#F1F5F9"
+  dark-primary-container: "#1A2B3D"
+  dark-on-primary-container: "#F1F5F9"
   dark-secondary: "#FB923C"
+  dark-on-secondary: "#0F172A"
+  dark-secondary-hover: "#FDBA74"
+  dark-secondary-pressed: "#FB923C"
+  dark-secondary-container: "#7C2D12"
+  dark-on-secondary-container: "#FFEDD5"
+  dark-secondary-on-dark: "#FDBA74"
+  dark-income: "#4ADE80"
+  dark-income-container: "#052E16"
+  dark-warning: "#FBBF24"
+  dark-warning-container: "#422006"
+  dark-error: "#F87171"
+  dark-error-container: "#450A0A"
+  dark-info: "#60A5FA"
+  dark-info-container: "#172554"
+  dark-scrim: "#00000099"
+  dark-cat-food: "#FB923C"
+  dark-cat-transport: "#60A5FA"
+  dark-cat-airtime-data: "#A78BFA"
+  dark-cat-money-given: "#F472B6"
+  dark-cat-bills: "#2DD4BF"
+  dark-cat-ajo: "#FBBF24"
+  dark-cat-shopping: "#818CF8"
+  dark-cat-charges: "#94A3B8"
   stage: "#111C2E"
   cat-food: "#C2410C"
   cat-transport: "#1D4ED8"
@@ -361,7 +391,59 @@ The palette is the live brand, made systematic and checked for WCAG contrast.
 
 **Category colours (charts, icons, legends):** Food #C2410C, Transport #1D4ED8, Airtime & Data #7C3AED, Money given #BE185D, Bills & rent #0F766E, Ajo & contributions #B45309, Shopping #4338CA, Bank/POS charges #475569. All pass 4.5:1 against white. Never rely on colour alone: every category always shows its icon and name.
 
-**Dark mode:** surfaces #0B1220 / raised #111C2E / sunken #070D18, text #F1F5F9 and #94A3B8, outline #1E2A3D, orange becomes #FB923C (8.3:1 on dark) with navy (#0F172A) text on orange buttons. Dark mode is a first-class theme (it saves battery on OLED phones and many users prefer it at night), following the system setting by default.
+**Dark mode:** a first-class theme (it saves battery on OLED phones and many users prefer it at night), following the system setting by default, with a System · Light · Dark choice in Settings. The values below are confirmed from the designer's dark artboards (`<Screen>-Dark` in the design canvas, Dec 2026); the frontmatter's `dark-*` keys and `.dark` in `app/globals.css` hold the same values.
+
+| Token (`--pp-*`) | Light | Dark | Notes |
+| --- | --- | --- | --- |
+| canvas | #F8FAFC | #0B1220 | app background, sticky day headers |
+| surface | #FFFFFF | #111C2E | cards, top bar, bottom nav, sheets, dialogs |
+| sunken | #F1F5F9 | #070D18 | inputs, chips, segmented-control track, progress track, channel badges, toggle-off track |
+| outline | #E2E8F0 | #1E2A3D | card borders, dividers, top/bottom bar borders |
+| outline-strong | #CBD5E1 | #1E2A3D | input borders (the sunken fill carries the field in dark) |
+| handle | #CBD5E1 | #334155 | the grab handle on sheets |
+| ink | #0F172A | #F1F5F9 | text and amounts, 15.6:1 on surface |
+| ink-muted | #475569 | #94A3B8 | secondary text, inactive nav, 6.7:1 on surface |
+| ink-subtle | #64748B | #94A3B8 | timestamps, placeholders; one grey in dark |
+| navy | #0F172A | #1A2B3D | navy buttons, selected chips/segments, announce cards |
+| on-navy | #FFFFFF | #F1F5F9 | |
+| hero | #1A2B3D | #1A2B3D | unchanged; gets a 1px outline in dark |
+| on-hero | #FFFFFF | #F1F5F9 | |
+| brand | #C2410C | #FB923C | buttons, FAB, links, active nav, chart highlight, progress fill |
+| brand-hover | #9A3412 | #FDBA74 | link and button hover |
+| brand-pressed | #7C2D12 | #FB923C | |
+| on-brand | #FFFFFF | #0F172A | text and icons on orange, 7.9:1 |
+| brand-container | #FFEDD5 | #7C2D12 | tonal buttons (Speak, New budget), tip cards |
+| on-brand-container | #7C2D12 | #FFEDD5 | 8.2:1; a bold label inside a tip ("Penny's tip:") is #FDBA74 |
+| brand-on-dark | #FDBA74 | #FDBA74 | unchanged; also the Safe-to-Spend arc and its sub-line |
+| income | #15803D | #4ADE80 | +amounts, synced tick, sales bars |
+| income-container | #DCFCE7 | #052E16 | |
+| warning | #B45309 | #FBBF24 | over budget, "nearly used up", Needs a look |
+| warning-container | #FEF3C7 | #422006 | offline banner, Check-this rows (ink text on it) |
+| error | #B91C1C | #F87171 | errors and destructive actions |
+| error-container | #FEE2E2 | #450A0A | |
+| info | #1D4ED8 | #60A5FA | |
+| info-container | #DBEAFE | #172554 | info notes (ink text on it) |
+| scrim | #0F172A99 | #00000099 | black at 60% behind sheets and dialogs |
+| cat-food | #C2410C | #FB923C | |
+| cat-transport | #1D4ED8 | #60A5FA | |
+| cat-airtime | #7C3AED | #A78BFA | |
+| cat-given | #BE185D | #F472B6 | |
+| cat-bills | #0F766E | #2DD4BF | |
+| cat-ajo | #B45309 | #FBBF24 | |
+| cat-shopping | #4338CA | #818CF8 | |
+| cat-charges | #475569 | #94A3B8 | |
+| cat-tile-mix | 12% | 18% | category tile = category colour at this strength over the surface |
+| shadow-2 / shadow-3 | see Elevation | none | |
+
+**Dark-mode rules (from the artboards):**
+- **No shadows.** The bottom nav, FAB, sheets and dialogs lose their shadow; depth comes from the surface step (canvas → surface → hero) and the 1px outline. Sheets are surface (#111C2E) with 28px top corners, a #334155 handle, over a black 60% scrim.
+- **The hero card stays Deep Blue (#1A2B3D)** with #F1F5F9 text, the #FDBA74 arc and sub-line, and gains a 1px #1E2A3D border so it still separates from the canvas. Light-mode navy blocks (announce cards, navy buttons, selected chips) become #1A2B3D too.
+- **Selected chips, segments and choice tiles** are #1A2B3D with #F1F5F9 text **and a 1px #94A3B8 border** (2px on large choice tiles), because #1A2B3D on surface alone is only 1.2:1. Unselected: surface or sunken with a #1E2A3D border.
+- **Inputs** are sunken (#070D18) or surface with a #1E2A3D border; the focused field takes a 2px #FB923C border.
+- **Toggles off:** sunken track with a 2px #94A3B8 border; on: orange track.
+- **Category tiles** use the dark category colour for the icon at full strength, on an 18% tint of that colour. The danger tile (Delete account, Privacy) is #F87171 on #F87171 at 16%.
+- **Charts:** the highlighted bar is #FB923C; other bars are #F1F5F9 at 25%; empty days are sunken; axis labels and values are ink-muted. Future/disabled day labels are #475569.
+- **Illustrations keep their light colours** (the Penny mascot, the empty-state art, the receipt photo) — they are artwork, not UI, and read well on the dark canvas. Device chrome in mock-ups (notification shade, home screen) is not part of the palette.
 
 ## Typography
 
@@ -407,11 +489,11 @@ Mostly flat, tonal layering. Depth comes from white cards on the Cloud backgroun
 - **Level 1 (cards):** white, 1px #E2E8F0 border, no shadow.
 - **Level 2 (sticky bars, FAB, bottom nav):** `0 2px 8px rgba(15,23,42,0.08)`.
 - **Level 3 (sheets, drawers, dialogs):** `0 -8px 32px rgba(15,23,42,0.16)` with a scrim of navy at 60%.
-- No blur/glass effects (expensive on low-end GPUs). Dark mode uses lighter surfaces for elevation instead of shadows.
+- No blur/glass effects (expensive on low-end GPUs). Dark mode has no shadows: lighter surfaces and a 1px outline give the elevation (see Colors, Dark-mode rules).
 
 ## Shapes
 
-Friendly, soft, consistent. Interactive controls 12px radius; cards 16px; the hero card 24px; bottom sheets 28px top corners only (the first-run "log your first spend" sheet is a bolder 40px on the top-left corner only, so it reads as a sheet pulled up over the page); chips, FAB and avatars fully round. Never mix sharp and rounded corners in one view. Category icons sit in 40px rounded-square tiles (12px radius) tinted at 12% of the category colour.
+Friendly, soft, consistent. Interactive controls 12px radius; cards 16px; the hero card 24px; bottom sheets 28px top corners only (the first-run "log your first spend" sheet is a bolder 40px on the top-left corner only, so it reads as a sheet pulled up over the page); chips, FAB and avatars fully round. Never mix sharp and rounded corners in one view. Category icons sit in 40px rounded-square tiles (12px radius) tinted at 12% of the category colour (18% in dark mode).
 
 ## Components
 
@@ -544,7 +626,7 @@ Then land on Home with the Penny Bar focused and a coach-mark: "Log your first s
   - Food `CookingPot` · Transport `Route` · Bus `BusFront` · Keke `CarTaxiFront` · Okada `Bike` · Ride-hailing `MapPinned` · Airtime & data `SmartphoneCharging` · Money given `HandCoins` · Family support `UsersRound` · Gifts `Gift` · Church / mosque giving `HandHeart` · POS & bank charges `BadgePercent` · Ajo & contributions `Handshake` (not a piggy bank: PennyPlan never holds savings) · Rent `KeyRound` · School fees `Backpack` · Business stock `Boxes` · Shopping `ShoppingBasket` · Light, water & gas `PlugZap` · Health `Pill` · Other `CircleEllipsis`.
   - Income: Salary / wages `Briefcase` · Business sales `Store` · Money received `HeartHandshake` · Other income `CirclePlus`.
   - App: Penny Bar and AI-assisted marker `Sparkle` · Voice `Mic` · Paste alert `ClipboardPaste` · Streak `Coins` · Safe to spend `Gauge` · Tip `Lightbulb` · Ask Penny `MessageCircleQuestion` · Nav `LayoutDashboard` (Home), `NotebookText` (Activity: the money diary), `ChartNoAxesCombined` (Insights), `SquareChartGantt` (Budgets: progress bars, a plan and never a pot of money), `SlidersHorizontal` (Settings), `FileText` (Report), `ArrowLeftRight` (Personal) · Nav icons must be closed shapes so the active tint fill reads cleanly · Add `Plus` · Offline `WifiOff` · Waiting to send `CloudOff` · Sending `RefreshCw` · All saved `CircleCheckBig` · Check this `TriangleAlert` · Settings `SlidersHorizontal` · Profile `CircleUserRound` · Language `Languages` · Appearance `SunMoon` · Notifications `BellRing` · Privacy `ShieldCheck` · Export `FileDown` · Delete `Trash2` · Help `LifeBuoy` · WhatsApp `MessageCircle` · Cash `Banknote` · Bank `Landmark` · Wallet app `Smartphone` · Undo `Undo2` · Edit `Pencil` · Filter `ListFilter` · Search `Search` · Close `X` · Date `CalendarDays`.
-- **Dark-mode values for tokens this file does not spell out** (income, warning, error, info, brand containers, navy buttons) are marked "derived" in `app/globals.css`; review and confirm them here.
+- Dark-mode colours for icons (category, status, nav) are in the Colors table; none are "derived" any more.
 - The PennyPlan "spark" (a small four-point orange star) marks AI-assisted things: the Penny Bar, Ask Penny, parsed fields.
 - Ship as an SVG sprite / React components (web) and react-native-svg components (mobile) from the same source files.
 

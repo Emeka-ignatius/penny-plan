@@ -52,7 +52,7 @@ export function SafeToSpendCard() {
   const left = d.leftTodayKobo !== null ? Math.max(0, d.leftTodayKobo) : null;
 
   return (
-    <section aria-labelledby="safe-title" className="rounded-pp-xl bg-pp-hero p-5 text-pp-on-hero">
+    <section aria-labelledby="safe-title" className="rounded-pp-xl bg-pp-hero p-5 text-pp-on-hero dark:border dark:border-pp-outline">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
