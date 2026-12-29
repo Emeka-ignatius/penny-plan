@@ -68,7 +68,8 @@ describe("filters", () => {
 });
 
 describe("a day's pace", () => {
-  it("splits what is left over the days left, in whole kobo", () => expect(perDayKobo({ remainingKobo: 960_000, daysLeft: 3 })).toBe(320_000));
+  it("splits what is left over the days left", () => expect(perDayKobo({ remainingKobo: 960_000, daysLeft: 3 })).toBe(320_000));
+  it("shows a day's share in whole naira, rounded down, never a little more than there is", () => expect(perDayKobo({ remainingKobo: 2_000_000, daysLeft: 7 })).toBe(285_700));
   it("says nothing once the money or the days are gone", () => {
     expect(perDayKobo({ remainingKobo: -100, daysLeft: 3 })).toBeNull();
     expect(perDayKobo({ remainingKobo: 5_000, daysLeft: 0 })).toBeNull();

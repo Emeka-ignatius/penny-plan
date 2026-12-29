@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { CategoryGrid } from "../../_components/entries/category-grid";
 import { AmountField } from "../../_components/entries/entry-fields";
 import { useApp } from "../../_components/app-provider";
+import { wholeNaira } from "@/app/app/_lib/whole-naira";
 import { addToAmountText, daysInPeriod, exists, nairaText, overallFor, plannedInCategories, type Budget, type BudgetPeriod } from "../_lib/budgets";
 
 const QUICK_ADDS = [100_000, 500_000, 1_000_000]; // +₦1,000, +₦5,000, +₦10,000
@@ -160,7 +161,7 @@ export function BudgetSheet({ target, budgets, onClose, onSwitch }: Props) {
   }
 
   const days = daysInPeriod(period);
-  const perDay = typedKobo > 0 ? Math.floor(typedKobo / days) : null;
+  const perDay = typedKobo > 0 ? wholeNaira(typedKobo / days) : null;
   const allSelected = pick === ALL;
 
   return (

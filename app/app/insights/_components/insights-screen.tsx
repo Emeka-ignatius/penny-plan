@@ -21,6 +21,7 @@ import { OwnMoneyLine } from "../../_components/own-money-line";
 import { AskPenny } from "./ask-penny";
 import { HabitsCard } from "./habits-card";
 import { breakdown, busiestDay, changeFor, isFinished, leftOver, rangeLabel, sameWeekday, topShare, unitOf, type InsightsPeriod } from "../_lib/insights";
+import { safeTodayKobo, wholeNaira } from "@/app/app/_lib/whole-naira";
 
 const BEFORE: Record<"week" | "month", { was: string; before: string }> = {
   week: { was: "Last week", before: "the week before" },
@@ -109,7 +110,7 @@ export function InsightsScreen() {
               return <Kpi label={copy.kpiLeft} value={formatNaira(Math.max(0, left.kobo))} hint={left.kobo < 0 ? copy.kpiLeftOver : left.percent !== null ? copy.kpiLeftHint(left.percent) : undefined} />;
             })()}
             {!finished && safe.data && safe.data.leftTodayKobo !== null ? (
-              <Kpi label={copy.safeTitle} value={formatNaira(Math.max(0, safe.data.leftTodayKobo))} hint={safe.data.dailyAllowanceKobo !== null ? copy.kpiSafeHint(safe.data.daysLeft, formatNaira(safe.data.dailyAllowanceKobo)) : undefined} accent />
+              <Kpi label={copy.safeTitle} value={formatNaira(safeTodayKobo(safe.data.leftTodayKobo) ?? 0)} hint={safe.data.dailyAllowanceKobo !== null ? copy.kpiSafeHint(safe.data.daysLeft, formatNaira(wholeNaira(safe.data.dailyAllowanceKobo))) : undefined} accent />
             ) : (
               <Kpi label={copy.daysLoggedLabel} value={`${data.daysLogged} / ${data.dailySpend.length}`} hint={copy.daysLoggedLine(data.daysLogged, data.dailySpend.length)} />
             )}

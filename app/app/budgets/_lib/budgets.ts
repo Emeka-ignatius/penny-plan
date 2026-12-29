@@ -1,5 +1,6 @@
 import type { components } from "@/lib/api/schema";
 import { parseNairaInput } from "@/lib/money";
+import { wholeNaira } from "@/app/app/_lib/whole-naira";
 
 export type History = components["schemas"]["BudgetHistoryResponse"];
 export type HistoryPeriod = components["schemas"]["HistoryPeriodResponse"];
@@ -52,7 +53,7 @@ export const countFilters = (list: readonly Budget[]): Record<BudgetFilter, numb
 });
 
 /** What is left to spend each remaining day, in whole kobo. Null once the money or the days are used up. */
-export const perDayKobo = (b: Pick<Budget, "remainingKobo" | "daysLeft">): number | null => (b.remainingKobo > 0 && b.daysLeft > 0 ? Math.floor(b.remainingKobo / b.daysLeft) : null);
+export const perDayKobo = (b: Pick<Budget, "remainingKobo" | "daysLeft">): number | null => (b.remainingKobo > 0 && b.daysLeft > 0 ? wholeNaira(b.remainingKobo / b.daysLeft) : null);
 
 export type Tip = { kind: "over"; budget: Budget } | { kind: "near"; budget: Budget } | { kind: "steady" };
 

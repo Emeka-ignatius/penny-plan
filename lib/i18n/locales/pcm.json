@@ -1239,6 +1239,56 @@
     "s": "reviewed",
     "src": "8e7b7326"
   },
+  "settings.phoneTitle": {
+    "v": "For dis phone",
+    "s": "draft",
+    "src": "59708c88"
+  },
+  "settings.phoneIntro": {
+    "v": "Wetin you log dey save for here first, so you fit log even if network no dey.",
+    "s": "draft",
+    "src": "e6aecdea"
+  },
+  "settings.phoneOnline": {
+    "v": "Network dey",
+    "s": "draft",
+    "src": "7bf69370"
+  },
+  "settings.phoneOffline": {
+    "v": "Network no dey now",
+    "s": "draft",
+    "src": "a64a1068"
+  },
+  "settings.sendingNow": {
+    "v": "E dey send…",
+    "s": "draft",
+    "src": "967aa5dd"
+  },
+  "settings.installTitle": {
+    "v": "Install PennyPlan",
+    "s": "draft",
+    "src": "912b0ca1"
+  },
+  "settings.installHint": {
+    "v": "Open am from your home screen, like any other app.",
+    "s": "draft",
+    "src": "3a1250bc"
+  },
+  "settings.installButton": {
+    "v": "Install",
+    "s": "draft",
+    "src": "b50cbd40"
+  },
+  "settings.installedLine": {
+    "v": "E don install for dis phone",
+    "s": "draft",
+    "src": "b491811e"
+  },
+  "settings.installIOS": {
+    "v": "For iPhone: tap Share, then Add to Home Screen.",
+    "s": "draft",
+    "src": "2ddea975"
+  },
   "settings.quietSwitch": {
     "v": "Make e quiet for night",
     "s": "reviewed",
