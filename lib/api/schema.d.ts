@@ -1342,7 +1342,7 @@ export interface components {
              * @description Set on a business COST only
              * @enum {string|null}
              */
-            businessCategory: "STOCK" | "PACKAGING" | "TRANSPORT" | "RENT" | "STAFF" | "UTILITIES" | "EQUIPMENT" | "MARKETING" | "FEES" | "OTHER" | null;
+            businessCategory: "STOCK" | "PACKAGING" | "SPOILAGE" | "TRANSPORT" | "DELIVERY" | "RENT" | "STAFF" | "UTILITIES" | "ELECTRICITY" | "WATER" | "DATA_AIRTIME" | "EQUIPMENT" | "REPAIRS" | "SUPPLIES" | "MARKETING" | "FEES" | "LEVIES" | "OTHER" | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -1404,7 +1404,7 @@ export interface components {
              * @description Required for a business COST, absent otherwise
              * @enum {string|null}
              */
-            businessCategory?: "STOCK" | "PACKAGING" | "TRANSPORT" | "RENT" | "STAFF" | "UTILITIES" | "EQUIPMENT" | "MARKETING" | "FEES" | "OTHER" | null;
+            businessCategory?: "STOCK" | "PACKAGING" | "SPOILAGE" | "TRANSPORT" | "DELIVERY" | "RENT" | "STAFF" | "UTILITIES" | "ELECTRICITY" | "WATER" | "DATA_AIRTIME" | "EQUIPMENT" | "REPAIRS" | "SUPPLIES" | "MARKETING" | "FEES" | "LEVIES" | "OTHER" | null;
             /**
              * Format: date-time
              * @description Defaults to now
@@ -1452,7 +1452,7 @@ export interface components {
              * @description Required for a business COST, absent otherwise
              * @enum {string|null}
              */
-            businessCategory?: "STOCK" | "PACKAGING" | "TRANSPORT" | "RENT" | "STAFF" | "UTILITIES" | "EQUIPMENT" | "MARKETING" | "FEES" | "OTHER" | null;
+            businessCategory?: "STOCK" | "PACKAGING" | "SPOILAGE" | "TRANSPORT" | "DELIVERY" | "RENT" | "STAFF" | "UTILITIES" | "ELECTRICITY" | "WATER" | "DATA_AIRTIME" | "EQUIPMENT" | "REPAIRS" | "SUPPLIES" | "MARKETING" | "FEES" | "LEVIES" | "OTHER" | null;
             /**
              * Format: date-time
              * @description Required for sync: when the client last edited this entry
@@ -1509,7 +1509,7 @@ export interface components {
              * @description Required for a business COST, absent otherwise
              * @enum {string|null}
              */
-            businessCategory?: "STOCK" | "PACKAGING" | "TRANSPORT" | "RENT" | "STAFF" | "UTILITIES" | "EQUIPMENT" | "MARKETING" | "FEES" | "OTHER" | null;
+            businessCategory?: "STOCK" | "PACKAGING" | "SPOILAGE" | "TRANSPORT" | "DELIVERY" | "RENT" | "STAFF" | "UTILITIES" | "ELECTRICITY" | "WATER" | "DATA_AIRTIME" | "EQUIPMENT" | "REPAIRS" | "SUPPLIES" | "MARKETING" | "FEES" | "LEVIES" | "OTHER" | null;
             /** Format: date-time */
             clientUpdatedAt?: string;
         };
@@ -1867,7 +1867,7 @@ export interface components {
         };
         CategoryCost: {
             /** @enum {string} */
-            category: "STOCK" | "PACKAGING" | "TRANSPORT" | "RENT" | "STAFF" | "UTILITIES" | "EQUIPMENT" | "MARKETING" | "FEES" | "OTHER";
+            category: "STOCK" | "PACKAGING" | "SPOILAGE" | "TRANSPORT" | "DELIVERY" | "RENT" | "STAFF" | "UTILITIES" | "ELECTRICITY" | "WATER" | "DATA_AIRTIME" | "EQUIPMENT" | "REPAIRS" | "SUPPLIES" | "MARKETING" | "FEES" | "LEVIES" | "OTHER";
             /** @description Whole kobo */
             amountKobo: number;
         };

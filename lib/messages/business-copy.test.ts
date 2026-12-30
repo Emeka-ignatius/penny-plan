@@ -52,9 +52,11 @@ describe("business wording", () => {
     expect(c.savedTakenOut).toMatch(/money you received/i);
   });
 
-  it("names all ten cost categories, and never calls the tab a withdraw button", () => {
-    for (const key of ["Stock", "Packaging", "Transport", "Rent", "Staff", "Utilities", "Equipment", "Marketing", "Fees", "Other"]) expect(c[`category${key}` as keyof typeof c], key).toBeTruthy();
+  it("names all eighteen cost categories, and never calls the tab a withdraw button", () => {
+    for (const key of ["Stock", "Packaging", "Transport", "Rent", "Staff", "Utilities", "Equipment", "Marketing", "Fees", "Other", "Delivery", "Electricity", "DataAirtime", "Repairs", "Supplies", "Water", "Levies", "Spoilage"]) expect(c[`category${key}` as keyof typeof c], key).toBeTruthy();
     expect(c.categoryUtilities).toBe("Gas & fuel");
+    expect([c.categoryDelivery, c.categoryElectricity, c.categoryDataAirtime, c.categoryLevies]).toEqual(["Delivery & dispatch", "Light & power", "Data & airtime", "Levies & tax"]);
+    expect(c.cogsBody).toMatch(/spoilt/i); // spoilage is a cost of goods (owner, 29 Dec 2026)
     expect(c.categoryOther).toBe("Other");
     expect(c.tabTakenOut).toBe("Took out");
     for (const line of lines) expect(line, line).not.toMatch(/\bwithdraw\b/i); // "withdrawal" is fine; PennyPlan holds no money to withdraw

@@ -3,16 +3,38 @@
  * `src/modules/business/business-math.ts`. No network, no clock, no time zone: entries arrive with the person's LOCAL day already worked
  * out ("2026-12-06"), so the phone can show the very same numbers with no signal.
  *
- * Both files are tested against `test/fixtures/business-math.v1.json` (byte-identical in both repos, checksum-verified). Never edit a
- * published fixture; add `v2`. Nothing here is ever stored: profit, margin and the cash estimate are worked out each time.
+ * Both files are tested against `test/fixtures/business-math.v2.json` (byte-identical in both repos, checksum-verified); `v1` still
+ * passes unchanged (it uses only the first ten categories). Never edit a published fixture; add the next version. Nothing here is ever
+ * stored: profit, margin and the cash estimate are worked out each time.
  */
 export type BusinessMathKind = "SALE" | "COST" | "CAPITAL_IN" | "OWNER_DRAW";
-export type BusinessMathCategory = "STOCK" | "PACKAGING" | "TRANSPORT" | "RENT" | "STAFF" | "UTILITIES" | "EQUIPMENT" | "MARKETING" | "FEES" | "OTHER";
+export type BusinessMathCategory =
+  | "STOCK"
+  | "PACKAGING"
+  | "SPOILAGE"
+  | "TRANSPORT"
+  | "DELIVERY"
+  | "RENT"
+  | "STAFF"
+  | "UTILITIES"
+  | "ELECTRICITY"
+  | "WATER"
+  | "DATA_AIRTIME"
+  | "EQUIPMENT"
+  | "REPAIRS"
+  | "SUPPLIES"
+  | "MARKETING"
+  | "FEES"
+  | "LEVIES"
+  | "OTHER";
 
-/** The order categories are listed in when two cost the same. */
-export const CATEGORY_ORDER: readonly BusinessMathCategory[] = ["STOCK", "PACKAGING", "TRANSPORT", "RENT", "STAFF", "UTILITIES", "EQUIPMENT", "MARKETING", "FEES", "OTHER"];
-/** Cost of goods: what was bought to sell, and what it was packed in. Every other cost is an operating cost. */
-export const COST_OF_GOODS: ReadonlySet<BusinessMathCategory> = new Set(["STOCK", "PACKAGING"]);
+/** The order categories are listed in when two cost the same. The ten of v1 keep their order among themselves, so every v1 answer is unchanged. */
+export const CATEGORY_ORDER: readonly BusinessMathCategory[] = ["STOCK", "PACKAGING", "SPOILAGE", "TRANSPORT", "DELIVERY", "RENT", "STAFF", "UTILITIES", "ELECTRICITY", "WATER", "DATA_AIRTIME", "EQUIPMENT", "REPAIRS", "SUPPLIES", "MARKETING", "FEES", "LEVIES", "OTHER"];
+/**
+ * Cost of goods: what was bought to sell, what it was packed in, and stock that spoilt before it was sold (owner, 29 Dec 2026). Every
+ * other cost is an operating (running) cost.
+ */
+export const COST_OF_GOODS: ReadonlySet<BusinessMathCategory> = new Set(["STOCK", "PACKAGING", "SPOILAGE"]);
 
 /** One business entry that is not deleted. */
 export interface BusinessMathEntry {

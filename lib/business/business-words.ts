@@ -7,9 +7,9 @@ import type { BusinessCategory, BusinessKind } from "./business-fields";
  * It may decline, never disagree. The one place it declines: the API's last resort for a cost is the PERSONAL word classifier
  * ("bus" is a transport, "lunch" is food) and then OTHER. The web has no copy of that classifier, so when no business rule names the
  * cost this says `category: null` ("I don't know, choose") instead of guessing. Every other field, and every category it does name,
- * must equal the API's; `business-words.test.ts` runs the shared `business-phrases.v1.json` to prove it.
+ * must equal the API's; `business-words.test.ts` runs the shared `business-phrases.v2.json` (and v1) to prove it.
  *
- * Keep the patterns identical to the API's. A rule changed there is changed here in the same slice, with a new `*.v2.json` fixture.
+ * Keep the patterns identical to the API's. A rule changed there is changed here in the same slice, with the next `*.vN.json` fixture.
  */
 export interface BusinessWords {
   /** "b sold 15000", "biz ingredients 8500", "Business, sold ...": the person said business outright */
@@ -40,18 +40,61 @@ const DRAW = new RegExp(
 // "sales" is a sale, but a "sales girl" is staff.
 const SALE = /\b(sold|sell|selling|customers? paid|paid me|bought from me)\b|\bsales?\b(?! ?(girl|boy|rep|person|man|lady)s?\b)/;
 
-/** Cost categories, in the order they are tried: the first that matches wins. */
+/**
+ * "<word>" unless the word just before it is one of `before` (the API's `(?<!(a|b) )word`). Written without a lookbehind: the web
+ * build targets ES2017 and older phone browsers throw on one. The words are plain here (lower case, letters and digits, one space
+ * between words), so "the word just before" is the whole previous word, and "ends with one of `before`" matches the API exactly.
+ */
+const notAfter = (before: string, word: string) => String.raw`(?:^|(?:^|\s)(?!\w*(?:${before})\s)\w+\s)(?:${word})\b`;
+
+/**
+ * Cost categories, in the order they are tried: the first that matches wins. The same patterns, in the same order, as the API's
+ * (eight categories added 30 Dec 2026, `business-phrases.v2.json`). The order settles the overlaps:
+ * - a repair beats the thing repaired ("fix generator" is REPAIRS, not EQUIPMENT), and spoilt stock beats stock;
+ * - delivery beats fuel and transport ("fuel for delivery bike" is DELIVERY; "fuel for gen" is gas & fuel; "bike to market" is
+ *   transport);
+ * - small items for the shop (soap, stationery) are SUPPLIES unless the words say they are stock to sell ("restock soap").
+ */
+const SELLING = String.raw`^(?!.*\b(restock(ed|ing)?|stock|wholesale|to sell|for sale|resell)\b)`;
 const COST_RULES: [BusinessCategory, RegExp][] = [
-  ["TRANSPORT", /\b(delivery|deliveries|deliver(ed)?|dispatch|logistics|waybill)\b/],
-  ["PACKAGING", /\b(packaging|package|nylons?|cartons?|containers?|take ?aways?|plates?|foil|wrappers?|labels?|stickers?|cups?|straws?)\b/],
+  [
+    "REPAIRS",
+    /\b(repairs?|repaired|repairing|fix|fixed|fixing|mechanic|vulcani[sz]er|vulcani[sz]e|servic(ed|ing)|(gen|generator|car|bike|ac|engine) service|service (the |my |our )?(gen|generator|freezer|fridge|machine|car|bike|ac|engine)|maintenance|technician|electrician|plumber|welder|welding|carpenter|rewir(e|ed|ing)|panel ?beat(er|ing)?|spare ?parts?)\b/,
+  ],
+  [
+    "SPOILAGE",
+    /\b(spoil(t|ed|ing|age)?|went bad|gone bad|go bad|rotten|rott(ed|ing)|rot|expired|expiry|damaged|wasted|waste(?! ?(bins?|collection|disposal|nylons?|baskets?))|thr(ew|own) away|pour(ed)? away|condemned)\b/,
+  ],
+  ["DELIVERY", new RegExp(String.raw`\b(delivery|deliveries|deliver(ed|ing)?|dispatch(ed|er)?|logistics|waybill(ed)?|courier|shipping)\b|` + notAfter("okada|bike|keke", "riders?"))],
+  ["PACKAGING", /\b(packaging|package|nylons?|cartons?|containers?|take ?aways?|plates?|foil|wrappers?|labels?|stickers?|cups?|straws?|(paper|carrier|shopping) bags?)\b/],
   ["STAFF", /\b(staff|salary|salaries|wages?|workers?|apprentices?|helpers?|sales ?(girl|boy)s?)\b/],
   ["RENT", /\b(rent|lease)\b/],
   ["MARKETING", /\b(adverts?|advertising|ads|marketing|promo(tion)?s?|flyers?|banners?|instagram|facebook|tiktok|boost(ed|ing)?)\b/],
-  ["FEES", /\b(fees?|charges?|levy|levies|tax(es)?|licen[cs]e|permit|tickets?|dues|commission|pos)\b/],
-  ["UTILITIES", /\b(gas|light|nepa|phcn|electricity|prepaid|meter|diesel|fuel|petrol|water|data|airtime|internet|wifi)\b/],
+  [
+    "LEVIES",
+    new RegExp(
+      String.raw`\b(levy|levies|tax(es)?|vat|council|local government|lga|union(?! ?bank)|dues|permit|licen[cs]e|task ?force|agbero|association|revenue)\b|` +
+        notAfter("bus|train|flight|plane|boat|ferry", "tickets?"),
+    ),
+  ],
+  ["FEES", /\b(fees?|charges?|commission|pos)\b/],
+  ["ELECTRICITY", /\b(light(?! ?bulbs?)|nepa|phcn|electricity|electric|prepaid|postpaid|meter|token|power(?! ?banks?)|disco|ekedc|ikedc|aedc|phed|eedc|ibedc|kedco)\b/],
+  ["WATER", /\b(water|borehole|tanker)\b/],
+  ["DATA_AIRTIME", /\b(data|airtime|recharge|recharged|recharge card|top ?up|internet|wifi|wi fi|mifi|broadband|router|mtn|glo|airtel|9mobile|etisalat|spectranet|starlink)\b/],
+  ["UTILITIES", /\b(gas|diesel|fuel|petrol|pms|kerosene|kero|charcoal|fire ?wood|coal|lpg)\b/],
   ["EQUIPMENT", /\b(equipment|machines?|freezer|fridge|blender|oven|generator|stove|cylinder|cooler|scale|mixer|tools?|laptop|phone|pots?)\b/],
-  ["TRANSPORT", /\b(transport|keke|okada|bike|uber|bolt|bus|taxi|cab|fare)\b/],
-  ["STOCK", /\b(ingredients?|stock|restock(ed)?|goods|materials?|supplies|produce|wholesale|market|foodstuffs?|rice|beans|garri|oil|tomato(es)?|pepper|onions?|yam|flour|sugar|meat|chicken|fish|eggs?|bread|drinks|spices?|vegetables|fabric|hair)\b/],
+  ["TRANSPORT", /\b(transport|keke|okada|bike|uber|bolt|bus|danfo|korope|taxi|cab|fare|ferry|train|flight)\b/],
+  [
+    "SUPPLIES",
+    new RegExp(
+      SELLING +
+        String.raw`.*\b(supplies|cleaning|cleaner|soap|detergent|omo|bleach|hypo|jik|disinfectant|saniti[sz]er|tissue|toilet rolls?|brooms?|mops?|sponges?|stationery|pens?|biros?|receipt (book|booklet)s?|exercise books?|notebooks?|printing|paper|ink|tape|gloves|nose ?masks?|bulbs?|batter(y|ies)|insecticide|candles?|matches|towels?|(waste )?bins?)\b`,
+    ),
+  ],
+  [
+    "STOCK",
+    /\b(ingredients?|stock|restock(ed)?|goods|materials?|produce|wholesale|market|foodstuffs?|rice|beans|garri|oil|tomato(es)?|pepper|onions?|yam|flour|sugar|meat|chicken|fish|eggs?|bread|drinks|spices?|vegetables|fabric|hair)\b/,
+  ],
 ];
 
 const plain = (text: string) => text.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
