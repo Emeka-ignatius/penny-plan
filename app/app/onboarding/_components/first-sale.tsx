@@ -6,7 +6,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useCopy } from "@/app/app/_lib/use-t";
-import { BUSINESS_CATEGORIES, type BusinessCategory, type BusinessKind } from "@/lib/business/business-fields";
+import type { BusinessCategory, BusinessKind } from "@/lib/business/business-fields";
 import { businessArea } from "@/lib/i18n/areas/business";
 import { onboardingArea } from "@/lib/i18n/areas/onboarding";
 import { friendlyError } from "@/lib/messages/messages";
@@ -14,6 +14,7 @@ import { formatNaira, parseNairaInput } from "@/lib/money";
 import { createEntry } from "@/lib/offline-sync/outbox";
 import { useBusiness } from "@/lib/queries/business";
 import { useApp } from "../../_components/app-provider";
+import { COST_TILE_ORDER } from "../../_components/business-visuals";
 import { useAnnounceSaved } from "../../_components/entries/use-announce-saved";
 import { blankBusinessForm, checkBusinessForm, fillFromWords } from "../../_lib/add/business-form";
 import { categoryName } from "../../_lib/business-category-name";
@@ -137,7 +138,7 @@ export function FirstSale({ onNoBusiness }: { onNoBusiness: () => void }) {
         <fieldset className="space-y-2">
           <legend className="text-label-md text-white/70">{copy.costFor}</legend>
           <div className="flex flex-wrap gap-2">
-            {BUSINESS_CATEGORIES.map((c) => (
+            {COST_TILE_ORDER.map((c) => (
               <Pill key={c} selected={category === c} onClick={() => setChosen(c)}>
                 {categoryName(b, c)}
               </Pill>

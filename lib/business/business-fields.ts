@@ -9,7 +9,8 @@ export type BusinessKind = NonNullable<components["schemas"]["EntryResponse"]["b
 export type BusinessCategory = NonNullable<components["schemas"]["EntryResponse"]["businessCategory"]>;
 
 export const BUSINESS_KINDS: readonly BusinessKind[] = ["SALE", "COST", "CAPITAL_IN", "OWNER_DRAW"];
-export const BUSINESS_CATEGORIES: readonly BusinessCategory[] = ["STOCK", "PACKAGING", "TRANSPORT", "RENT", "STAFF", "UTILITIES", "EQUIPMENT", "MARKETING", "FEES", "OTHER"];
+/** The API's order (its enum). The Cost tab shows them in its own order (COST_TILE_ORDER); this is the list of what the API accepts. */
+export const BUSINESS_CATEGORIES: readonly BusinessCategory[] = ["STOCK", "PACKAGING", "SPOILAGE", "TRANSPORT", "DELIVERY", "RENT", "STAFF", "UTILITIES", "ELECTRICITY", "WATER", "DATA_AIRTIME", "EQUIPMENT", "REPAIRS", "SUPPLIES", "MARKETING", "FEES", "LEVIES", "OTHER"];
 
 /** Money in or out is decided by the kind: a sale and money put in are money in; a cost and money taken out are money out. */
 export const TYPE_FOR_KIND: Record<BusinessKind, "EXPENSE" | "INCOME"> = { SALE: "INCOME", CAPITAL_IN: "INCOME", COST: "EXPENSE", OWNER_DRAW: "EXPENSE" };
