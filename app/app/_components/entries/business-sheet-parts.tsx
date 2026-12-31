@@ -23,8 +23,9 @@ export const hintFor = (b: Words, kind: BusinessKind): string => ({ SALE: b.hint
 export const saveLabelFor = (b: Words, kind: BusinessKind): string => ({ SALE: b.saveSale, COST: b.saveCost, CAPITAL_IN: b.savePutIn, OWNER_DRAW: b.saveTookOut })[kind];
 
 /**
- * "What was it for?" (B1-AddCost): the ten cost tiles, four to a row, each a 32 px icon square over the name. Picked: a 2 px navy edge on
- * grey (navy block in dark); not picked: a 1 px outline. The square has a fixed size, so a narrow tile never squeezes it.
+ * "What was it for?" (B1-AddCost): the eighteen cost tiles, four to a row, each a 32 px icon square over the name. Picked: a 2 px navy edge on
+ * grey (navy block in dark); not picked: a 1 px outline. The square has a fixed size, so a narrow tile never squeezes it. A long name
+ * ("Delivery & dispatch") wraps to a second line rather than being cut off; the grid keeps every tile in a row the same height.
  */
 export function CostTiles({ value, onPick, missing, b }: { value: BusinessCategory | null; onPick: (category: BusinessCategory) => void; missing: boolean; b: Words }) {
   return (
@@ -43,12 +44,12 @@ export function CostTiles({ value, onPick, missing, b }: { value: BusinessCatego
               aria-checked={selected}
               onClick={() => onPick(c)}
               className={cn(
-                "flex h-16 min-w-0 flex-col items-center justify-center gap-[3px] rounded-pp-md px-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand",
+                "flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-[3px] rounded-pp-md px-0.5 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pp-brand",
                 selected ? selectedCostTileClass : cn("border bg-pp-surface hover:bg-pp-sunken", missing ? "border-pp-warning" : "border-pp-outline"),
               )}
             >
               <BusinessIcon visual={COST_VISUALS[c]} size={32} radius="sm" />
-              <span className="w-full truncate text-center text-label-sm font-semibold">{categoryName(b, c)}</span>
+              <span className="line-clamp-2 w-full text-balance break-words text-center text-label-sm font-semibold">{categoryName(b, c)}</span>
             </button>
           );
         })}

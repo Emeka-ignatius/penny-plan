@@ -1,13 +1,14 @@
 "use client";
 
-import { ArrowDownToLine, ArrowUpFromLine, CircleEllipsis, CirclePercent, Flame, KeyRound, Megaphone, Package, ShoppingBag, Store, Truck, UsersRound, Wrench, type LucideIcon } from "lucide-react";
+import { ArrowDownToLine, ArrowUpFromLine, Bike, CircleEllipsis, CirclePercent, Droplet, Flame, Hammer, KeyRound, Megaphone, Package, PackageX, ShoppingBag, SprayCan, Store, Ticket, Truck, UsersRound, Wifi, Wrench, Zap, type LucideIcon } from "lucide-react";
 import type { BusinessCategory, BusinessKind } from "@/lib/business/business-fields";
 
 /**
  * How a business entry looks (B1-AddCost's tiles, the B1-BusinessHome / B1-BusinessActivity rows), the same as the phone app: an icon
- * in a category colour on a 12% tint (DESIGN.md, Iconography, Business). Stock and Packaging indigo, Transport blue, Gas & fuel and Rent
- * teal, Staff pink, Marketing violet, Equipment, Fees and Other slate. A sale is the green shop, money put in teal (arrow in), money
- * taken out slate (arrow out).
+ * in a category colour on a 12% tint (DESIGN.md, Iconography, Business). Stock and Packaging indigo (cost of goods), Spoilage orange,
+ * Transport and Delivery blue, Rent, Gas & fuel, Light & power and Water teal, Data & airtime and Marketing violet, Staff pink, Supplies
+ * amber, Equipment, Repairs, Fees, Levies and Other slate. A sale is the green shop, money put in teal (arrow in), money taken out
+ * slate (arrow out).
  */
 export interface BusinessVisual {
   icon: LucideIcon;
@@ -18,18 +19,49 @@ export interface BusinessVisual {
 export const COST_VISUALS: Record<BusinessCategory, BusinessVisual> = {
   STOCK: { icon: Package, colour: "var(--pp-cat-shopping)" },
   PACKAGING: { icon: ShoppingBag, colour: "var(--pp-cat-shopping)" },
+  SPOILAGE: { icon: PackageX, colour: "var(--pp-cat-food)" },
   TRANSPORT: { icon: Truck, colour: "var(--pp-cat-transport)" },
-  UTILITIES: { icon: Flame, colour: "var(--pp-cat-bills)" },
+  DELIVERY: { icon: Bike, colour: "var(--pp-cat-transport)" },
   RENT: { icon: KeyRound, colour: "var(--pp-cat-bills)" },
   STAFF: { icon: UsersRound, colour: "var(--pp-cat-given)" },
+  UTILITIES: { icon: Flame, colour: "var(--pp-cat-bills)" },
+  ELECTRICITY: { icon: Zap, colour: "var(--pp-cat-bills)" },
+  WATER: { icon: Droplet, colour: "var(--pp-cat-bills)" },
+  DATA_AIRTIME: { icon: Wifi, colour: "var(--pp-cat-airtime)" },
   EQUIPMENT: { icon: Wrench, colour: "var(--pp-cat-charges)" },
+  REPAIRS: { icon: Hammer, colour: "var(--pp-cat-charges)" },
+  SUPPLIES: { icon: SprayCan, colour: "var(--pp-cat-ajo)" },
   MARKETING: { icon: Megaphone, colour: "var(--pp-cat-airtime)" },
   FEES: { icon: CirclePercent, colour: "var(--pp-cat-charges)" },
+  LEVIES: { icon: Ticket, colour: "var(--pp-cat-charges)" },
   OTHER: { icon: CircleEllipsis, colour: "var(--pp-cat-charges)" },
 };
 
-/** The order of the cost tiles (B1-AddCost): Stock, Packaging, Transport, Gas & fuel, Rent, Staff, Equipment, Marketing, Fees, Other. */
-export const COST_TILE_ORDER: readonly BusinessCategory[] = ["STOCK", "PACKAGING", "TRANSPORT", "UTILITIES", "RENT", "STAFF", "EQUIPMENT", "MARKETING", "FEES", "OTHER"];
+/**
+ * The order of the cost tiles (B1-AddCost; owner, 29 Dec 2026), four to a row: the everyday costs first, Other always last. Stock,
+ * Packaging, Transport, Delivery & dispatch · Gas & fuel, Light & power, Data & airtime, Rent · Staff, Repairs, Equipment, Supplies ·
+ * Marketing, Water, Levies & tax, Fees · Spoilage, Other.
+ */
+export const COST_TILE_ORDER: readonly BusinessCategory[] = [
+  "STOCK",
+  "PACKAGING",
+  "TRANSPORT",
+  "DELIVERY",
+  "UTILITIES",
+  "ELECTRICITY",
+  "DATA_AIRTIME",
+  "RENT",
+  "STAFF",
+  "REPAIRS",
+  "EQUIPMENT",
+  "SUPPLIES",
+  "MARKETING",
+  "WATER",
+  "LEVIES",
+  "FEES",
+  "SPOILAGE",
+  "OTHER",
+];
 
 export const KIND_VISUALS: Record<Exclude<BusinessKind, "COST">, BusinessVisual> = {
   SALE: { icon: Store, colour: "var(--pp-income)" },

@@ -3648,6 +3648,30 @@
   "business.categoryOther": {
     "v": "Other"
   },
+  "business.categoryDelivery": {
+    "v": "Delivery & dispatch"
+  },
+  "business.categoryElectricity": {
+    "v": "Light & power"
+  },
+  "business.categoryDataAirtime": {
+    "v": "Data & airtime"
+  },
+  "business.categoryRepairs": {
+    "v": "Repairs"
+  },
+  "business.categorySupplies": {
+    "v": "Supplies"
+  },
+  "business.categoryWater": {
+    "v": "Water"
+  },
+  "business.categoryLevies": {
+    "v": "Levies & tax"
+  },
+  "business.categorySpoilage": {
+    "v": "Spoilage"
+  },
   "business.savedTakenOut": {
     "v": "Saved on your phone. It also shows as money you received."
   },
@@ -3829,7 +3853,7 @@
     "v": "Cost of goods"
   },
   "business.rowCostOfGoodsHint": {
-    "v": "Stock and packaging"
+    "v": "Stock, packaging and spoilt stock"
   },
   "business.rowGross": {
     "v": "Gross profit"
@@ -4161,7 +4185,7 @@
     "v": "Cost of goods."
   },
   "business.cogsBody": {
-    "v": "Stock and packaging come off your sales first, so you see your gross profit."
+    "v": "Stock, packaging and spoilt stock come off your sales first, so you see your gross profit."
   },
   "business.runningLead": {
     "v": "Running cost."
